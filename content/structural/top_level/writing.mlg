@@ -38,8 +38,7 @@ how the named identifiers render. It is layered on top of the collection-wide
 [\natural]
 Declares: n
 Appendix:
-. documented:
-  . called: \"natural\"
+. called: \"natural\"
 . writing:
   . \"pi :~> \varpi\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"

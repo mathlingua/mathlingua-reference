@@ -87,9 +87,8 @@ Text: "When a `Documented:` section supplies both a `called:` and a `written:` f
 [\empty.set]
 Declares: X
 Appendix:
-. documented:
-  . called: \"empty set\"
-  . written: \"\emptyset\"
+. called: \"empty set\"
+. written: \"\emptyset\"
 ```
 
 That card is titled \"Empty set  $\emptyset$\" with `$\emptyset$` muted. An item documented with only one of the two forms is titled with that form alone.

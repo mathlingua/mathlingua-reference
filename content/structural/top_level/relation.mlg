@@ -54,8 +54,7 @@ when:
 . a = b
 specifies: a = b
 Appendix:
-. documented:
-  . description: \"a and b name the same value.\"
+. description: \"a and b name the same value.\"
 ```
 
 ```mlg-fragment

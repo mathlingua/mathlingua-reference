@@ -31,8 +31,7 @@ Defines: I is \set
 when: A, B is \set
 expresses: I := \set@{x_ : x_ \"in\" A | x_ \"in\" B}
 Appendix:
-. documented:
-  . called: \"intersection of $A?$ and $B?$\"
+. called: \"intersection of $A?$ and $B?$\"
 ```
 
 A top-level coercion on the right of `:=` supplies the explicit type:
@@ -41,8 +40,7 @@ A top-level coercion on the right of `:=` supplies the explicit type:
 [\empty.set]
 Defines: E := \set@{x_ : ...}
 Appendix:
-. documented:
-  . called: \"empty set\"
+. called: \"empty set\"
 ```
 
 For a destructured definition, every component needs exactly one concrete value,
@@ -62,8 +60,7 @@ specifies:
 . 0 \"in\" N
 . succ is \function:on{N}:to{N}
 Appendix:
-. documented:
-  . called: \"natural number system\"
+. called: \"natural number system\"
 ```
 
 Use `abstractly:` only when realizations are part of the design. A concrete

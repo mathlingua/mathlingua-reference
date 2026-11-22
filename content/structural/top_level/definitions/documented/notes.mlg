@@ -10,8 +10,7 @@ notes: <OpenText>+
 
 ```mlg-fragment
 Appendix:
-. documented:
-  . notes: \"Turn this into a structured Theorem once \group exists.\"
+. notes: \"Turn this into a structured Theorem once \group exists.\"
 ```
 
 The content is prose metadata and is never checked as a command reference."

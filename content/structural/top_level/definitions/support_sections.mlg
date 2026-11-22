@@ -16,9 +16,10 @@ group accepts every section; consult the parent page's schema.
 - `expresses:` gives one or more value-body clauses for `Defines:` and
   `Realizes:`, including callable and `piecewise:` bodies.
 - `Requires:` and `Enables:` record semantic prerequisites and capabilities.
-- `Appendix:` groups the auxiliary sections as lowercase nested entries:
-  `documented:`, `justification:`, `aliases:`, `writing:`, `references:`,
-  and `metadata:`.
+- `Appendix:` holds documentation entries directly (`called:`, `written:`,
+  `adjective:`, `description:`, `overview:`, `related:`, `discoverer:`,
+  mapping `writing:`/`as:`) along with `justification:`, `aliases:`,
+  item-level `writing:`, `references:`, and `metadata:`.
 - `Id:` is the final top-level section of every top-level item and carries its
   quoted UUID.
 

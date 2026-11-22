@@ -5,8 +5,7 @@ Text: "`related:` records one or more open-text related-item notes.
 
 ```mlg-fragment
 Appendix:
-. documented:
-  . related: \"See also the axiom of pairing.\"
+. related: \"See also the axiom of pairing.\"
 ```
 
 The content is prose metadata, not a checked command reference. Use `References:` when linking bibliographic resources."

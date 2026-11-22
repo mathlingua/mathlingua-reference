@@ -30,8 +30,7 @@ that:
   then:
   . x * y = y * x
 Appendix:
-. documented:
-  . called: \"commutative\"
+. called: \"commutative\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

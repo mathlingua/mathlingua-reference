@@ -6,9 +6,8 @@ documented `writing:` group.
 
 ```mlg-fragment
 Appendix:
-. documented:
-  . writing: x(i)
-    as: \"x?_{i?}\"
+. writing: x(i)
+  as: \"x?_{i?}\"
 ```
 
 It is not parsed as formulation syntax; it is rendering text with placeholder

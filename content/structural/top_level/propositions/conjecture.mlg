@@ -31,8 +31,7 @@ given: n is \natural
 where: n > 2
 then: n is? \even
 Appendix:
-. documented:
-  . called: \"Goldbach's Conjecture\"
+. called: \"Goldbach's Conjecture\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

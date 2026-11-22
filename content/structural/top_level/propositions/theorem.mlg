@@ -28,8 +28,7 @@ Theorem:
 given: X is \set
 then: X is? \set
 Appendix:
-. documented:
-  . called: \"Every set is a set\"
+. called: \"Every set is a set\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

@@ -18,8 +18,7 @@ Text: \"Markdown prose with $x \in X$.\"
 Declares: X
 when: A is \set
 Appendix:
-. documented:
-  . called: \"example on $A?$\"
+. called: \"example on $A?$\"
 ```
 
 The first section label chooses the group kind. Section spelling, capitalization,
@@ -87,8 +86,7 @@ Text: "```mlg-fragment
 Declares: M ::= (X, *) is \set via X
 specifies: * is \operation:on{X}
 Appendix:
-. documented:
-  . called: \"magma\"
+. called: \"magma\"
 
 [\naturals]
 Defines: Nb ::= (N, 0, S(n_))
@@ -175,9 +173,8 @@ Id: "48e7a402-1ae7-4c57-be37-f8fcfd6d4ac7"
 
 Text: "```mlg-fragment
 Appendix:
-. documented:
-  . called: \"function from $A?$ to $B?$\"
-  . written: \"A? \rightarrow B?\"
+. called: \"function from $A?$ to $B?$\"
+. written: \"A? \rightarrow B?\"
 
 Writing:
 . \"alpha :~> \alpha\"

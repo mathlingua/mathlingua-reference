@@ -16,11 +16,10 @@ with each placeholder replaced by its ordinary name.
 [\real.sequence]
 Declares: X ::= x(i_)
 Appendix:
-. documented:
-  . writing: x(i)
-    as: \"x?_{i?}\"
-  . writing: x(i_)
-    as: \"\left\{x?\right\}_{i_?=1}^{\infty}\"
+. writing: x(i)
+  as: \"x?_{i?}\"
+. writing: x(i_)
+  as: \"\left\{x?\right\}_{i_?=1}^{\infty}\"
 ```
 
 The ordinary form (`x(i)`) renders invocations such as `x(j)`, substituting `x?`

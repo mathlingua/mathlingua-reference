@@ -30,8 +30,7 @@ The target may name the type it extends directly:
 Declares: M ::= (X, *) is \set via X
 specifies: * is \binary.operation:on{X}
 Appendix:
-. documented:
-  . called: \"magma\"
+. called: \"magma\"
 ```
 
 The equivalent `extends:` section is useful when one target extends several

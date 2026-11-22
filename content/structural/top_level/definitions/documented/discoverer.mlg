@@ -5,8 +5,7 @@ Text: "`discoverer:` records optional open-text discoverer information.
 
 ```mlg-fragment
 Appendix:
-. documented:
-  . discoverer: \"Cantor\"
+. discoverer: \"Cantor\"
 ```
 
 It is parsed as prose metadata. Person records can be represented separately with top-level `Person:` groups."

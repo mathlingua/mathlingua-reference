@@ -33,8 +33,7 @@ specifies:
 . 0 := \empty.set
 . succ(n_) := n_ \union \set@{n_}
 Appendix:
-. documented:
-  . called: \"von Neumann natural number system\"
+. called: \"von Neumann natural number system\"
 ```
 
 Component types and capabilities are inherited from the abstract definition.

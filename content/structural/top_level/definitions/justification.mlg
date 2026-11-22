@@ -34,8 +34,7 @@ satisfies:
 . (.forAll: a, b \"in\" X
    then: a * b = b * a.)[:comm:]
 Appendix:
-. documented:
-  . adjective: \"commutative\"
+. adjective: \"commutative\"
 . justification:
   . for: (:comm:)
     have:

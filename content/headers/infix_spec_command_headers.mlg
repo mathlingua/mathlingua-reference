@@ -9,8 +9,7 @@ Declares: A
 when: B is \set
 extends: A is \set
 Appendix:
-. documented:
-  . written: \"A? \subseteq B?\"
+. written: \"A? \subseteq B?\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 
@@ -35,9 +34,8 @@ operator is inferred from the heading:
 Refines: A
 when: B is \set
 Appendix:
-. documented:
-  . adjective: \"nonempty\"
-  . written: \"A? \subset_{+} B?\"
+. adjective: \"nonempty\"
+. written: \"A? \subset_{+} B?\"
 ```
 
 An explicit refined spec-infix definition is not required when the refinement is

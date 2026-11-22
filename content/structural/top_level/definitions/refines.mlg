@@ -28,8 +28,7 @@ Only `Refines:` entries may use a refined command header such as:
 Refines: f(x__)
 when: A, B is \set
 Appendix:
-. documented:
-  . adjective: \"injective\"
+. adjective: \"injective\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 
@@ -78,8 +77,7 @@ Refines: G(x__)
 implicitly:
 specifies: G is \(finite)::magma
 Appendix:
-. documented:
-  . adjective: \"finite\"
+. adjective: \"finite\"
 ```
 
 - `implicitly:` — the group merely restates the inherited definition. The body
