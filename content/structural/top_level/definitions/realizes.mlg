@@ -32,8 +32,9 @@ specifies:
 . N := \von.neumann.omega
 . 0 := \empty.set
 . succ(n_) := n_ \union \set@{n_}
-Documented:
-. called: \"von Neumann natural number system\"
+Appendix:
+. documented:
+  . called: \"von Neumann natural number system\"
 ```
 
 Component types and capabilities are inherited from the abstract definition.

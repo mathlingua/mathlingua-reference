@@ -26,8 +26,9 @@ takes **no** argument; the result's name goes in `Documented:` `called:`.
 [\empty.set.axiom]
 Axiom:
 then: exists: X where: X is \set
-Documented:
-. called: \"Axiom of the Empty Set\"
+Appendix:
+. documented:
+  . called: \"Axiom of the Empty Set\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

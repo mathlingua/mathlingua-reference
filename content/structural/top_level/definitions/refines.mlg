@@ -27,8 +27,9 @@ Only `Refines:` entries may use a refined command header such as:
 [\(injective)::function:?on{A}:?to{B}]
 Refines: f(x__)
 when: A, B is \set
-Documented:
-. adjective: \"injective\"
+Appendix:
+. documented:
+  . adjective: \"injective\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 
@@ -76,8 +77,9 @@ state the intent, and the checker verifies the body matches the marker.
 Refines: G(x__)
 implicitly:
 specifies: G is \(finite)::magma
-Documented:
-. adjective: \"finite\"
+Appendix:
+. documented:
+  . adjective: \"finite\"
 ```
 
 - `implicitly:` — the group merely restates the inherited definition. The body

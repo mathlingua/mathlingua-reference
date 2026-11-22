@@ -9,8 +9,9 @@ Disambiguates:
 when: x_, y_ is \set
 to: x_ \.set.minus./ y_
 else: x_ :-: y_
-Documented:
-. written: \"x_? - y_?\"
+Appendix:
+. documented:
+  . written: \"x_? - y_?\"
 ```
 
 Each `when:`/`to:` branch is tried in order, and `else:` is the fallback.

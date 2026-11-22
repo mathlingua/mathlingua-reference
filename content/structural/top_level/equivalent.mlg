@@ -50,8 +50,9 @@ when:
 to:
 . \bar{a, b}
 . \baz:with{b}:and{a}
-References:
-. $book.foo
+Appendix:
+. references:
+  . $book.foo
 Id: \"11111111-1111-4111-8111-111111111111\"
 ```
 

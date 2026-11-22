@@ -15,12 +15,13 @@ A `References:` section names resources with these headers. Both item-wide bare
 `for:`/`entry:` groups are accepted:
 
 ```mlg-fragment
-References:
-. $zfc.overview
-. for: (:foundations:)
-  entry: $zfc.foundations:page{42}
-. for: (:analysis:)
-  entry: $rudin.principles
+Appendix:
+. references:
+  . $zfc.overview
+  . for: (:foundations:)
+    entry: $zfc.foundations:page{42}
+  . for: (:analysis:)
+    entry: $rudin.principles
 ```
 
 Duplicate reference labels within the same `References:` section are rejected.

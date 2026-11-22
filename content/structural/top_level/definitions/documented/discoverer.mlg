@@ -4,8 +4,9 @@ Id: "b03d2893-d425-4f6a-878b-9841b297ef7f"
 Text: "`discoverer:` records optional open-text discoverer information.
 
 ```mlg-fragment
-Documented:
-. discoverer: \"Cantor\"
+Appendix:
+. documented:
+  . discoverer: \"Cantor\"
 ```
 
 It is parsed as prose metadata. Person records can be represented separately with top-level `Person:` groups."

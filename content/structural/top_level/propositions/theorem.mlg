@@ -27,8 +27,9 @@ takes **no** argument; the result's name goes in `Documented:` `called:`.
 Theorem:
 given: X is \set
 then: X is? \set
-Documented:
-. called: \"Every set is a set\"
+Appendix:
+. documented:
+  . called: \"Every set is a set\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

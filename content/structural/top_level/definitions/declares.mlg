@@ -29,8 +29,9 @@ The target may name the type it extends directly:
 [\magma]
 Declares: M ::= (X, *) is \set via X
 specifies: * is \binary.operation:on{X}
-Documented:
-. called: \"magma\"
+Appendix:
+. documented:
+  . called: \"magma\"
 ```
 
 The equivalent `extends:` section is useful when one target extends several

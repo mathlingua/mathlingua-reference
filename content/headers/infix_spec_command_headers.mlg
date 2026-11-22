@@ -8,8 +8,9 @@ Text: "An infix specification command header uses the `\:...:/` form.
 Declares: A
 when: B is \set
 extends: A is \set
-Documented:
-. written: \"A? \subseteq B?\"
+Appendix:
+. documented:
+  . written: \"A? \subseteq B?\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 
@@ -33,9 +34,10 @@ operator is inferred from the heading:
 [A \:(nonempty)::subset:/ B]
 Refines: A
 when: B is \set
-Documented:
-. adjective: \"nonempty\"
-. written: \"A? \subset_{+} B?\"
+Appendix:
+. documented:
+  . adjective: \"nonempty\"
+  . written: \"A? \subset_{+} B?\"
 ```
 
 An explicit refined spec-infix definition is not required when the refinement is

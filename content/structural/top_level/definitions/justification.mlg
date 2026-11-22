@@ -33,19 +33,20 @@ extends: G is \(commutative)::magma
 satisfies:
 . (.forAll: a, b \"in\" X
    then: a * b = b * a.)[:comm:]
-Documented:
-. adjective: \"commutative\"
-Justification:
-. for: (:comm:)
-  have:
-  . forAll: a, b \"in\" X
-    then: a * b = b * a
-  asserting:
-  . G is? \(commutative)::magma
-  by:
-  . \commutativity.of.magma
-  because:
-  . G is? \(commutative)::magma
+Appendix:
+. documented:
+  . adjective: \"commutative\"
+. justification:
+  . for: (:comm:)
+    have:
+    . forAll: a, b \"in\" X
+      then: a * b = b * a
+    asserting:
+    . G is? \(commutative)::magma
+    by:
+    . \commutativity.of.magma
+    because:
+    . G is? \(commutative)::magma
 ```
 
 Rules:

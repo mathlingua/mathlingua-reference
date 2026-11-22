@@ -14,8 +14,9 @@ definitions) and renders as the card's title. Their `then:` section is required.
 Axiom:
 given: A is \set
 then: \identity.function:on{A} is? \function:on{A}:to{A}
-Documented:
-. called: \"Identity is a function\"
+Appendix:
+. documented:
+  . called: \"Identity is a function\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

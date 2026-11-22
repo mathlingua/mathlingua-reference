@@ -53,8 +53,9 @@ and: b is \real
 when:
 . a = b
 specifies: a = b
-Documented:
-. description: \"a and b name the same value.\"
+Appendix:
+. documented:
+  . description: \"a and b name the same value.\"
 ```
 
 ```mlg-fragment

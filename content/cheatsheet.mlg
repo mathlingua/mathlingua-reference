@@ -17,8 +17,9 @@ Text: \"Markdown prose with $x \in X$.\"
 [\command:of{A}]
 Declares: X
 when: A is \set
-Documented:
-. called: \"example on $A?$\"
+Appendix:
+. documented:
+  . called: \"example on $A?$\"
 ```
 
 The first section label chooses the group kind. Section spelling, capitalization,
@@ -85,8 +86,9 @@ Text: "```mlg-fragment
 [\magma]
 Declares: M ::= (X, *) is \set via X
 specifies: * is \operation:on{X}
-Documented:
-. called: \"magma\"
+Appendix:
+. documented:
+  . called: \"magma\"
 
 [\naturals]
 Defines: Nb ::= (N, 0, S(n_))
@@ -125,8 +127,9 @@ Enables:
 . view:
   as: S := X is \set
 
-Aliases:
-. alias: f(x_) :=> x_ + x_
+Appendix:
+. aliases:
+  . alias: f(x_) :=> x_ + x_
 ```
 
 `:=>` is an expression alias, `:->` a one-way specification implication, and
@@ -171,9 +174,10 @@ SectionTitle: "Rendering"
 Id: "48e7a402-1ae7-4c57-be37-f8fcfd6d4ac7"
 
 Text: "```mlg-fragment
-Documented:
-. called: \"function from $A?$ to $B?$\"
-. written: \"A? \rightarrow B?\"
+Appendix:
+. documented:
+  . called: \"function from $A?$ to $B?$\"
+  . written: \"A? \rightarrow B?\"
 
 Writing:
 . \"alpha :~> \alpha\"
@@ -194,15 +198,16 @@ given: x is \real
 then:
 . [step1]: x + 0 = x
 . (x = x)[:just1, ref1:]
-Justification:
-. for: (:just1:)
-  have: x = x
-  asserting: x = x
-  by: \reflexivity
-References:
-. for: (:ref1:)
-  entry: $foundations.book:page{12}
 Proof: \"By &#39;&#39;Source&#39;&#39;[&#58;ref1&#58;], &#123;: \\reflexivity :&#125;, and (&#58;step1&#58;), the result holds.\"
+Appendix:
+. justification:
+  . for: (:just1:)
+    have: x = x
+    asserting: x = x
+    by: \reflexivity
+. references:
+  . for: (:ref1:)
+    entry: $foundations.book:page{12}
 ```
 
 Structural groups take `[label]` headings. Single-line formulations and text take `. [label]: ...`. Grouped formulations take `[:label:]` and quoted prose takes &#39;&#39;quote&#39;&#39;[&#58;label&#58;]. Label references use `(:label:)` (or `(:l1, l2:)`) in `Justification: . for:`, `References: . for: / entry:`, and prose. Theorem citations in prose use &#123;: \\theorem :&#125;."

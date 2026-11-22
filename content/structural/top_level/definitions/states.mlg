@@ -29,8 +29,9 @@ that:
 . forAll: x, y is \element.of{S}
   then:
   . x * y = y * x
-Documented:
-. called: \"commutative\"
+Appendix:
+. documented:
+  . called: \"commutative\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

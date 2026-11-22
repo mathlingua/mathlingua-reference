@@ -4,8 +4,9 @@ Id: "c45c4158-5b55-45a7-aa3a-c0d1d2f7588e"
 Text: "Expression aliases use `:=>` and may appear as ordinary `alias:` groups or inside `capability:` items.
 
 ```mlg-fragment
-Aliases:
-. alias: f(x_) :=> x_ + x_
+Appendix:
+. aliases:
+  . alias: f(x_) :=> x_ + x_
 
 Enables:
 . capability: x_ - y_ :=> x_ \.set.minus./ y_

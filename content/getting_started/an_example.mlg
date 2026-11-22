@@ -13,9 +13,10 @@ extends: A is \set
 satisfies:
 . forAll: X \"in\" A
   then: X \"in\"? B
-Documented:
-. written: \"A? \subseteq B?\"
-. called: \"$A?$ is a subset of $B?$\"
+Appendix:
+. documented:
+  . written: \"A? \subseteq B?\"
+  . called: \"$A?$ is a subset of $B?$\"
 Id: \"4196f823-e51d-4568-89aa-83a2d4627bd9\"
 ```
 

@@ -30,8 +30,9 @@ Id?: <OpenText>
 Defines: I is \set
 when: A, B is \set
 expresses: I := \set@{x_ : x_ \"in\" A | x_ \"in\" B}
-Documented:
-. called: \"intersection of $A?$ and $B?$\"
+Appendix:
+. documented:
+  . called: \"intersection of $A?$ and $B?$\"
 ```
 
 A top-level coercion on the right of `:=` supplies the explicit type:
@@ -39,8 +40,9 @@ A top-level coercion on the right of `:=` supplies the explicit type:
 ```mlg-fragment
 [\empty.set]
 Defines: E := \set@{x_ : ...}
-Documented:
-. called: \"empty set\"
+Appendix:
+. documented:
+  . called: \"empty set\"
 ```
 
 For a destructured definition, every component needs exactly one concrete value,
@@ -59,8 +61,9 @@ specifies:
 . N is \set
 . 0 \"in\" N
 . succ is \function:on{N}:to{N}
-Documented:
-. called: \"natural number system\"
+Appendix:
+. documented:
+  . called: \"natural number system\"
 ```
 
 Use `abstractly:` only when realizations are part of the design. A concrete

@@ -4,8 +4,9 @@ Id: "23624cc8-e4b1-4905-ae97-68a368b694b7"
 Text: "Structural groups may contain a `Metadata:` section with nested metadata items.
 
 ```mlg-fragment
-Metadata:
-. version: \"1\"
+Appendix:
+. metadata:
+  . version: \"1\"
 ```
 
 The only supported way to specify an ID is via the top-level `Id:` section in top-level items. `mlg check` generates missing direct `Id:` sections for top-level items and reports duplicates."

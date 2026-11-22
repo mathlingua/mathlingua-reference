@@ -37,10 +37,11 @@ how the named identifiers render. It is layered on top of the collection-wide
 ```mlg-fragment
 [\natural]
 Declares: n
-Documented:
-. called: \"natural\"
-Writing:
-. \"pi :~> \varpi\"
+Appendix:
+. documented:
+  . called: \"natural\"
+. writing:
+  . \"pi :~> \varpi\"
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 

@@ -86,9 +86,10 @@ Text: "When a `Documented:` section supplies both a `called:` and a `written:` f
 ```mlg-fragment
 [\empty.set]
 Declares: X
-Documented:
-. called: \"empty set\"
-. written: \"\emptyset\"
+Appendix:
+. documented:
+  . called: \"empty set\"
+  . written: \"\emptyset\"
 ```
 
 That card is titled \"Empty set  $\emptyset$\" with `$\emptyset$` muted. An item documented with only one of the two forms is titled with that form alone.

@@ -27,8 +27,9 @@ follows it; `else:` is the unconditional fallback.
 [x_ - y_]
 Disambiguates:
 else: x_ :-: y_
-Documented:
-. written: \"x_? - y_?\"
+Appendix:
+. documented:
+  . written: \"x_? - y_?\"
 ```
 
 For a plain operator such as `x - y`, the checker first looks in local scope and

@@ -16,8 +16,9 @@ Text: "Refined command expressions attach adjective-like refinements to a base c
 ```mlg-fragment
 [\(injective)::function:?on{A}:?to{B}]
 Refines: f(x__)
-Documented:
-. adjective: \"injective\"
+Appendix:
+. documented:
+  . adjective: \"injective\"
 ```
 
 A `Refines:` body names only the subject form. It does not repeat `is <base>` because the base appears in the header."

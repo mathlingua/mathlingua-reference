@@ -5,9 +5,10 @@ Text: "`WritingText` is the raw LaTeX text used by the `as:` section of a nested
 documented `writing:` group.
 
 ```mlg-fragment
-Documented:
-. writing: x(i)
-  as: \"x?_{i?}\"
+Appendix:
+. documented:
+  . writing: x(i)
+    as: \"x?_{i?}\"
 ```
 
 It is not parsed as formulation syntax; it is rendering text with placeholder

@@ -9,8 +9,9 @@ notes: <OpenText>+
 `notes:` records one or more prose reminders about the item.
 
 ```mlg-fragment
-Documented:
-. notes: \"Turn this into a structured Theorem once \group exists.\"
+Appendix:
+. documented:
+  . notes: \"Turn this into a structured Theorem once \group exists.\"
 ```
 
 The content is prose metadata and is never checked as a command reference."

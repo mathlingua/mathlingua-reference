@@ -16,8 +16,11 @@ group accepts every section; consult the parent page's schema.
 - `expresses:` gives one or more value-body clauses for `Defines:` and
   `Realizes:`, including callable and `piecewise:` bodies.
 - `Requires:` and `Enables:` record semantic prerequisites and capabilities.
-- `Documented:`, `Justification:`, `Aliases:`, local `Writing:`, `References:`,
-  and `Metadata:` provide rendering, support, citations, and metadata.
+- `Appendix:` groups the auxiliary sections as lowercase nested entries:
+  `documented:`, `justification:`, `aliases:`, `writing:`, `references:`,
+  and `metadata:`.
+- `Id:` is the final top-level section of every top-level item and carries its
+  quoted UUID.
 
 Facts and bindings are processed in source order. Within one inherited semantic
 scope, a defined symbol may be introduced only once. A `using:` declaration,
