@@ -42,8 +42,10 @@ placeholders are local; callable names are not.
 **Targets.** A `Declares:` target and its components must be specified through
 its relation/`via`, `extends:`, or `specifies:`. A concrete `Defines:` target
 must have a known type and exactly one value for every component, through `:=`
-or `expresses:`. A simple target states its type through `is` or a top-level
-coercion; an assigned component can inherit the assigned command value's type.
+or `expresses:`. A simple target states its type through `is`, a top-level coercion, or an
+assigned `Defines:`/`Realizes:` command value (from which it inherits its
+type); an assigned component can similarly inherit the assigned command value's
+type.
 `abstractly:` permits open typed components, and each
 `Realizes:` item must fill all of them without adding new ones.
 
