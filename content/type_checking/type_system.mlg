@@ -17,10 +17,12 @@ a concrete implementation of an abstract definition. Capabilities owned by a
 `Defines:` or `Realizes:` apply to that defined command value with its parameters
 substituted.
 
-`using:` symbols belong to the definition context. Requirements that mention an
-unbound `using:` symbol are omitted at an ordinary use site. If a use supplies
-that symbol through `#using{...}`, requirements involving it are instantiated
-and checked; requirements independent of `using:` remain ordinary obligations.
+`using:` symbols, omitted optional-tail parameters (`:?tail{...}`), and
+`?`-suffixed inferred parameters (`X?`) are all treated uniformly as implicit
+**holes** during requirement checking. When a caller explicitly supplies a
+`using:` symbol through `#using{...}` or supplies an optional tail, that
+parameter is bound directly; otherwise it starts as a hole and is solved by
+strict constraint unification against the caller's known facts.
 
 Builtin types use two leading backslashes:
 
@@ -50,3 +52,54 @@ introduced twice or shadowed in the inherited scope.
 Equality and inequality are accepted for declared symbols even without a
 type-specific equality capability."
 Id: "ef25a78c-c06d-43c1-8bec-b53f99f00e2f"
+
+SectionTitle: "Implicit Symbols And Unification"
+Id: "b0329c9f-9657-40ef-a0ae-5853d9637aaa"
+
+Text: "Unbound `using:` symbols, omitted optional-tail parameters, and `?`-suffixed
+inferred parameters all behave as **holes** in a strict constraint-unification
+system. Every hole can carry type constraints (from `using:`, `when:`, or the
+parameter slot where `X?` appears).
+
+At a call site, the checker matches every requirement mentioning a hole against
+facts known about the bound subject in scope (expanding through `extends:`,
+`Refines:`, `view: as:`, and `Equivalent:`):
+
+```mlg-fragment
+[A \.union./ B]
+Defines: C \:subset:/ U
+using: U is \set
+when:
+. A \:subset:/ U
+. B \:subset:/ U
+```
+
+- **Consistent unification.** Given `A \:subset:/ \reals` and
+  `B \:subset:/ \reals`, evaluating `C := A \.union./ B` unifies `U := \reals`,
+  checks `\reals is \set`, and propagates `C \:subset:/ \reals` to the result.
+- **Strict value conflict.** Given `A \:subset:/ \rationals` and
+  `B \:subset:/ \reals`, the constraints pin `U` to two distinct values
+  (`\rationals` and `\reals`), so the checker reports a unification conflict.
+- **Resolving conflicts with `asserting:`.** When a common witness holds
+  mathematically but is not explicitly in scope, supply it with `have:` /
+  `asserting:`:
+
+```mlg-fragment
+. have:
+  . let:
+    . C := A \.union./ B
+    then:
+    . C is? \set
+  asserting: A \:subset?:/ \reals
+```
+
+  With `A \:subset:/ \reals` asserted, the candidate sets for `U` intersect at
+  `\reals` and unification succeeds.
+- **Unassigned holes and type compatibility.** If no fact in scope pins a `using:`
+  or optional-tail hole to a concrete value, leaving that hole unassigned is
+  permitted — provided all type constraints accumulated on the hole are mutually
+  compatible under `extends:`, `Refines:`, `view: as:`, and `Equivalent:`. If a
+  hole is constrained to two incompatible types (for example `\set` and `\number`
+  with no subtyping, view, or common subtype connecting them), the checker
+  reports a type conflict."
+Id: "aeae59d8-c0cd-4c32-a749-2d4265d54296"

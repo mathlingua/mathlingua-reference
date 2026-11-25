@@ -27,9 +27,11 @@ rejects `called:`.
 **References and signatures.** Every command use must resolve with the declared
 curly groups, tails, invocation groups, optional tails, variadic shape, and
 mapping-parameter specialization. Its `when:` and inline context requirements
-must be established at the use site. Requirements involving an unbound
-definition-local `using:` symbol are skipped; supplying that symbol with
-`#using{...}` makes those requirements applicable.
+must be established at the use site. Unbound `using:` symbols, omitted optional
+tails, and `X?` inferred parameters are unified strictly against known facts in
+scope: conflicting values or incompatible type constraints report errors, while
+bound holes have all of their instantiated requirements checked (and supplying
+`#using{...}` binds `using:` symbols explicitly).
 
 **Scope.** Symbols are processed in source order. A right-hand expression,
 command argument, spec target, or conclusion may use only already-known names.

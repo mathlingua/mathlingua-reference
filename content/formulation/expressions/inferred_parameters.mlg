@@ -10,7 +10,10 @@ f is \function:from{A?}:to{B?}
 ```
 
 Here `A?` and `B?` declare `A` and `B` as the domain and codomain types demanded
-by `\function`, without a separate `A, B is \set` declaration.
+by `\function`, without a separate `A, B is \set` declaration. Inferred
+parameters also work in spec-infix positions such as `A \:subset:/ U?`, and at
+call sites they participate in the same strict hole-unification system as
+`using:` symbols and omitted optional tails.
 
 The `?` is authoring-only and does not render. Without the `?`, the same argument
 (`\function:from{A}`) is an ordinary reference to an already-declared `A`."

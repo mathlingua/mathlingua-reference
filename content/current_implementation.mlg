@@ -86,10 +86,15 @@ lists all direct `.mlg` files and subdirectories exactly once. `mlg check`
 normally inserts a fresh UUID into a top-level item missing `Id:` before semantic
 validation, so checking, viewing, and exporting may update source files.
 
-`using:` introduces definition-local symbols. A requirement mentioning an
-unbound `using:` symbol is not imposed at an ordinary call site; when the caller
-supplies that symbol with `#using{...}`, the corresponding instantiated
-requirement is checked.
+Unbound `using:` symbols, omitted optional-tail parameters, and `X?` inferred
+parameters are solved uniformly as holes via strict constraint unification
+against known facts at the call site. When a hole is pinned to a value, all
+requirements mentioning it are instantiated and checked (and solved holes
+propagate into defined output facts); conflicting bindings report a unification
+conflict. When a `using:` or optional-tail hole remains unassigned, its
+accumulated type constraints are checked for mutual compatibility under
+`extends:`, `Refines:`, `view: as:`, and `Equivalent:`. Supplying `#using{...}`
+binds `using:` symbols explicitly.
 
 The checker validates syntax, signatures, scope, tracked facts, requirements,
 target completeness, capabilities, coercions, views, and structural invariants. It
