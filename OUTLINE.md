@@ -187,7 +187,7 @@ to write mathematical knowledge.*
     - **SubsectionTitle** — `SubsectionTitle:` subsection heading.
     - **Text** — `Text:` prose block.
 - **Clause** — clauses used in `satisfies:`, `then:`, `that:`, `where:`,
-  `suchThat:`.
+  `assumes:`, `suchThat:`.
   - **Let** — `let:` introduces local bindings for a `then:` block.
   - **Not** — `not:` negates one clause.
   - **All Of** — `allOf:` all sub-clauses required.
@@ -196,7 +196,8 @@ to write mathematical knowledge.*
   - **Equivalently** — `equivalently:` all sub-clauses are equivalent.
   - **Exists** — `exists:` introduces symbols with optional `suchThat:`.
   - **Exists Unique** — `existsUnique:` unique-existence variant.
-  - **For All** — `forAll:` universal quantification with `where:` / `then:`.
+  - **For All** — `forAll:` universal quantification with optional `where:` /
+    `suchThat:` and required `then:`.
   - **If** — `if:` assumes a condition and checks `then:` in that context.
   - **Have / Iff** — the biconditional `have:` … `iff:`.
   - **Have / Asserting** — `have:` … `asserting:` with optional `by:` /

@@ -12,5 +12,5 @@ existsUnique: y \"in\" B
 suchThat: f(x) = y
 ```
 
-`suchThat:` is optional. Introduced symbols are available in the `suchThat:` section when it is present."
+`suchThat:` is optional. Introduced symbols are available in the `suchThat:` section when it is present. As in `exists:`, clauses in `suchThat:` are validated in order and implicitly asserted for type checking (extending `asserting:`)."
 Id: "5fbf742c-d943-4b90-8fb3-7f9fa775275c"

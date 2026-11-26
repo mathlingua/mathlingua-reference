@@ -8,6 +8,7 @@ Text: "`Axiom:` is a theorem-like top-level item.
 Axiom:
 given?: <RefinedDeclarationStatement>+
 where?: <ClauseUnion>+
+suchThat?: <ClauseUnion>+
 then: <ClauseUnion>+
 iff?: <ClauseUnion>+
 Documented?: <DocumentedItemUnion>+

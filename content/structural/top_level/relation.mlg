@@ -12,6 +12,7 @@ using?: <DeclarationStatement>+
 between: <RelationSubject>
 and: <RelationSubject>
 when?: <ClauseUnion>+
+assumes?: <ClauseUnion>+
 specifies?: <RelationSpecifies>
 Documented?: <DocumentedItemUnion>+
 Justification?: <HaveGroup>+

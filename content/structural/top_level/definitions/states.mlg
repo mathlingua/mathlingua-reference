@@ -6,6 +6,7 @@ Text: "```mlg-fragment
 States:
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
+assumes?: <ClauseUnion>+
 that: <ClauseUnion>+
 Requires?: <RequiresItemUnion>+
 Enables?: <EnablesItemUnion>+

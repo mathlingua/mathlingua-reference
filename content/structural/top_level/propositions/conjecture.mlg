@@ -9,6 +9,7 @@ a proof.
 Conjecture:
 given?: <RefinedDeclarationStatement>+
 where?: <ClauseUnion>+
+suchThat?: <ClauseUnion>+
 then: <ClauseUnion>+
 iff?: <ClauseUnion>+
 Documented?: <DocumentedItemUnion>+

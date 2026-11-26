@@ -8,6 +8,7 @@ implicitly?:
 explicitly?:
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
+assumes?: <ClauseUnion>+
 specifies?: <RefinedDeclarationStatement>
 satisfies?: <ClauseUnion>+
 Requires?: <RequiresItemUnion>+

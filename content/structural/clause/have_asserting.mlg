@@ -36,5 +36,10 @@ The group is accepted in three places:
 
 Note the contrast with the biconditional group `have:`/`iff:`, which asserts
 that its two sides are equivalent. The second section label is what
-distinguishes them."
+distinguishes them.
+
+The same implicit-assertion semantics also apply to `assumes:` sections on
+definitions and relations and `suchThat:` sections on propositions and
+quantifiers, so facts already stated there do not need to be repeated in
+`asserting:`."
 Id: "6cb4d0d8-a313-46c1-ba0a-766e7f502d3f"

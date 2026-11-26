@@ -15,7 +15,7 @@ argument may contain commas.
 \\oneOf{P; Q}
 \\exists{x, y is \real; n is \natural}:suchThat{x * n > y}
 \\existsUnique{x is \real}
-\\forAll{x is \set}:where{x != y}:then{x is? \set}
+\\forAll{x is \set}:where{x != y}:suchThat{x \:subset?:/ U}:then{x is? \set}
 \\if{P}:then{Q}
 \\have{P}:iff{Q}
 \\let{f is \function}:where{P}:then{Q}
@@ -30,8 +30,9 @@ checked in the outer context.
 The accepted tails are fixed per command:
 
 - `\\exists` and `\\existsUnique` take an optional `:suchThat{...}`
-- `\\forAll` and `\\let` take an optional
-  `:where{...}` and a required `:then{...}`
+- `\\forAll` takes an optional `:where{...}`, an optional `:suchThat{...}`, and
+  a required `:then{...}`
+- `\\let` takes an optional `:where{...}` and a required `:then{...}`
 - `\\if` takes `:then{...}`
 - `\\have` requires `:iff{...}`
 - `\\piecewise` takes `:if{...}`, a required `:then{...}`, and an optional

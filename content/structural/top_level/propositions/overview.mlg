@@ -21,7 +21,11 @@ Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 
 Items in `given:` introduce available type and specification facts along with
 declared symbols. Items in `where:` are local assumptions available while
-checking `then:` and `iff:`.
+checking `then:` and `iff:`. Items in `suchThat:` (placed after `where:`) are
+validated and implicitly asserted for type checking (extending `asserting:`),
+allowing predicate statements such as `A \:subset?:/ U` to establish their
+underlying facts for `then:` and `iff:` without repeating them in an
+`asserting:` group.
 
 If a theorem-like group has a command heading, that heading introduces a command
 signature and participates in duplicate-signature and reference checks.

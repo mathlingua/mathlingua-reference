@@ -8,6 +8,7 @@ Text: "`Theorem:` is a theorem-like top-level item.
 Theorem:
 given?: <RefinedDeclarationStatement>+
 where?: <ClauseUnion>+
+suchThat?: <ClauseUnion>+
 then: <ClauseUnion>+
 iff?: <ClauseUnion>+
 Documented?: <DocumentedItemUnion>+

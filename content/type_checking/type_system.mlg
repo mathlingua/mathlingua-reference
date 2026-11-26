@@ -2,9 +2,9 @@ Title: "Type System"
 Id: "6797835a-79b0-45ab-8ac7-1db592e2b290"
 
 Text: "The checker tracks type facts such as `G is \set` and specification facts
-such as `x \"in\" G`. Facts come from headings, `using:`, `when:`, theorem
-`given:`, local clause bindings, `where:`, structural declarations, and assumed
-clauses.
+such as `x \"in\" G`. Facts come from headings, `using:`, `when:`, `assumes:`,
+theorem `given:`, local clause bindings, `where:`, `suchThat:`, structural
+declarations, and `asserting:` / assumed clauses.
 
 A `Declares:` item defines a reusable nominal type or interface. Its `extends:`
 rules are recursive: knowing `G is \group` may establish `G is \monoid` and
@@ -80,9 +80,30 @@ when:
 - **Strict value conflict.** Given `A \:subset:/ \rationals` and
   `B \:subset:/ \reals`, the constraints pin `U` to two distinct values
   (`\rationals` and `\reals`), so the checker reports a unification conflict.
-- **Resolving conflicts with `asserting:`.** When a common witness holds
-  mathematically but is not explicitly in scope, supply it with `have:` /
-  `asserting:`:
+- **Implicit assertions via `assumes:`, `suchThat:`, and `asserting:`.**
+  Definitions (`Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`,
+  `Equivalent:`) and `Relation:` accept an optional `assumes:` section after
+  `when:`, while propositions (`Axiom:`, `Theorem:`, `Conjecture:`) and
+  quantifiers (`forAll:`, `exists:`, `existsUnique:`) accept an optional
+  `suchThat:` section. Clauses in `assumes:` and `suchThat:` are validated and
+  implicitly asserted as true — extending `asserting:` — so predicate forms
+  such as `A \:subset?:/ U`, `x \"in\"? X`, or `A is? \set` establish their
+  underlying type facts (`A \:subset:/ U`, `x \"in\" X`, `A is \set`) for
+  downstream type checks without needing to repeat them in a `have:` /
+  `asserting:` group:
+
+```mlg-fragment
+[A \.set.Union./ B]
+Defines: C := A \.set.union:in{U}./ B
+using: U is \set
+when: A, B is \set
+assumes:
+. A \:subset?:/ U
+. B \:subset?:/ U
+```
+
+  When an additional local fact is needed mid-body or to resolve a unification
+  conflict, supply it explicitly with `have:` / `asserting:`:
 
 ```mlg-fragment
 . have:

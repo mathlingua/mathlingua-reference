@@ -15,5 +15,5 @@ suchThat:
 . x != y
 ```
 
-`suchThat:` is optional. Symbols introduced by `exists:` are available in the optional `suchThat:` clauses."
+`suchThat:` is optional. Symbols introduced by `exists:` are available in the optional `suchThat:` clauses. Clauses in `suchThat:` are validated in order and implicitly asserted for type checking (extending `asserting:`), so predicate forms such as `A \:subset?:/ U` or `x \"in\"? X` establish their underlying facts for subsequent `suchThat:` clauses."
 Id: "b7cc8416-6413-4236-8f7a-0decdb1f60ab"

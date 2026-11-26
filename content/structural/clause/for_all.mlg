@@ -1,7 +1,7 @@
 Title: "For All"
 Id: "50c77f05-865e-4635-8bc4-0ff79e8b3cf2"
 
-Text: "`forAll:` introduces universally quantified symbols, optional `where:` assumptions, and required `then:` clauses.
+Text: "`forAll:` introduces universally quantified symbols, optional `where:` assumptions, optional `suchThat:` implicit assertions, and required `then:` clauses.
 
 ```mlg-fragment
 forAll: x \"in\" X
@@ -14,7 +14,16 @@ where: x1 != x2
 then: f(x1) != f(x2)
 ```
 
-Symbols introduced by `forAll:` are available in both `where:` and `then:`. `where:` is optional; `then:` is required.
+```mlg-fragment
+forAll: A
+where: A is \set
+suchThat: A \:subset?:/ U
+then: \interior:of{A} is? \set
+```
+
+Symbols introduced by `forAll:` are available in `where:`, `suchThat:`, and `then:`. `where:` and `suchThat:` are optional; `then:` is required.
+
+Clauses in `suchThat:` are validated and implicitly asserted for type checking (extending `asserting:`), so predicate forms such as `A \:subset?:/ U`, `x \"in\"? X`, or `A is? \set` establish their underlying facts while checking `then:`.
 
 `forAll:` and `where:` are binding positions, so bare `is` specifications may introduce symbols there. `then:` is a statement position, so use the predicate forms (`is?`, `\:...?:/`) rather than a bare `is` or `\:...:/` specification."
 Id: "2ec94783-285a-4a6a-a1d2-b85cbd726427"

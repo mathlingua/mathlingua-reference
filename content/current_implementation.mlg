@@ -97,7 +97,10 @@ accumulated type constraints are checked for mutual compatibility under
 binds `using:` symbols explicitly.
 
 The checker validates syntax, signatures, scope, tracked facts, requirements,
-target completeness, capabilities, coercions, views, and structural invariants. It
+target completeness, capabilities, coercions, views, and structural invariants.
+Clauses in `assumes:` (on definitions and relations) and `suchThat:` (on
+propositions and quantifiers) are validated and implicitly asserted for type
+checking, extending `have:`/`asserting:` groups. It
 does not prove mathematical truth. One-element tuples are not supported,
 refined command expressions are not general expressions, and subset syntax is
 intentionally narrow. Prose fences tagged `mlg` are checked as source in their
