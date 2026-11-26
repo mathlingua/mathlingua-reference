@@ -187,7 +187,7 @@ to write mathematical knowledge.*
     - **SubsectionTitle** — `SubsectionTitle:` subsection heading.
     - **Text** — `Text:` prose block.
 - **Clause** — clauses used in `satisfies:`, `then:`, `that:`, `where:`,
-  `assumes:`, `suchThat:`.
+  `assuming:`, `suchThat:`.
   - **Let** — `let:` introduces local bindings for a `then:` block.
   - **Not** — `not:` negates one clause.
   - **All Of** — `allOf:` all sub-clauses required.

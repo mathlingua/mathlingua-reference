@@ -12,7 +12,7 @@ Defines: <DeclarationStatement>
 abstractly?:
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
-assumes?: <ClauseUnion>+
+assuming?: <ClauseUnion>+
 specifies?: <IsOrViaItem>+
 expresses?: <ClauseUnion>+
 Requires?: <RequiresItemUnion>+

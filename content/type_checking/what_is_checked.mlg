@@ -51,7 +51,7 @@ type.
 
 **Specifications and statements.** Binding positions accept `is` and ordinary
 specification forms; conclusions use predicate forms such as `is?` and
-`\:...?:/`. Clauses in `assumes:` (after `when:` on definitions and relations)
+`\:...?:/`. Clauses in `assuming:` (after `when:` on definitions and relations)
 and `suchThat:` (after `where:` on propositions and `forAll:`, or on
 `exists:`/`existsUnique:`) are validated and implicitly asserted for type
 checking, extending `asserting:` so predicate forms establish their underlying

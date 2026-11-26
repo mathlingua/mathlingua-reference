@@ -163,7 +163,7 @@ because: S
 \\allOf{P; Q}
 ```
 
-Clause bindings are local and may use refined types. Clauses in `assumes:`
+Clause bindings are local and may use refined types. Clauses in `assuming:`
 (after `when:` on definitions and relations) and `suchThat:` (after `where:` on
 propositions and `forAll:`, or on `exists:`/`existsUnique:`) are implicitly
 asserted for type checking, extending `asserting:`. Builtin clause arguments

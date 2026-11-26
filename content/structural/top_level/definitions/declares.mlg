@@ -9,7 +9,7 @@ that every instance carries. It does not supply a concrete value.
 Declares: <FormOrDeclaration>
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
-assumes?: <ClauseUnion>+
+assuming?: <ClauseUnion>+
 extends?: <ExtendsItem>+
 specifies?: <IsOrViaItem>+
 satisfies?: <ClauseUnion>+

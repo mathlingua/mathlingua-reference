@@ -10,7 +10,7 @@ each `to:` command must use the header parameters exactly.
 Equivalent:
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
-assumes?: <ClauseUnion>+
+assuming?: <ClauseUnion>+
 to: <Expression>+
 Documented?: <DocumentedItemUnion>+
 Justification?: <HaveGroup>+

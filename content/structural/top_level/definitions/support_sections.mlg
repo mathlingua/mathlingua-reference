@@ -7,7 +7,7 @@ group accepts every section; consult the parent page's schema.
 - `using:` introduces auxiliary local symbols. It must not redeclare a heading
   parameter or target symbol.
 - `when:` states ordered requirements for heading parameters.
-- `assumes:` (optional, immediately after `when:`) holds one or more clauses
+- `assuming:` (optional, immediately after `when:`) holds one or more clauses
   that are validated and implicitly asserted while checking the item's body
   (extending `asserting:` without adding caller-side `when:` requirements).
 - `extends:` belongs to `Declares:` and records one or more supertypes, with an

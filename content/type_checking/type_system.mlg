@@ -2,7 +2,7 @@ Title: "Type System"
 Id: "6797835a-79b0-45ab-8ac7-1db592e2b290"
 
 Text: "The checker tracks type facts such as `G is \set` and specification facts
-such as `x \"in\" G`. Facts come from headings, `using:`, `when:`, `assumes:`,
+such as `x \"in\" G`. Facts come from headings, `using:`, `when:`, `assuming:`,
 theorem `given:`, local clause bindings, `where:`, `suchThat:`, structural
 declarations, and `asserting:` / assumed clauses.
 
@@ -80,12 +80,12 @@ when:
 - **Strict value conflict.** Given `A \:subset:/ \rationals` and
   `B \:subset:/ \reals`, the constraints pin `U` to two distinct values
   (`\rationals` and `\reals`), so the checker reports a unification conflict.
-- **Implicit assertions via `assumes:`, `suchThat:`, and `asserting:`.**
+- **Implicit assertions via `assuming:`, `suchThat:`, and `asserting:`.**
   Definitions (`Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`,
-  `Equivalent:`) and `Relation:` accept an optional `assumes:` section after
+  `Equivalent:`) and `Relation:` accept an optional `assuming:` section after
   `when:`, while propositions (`Axiom:`, `Theorem:`, `Conjecture:`) and
   quantifiers (`forAll:`, `exists:`, `existsUnique:`) accept an optional
-  `suchThat:` section. Clauses in `assumes:` and `suchThat:` are validated and
+  `suchThat:` section. Clauses in `assuming:` and `suchThat:` are validated and
   implicitly asserted as true — extending `asserting:` — so predicate forms
   such as `A \:subset?:/ U`, `x \"in\"? X`, or `A is? \set` establish their
   underlying type facts (`A \:subset:/ U`, `x \"in\" X`, `A is \set`) for
@@ -97,7 +97,7 @@ when:
 Defines: C := A \.set.union:in{U}./ B
 using: U is \set
 when: A, B is \set
-assumes:
+assuming:
 . A \:subset?:/ U
 . B \:subset?:/ U
 ```

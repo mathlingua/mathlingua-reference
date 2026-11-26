@@ -9,7 +9,7 @@ by a `Defines:` item marked `abstractly:`.
 Realizes: <DeclarationStatement>
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
-assumes?: <ClauseUnion>+
+assuming?: <ClauseUnion>+
 specifies?: <IsOrViaItem>+
 expresses?: <ClauseUnion>+
 Requires?: <RequiresItemUnion>+

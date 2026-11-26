@@ -38,7 +38,7 @@ Note the contrast with the biconditional group `have:`/`iff:`, which asserts
 that its two sides are equivalent. The second section label is what
 distinguishes them.
 
-The same implicit-assertion semantics also apply to `assumes:` sections on
+The same implicit-assertion semantics also apply to `assuming:` sections on
 definitions and relations and `suchThat:` sections on propositions and
 quantifiers, so facts already stated there do not need to be repeated in
 `asserting:`."
