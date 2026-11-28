@@ -1,16 +1,40 @@
 Title: "Phrases"
 Id: "d0d9f76b-f680-4716-8e64-c9316b34389a"
 
-Text: "A phrase is a meaningful piece of formulation syntax used by a structural section. MathLingua does not use one universal phrase parser. Instead, each section chooses the parser it needs.
+Text: "A phrase is a unit of formulation syntax parsed for a specific structural
+section. MathLingua does not use one universal phrase parser; instead, each
+section selects the parser appropriate to its role.
 
 Common phrase kinds are:
 
-- expressions, such as `x + y` or `\empty.set`
-- declaration statements, such as `X is \set` or `f(x__) := x__ is \function`
-- forms and declarations, such as `f(x_)` or `G ::= (X, *, e)`
-- command headers, such as `\function:?on{A}:?to{B}`
-- aliases, such as `x_ - y_ :=> x_ \.set.minus./ y_`
-- resource, author, and label headers
+- **expressions**, such as `x + y`, `\empty.set`, `A \.set.union./ B`, or
+  `\\forAll{x \"in\" X}:suchThat{x > 0}:then{f(x) > 0}`
+- **declaration statements**, such as `X is \set`, `G ::= (X, *, e) is \group`,
+  or `f(x_) := x_^2 is \function:on{\reals}:to{\reals}`
+- **forms and declarations**, such as `f(x_)`, `G ::= (X, *, e)`, or
+  `x_ + y_`
+- **command headers**, such as `\function:?on{A}:?to{B}`,
+  `[A \.set.union./ B]`, or `[A \:subset:/ B]`
+- **aliases**, such as `x_ - y_ :=> x_ \.set.difference./ y_` or
+  `x_ \"in\" X :-> \\abstract`
+- **entity and local headers**: topic headers (`#real.analysis`), resource
+  headers (`$rudin.principles`), author headers (`@emmy.noether`), and label
+  headers (`triangle.inequality`)
 
-A clause argument is tried as a declaration statement first and then as an expression. This is why `x is \set` inside a clause records a declaration/fact rather than an ordinary expression."
+A clause argument (for example in `given:`, `when:`, `suchThat:`, or `then:`)
+is parsed as a declaration statement first and falls back to an expression. This
+is why `x is \real` inside a binding clause records a declaration rather than
+an ordinary expression, while `x is? \real` parses as a predicate expression:
+
+```mlg
+[\archimedean.property]
+Theorem:
+given:
+. x is \real
+suchThat:
+. x > 0
+then:
+. exists: n is \natural
+  suchThat: n > x
+```"
 Id: "86ee3595-cdf9-43ad-9b0f-5d9f71229f8d"

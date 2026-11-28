@@ -1,9 +1,10 @@
 Title: "Hidden and Advanced Commands"
 Id: "ccdec3fd-2e97-4ea0-b739-1f06956af40d"
 
-Text: "The executable contains four commands that are intentionally omitted from
-`mlg --help`. They support language development, issue reproduction, and one
-easter egg; they are not part of the ordinary collection workflow.
+Text: "Alongside `mlg lsp`, the executable contains four additional commands that
+are intentionally omitted from `mlg --help` (five hidden commands in total).
+They support language development, issue reproduction, and one easter egg; they
+are not part of the ordinary collection workflow.
 
 ```text
 mlg debug

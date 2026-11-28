@@ -1,21 +1,64 @@
 Title: "Is Question Keyword"
 Id: "5d589fff-199f-4bba-bb82-675db4cc47e4"
 
-Text: "`is?` is the predicate form of `is`. Use `\\not` to negate it.
+Text: "`is?` is the boolean predicate counterpart to `is`. It tests or asserts that an
+already-bound expression has a given type without introducing a new symbol.
+Negate it with `\\not{...}` or a `not:` clause.
 
-```mlg-fragment
-x is? \set
-\\not{x is? \empty.set}
+### Supported Type Targets
+
+`is?` accepts three kinds of type targets on its right-hand side:
+
+- **Ordinary command types**: `x is? \rational`, `G is? \group`
+- **Refined command types**: `f is? \(injective)::function:on{A}:to{B}`,
+  `H is? \(normal)::subgroup:of{G}`
+- **Builtin types**: `P is? \\statement`, `T is? \\type`
+
+```mlg
+[\bijection.characterization]
+Theorem:
+given:
+. A, B is \set
+. f is \function:on{A}:to{B}
+then: f is? \(bijective)::function:on{A}:to{B}
+iff:
+. allOf:
+  . f is? \(injective)::function:on{A}:to{B}
+  . f is? \(surjective)::function:on{A}:to{B}
+Appendix:
+. called: \"characterization of bijections\"
 ```
 
-These expressions state a type predicate or its negation without introducing a
-symbol. The checker validates the subject, the referenced type, and the
-requirements of the predicate; it does not prove the mathematical truth of a
-negated statement.
+The checker validates the subject, the referenced type, and any requirements
+attached to the predicate; it does not attempt to prove the mathematical truth
+of the statement or its negation.
 
-A type predicate in a statement position (`then:`, `that:`, `if:`, `iff:`)
-uses `is?`. Binding positions such as `given:` and `suchThat:` may use bare
-`is` to introduce a symbol. The same distinction applies to specification
-operators: the binding form `x \"in\" X` and predicate form `x \"in\"? X`, and
-the infix forms `A \:subset:/ B` and `A \:subset?:/ B`."
+### Where `is?` Is Used
+
+- **Statement positions** (`then:`, `iff:`, `that:`, `if:`, `elseIf:`, `else:`,
+  `not:`, `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`) reject bare `is` and
+  require `is?`.
+- **`assuming:` and `suchThat:`** accept both binding forms (`is`, `\"op\"`,
+  `\:...:/`) and predicate forms (`is?`, `\"op\"?`, `\:...?:/`). A predicate
+  form in `assuming:` or `suchThat:` implicitly asserts the tested type into
+  the downstream type-checking context:
+
+```mlg
+[\abelian.subgroup.normality]
+Theorem:
+given:
+. G is \group
+. H \:subgroup:/ G
+suchThat:
+. G is? \(abelian)::group
+then: H is? \(normal)::subgroup:of{G}
+```
+
+- **Binding positions** (`given:`, `using:`, `when:`, `where:`, `exists:`,
+  `existsUnique:`, `forAll:`, `let:`, `Declares:`, `Defines:`, `Refines:`,
+  `specifies:`, `extends:`) use bare `is` when introducing symbols.
+
+The same binding-versus-predicate pattern applies to quoted specification
+operators (`x \"in\" X` vs. `x \"in\"? X`) and infix specifications
+(`A \:subset:/ B` vs. `A \:subset?:/ B`)."
 Id: "ddc5d29d-f8ea-4053-8d1e-496afcb301a7"

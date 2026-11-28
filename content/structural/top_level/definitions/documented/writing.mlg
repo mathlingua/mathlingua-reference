@@ -7,32 +7,24 @@ writing: <MappingWritingTarget>
 as: <WritingText>+
 ```
 
-A nested `writing:`/`as:` item controls how a mapping introduced by `Declares:`
-is rendered. It is valid **only** when the `Declares:` target is a mapping, and
-the `writing:` value must be either that exact mapping form or the same form
-with each placeholder replaced by its ordinary name.
+A documented `. writing:`/`as:` entry inside `Appendix:` controls how a mapping introduced by `Declares:` is rendered. It is valid **only** when the `Declares:` target is a mapping, and the `writing:` value must be either that exact mapping form or the same form with each placeholder replaced by its ordinary name.
 
-```mlg-fragment
+```mlg
 [\real.sequence]
 Declares: X ::= x(i_)
+specifies: x is \function:from{\natural}:to{\real}
 Appendix:
+. called: \"real sequence\"
 . writing: x(i)
   as: \"x?_{i?}\"
 . writing: x(i_)
   as: \"\left\{x?\right\}_{i_?=1}^{\infty}\"
+Id: \"e45f6071-8293-4abc-d4ef-01234567891b\"
 ```
 
-The ordinary form (`x(i)`) renders invocations such as `x(j)`, substituting `x?`
-and `i?` with the invoked mapping and argument. The placeholder form (`x(i_)`)
-renders the mapping itself, as in `x(i_) is \real.sequence`; its template may
-use the placeholder key `i_?`. The `as:` value is raw LaTeX rendering text.
+The ordinary form (`x(i)`) renders invocations such as `x(j)`, substituting `x?` and `i?` with the invoked mapping and argument. The placeholder form (`x(i_)`) renders the mapping itself, as in `x(i_) is \real.sequence`; its template may use the placeholder key `i_?`. The `as:` value is raw LaTeX rendering text (`WritingText`).
 
-When the target has a declaration alias, as in `X ::= x(i_)`, both `writing:`
-forms still use the mapping name `x`, not the alias `X`. The same rule applies
-when an output placeholder is present: `X ::= x(i_) ::= y_` still uses `x(i)`
-and `x(i_)`.
+When the target has a declaration alias, as in `X ::= x(i_)`, both `writing:` forms still use the mapping name `x`, not the alias `X`. The same rule applies when an output placeholder is present: `X ::= x(i_) ::= y_` still uses `x(i)` and `x(i_)`.
 
-This is distinct from the top-level `Writing:` block, which maps plain names
-across the whole collection, and from a per-item `Writing:` section, which
-overrides name rendering for one item."
+Inside `Appendix:`, the presence of `as:` distinguishes this mapping-rendering entry from an item-level `. writing:` container (which has no `as:` and lists double-quoted `\"name :~> body\"` identifier aliases for that item). Both are distinct from the top-level `Writing:` group, which maps plain names across the whole collection."
 Id: "19885340-1b72-4cf2-ad7c-69ffb5ff39c1"

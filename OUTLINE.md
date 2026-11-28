@@ -93,21 +93,22 @@ to write mathematical knowledge.*
     function *type* arrow `->`.
   - **Tuple Expressions** — parenthesized tuples of two or more elements.
   - **Collection Expressions** — set/collection builder `{ x : … | … }`.
-  - **Indexed Expressions** — subscript/index (subset) calls.
+  - **Indexed Expressions** — subscript/index (`SubsetCall` and 1D/2D `IndexedCall`).
+  - **Variadic Slices** — `x...` / `x[1...i_...n]` and their broadcasts, plus the
+    `\\map` and reduce builtins.
   - **Command Expressions** — `\command` call syntax with `{}`, `()`, `:part{}`.
   - **Infix Command Expressions** — a command placed between two expressions
     (`\. … ./`).
   - **Refined Command Expressions** — adjective-like refinements on a base
     command type.
-  - **Named Function Calls** — supplying a function's arguments by name.
-  - **Inferred Parameters** — command arguments written `X?`.
+  - **Named Function Calls** — supplying a function's arguments by name (`:=`).
+  - **Inferred Parameters** — command arguments written `X?` and strict hole
+    unification.
   - **Membership Expressions** — `memberOf` relating a subject to a collection.
-  - **Spec Literals** — values of `\specification` with an anonymous `_` subject.
+  - **Spec Literals** — values of `\\specification` with an anonymous `_` subject.
   - **Coercions** — `\type@value`, viewing a value at a type.
   - **Equality Expressions** — `=` and `!=`.
-  - **Variadic Slices** — `x...` / `x[1...i_...n]` and their broadcasts, plus the
-    `\\map` and reduce builtins.
-  - **Labeled Expressions** — attaching a `[:label:]` to a grouped formulation.
+  - **Labeled Expressions** — attaching a single `[:label:]` to a grouped formulation.
 - **Aliases** — introduce alternate notation or rendering behavior.
   - **Expression Aliases** — `:=>`.
   - **Writing Aliases** — `:~>`, mapping names to render templates.
@@ -122,49 +123,64 @@ to write mathematical knowledge.*
 - **Top Level** — the full set of top-level item groups.
   - **Definitions** — command-backed definition groups and their support
     sections.
-    - **Defines** — `Defines:` introduces a mathematical form or typed
-      declaration (formerly `Describes:`).
-    - **Declares** — `Declares:` introduces a command by an `is` or spec
-      statement (formerly `Defines:`).
-    - **Refines** — `Refines:` refines an existing type with an adjective,
-      including the `implicitly:` / `explicitly:` markers.
-    - **States** — `States:` states notation without introducing a value.
-    - **Disambiguates** — `Disambiguates:` globally resolves an ambiguous form.
-    - **Requires and Enables** — `Requires:` / `Enables:` (formerly `Provides:`).
-      - **Capability** — `capability:` items granting notation or definitions.
-      - **Expression Alias** — `:=>` aliases inside capabilities.
-      - **Spec Operator Alias** — `:->` specification aliases.
-    - **Documented** — rendering and metadata documentation items.
-      - **Text** — the quoted-text wrappers used by documented items.
+    - **Declares** — `Declares:` introduces a reusable type or interface.
+    - **Defines** — `Defines:` introduces a typed value or abstract declaration
+      (`abstractly:`).
+    - **Realizes** — `Realizes:` supplies concrete values for an abstract
+      `Defines:`.
+    - **Refines** — `Refines:` refines an existing type or spec-infix command
+      with an adjective, including `implicitly:` / `explicitly:` markers.
+    - **States** — `States:` introduces a named reusable statement (`that:`).
+    - **Disambiguates** — `Disambiguates:` globally resolves an overloaded
+      operator or function into typed branches.
+    - **Support Sections** — `using:`, `when:`, `assuming:`, `extends:`,
+      `specifies:`, `satisfies:`, `expresses:`, `Requires:`, `Enables:`, and
+      `Appendix:`.
+    - **Requires and Enables** — `Requires:` / `Enables:` capability,
+      definition, cast-source, and view items.
+      - **Capability** — `capability:` items granting notation or spec operators.
+      - **Expression Alias** — `:=>` / `:->` aliases inside capabilities and
+        `Appendix:` `. aliases:`.
+      - **Spec Operator Alias** — `:->` / `:<->:` specification aliases.
+      - **From and View** — `from:` (`capability:` / `as:`) and `view:` (`as:`
+        / `signifies:`) items inside `Enables:`.
+    - **Documented** — rendering and documentation items placed directly inside
+      `Appendix:`.
+      - **About** — overview of `DocumentedItem` entries inside `Appendix:`.
+      - **Text** — the quoted-text wrappers used by documentation items.
         - **Open Text** — quoted prose text.
         - **Written Text** — a rendering template interpreted in math mode.
         - **Called Text** — a prose-with-math rendering template.
-        - **Writing Text** — raw text for nested `writing:` groups.
+        - **Adjective Text** — refinement adjective text for `Refines:`.
+        - **Writing Text** — raw LaTeX text for nested mapping `writing:`/`as:`
+          groups.
       - **Written** — `written:` math-mode render template.
       - **Called** — `called:` prose render template.
       - **Adjective** — `adjective:` (required for `Refines:`).
       - **Description** — `description:` prose description.
-      - **Writing** — a nested `writing:` render alias.
-      - **Overview** — the `overview:` open-text documented item.
+      - **Writing** — a nested mapping `writing:`/`as:` render template.
+      - **Overview** — the `overview:` open-text documentation item.
       - **Related** — `related:` related-item notes.
       - **Discoverer** — `discoverer:` discoverer information.
-      - **Notes** — `notes:` prose reminders.
-    - **Justification** — `Justification:` `for: (:label:)` / `have:` / `asserting:`
-      entries that discharge `[:label:]` formulations (formerly `Justified:`).
-    - **Alias** — `Aliases:` with nested `alias:` groups.
+    - **Justification** — `Appendix:` `. justification:` `for: (:label:)` /
+      `have:` / `asserting:` / `by:` / `because:` entries discharging labeled
+      formulations.
+    - **Alias** — `Appendix:` `. aliases:` with nested `alias:` groups.
   - **Propositions** — the proposition-like items `Axiom:`, `Theorem:`,
     `Conjecture:`.
-    - **Theorem** — `Theorem:` item.
+    - **Theorem** — `Theorem:` item (with optional `Proof:` before `Appendix:`).
     - **Axiom** — `Axiom:` item.
     - **Conjecture** — `Conjecture:` item, a statement with no claimed proof.
-  - **Relation** — `Relation:` states a bidirectional relationship
-    (`between:` / `and:`).
+  - **Example** — `Example:` item interleaving checked clauses and prose.
+  - **Relation** — `Relation:` states an undirected (`between:` / `and:`) or
+    directed (`from:` / `to:`) relationship.
   - **Equivalent** — `Equivalent:` names a class of interchangeable items.
-  - **Topic** — `Topic:` names a documentation topic.
-  - **Specify** — top-level `Specify:` numeric-domain metadata (page).
+  - **Topic** — `Topic:` names a documentation topic (`#topic.name`).
+  - **Specify** — top-level `Specify:` numeric literal and variadic-index type
+    mappings (page).
   - **Person** — `Person:` an author / person record.
-  - **Writing** — `Writing:` collection-wide rendering aliases, plus the
-    per-item `Writing:` override.
+  - **Writing** — top-level `Writing:` collection-wide rendering aliases, plus
+    per-item `Appendix:` `. writing:` overrides.
   - **Resource** — `Resource:` a bibliographic reference.
     - **Title** — `title:` display title.
     - **Author** — `author:` one or more authors.
@@ -202,28 +218,32 @@ to write mathematical knowledge.*
   - **Have / Iff** — the biconditional `have:` … `iff:`.
   - **Have / Asserting** — `have:` … `asserting:` with optional `by:` /
     `because:`.
-  - **Piecewise** — `piecewise:` with `if:` / `then:` and optional `else:`.
+  - **Piecewise** — `piecewise:` with `if:` / `then:`, optional `elseIf:` /
+    `then:` pairs, and optional `else:`.
   - **Builtin Clause Commands** — the inline `\\forAll{…}:then{…}` command forms.
   - **Specification** — a fact via `is` or an infix spec command (`\:…:/`).
   - **Expression** — a clause argument that is an expression.
   - **Statements** — declaration and specification statements in clauses.
-- **Specify** — the top-level `Specify:` group for numeric-domain metadata.
-  - **Positive Int** — `positive:` + `int:` → positive integer.
-  - **Negative Int** — `negative:` + `int:` → negative integer.
-  - **Positive Decimal** — `positive:` + `decimal:` → positive decimal.
-  - **Negative Decimal** — `negative:` + `decimal:` → negative decimal.
-  - **Zero** — `zero:` → the zero classification.
-- **Metadata** — the `Metadata:` section and its nested items.
+- **Specify** — the top-level `Specify:` group mapping numeric literals and
+  variadic indices to types (`is: <TypeExpression>`).
+  - **Decimal** — `decimal:` → decimal literals (e.g. `1.2`).
+  - **Zero Or Positive Int** — `zeroOrPositiveInt:` → `0` and 0-based variadic
+    indices.
+  - **Positive Int** — `positiveInt:` → positive integers and 1-based variadic
+    indices.
+  - **Int** — `int:` → negative integer literals.
+- **Metadata** — the `Appendix:` `. metadata:` entry and its nested items.
   - **Version** — nested `version:` version text.
 
 ## Headers
 
 *— The bracketed `[...]` headings a structural group can carry.*
 
-- **Label Headers** — bracketed names for theorem-like labels and nested labels.
+- **Label Headers** — bracketed names for nested clause, justification, and
+  documentation labels.
 - **Author Headers** — headers beginning with `@`, used by `Person:`.
 - **Resource Headers** — headers beginning with `$`, used by `Resource:` and
-  `References:`.
+  `Appendix:` `. references:`.
 - **Topic Headers** — headers beginning with `#`, used by `Topic:`.
 - **Command Headers** — define the shape of a command.
 - **Variadic Command Parameters** — variadic curly arguments (`x...`,
@@ -233,15 +253,15 @@ to write mathematical knowledge.*
 - **Infix Specification Command Headers** — the `\:…:/` form.
 - **Infix Expression Command Headers** — command notation between two
   expressions.
-- **Special Operator Headers** — operator-form headers using special (`+`, `-`,
-  `:-:`, …) or named (`|op|`) operators.
+- **Special Operator Headers** — `Disambiguates:` headings using special
+  operators, named operators (`|op|`), prefix/postfix forms, or function forms.
 
 ## Type Checking
 
 *— What `mlg check` validates after parsing.*
 
-- **Type System** — the kinds of facts the checker tracks and the six builtin
-  types.
+- **Type System** — the kinds of facts the checker tracks and the five builtin
+  types (`\\type`, `\\statement`, `\\expression`, `\\specification`, `\\anything`).
 - **Type Resolution** — how operators resolve, and how coercions and views
   are used.
 - **What is Checked** — the consistency the checker enforces.

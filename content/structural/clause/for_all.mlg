@@ -3,16 +3,28 @@ Id: "50c77f05-865e-4635-8bc4-0ff79e8b3cf2"
 
 Text: "`forAll:` introduces universally quantified symbols, optional `where:` assumptions, optional `suchThat:` implicit assertions, and required `then:` clauses.
 
-```mlg-fragment
-forAll: x \"in\" X
-then: x is? \set
+```mlg
+[\uniform.continuity]
+Refines: f is \function:from{X}:to{Y}
+when:
+. M ::= (X, d) is \metric.space
+. N ::= (Y, rho) is \metric.space
+satisfies:
+. forAll: eps \"in\" \real
+  where: eps > 0
+  then:
+  . exists: delta \"in\" \real
+    suchThat:
+    . delta > 0
+    . forAll: x, y \"in\" X
+      where: d(x, y) < delta
+      then: rho(f(x), f(y)) < eps
+Appendix:
+. adjective: \"uniformly continuous\"
+Id: \"3a186792-c4b5-42d6-0354-9fa0b1c2d3e4\"
 ```
 
-```mlg-fragment
-forAll: x1, x2 \"in\" A
-where: x1 != x2
-then: f(x1) != f(x2)
-```
+With `suchThat:` to assert a predicate hypothesis for checking `then:`:
 
 ```mlg-fragment
 forAll: A

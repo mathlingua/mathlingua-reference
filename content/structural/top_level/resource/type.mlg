@@ -1,13 +1,19 @@
 Title: "Type"
 Id: "ff16f60c-8a74-4e1d-b174-27c46e106759"
 
-Text: "`type:` records the resource type, such as book, article, note, or webpage.
+Text: "`type:` records the kind of resource, such as `\"book\"`, `\"article\"`, `\"notes\"`, or `\"website\"`.
 
-```mlg-fragment
+```mlg
+[$cantor.diagonal]
 Resource:
+. title: \"Ueber eine elementare Frage der Mannigfaltigkeitslehre\"
+. author: \"Georg Cantor\"
 . type: \"article\"
+. journal: \"Jahresbericht der Deutschen Mathematiker-Vereinigung\"
+. volume: \"1\"
+. year: \"1891\"
+Id: \"4c718293-a4b5-4cde-f601-23456789ab2d\"
 ```
 
-The value is `OpenText`: it must be quoted in source, the enclosing quotes are stripped. Ordinary quoted text decodes escaped double
-quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
+The value is `OpenText`: it must be quoted in source and the enclosing quotes are stripped. Ordinary quoted text decodes escaped double quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
 Id: "c36b9ee2-5580-4e9e-97af-8dd94057614d"

@@ -1,19 +1,38 @@
 Title: "Exists"
 Id: "c7b6b9e3-5c6c-4607-957f-b73399641e6f"
 
-Text: "`exists:` introduces one or more symbols and optionally constrains them with `suchThat:`.
+Text: "`exists:` introduces one or more existentially quantified symbols and optionally constrains them with `suchThat:`.
 
-```mlg-fragment
-exists: x is \real
+```mlg
+[\archimedean.property]
+Theorem:
+given: x \"in\" \real
+then:
+. exists: n \"in\" \natural
+  suchThat: n > x
+Appendix:
+. called: \"Archimedean property\"
+Id: \"07e5346f-9182-4fa3-d021-6c7d8e9fa0b1\"
 ```
 
-```mlg-fragment
-exists:
-. x is \real
-. y is \real
-suchThat:
-. x != y
+Multiple bindings and constraints may be listed:
+
+```mlg
+[\division.algorithm]
+Theorem:
+given:
+. a, b \"in\" \integer
+where: b > 0
+then:
+. exists: q, r \"in\" \integer
+  suchThat:
+  . a = b * q + r
+  . 0 <= r
+  . r < b
+Appendix:
+. called: \"division algorithm\"
+Id: \"18f64570-a293-40b4-e132-7d8e9fa0b1c2\"
 ```
 
-`suchThat:` is optional. Symbols introduced by `exists:` are available in the optional `suchThat:` clauses. Clauses in `suchThat:` are validated in order and implicitly asserted for type checking (extending `asserting:`), so predicate forms such as `A \:subset?:/ U` or `x \"in\"? X` establish their underlying facts for subsequent `suchThat:` clauses."
+`suchThat:` is optional. Symbols introduced by `exists:` are available in `suchThat:`. Clauses in `suchThat:` are validated in order and implicitly asserted for type checking (extending `asserting:`), so predicate forms such as `A \:subset?:/ U` or `x \"in\"? X` establish their underlying facts for subsequent `suchThat:` clauses."
 Id: "b7cc8416-6413-4236-8f7a-0decdb1f60ab"

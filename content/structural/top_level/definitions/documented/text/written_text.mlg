@@ -1,10 +1,19 @@
 Title: "Written Text"
 Id: "951df15c-427d-4272-a6d0-dc04f82c210e"
 
-Text: "`WrittenText` is a rendering template interpreted in math mode.
+Text: "`WrittenText` is a rendering template interpreted in math mode, used by `. written:` inside `Appendix:`, `alias:`, `capability:`, and `from:`/`capability:` groups.
 
-```mlg-fragment
-written: \"A? \cap@[U]{_{U?}} B?\"
+```mlg
+[\complement:of{A}:?in{U}]
+Defines: C is \set
+when:
+. U is \set
+. A \:subset:/ U
+expresses: C := \set@{x_ : x_ \"in\" U | \\not{x_ \"in\" A}}
+Appendix:
+. called: \"complement of $A?$@[U]{ in $U?$}\"
+. written: \"A?^{c}@[U]{_{U?}}\"
+Id: \"39a4b5c6-d7e8-4f01-2934-56789abcde20\"
 ```
 
 Placeholder markers such as `?` are removed in rendered output after substitution. Conditional fragments use this form:

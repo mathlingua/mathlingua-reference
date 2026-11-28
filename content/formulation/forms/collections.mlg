@@ -1,7 +1,8 @@
 Title: "Collections"
 Id: "0cd61d8d-7435-4496-8859-e8e65fe1511d"
 
-Text: "Collection forms describe set-like or collection-like structure.
+Text: "Collection forms describe set-like or collection-like structure in `Declares:`
+targets, command headers, and `Enables:` `from:` clauses.
 
 ```mlg-fragment
 {x_ : ...}
@@ -9,25 +10,43 @@ Text: "Collection forms describe set-like or collection-like structure.
 X ::= {x__ : ...}
 ```
 
-`x_` means the collection accepts one value, whose value may itself have
-structure. `x__` means the collection can accept any number of values treated as
-a tuple-like input.
+In `{x_ : ...}`, `x_` indicates a single element pattern (which may itself be
+structured). In `{x__ : ...}`, the magnetic placeholder `x__` indicates that
+the collection accepts elements of any tuple-like shape.
 
-Collection forms matter for `memberOf` reduction. A type can describe a
-collection target directly, or an `Enables:` `from:` capability can expose a
-built literal:
+### Collection Forms and `memberOf` Reduction
 
-```mlg-fragment
+Collection forms control how `memberOf` reduction unpacks coerced collection
+literals. A type can declare a collection target directly, or an `Enables:`
+`from:` clause can expose a coerced collection literal through a membership
+capability:
+
+```mlg
+[\set]
+Declares: X
+Requires:
+. capability: x_ \"in\" X :-> \\abstract
 Enables:
 . from: Y ::= {y__ : ...}
   capability: x_ \"in\" X :-> x_ memberOf Y
+Appendix:
+. called: \"set\"
+
+[\positive.reals]
+Defines: P := \set@{x_ : x_ is \real | x_ > 0} is \set
+Appendix:
+. called: \"positive real numbers\"
+. written: \"\mathbb{R}_{>0}\"
 ```
 
-A value introduced with a coercion such as `A := \set@{x_ : x_ is \real}` records
-the literal for `A`, so reducing `a \"in\" A` through that `from:` capability
-yields `a memberOf A` and the literal's element facts become available.
+When a value is introduced with a coercion such as
+`P := \set@{x_ : x_ is \real | x_ > 0}`, the checker records the underlying
+collection literal for `P`. Reducing `a \"in\" P` through the `from:`
+capability yields `a memberOf P`, making the literal's element facts
+(`a is \real` and `a > 0`) available in scope.
 
-An ordinary non-`from:` capability on an unstructured target does **not** read a coerced
-literal through `memberOf`. Use a structural target such as
-`Declares: X ::= {x__ : ...}` or an explicit `from:` capability for that."
+An ordinary capability without `from:` on an unstructured target does **not**
+unpack a coerced collection literal through `memberOf`. Use either a structural
+collection target (`Declares: X ::= {x__ : ...}`) or an explicit `from:`
+capability."
 Id: "8ff2b8cc-f13f-40b6-972c-eceb2dc8dc82"

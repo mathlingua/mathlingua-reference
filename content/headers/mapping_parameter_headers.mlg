@@ -5,14 +5,25 @@ Text: "An ordinary command heading can select parameters from a mapping declared
 another curly argument group. An **exact** selector uses the mapping's declared
 parameter name:
 
-```mlg-fragment
-[\integral{f(x_, y_)}:d{f.x_}]
+```mlg
+[\partial.derivative{f(x_, y_)}:withRespectTo{f.x_}]
+Defines: g is \function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+when: f is \(differentiable)::function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+Appendix:
+. called: \"partial derivative with respect to the first variable\"
+. written: \"\frac{\partial}{\partial x_?} f?\"
+
 [\integral{f(x_, y_)}:d{f.y_}]
+Defines: I is \function:on{\reals}:to{\reals}
+when: f is \(integrable)::function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+Appendix:
+. called: \"iterated integral with respect to the second variable\"
+. written: \"\int f? \, d y_?\"
 ```
 
-These headings distinguish integration over the first and second parameters. An
-**arbitrary** selector has `?` before its trailing `_` and introduces a fresh
-local selector name:
+These headings distinguish differentiating or integrating over the first versus
+second parameter. An **arbitrary** selector has `?` before its trailing `_` and
+introduces a fresh local selector name:
 
 ```mlg-fragment
 [\integral{f(x_, y_)}:d{f.u?_}]
@@ -83,9 +94,10 @@ first prefers a matching fixed mapping arity over `_(*)`, then exact selected
 positions in their written order over `#?`, and finally `#*`. If two candidates
 are equally specific, the invocation is ambiguous and is rejected.
 
-In a `Documented:` `written:` template for one of these headings, the mapping
+In an `Appendix:` `. written:` template for one of these headings, the mapping
 owner placeholder denotes the mapping **body** rather than the whole anonymous
 mapping, and selector placeholders denote the parameters chosen at the use site.
-For example, `written: \"\frac{d}{d x_?} f?\"` renders
-`\d[x_, y_ is \natural]{x_ + y_}:d{x_}` as `\frac{d}{d x} x + y`."
+For example, `. written: \"\frac{\partial}{\partial x_?} f?\"` renders
+`\partial.derivative[x_, y_ is \real]{x_^2 + x_ * y_}:withRespectTo{x_}` as
+`\frac{\partial}{\partial x} x^2 + x \cdot y`."
 Id: "b0697b30-9d86-4d5a-81da-2f29a4033b35"

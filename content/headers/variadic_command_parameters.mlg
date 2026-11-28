@@ -21,20 +21,38 @@ This is separate from a magnetic `x__` parameter in parentheses: magnetic
 parameters collect arguments into one tuple, while curly variadic parameters
 spread one or more arguments through the command.
 
-Reusing a length name constrains groups to the same number of arguments:
+Reusing a length name constrains two variadic groups to have the same number of
+arguments, whereas distinct length names allow independent arities:
 
-```text
-[\foo{x...n}:bar{y...n}]   -- equal lengths
-[\foo{x...n}:bar{y...m}]   -- independent lengths
+```mlg
+[\linear.combination:coefficients{a...n}:vectors{v...n}]
+Defines: w is \vector:over{\reals}
+when:
+. a... is \real
+. v... is \vector:over{\reals}
+Appendix:
+. called: \"linear combination\"
+. written: \"a?{...+...}\"
+
+[\polynomial:coefficients{c[i_ := 0...n]}(x_)]
+Defines: y is \real
+when:
+. c[0...n] is \real
+. x_ is \real
+Appendix:
+. called: \"polynomial evaluation\"
 ```
 
-Elements are referenced with subset syntax such as `x[0]`, `x[1]`, or `x[i_]`,
+When two groups have independent lengths, give them distinct bound names, such
+as `[\tensor.basis:left{u...n}:right{v...m}]`.
+
+Elements are referenced with subset syntax such as `c[0]`, `c[1]`, or `c[i_]`,
 and ranges with slice syntax — see Variadic Slices.
 
-In `called:` and `written:` templates a variadic parameter is used like an
-ordinary placeholder (`x?`, `x+?`, `x-?`), with suffix forms `x?{...A}`,
-`x?{B...}`, and `x?{...C...}` controlling how the individual values are
-combined."
+In `Appendix:` `. called:` and `. written:` templates, a variadic parameter is
+used like an ordinary placeholder (`a?`, `a+?`, `a-?`), with suffix forms
+`a?{...A}`, `a?{B...}`, and `a?{...C...}` controlling how the individual values
+are combined."
 Id: "6d103d90-d4f1-4e39-8695-347b15ef7a4a"
 
 SectionTitle: "Two-Dimensional Variadic Parameters"
@@ -46,44 +64,55 @@ must be the sole contents of its group. Both indices use the same zero- or
 one-based origin, and the row and column bounds may be named or omitted:
 
 ```mlg-fragment
-x[(i_, j_) := (1,1)...(m,n)]
-x[(i_, j_) := (0,0)...(m,n)]
-x[(i_, j_) := (1,1)...]
-x[(i_, j_) := (0,0)...]
+A[(i_, j_) := (1,1)...(m,n)]
+A[(i_, j_) := (0,0)...(m,n)]
+A[(i_, j_) := (1,1)...]
+A[(i_, j_) := (0,0)...]
 ```
 
-For example, `\foo{x[(i_, j_) := (1,1)...(m,n)]}` accepts a semicolon-separated
-rectangular argument:
+For example, a real matrix constructor declared with a 2D variadic parameter:
+
+```mlg
+[\matrix{A[(i_, j_) := (1,1)...(m,n)]}]
+Defines: M is \real.matrix:rows{m}:columns{n}
+when:
+. A[..., ...] is \real
+Appendix:
+. called: \"matrix\"
+. written: \"\begin{bmatrix} A?{{...&...}\\} \end{bmatrix}\"
+```
+
+accepts a semicolon-separated rectangular argument at use sites:
 
 ```mlg-fragment
-\foo{a, b, c;
-      x, y, z;
-      q, r, s}
+\matrix{1, 0, 2;
+        -1, 3, 1;
+        0, 4, 5}
 ```
 
 Commas separate columns and semicolons separate rows. Every row must have the
 same nonzero number of entries, and a flat comma-separated argument does not
 match a 2D parameter. When present, `m` and `n` receive the row and column
-counts. An element is referenced as `x[i,j]`.
+counts. An individual entry is referenced as `A[i, j]`.
 
-In a command's `when:` section, `x is T` constrains the variadic value as a
-whole. To constrain its cells directly, write `x[..., ...] is T`; the checker
+In a command's `when:` section, `A is T` constrains the variadic value as a
+whole. To constrain its cells directly, write `A[..., ...] is T`; the checker
 instantiates that requirement once for every supplied matrix element. The
-indexed form `x[i,j] is T` gives the same per-cell constraint while making the
+indexed form `A[i, j] is T` gives the same per-cell constraint while making the
 bound row and column indices available to the definition.
 
 A 2D variadic placeholder nests the ordinary element notation inside a row
-notation in `called:` and `written:` templates:
+notation in `. called:` and `. written:` templates:
 
 ```text
-x?{R...{...C}}
-x?{{...C}...R}
-x?{L...{...C}...R}
+A?{R...{...C}}
+A?{{...C}...R}
+A?{L...{...C}...R}
 ```
 
 The inner braces use the same prefix, postfix, or infix rules across the
 elements of each row; text before the inner braces is applied at the start of
 every row and text after it at the end. For example,
-`\left[ x?{{...,...}\\} \right]` joins columns with commas and appends a LaTeX
-row break to every row, rendering the argument as a matrix in square brackets."
+`\begin{bmatrix} A?{{...&...}\\} \end{bmatrix}` joins columns with `&` and
+appends a LaTeX row break `\\` to every row, rendering the argument as a matrix."
 Id: "368b1e93-309e-4122-9fa3-a274419f3535"

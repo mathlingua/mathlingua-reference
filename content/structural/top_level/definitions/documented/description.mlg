@@ -1,12 +1,29 @@
 Title: "Description"
 Id: "bfcf30b0-219a-4a67-8136-15da33e31919"
 
-Text: "```mlg-fragment
+Text: "`. description:` sits directly inside `Appendix:` and provides explanatory Markdown prose rendered above the item's card in `mlg view`.
+
+```mlg-fragment
 [LabelHeader]?
 description: <OpenText>
 ```
 
-The description is quoted prose that may span multiple lines. The renderer
-unindents it and shows it above the card as page prose; the card details refer
-to it as `<see above>`."
+```mlg
+[\topological.space]
+Declares: T ::= (X, tau)
+specifies:
+. X is \set
+. tau \:subset:/ \power.set:of{X}
+satisfies:
+. \empty.set \"in\" tau
+. X \"in\" tau
+. forAll: U, V \"in\" tau
+  then: U \.intersect./ V \"in\" tau
+Appendix:
+. called: \"topological space\"
+. description: \"A topological space pairs a ground set $X$ with a collection $\tau$ of subsets called open sets, axiomatizing the notions of continuity, convergence, and connectedness without requiring a metric.\"
+Id: \"a01b2c3d-4e5f-4678-90ab-cdef01234517\"
+```
+
+The description is quoted prose (`OpenText`) that may span multiple lines. The renderer unindents it and shows it above the card as page prose; the card details refer to it as `<see above>`."
 Id: "905a440c-83f0-4f80-8dd9-32577cb1c039"

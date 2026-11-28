@@ -1,30 +1,54 @@
 Title: "Overview"
 Id: "c9e36648-d577-413a-b582-f92557074b1f"
 
-Text: "MathLingua supports three families of operators: special operators, named operators, and specification operators.
+Text: "MathLingua supports three families of operators: special operators, named
+operators, and specification operators.
 
-Special operators are made from operator characters:
+**Special operators** are built from symbolic operator characters (optionally
+with primes and subscripts):
 
 ```mlg-fragment
 x + y
-x ** y
-x *_free y
+u * v
+a *_1 b
+x <= y
 ```
 
-Named operators use bars around a name:
+**Named operators** use vertical bars around an identifier or member path:
 
 ```mlg-fragment
-x |op| y
-f| x
-x |f
+g |G.*| h
+f |compose| g
+neg| v
+A |transpose
 ```
 
-Specification operators express statement-like facts:
+**Specification operators** express statement-like typing or relational facts:
 
 ```mlg-fragment
 x \"in\" X
 A \:subset:/ B
+A \:subset?:/ B
 ```
 
-Operator resolution is type-aware. Directed forms such as `x :* y`, `x *: y`, and `x :*: y` tell the checker which operand type to use when resolving notation. Plain operator forms first look in local scope, then global definitions, then matching `Disambiguates:` entries."
+### Operator Resolution Order
+
+Operator resolution is type-aware. Directed forms such as `x :* y`, `x *: y`,
+and `x :*: y` (and similarly `:|op|`, `|op|:`, `:|op|:`) explicitly tell the
+type checker which operand's type provides the operator capability.
+
+For a **plain** (undirected) binary operator such as `x + y` or `x - y`, the
+type checker resolves the operator in this exact order:
+
+1. **Local bound operator**: If the operator symbol is bound in the current
+   scope (for example `*` bound by `G ::= (X, *, e)` or `given:` / `where:`),
+   that local binding is used.
+2. **`Disambiguates:` rule**: Otherwise, if a `Disambiguates:` group exists for
+   that operator (for instance `[x_ - y_]`), its `when:`/`to:` branches are
+   tested in order, falling back to `else:` if present. If a `Disambiguates:`
+   rule exists for the operator and no branch matches (and there is no `else:`),
+   resolution fails with an error.
+3. **Common-owner type capability**: Only when **no** `Disambiguates:` rule
+   exists for that operator does the checker fall back to looking up a matching
+   capability declared on a common type of the operands."
 Id: "3ded9292-764e-466a-a03a-5001befff8a7"

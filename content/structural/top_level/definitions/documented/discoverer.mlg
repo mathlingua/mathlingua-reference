@@ -1,12 +1,28 @@
 Title: "Discoverer"
 Id: "b03d2893-d425-4f6a-878b-9841b297ef7f"
 
-Text: "`discoverer:` records optional open-text discoverer information.
+Text: "`. discoverer:` sits directly inside `Appendix:` and records optional open-text attribution for who discovered or introduced a concept or theorem.
 
 ```mlg-fragment
-Appendix:
-. discoverer: \"Cantor\"
+[LabelHeader]?
+discoverer: <OpenText>+
 ```
 
-It is parsed as prose metadata. Person records can be represented separately with top-level `Person:` groups."
+```mlg
+[\bolzano.weierstrass]
+Theorem:
+given: a is \sequence:in{\real}
+where: a is? \(bounded)::sequence:in{\real}
+then:
+. exists: b is \subsequence:of{a}
+  suchThat: b is? \(convergent)::sequence:in{\real}
+Appendix:
+. called: \"Bolzano–Weierstrass theorem\"
+. discoverer:
+  . \"Bernard Bolzano\"
+  . \"Karl Weierstrass\"
+Id: \"b12c3d4e-5f60-4789-a1bc-def012345618\"
+```
+
+It is parsed as prose metadata (`OpenText`). Full biographical records can be represented separately with top-level `Person:` groups."
 Id: "b7c7bcf3-e79d-43e8-98da-60c9f938cdc9"

@@ -1,27 +1,65 @@
 Title: "An Example"
 Id: "0f26c41e-8056-43dd-9762-675a96f8618f"
 
-Text: "A small definition can combine prose, a command header, type requirements, rendering metadata, and an automatically generated ID.
+Text: "A small, realistic excerpt shows how prose, definitions, refinements,
+theorems, rendering templates, and IDs fit together in a single `.mlg` file:
 
-```mlg-fragment
-Text: \"A subset is a set whose elements all belong to another set.\"
+```mlg
+Text: \"A subset is a set whose elements all belong to another set, and a
+proper subset omits at least one element of the ambient set.\"
+Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
+
 
 [A \:subset:/ B]
-Declares: A
+Declares: A is \set
 when: B is \set
-extends: A is \set
 satisfies:
-. forAll: X \"in\" A
-  then: X \"in\"? B
+. forAll: x \"in\" A
+  then: x \"in\"? B
+Requires:
+. capability: x_ \"in\" A :-> x_ \"in\" B
 Appendix:
 . written: \"A? \subseteq B?\"
 . called: \"$A?$ is a subset of $B?$\"
 Id: \"4196f823-e51d-4568-89aa-83a2d4627bd9\"
+
+
+[A \:(proper)::subset:/ B]
+Refines: A
+when: B is \set
+satisfies:
+. exists: y \"in\" B
+  suchThat: \\not{y \"in\"? A}
+Appendix:
+. adjective: \"proper\"
+. written: \"A? \subsetneq B?\"
+Id: \"f2d7c3e4-5b11-4c9a-9e08-1a2b3c4d5e6f\"
+
+
+[\subset.transitivity]
+Theorem:
+given:
+. A, B, C is \set
+where:
+. A \:subset:/ B
+. B \:subset:/ C
+then:
+. A \:subset?:/ C
+Proof: \"Let {. x \"in\" A .}. Since {. A \:subset?:/ B .}, we have
+{. x \"in\"? B .}, and since {. B \:subset?:/ C .}, it follows that
+{. x \"in\"? C .}.\"
+Appendix:
+. called: \"transitivity of set inclusion\"
+Id: \"b91e04c2-7f3d-4a8e-a12c-9d8e7f6a5b4c\"
 ```
 
-The command header introduces the notation. `Declares:` makes the construct a
-reusable type-like specification. The `when:` section says what the header
-parameter `B` must satisfy. The `extends:` section lets the checker use a subset
-as a set. The `satisfies:` section records the defining condition. `called:` and
-`written:` tell `mlg view` how to render the item in prose and math contexts."
+The command header `[A \:subset:/ B]` introduces an infix specification, and
+`Declares: A is \set` makes every subset a `\set` without repeating an
+`extends:` section. `when:` states what the remaining parameter `B` must
+satisfy, `satisfies:` records the defining property, and `Requires:` lets the
+type checker propagate membership from `A` to `B`. The `Refines:` block adds the
+`proper` adjective on top of `\:subset:/`, and `Theorem:` states and proves a
+result with embedded checked Mathlingua fragments in `Proof:`. `Appendix:`
+holds human-facing rendering metadata (`called:`, `written:`, `adjective:`), and
+`Id:` carries each item's stable UUID."
 Id: "44c3ad88-6c51-45f0-acd0-55148245fede"

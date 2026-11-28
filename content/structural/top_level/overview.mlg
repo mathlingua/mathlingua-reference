@@ -8,6 +8,7 @@ TopLevelItemUnion ::=
     | SubsectionTitleGroup
     | TextGroup
     | TopLevelWritingGroup
+    | ExampleGroup
     | DisambiguatesGroup
     | DeclaresGroup
     | DefinesGroup
@@ -26,17 +27,33 @@ TopLevelItemUnion ::=
 ```
 
 The group kind is determined by the first section label, never by the heading.
-Every top-level item additionally accepts a final optional `Id:` section holding
-a quoted UUID; `mlg check` adds a missing one, and duplicate ids are errors.
+Every top-level item accepts a final optional `Id:` section holding a quoted
+UUID; `mlg check` adds a missing one, and duplicate IDs are errors.
 
 Groups with command headings introduce command signatures: `Declares:`,
-`Defines:`, `Realizes:`, `Refines:`, `States:`, `Equivalent:`, and the theorem-like groups
-that carry an optional heading. Duplicate signatures are rejected across all of
-these kinds.
+`Defines:`, `Realizes:`, `Refines:`, `States:`, `Equivalent:`, and the items
+that accept an optional command heading (`Axiom:`, `Theorem:`, `Conjecture:`,
+and `Example:`). Duplicate signatures are rejected across all of these kinds.
 
-Every non-prose top-level item (`Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`,
-`Axiom:`, `Theorem:`, `Conjecture:`, `Relation:`, and `Disambiguates:`) may
-carry its own optional `Writing:` section immediately after `Aliases:`.
+Non-prose mathematical items carry their documentation, justifications, local
+aliases, item-level writing rules, references, and metadata inside an optional
+`Appendix:` section immediately before `Id:`. The permitted `Appendix:` entries
+depend on the item kind:
+
+- **Full appendix** (`Declares:`, `Defines:`, `Realizes:`, `States:`,
+  `Disambiguates:`, `Axiom:`, `Theorem:`, `Conjecture:`, `Relation:`): standard
+  documented items (`written:`, `called:`, `writing:`/`as:`, `overview:`,
+  `description:`, `related:`, `discoverer:`) plus `justification:`, `aliases:`,
+  `writing:`, `references:`, and `metadata:`.
+- **Refines appendix** (`Refines:`): refinement documented items (`adjective:`
+  in place of `called:`, plus `written:`, `writing:`/`as:`, `overview:`,
+  `description:`, `related:`, `discoverer:`) plus `justification:`, `aliases:`,
+  `writing:`, `references:`, and `metadata:`.
+- **Example appendix** (`Example:`): `justification:`, `aliases:`, `writing:`,
+  `references:`, and `metadata:` (no documented items).
+- **Equivalent appendix** (`Equivalent:`): standard documented items plus
+  `justification:` and `references:` only.
+- **Topic appendix** (`Topic:`): `called:` only.
 
 `Declares:` defines reusable types and interfaces. `Defines:` introduces typed
 values and operations, and may use `abstractly:` when a later `Realizes:` item

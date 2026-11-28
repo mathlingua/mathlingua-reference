@@ -1,46 +1,99 @@
 Title: "Infix Specification Command Headers"
 Id: "78cabafc-70dc-4040-994f-e4d635466075"
 
-Text: "An infix specification command header uses the `\:...:/` form.
+Text: "An infix specification command header uses the `\:...:/` form to declare a
+binary specification relation between a subject on the left and a target on the
+right.
 
-```mlg-fragment
+```mlg
 [A \:subset:/ B]
 Declares: A
 when: B is \set
 extends: A is \set
+satisfies:
+. forAll: x \"in\" A
+  then: x \"in\" B
 Appendix:
 . written: \"A? \subseteq B?\"
-Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 
 The header uses a single backslash: `\:` opens the form and `:/` closes it. Both
-operands are required.
+left and right operands are required.
 
-These forms are special for `Declares:`, and only `Declares:` may use them. The
-left-hand side is the item being declared, so it does not require a `when:`
-entry for itself. Other header parameters still need `when:` specifications.
+### Allowed Group Kinds
 
-At use sites the specification form `A \:subset:/ B` introduces symbols and is
-only allowed in binding positions (`exists:`, `given:`, `forAll:`, `let:`,
-`where:`, `when:`, `suchThat:`). In statement positions the predicate form
-`A \:subset?:/ B` (note `?:/`) must be used instead.
+Unrefined infix-specification headers (`\:...:/`) are allowed **only** on
+`Declares:`. Refined infix-specification headers (`\:(...)::...:/`) are allowed
+**only** on `Refines:`.
 
-A specification operator can be **refined** with the same parenthesized
-refinement syntax as an ordinary command, on a `Refines:` group. The base
+In `Declares:`, the left-hand operand is the item being declared, so it does
+not require a `when:` entry for itself. The right-hand operand and any curly
+tail parameters still require `when:` specifications.
+
+### Optional Tails and Inferred Parameters
+
+Like ordinary command headers, the body between `\:` and `:/` accepts curly
+argument groups and colon-prefixed tails, including optional `:?` tails:
+
+```mlg
+[H \:subgroup:?index{n}:/ G]
+Declares: H
+when:
+. G is \group
+. n is \natural
+extends: H is \group
+Appendix:
+. written: \"H? \le G?\"
+```
+
+When an infix specification is used inside another definition's `when:` section,
+its right-hand operand may be an inferred parameter (`U?`), allowing the
+ambient set or structure to be inferred from use sites:
+
+```mlg
+[\complement{A}]
+Defines: C := {x_ : x_ \"in\" U | \\not{x_ \"in\" A}} is \set
+when: A \:subset:/ U?
+Appendix:
+. called: \"complement\"
+. written: \"A?^c\"
+```
+
+### Binding Positions vs. Predicate Positions
+
+At use sites, the bare specification form `A \:subset:/ B` introduces or
+constrains bindings and is valid in binding positions (`Declares:`, `Defines:`,
+`Refines:`, `given:`, `using:`, `when:`, `where:`, `assuming:`, `suchThat:`,
+`exists:`, `existsUnique:`, `forAll:`, `let:`, `specifies:`, `extends:`).
+
+In statement positions (`then:`, `iff:`, `that:`, `if:`, `elseIf:`, `else:`,
+`not:`, `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`), the predicate spelling
+`A \:subset?:/ B` (ending in `?:/`) must be used instead. In `assuming:` and
+`suchThat:`, both `A \:subset:/ B` and `A \:subset?:/ B` are accepted; writing
+the predicate form `A \:subset?:/ B` asserts that relation into the downstream
+type-checking context without re-binding `A`.
+
+### Refined Infix Specifications
+
+An infix specification can be **refined** on a `Refines:` group using the same
+parenthesized refinement syntax as an ordinary command. The base specification
 operator is inferred from the heading:
 
-```mlg-fragment
+```mlg
 [A \:(nonempty)::subset:/ B]
 Refines: A
 when: B is \set
+satisfies:
+. exists: x \"in\" A
+  suchThat: x \"in\"? B
 Appendix:
 . adjective: \"nonempty\"
-. written: \"A? \subset_{+} B?\"
+. written: \"A? \subseteq_{+} B?\"
 ```
 
-An explicit refined spec-infix definition is not required when the refinement is
-inherited through the base operator's declared `extends:` type. If `\:subset:/` extends
-its left operand to `\set` and `\(nonempty)::set` is defined, then
-`X' \:(nonempty)::subset:/ X` resolves implicitly, establishing both
-`X' \:subset:/ X` and `X' is \(nonempty)::set`."
+An explicit refined spec-infix definition is not required when the refinement
+is inherited through the base operator's declared `extends:` type. If
+`\:subset:/` extends its left operand to `\set` and `\(nonempty)::set` is
+defined, then `A \:(nonempty)::subset:/ B` resolves implicitly, establishing
+both `A \:subset:/ B` and `A is \(nonempty)::set`."
 Id: "a28bef7f-e165-42b7-b187-0c9f446e3a93"

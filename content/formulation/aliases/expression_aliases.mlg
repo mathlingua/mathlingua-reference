@@ -1,12 +1,54 @@
 Title: "Expression Aliases"
 Id: "8092dd43-2d55-4a02-bda8-a4d82b7e2dbb"
 
-Text: "Expression aliases use `:=>`.
+Text: "Expression aliases expand one piece of notation into another expression, using
+`:=>` (or `:->` for statement-form expression aliases). They appear inside
+`Appendix:` `. aliases:` (as `alias:` items) and inside `Requires:` / `Enables:`
+(as `capability:` items) so the type checker can resolve notation through a
+type.
+
+### The Four Left-Hand Side Forms
+
+An expression alias accepts four kinds of left-hand side:
+
+1. **Form or operator pattern** (function forms, infix/prefix/postfix operator
+   forms, or plain names):
+   `A_ - B_ :=> A_ \.set.difference./ B_` or `neg| v_ :=> \additive.inverse(v_)`
+2. **Ordinary command header** (without optional `:?` tails):
+   `\norm{v} :=> \sqrt{\inner.product{v; v}}`
+3. **Infix command header** (without optional `:?` tails):
+   `A \.intersect./ B :=> A \.set.intersection./ B`
+4. **Member access or member call** (dot notation on a typed owner):
+   `g.inv :=> \group.inverse:in{G}(g)` or `g.pow(n_) :=> \group.power:in{G}{n_}(g)`
+
+Refined command headers (`\(...)::...`), infix specification headers
+(`\:...:/`), and optional `:?` tails are rejected on expression-alias left-hand
+sides.
+
+### Statement-Form Expression Aliases (`:->`)
+
+When the right-hand side is a statement-like expression (such as a membership
+or relation assertion), an expression alias may use `:->` instead of `:=>`:
 
 ```mlg-fragment
-alias: f(x_) :=> x_ + x_
-capability: x_ - y_ :=> x_ \.set.minus./ y_
+R(a_, b_) :-> (a_, b_) \"in\" R
 ```
 
-The left-hand side describes notation. The right-hand side is the expression used as the expansion. In `Requires:` and `Enables:`, expression aliases are usually written as `capability:` items so the type checker can resolve that notation through a type."
+### Complete Example
+
+```mlg
+[\group]
+Declares: G ::= (X, *, e)
+specifies:
+. X is \set
+. * is \binary.operation:on{X}
+. e \"in\" X
+Enables:
+. capability: g.inv :=> \group.inverse:in{G}(g)
+. capability: g.pow(n_) :=> \group.power:in{G}{n_}(g)
+Appendix:
+. called: \"group\"
+. aliases:
+  . alias: a_ |mul| b_ :=> a_ * b_
+```"
 Id: "7e8c6d7f-a5dd-4644-8dad-e67c5be6714b"

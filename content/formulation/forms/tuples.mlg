@@ -1,34 +1,60 @@
 Title: "Tuples"
 Id: "4b7b092b-b8d4-4bc3-95b0-f3dedaadad85"
 
-Text: "Tuple forms use parentheses and contain two or more elements.
+Text: "Tuple forms use parentheses and contain two or more elements, where each
+element is either a `FormOrDeclaration` or an operator (`AnyOperator`).
 
 ```mlg-fragment
-(x_, y_)
-(a_, b_, c_)
+(X, d)
+(X, *, e)
+(R, +, *, 0, 1)
 G ::= (X, *, e)
 ```
 
-One-element tuples are not supported. Parentheses around a single expression are
-grouping syntax, not tuple syntax. An operator may appear as a tuple element, as
-`*` does above.
+One-element tuples are not supported: parentheses around a single item are
+grouping syntax, not tuple syntax. An operator symbol may appear directly as a
+tuple element, as `*` and `+` do above.
 
-Tuple declarations **destructure**: `G ::= (X, *, e)` introduces `G`, `X`, `*`,
-and `e`. Only `::=` introduces these symbols — `:=` requires its right-hand side
-to already be in scope.
+Note that placeholder tuples such as `(x_, y_)` or `(a_, b_, c_)` are **not**
+`TupleForm`s (because bare placeholders are not `FormOrDeclaration`s); instead,
+`(x_, y_)` is a `SetTarget` used inside a collection form or set comprehension,
+such as `{(x_, y_) : x_ \"in\" A; y_ \"in\" B}`.
 
-Destructuring is allowed in a `Defines:`/`Declares:` target, a command
-parameter, and a `given:`/`using:` binding:
+### Destructuring Declarations
 
-```mlg-fragment
-Declares: M ::= (X, *)
-[\magma.element:of{M ::= (X, *)}]
-given: M ::= (X, *) is \magma
+Tuple declarations **destructure** a composite value into its components:
+`G ::= (X, *, e)` introduces `G`, `X`, `*`, and `e`. Only `::=` introduces
+these component symbols — `:=` defines a value whose right-hand side must
+already be in scope.
+
+Destructuring is allowed in a `Declares:` or `Defines:` target, a command
+header parameter, and a `given:` or `using:` binding:
+
+```mlg
+[\metric.space]
+Declares: M ::= (X, d)
+specifies:
+. X is \set
+. d is \function:on{X \.cartesian.product./ X}:to{\reals}
+Appendix:
+. called: \"metric space\"
+
+[\open.ball:in{M ::= (X, d)}:at{x}:radius{r}]
+Defines: B := {y_ : y_ \"in\" X | d(x, y_) < r} is \set
+when:
+. M is \metric.space
+. x \"in\" X
+. r is \real
+assuming:
+. r > 0
+Appendix:
+. called: \"open ball\"
+. written: \"B_{r?}(x?)\"
 ```
 
-The component types are inferred: from `extends:`/`via` and then `specifies:` for
-a `Declares:` target; from the parameter's `when:` type for a command parameter;
-and from the right-hand type for a `given:`/`Defines:` binding. Components typed
-this way need no separate `when:` entry, and member access reaches them (`M.X`,
-`M.*`)."
+Component types are inferred automatically: from `extends:`/`via` and
+`specifies:` on a `Declares:` target; from the parameter's `when:` type on a
+command parameter; and from the right-hand type on a `given:` or `Defines:`
+binding. Components typed this way need no separate `when:` entry, and member
+access reaches them directly (`M.X`, `M.d`)."
 Id: "6ff385e2-afe6-4d77-b0d3-2a8ba0eceea7"

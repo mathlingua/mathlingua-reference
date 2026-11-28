@@ -1,25 +1,18 @@
 Title: "Topic"
 Id: "4f11f29b-2a28-4175-8b95-8c11820d41dc"
 
-Text: "`Topic:` names a documentation topic. Its `[#some.name]` heading is a dotted,
-`#`-sigil path that renders as a human title (for example `#real.analysis`
-renders as \"Real Analysis\") unless `Documented:` `called:` gives an explicit
-rendering. It is stated, not proven, and registers no type facts.
+Text: "`Topic:` names a documentation topic. Its `[#some.name]` heading is a dotted, `#`-sigil path that renders as a human title (for example `#real.analysis` renders as \"Real Analysis\") unless `Appendix:` `. called:` gives an explicit rendering. It is stated, not proven, and registers no type facts.
 
 ```mlg-fragment
 [#dotted.name]
 Topic: <OpenText>*
 within?: <OpenText>
 Related?: <TopicRelatedItem>+
-Documented?: <CalledGroup>+
+Appendix?: <CalledGroup>+
 Id?: <OpenText>
 ```
 
-The `[#dotted.name]` heading is required. `within:` names a parent topic (making
-this a sub-topic) as a quoted `\"#...\"` reference. Each `Related:` entry has one or
-more `to:` references — quoted `\"#topic\"` or `\"\signature\"` strings — and a
-required `specifies:` description. A topic's `Documented:` accepts only `called:`,
-which overrides how the title renders.
+The `[#dotted.name]` heading is required. `within:` names a parent topic (making this a sub-topic) as a quoted `\"#...\"` reference. Each `Related:` entry has one or more `to:` references — quoted `\"#topic\"` or `\"\signature\"` strings — and a required `specifies:` description. A topic's `Appendix:` accepts **only** `. called:` entries, which override how the topic title renders.
 
 ```mlg-fragment
 Related?:
@@ -27,17 +20,19 @@ Related?:
   specifies: <OpenText>
 ```
 
-```mlg-fragment
+```mlg
 [#real.analysis]
-Topic: \"Analysis over the real numbers.\"
+Topic: \"The study of real numbers, sequences, series, limits, continuity, differentiation, and integration.\"
 within: \"#analysis\"
 Related:
-. to: \"#complex.analysis\"
-  . \"\sin\"
-  specifies: \"Closely connected subjects.\"
-. to: \"\function:on:to\"
-  specifies: \"Functions studied here.\"
+. to:
+  . \"#complex.analysis\"
+  . \"#measure.theory\"
+  specifies: \"Closely connected branches of mathematical analysis.\"
+. to: \"\metric.space\"
+  specifies: \"Provides the topological framework for convergence and continuity on $\mathbb{R}^n$.\"
 Appendix:
 . called: \"Real Analysis\"
+Id: \"e5c36071-8293-4ab4-cdef-0123456789ab\"
 ```"
 Id: "f4f98611-a1f3-4b00-8b93-08d3eee43e7a"

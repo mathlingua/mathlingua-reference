@@ -3,26 +3,31 @@ Id: "8b5700cc-4d7d-480e-a424-eece3673778e"
 
 Text: "`mlg check` validates configuration, collection structure, parsing,
 identities, signatures, scope, requirements, target completeness, capabilities,
-and group-specific rules. It emits errors rather than warnings.
+and group-specific rules, reporting failures as errors and (when error-free)
+validating rendered LaTeX formulas as warnings.
 
 **Configuration and collection.** `mlg.json` fields and types are checked;
 `outputDir` must be a nonempty relative path inside the collection. Every
-directory `toc` must list each direct child exactly once. A targeted check still
-loads the whole collection.
+directory `toc` must list each direct child (other than `_preface_.mlg`, which
+must not appear in `toc`) exactly once. A targeted check still loads the whole
+collection.
 
 **Parsing.** Proto line/indentation syntax, structural labels and order, and
 formulation syntax report separate diagnostics. `mlg` code fences inside prose
-are parsed as source; `mlg-fragment` fences are illustrative only.
+are structurally syntax-parsed as standalone documents; `mlg-fragment` fences
+are illustrative only.
 
 **Identity and uniqueness.** Loading normally inserts a fresh UUID `Id:` into a
-missing top-level item. IDs and command signatures must be unique, at most one
-top-level `Writing:` item is allowed, and an operator/function key has at most
-one `Disambiguates:`. Spec-infix headings belong only to `Declares:`; refined
-headings belong only to `Refines:`.
+missing top-level item (skipped when `--read-only` is passed, which also permits
+missing IDs during checking). IDs and command signatures must be unique, at most
+one top-level `Writing:` item is allowed, and an operator/function key has at
+most one `Disambiguates:`. Unrefined spec-infix headings (`\:...:/`) belong only
+to `Declares:`; refined headings (`::`, including refined spec-infix headings)
+belong only to `Refines:`.
 
 **Documentation.** `Declares:`, `Defines:`, `Realizes:`, and `States:` require
-`Documented:` with `called:` or `written:`. `Refines:` requires `adjective:` and
-rejects `called:`.
+`called:` or `written:` directly inside `Appendix:`. `Refines:` requires
+`adjective:` and rejects `called:`.
 
 **References and signatures.** Every command use must resolve with the declared
 curly groups, tails, invocation groups, optional tails, variadic shape, and
@@ -82,8 +87,9 @@ Text: "- `Equivalent:` members must use heading parameters directly, have one gr
   capabilities.
 - `Refines:` targets must agree with the base target. `implicitly:` must be only
   the inherited `specifies:` fact; `explicitly:` must add a property.
-- Every `Justification:` entry must be referenced by a matching formulation
-  label and restate its labeled `have:` formulation.
+- Every `Appendix:` `. justification:` entry must reference a matching formulation
+  label (via `for: (:label:)` or a `[label]` heading) and restate its labeled
+  `have:` formulation.
 - Function type leaves use `_`; calls must match arity. Tuple forms and values
   have at least two elements.
 - Inferred `X?` parameters introduce a name only once.

@@ -1,36 +1,63 @@
 Title: "Spec Operators"
 Id: "2181b082-9685-4e1c-a0a3-de63c91034cd"
 
-Text: "Specification operators express facts such as membership.
+Text: "Specification operators express structural or relational facts such as set
+membership (`\"in\"`) or subset inclusion (`\:subset:/`).
 
-```mlg-fragment
-x \"in\" X
-x \"maps_to\" Y
-```
-
-A quoted operator in a declaration or clause is parsed as a specification statement. Types make spec operators available through `Requires:` or `Enables:` capabilities.
-
-```mlg-fragment
+```mlg
+[\set]
+Declares: X
 Requires:
-. capability: x_ \"in\" X :-> x_ memberOf X
+. capability: x_ \"in\" X :-> \\abstract
+Appendix:
+. called: \"set\"
+
+[\union.property]
+Theorem:
+given:
+. A, B is \set
+. x is \set
+where:
+. U := A \.set.union./ B
+then: x \"in\"? U
+iff:
+. anyOf:
+  . x \"in\"? A
+  . x \"in\"? B
 ```
 
-A spec fact is valid only when the target type enables or requires the corresponding operator, except for builtin fallback behavior such as equality.
+A quoted operator (`\"in\"`, `\"divides\"`, etc.) is enabled on a type through
+a `Requires:` or `Enables:` `capability:` alias. A specification fact is valid
+only when the target's type provides the corresponding capability.
 
-Each quoted spec operator has a predicate form with a trailing `?`, used in
-statement positions:
+### Binding Form vs. Predicate Form (`?`)
 
-```mlg-fragment
-x \"in\" X    -- binding form, introduces a symbol
-x \"in\"? X   -- predicate form, used in then:/that:/iff:
-```
-
-The right-hand side may be a name or a command expression, so `x \"in\" \reals` is
-also a spec statement. Infix spec commands behave the same way, with `\:...:/`
-for the binding form and `\:...?:/` for the predicate form:
+Quoted specification operators and infix specification commands each have a
+binding form and a `?`-marked predicate form:
 
 ```mlg-fragment
+-- Binding forms (introduce or constrain symbols)
+x \"in\" X
+x \"in\" \reals
 A \:subset:/ B
+
+-- Predicate forms (boolean assertions)
+x \"in\"? X
 A \:subset?:/ B
-```"
+```
+
+- **Binding positions** (`given:`, `using:`, `when:`, `where:`, `exists:`,
+  `existsUnique:`, `forAll:`, `let:`, `Declares:`, `Defines:`, `Refines:`,
+  `specifies:`, `extends:`) accept the bare binding form (`x \"in\" X`,
+  `A \:subset:/ B`). In binding position, the right-hand side of a quoted spec
+  operator may be either a plain `Name` (`x \"in\" X`) or a command expression
+  (`x \"in\" \reals`).
+- **Statement and predicate positions** (`then:`, `iff:`, `that:`, `if:`,
+  `elseIf:`, `else:`, `piecewise:`, `not:`, `allOf:`, `anyOf:`, `oneOf:`,
+  `equivalently:`, `asserting:`) require the predicate form (`x \"in\"? X`,
+  `A \:subset?:/ B`). Note that in expression syntax, the quoted predicate
+  `\"op\"?` takes a `Name` on its right-hand side (`x \"in\"? X`).
+- **`assuming:` and `suchThat:`** accept both binding forms and predicate
+  forms; writing a predicate such as `x \"in\"? A` or `A \:subset?:/ B`
+  asserts the fact into the downstream type-checking context."
 Id: "760e325a-67d4-4381-8583-ff818ae13313"

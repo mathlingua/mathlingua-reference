@@ -1,19 +1,28 @@
 Title: "If"
 Id: "7d6d964a-7f0d-443a-92e4-4b1cd4cf4d56"
 
-Text: "`if:` assumes its condition and checks the `then:` clauses in that context.
+Text: "`if:` assumes its condition and checks the `then:` clauses in that context (logical implication).
 
-```mlg-fragment
-if: P
-then: Q
+```mlg
+[\injective.preserves.equality]
+Theorem:
+given:
+. f is \(injective)::function:from{A}:to{B}
+. x, y \"in\" A
+then:
+. if: f(x) = f(y)
+  then: x = y
+Appendix:
+. called: \"injectivity cancellation\"
+Id: \"5c3a89b4-e6d7-44f8-2576-b1c2d3e4f506\"
 ```
 
 The group may have an optional label heading. Nested clauses use the same clause syntax recursively.
 
-Both `if:` and `then:` are statement positions: a bare `is` or `\:...:/` specification is rejected. Use the predicate forms `is?` and `\:...?:/`.
+Both `if:` and `then:` are statement positions: a bare `is` or `\:...:/` specification is rejected. Use the predicate forms `is?` and `\:...?:/`:
 
 ```mlg-fragment
-if: x is? \set
-then: f(x) is? \real
+if: K is? \(compact)::subset:of{X}
+then: \image:of{K}:under{f} is? \(compact)::subset:of{Y}
 ```"
 Id: "f3e1b6b4-ed15-4f98-84fe-3ef5fb883fc8"

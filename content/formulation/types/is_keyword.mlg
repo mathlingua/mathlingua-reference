@@ -1,21 +1,53 @@
 Title: "Is Keyword"
 Id: "8fd62ebc-5fe8-4ef5-8366-9a95691019a9"
 
-Text: "`is` records or requires a type fact.
+Text: "`is` introduces a symbol with a type or records a typing fact on a binding.
 
-```mlg-fragment
-X is \set
-A, B is \set
-f(x__) := x__ is \function:on{A}:to{A}
+```mlg
+[\cauchy.sequence:in{M}]
+Declares: a(n_) ::= x_
+when: M ::= (X, d) is \metric.space
+satisfies:
+. forAll: n is \natural
+  then: a(n) \"in\" X
+. forAll: epsilon is \real
+  suchThat: epsilon > 0
+  then:
+  . exists: N is \natural
+    suchThat:
+    . forAll: m, n is \natural
+      suchThat:
+      . m >= N
+      . n >= N
+      then: d(a(m), a(n)) < epsilon
+Appendix:
+. called: \"Cauchy sequence\"
 ```
 
-The left side may introduce one or more subjects depending on context. The right
-side is a type expression, usually a command expression or builtin type.
+The left side may name one or more subjects (`A, B is \set` establishes both
+`A is \set` and `B is \set`), a destructuring form (`M ::= (X, d) is \metric.space`),
+a value definition (`f(x_) := x_^2 is \function:on{\reals}:to{\reals}`), or a
+variadic slice (`a... is \real`). The right side is a type expression (command
+type, refined command type, builtin type, type parameter, or structural type
+literal).
 
-`A, B is \set` means both `A is \set` and `B is \set`.
+### Binding Positions vs. Statement Positions
 
-A bare `is` specification introduces a symbol, so it is allowed only in binding
-positions: `given:`, `when:`, `where:`, `forAll:`, `exists:`, and set-builder
-targets. In statement positions (`then:`, `that:`, `if:`, `iff:`, `suchThat:`)
-use the predicate form `is?` instead."
+Because bare `is` introduces or constrains bindings, it is accepted only in
+**binding positions**:
+
+- `given:`, `using:`, `when:`, `where:`, `assuming:`, `suchThat:`
+- `forAll:`, `exists:`, `existsUnique:`, `let:`
+- `Declares:`, `Defines:`, `Refines:`, `specifies:`, `extends:`
+- set-builder specifications (`{x_ : x_ is \real | x_ > 0}`)
+
+In **statement positions** (`then:`, `iff:`, `that:`, `if:`, `elseIf:`,
+`else:`, `not:`, `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`), bare `is` is
+rejected; use the predicate form `is?` instead.
+
+In `assuming:` and `suchThat:`, **both** binding forms (`x is \real`,
+`x \"in\" A`, `A \:subset:/ B`) and predicate forms (`x is? \(positive)::real`,
+`x \"in\"? A`, `A \:subset?:/ B`) are accepted. Writing a predicate form in
+`assuming:` or `suchThat:` asserts that property into the downstream
+type-checking context without introducing a new binding."
 Id: "96379374-1d5a-441d-92c7-f3d0085f2fb5"

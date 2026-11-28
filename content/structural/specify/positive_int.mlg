@@ -1,14 +1,21 @@
 Title: "Positive Int"
 Id: "0f143f4c-b9cc-46c2-805c-be6f01e2633e"
 
-Text: "A `positive:` group with a `int:` section records the `positive integer` classification.
+Text: "A `positiveInt:` group inside `Specify:` assigns a type expression to positive integer literals such as `1` and `2`, as well as 1-based variadic indices and lengths.
 
-```mlg-fragment
-[positive.integer]
-positive:
-int:
-is: \"positive integer\"
+```mlg
+Specify:
+. positiveInt:
+  is: \positive.integer
+Id: \"9f4c3e60-a152-4db3-c804-7e6d1f302c55\"
 ```
 
-These groups are open-text metadata. The heading is optional and, when present, is a label header."
+### Structure
+
+```mlg-fragment
+positiveInt:
+is: <TypeExpression>
+```
+
+The group must not have a bracket heading. The `positiveInt:` label takes no content, and `is:` takes a single `TypeExpression` formulation (not quoted text)."
 Id: "5bc91064-bc2b-4660-9f2d-a949490258e4"

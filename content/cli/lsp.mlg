@@ -5,6 +5,13 @@ Text: "`mlg lsp` runs the MathLingua language server over standard input/output 
 editor or other LSP client. It is a hidden, advanced command and does not appear
 in `mlg --help`.
 
+```text
+mlg lsp [--read-only]
+```
+
+Pass `--read-only` to run collection checks without formatting files or
+auto-inserting missing `Id:` sections on disk.
+
 The current server provides:
 
 - collection diagnostics when a document is opened or saved

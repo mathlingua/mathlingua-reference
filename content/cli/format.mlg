@@ -6,28 +6,33 @@ collection. Run it from anywhere inside a collection (a directory at or above th
 current one must contain an `mlg.json`).
 
 ```text
-mlg format
+mlg format [--ids]
 ```
+
+Pass `--ids` to also generate and insert missing UUID v4 `Id:` sections on
+top-level items before formatting (reporting `Inserted Id sections in N
+file(s)` when any were added).
 
 Formatting is normalization, not a judgement call. It:
 
 - ensures exactly two blank lines between top-level items, and
 - reflows inline `\"...\"` text values to the `margin` width from
-  `mlg.json` (default `80`).
+  `mlg.json` (default `80`; the legacy `print_margin` key is rejected).
 
-LaTeX blobs (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`) and inline/display
-MathLingua fragments are indivisible: their contents are never split or modified.
-A text value containing multiline or over-wide math is left
-untouched. Paragraph breaks inside text are preserved.
+LaTeX blobs (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`) and MathLingua prose
+fragments (`{. ... .}`, `{{. ... .}}`, `{: ... :}`) are indivisible: their
+contents are never split or modified. A text value containing multiline or
+over-wide math is left untouched. Paragraph breaks inside text are preserved.
 
 Fenced code blocks retain their internal spacing and line breaks, including
-`mlg-fragment` examples. Markdown list items retain their markers and nesting,
-with wrapped continuation lines indented under the item text. Prose around
-lists and code fences is still reflowed. Triple-quoted prose is supported too.
+`mlg` and `mlg-fragment` examples. Markdown list items retain their markers and
+nesting, with wrapped continuation lines indented under the item text. Prose
+around lists and code fences is still reflowed. Triple-quoted prose is supported
+too.
 
 It reports `Formatted N files`, or `Nothing to format` when everything was
 already canonical.
 
-`mlg check` runs this same formatting first unless the config sets
-`\"formatOnCheck\": false`."
+`mlg check` runs this same formatting first unless `--read-only` is passed or
+`mlg.json` sets `\"formatOnCheck\": false`."
 Id: "3e713a2d-b8f5-4220-bfa3-00263f1abdbd"

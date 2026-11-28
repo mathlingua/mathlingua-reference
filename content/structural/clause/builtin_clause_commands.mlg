@@ -1,45 +1,37 @@
 Title: "Builtin Clause Commands"
 Id: "b15bc21c-fa69-436a-8c94-53f29b6cdd07"
 
-Text: "The formulation language provides builtin **command** forms that can be used
-inline wherever a statement is expected. Builtin commands start with two
-backslashes, and their arguments are separated by semicolons so an individual
-argument may contain commas.
+Text: "The formulation language provides builtin **command** forms that can be used inline wherever a statement is expected. Builtin commands start with two backslashes, and their arguments are separated by semicolons so an individual argument may contain commas.
 
 ```mlg-fragment
-\\not{P}
-\\and{P; Q}
-\\allOf{P; Q}
-\\or{P; Q}
-\\anyOf{P; Q}
-\\oneOf{P; Q}
-\\exists{x, y is \real; n is \natural}:suchThat{x * n > y}
-\\existsUnique{x is \real}
-\\forAll{x is \set}:where{x != y}:suchThat{x \:subset?:/ U}:then{x is? \set}
-\\if{P}:then{Q}
-\\have{P}:iff{Q}
-\\let{f is \function}:where{P}:then{Q}
-\\piecewise:if{x = 0}:then{y = 0}:else{y = 1}
+\\not{x = 0}
+\\and{a <= b; b <= c}
+\\allOf{x \"in\" A; x \"in\" B}
+\\or{a = 0; b = 0}
+\\anyOf{x < 0; x > 1}
+\\oneOf{x < y; x = y; x > y}
+\\exists{q, r \"in\" \integer}:suchThat{a = b * q + r; 0 <= r; r < b}
+\\existsUnique{e \"in\" X}:suchThat{e * a = a}
+\\forAll{x \"in\" X}:where{x != 0}:suchThat{x is? \real}:then{x^2 > 0}
+\\if{f(x) = f(y)}:then{x = y}
+\\have{H is? \subgroup:of{G}}:iff{H != \empty.set}
+\\let{m := (a + b) / 2}:where{m \"in\" \real}:then{m \"in\" C}
+\\piecewise:if{x < 0}:then{y = -x}:else{y = x}
 ```
 
-They use the same clause scoping rules: the
-head arguments of `\\exists`, `\\existsUnique`, `\\forAll`, and `\\let`
-introduce bindings in a child context, and `\\piecewise`'s `:else{...}` is
-checked in the outer context.
+They use the same clause scoping rules: the head arguments of `\\exists`, `\\existsUnique`, `\\forAll`, and `\\let` introduce bindings in a child context, and `\\piecewise`'s `:else{...}` is checked in the outer context.
 
 The accepted tails are fixed per command:
 
 - `\\exists` and `\\existsUnique` take an optional `:suchThat{...}`
-- `\\forAll` takes an optional `:where{...}`, an optional `:suchThat{...}`, and
-  a required `:then{...}`
+- `\\forAll` takes an optional `:where{...}`, an optional `:suchThat{...}`, and a required `:then{...}`
 - `\\let` takes an optional `:where{...}` and a required `:then{...}`
-- `\\if` takes `:then{...}`
+- `\\if` takes an optional `:then{...}`
 - `\\have` requires `:iff{...}`
-- `\\piecewise` takes `:if{...}`, a required `:then{...}`, and an optional
-  `:else{...}`
-- `\\not`, `\\and`, `\\allOf`, `\\or`, `\\anyOf`, and `\\oneOf` take no tails,
-  and `\\not` expects exactly one clause
+- `\\piecewise` takes an optional `:if{...}`, a required `:then{...}`, and an optional `:else{...}`
+- `\\not`, `\\and`, `\\allOf`, `\\or`, `\\anyOf`, and `\\oneOf` take no tails, and `\\not` expects exactly one clause
 
-Wrong arity, a missing required tail, an unrecognized tail name, or an unknown
-builtin clause command is reported as an error."
+In addition to clause builtins, the formulation language provides variadic collection builtins — `\\map`, `\\leftReduce`, and `\\rightReduce` — for transforming and folding variadic sequences inline.
+
+Two clause groups have **no** builtin command form: `equivalently:` and proof-style `have:` (with `asserting:`, `by:`, or `because:`). Wrong arity, a missing required tail, an unrecognized tail name, or an unknown builtin command is reported as an error."
 Id: "5267f2aa-8e87-45be-8219-e72918abb9b6"

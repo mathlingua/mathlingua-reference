@@ -1,8 +1,7 @@
 Title: "Disambiguates"
 Id: "128951b9-c211-48a2-9a15-d54096d7ae2d"
 
-Text: "`Disambiguates:` defines how an otherwise ambiguous operator or function-like
-form should resolve globally.
+Text: "`Disambiguates:` defines how an otherwise ambiguous operator or function-like form should resolve globally.
 
 ```mlg-fragment
 [FunctionOrOperatorForm]
@@ -10,34 +9,30 @@ Disambiguates:
 (when: <ClauseUnion>+
  to: <Expression>)*
 else?: <Expression>
-Documented?: <DocumentedItemUnion>+
-Justification?: <HaveGroup>+
-Aliases?: <AliasItemUnion>+
-Writing?: \"<WritingAlias>\"+
-References?: <ResourceHeader>+
-Metadata?: <MetadataItemUnion>+
+Appendix?: <FullAppendixItem>+
 Id?: <OpenText>
 ```
 
-A `Disambiguates:` item must contain at least one `when:` / `to:` branch or an
-`else:` section (or both). Each `when:` belongs to the `to:` that immediately
-follows it; `else:` is the unconditional fallback.
+A `Disambiguates:` item must contain at least one `when:` / `to:` branch or an `else:` section (or both). Each `when:` belongs to the `to:` that immediately follows it; `else:` is the unconditional fallback.
 
-```mlg-fragment
-[x_ - y_]
+```mlg
+[x_ + y_]
 Disambiguates:
-else: x_ :-: y_
+when:
+. x_ \"in\" \integer
+. y_ \"in\" \integer
+to: x_ \.integer.add./ y_
+when:
+. x_ \"in\" \real
+. y_ \"in\" \real
+to: x_ \.real.add./ y_
+else: x_ \.general.add./ y_
 Appendix:
-. written: \"x_? - y_?\"
+. written: \"x_? + y_?\"
+Id: \"394a5b6c-7d8e-4f01-2934-56789abcde10\"
 ```
 
-For a plain operator such as `x - y`, the checker first looks in local scope and
-then in global definitions. If no definition is found and a matching
-`Disambiguates:` entry exists, branches are tried in order. The first branch
-whose `when:` requirements match supplies the `to:` expression. If no branch
-matches, `else:` supplies the fallback expression.
+For a plain operator such as `x + y`, the checker first looks in local scope and then in global definitions. If no definition is found and a matching `Disambiguates:` entry exists, branches are tried in order. The first branch whose `when:` requirements match supplies the `to:` expression. If no branch matches, `else:` supplies the fallback expression.
 
-The same rule applies to special operators, named infix operators, and
-function-like notation. Each operator or function key may have at most one
-`Disambiguates:` item."
+The same rule applies to special operators, named infix operators, and function-like notation. Each operator or function key may have at most one `Disambiguates:` item."
 Id: "3af69e35-73e0-4b8e-bedc-477b299d8cb8"

@@ -1,12 +1,21 @@
 Title: "Person"
 Id: "ff0ed419-5f38-430d-84af-73cf67f47063"
 
-Text: "```mlg-fragment
+Text: "`Person:` records an author or discoverer entry referenced by `@`-sigil headers in `Resource:` `author:`/`editor:` fields and `Appendix:` `. discoverer:` entries.
+
+```mlg-fragment
 [AuthorHeader]
 Person: <OpenText>+
 biography?: <OpenText>
+Id?: <OpenText>
 ```
 
-The person's display name is written directly in the `Person:` section.
-`biography:` is optional and renders as Markdown card text in `mlg view`."
+```mlg
+[@emmy.noether]
+Person: \"Emmy Noether\"
+biography: \"German mathematician (1882–1935) who founded modern abstract algebra, establishing the theory of Noetherian rings and ideals, and proved Noether's theorem in mathematical physics.\"
+Id: \"a18f2c3d-4e5f-4670-89ab-cdef01234567\"
+```
+
+The `[AuthorHeader]` heading (`[@some.name]`) is required, and the person's display name is written directly in the `Person:` section. `biography:` is optional and renders as Markdown card text in `mlg view`."
 Id: "cad7d466-4575-45a2-b1f5-d78d3aae6b14"

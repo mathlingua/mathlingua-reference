@@ -1,13 +1,15 @@
 Title: "Justification"
 Id: "38b2e0eb-017c-41eb-9c53-f74bb169fdcf"
 
-Text: "`Justification:` appears immediately after `Documented:` and holds one or more
-`for:`/`have:` or `[label]`-headed `have:` groups, each targeting a labeled formulation
-(either via a `for:` section referencing one or more labels or a `[label]` group heading).
+Text: "Inside `Appendix:`, a `. justification:` group holds one or more `for:`/`have:` or `[label]`-headed `have:` groups, each targeting a labeled formulation or clause group elsewhere in the same top-level item.
 
 ```mlg-fragment
-Justification?: <HaveGroup>+
+Appendix:
+. justification:
+  <JustificationHaveGroup>+
 ```
+
+where each `<JustificationHaveGroup>` has the shape:
 
 ```mlg-fragment
 [LabelHeader]?
@@ -18,44 +20,40 @@ by?: <Expression>+
 because?: <BecauseItemUnion>+
 ```
 
-Any group (`[label]`), single-line `. ` argument (`. [label]: ...`), or grouped
-expression, statement, or specification (`(...)[:label:]` or `(. ... .)[:label:]`)
-elsewhere in the same top-level group may define a label. A `Justification:` entry with `for: (:label:)` (or a `[label]` heading) then establishes
-that labeled formulation using the entry's `asserting:` items, exactly as an
-inline `have:`/`asserting:` group would. Note that bibliographic citations in
-`References:` also refer to defined labels using `for: (:label:) / entry: $resource`.
+Any clause group with a `[label]` heading, single-line `. ` argument with `. [label]: ...`, or single grouped expression, statement, or specification (`(...)[:label:]` or `(. ... .)[:label:]`) elsewhere in the same top-level item may define a label. A `. justification:` entry with `for: (:label:)` (or a `[label]` heading) then establishes that labeled formulation using the entry's `asserting:` items, exactly as an inline `have:`/`asserting:` group would. Note that bibliographic citations in `Appendix:` `. references:` also refer to defined labels using `for: (:label:)` and `entry: $resource`.
 
-```mlg-fragment
-[\(commutative)::group]
-Refines: G ::= (X, `*`, e)
+```mlg
+[\(abelian)::group]
+Refines: G ::= (X, *, e)
 explicitly:
-extends: G is \(commutative)::magma
+specifies: G is \(commutative)::monoid
 satisfies:
-. (.forAll: a, b \"in\" X
-   then: a * b = b * a.)[:comm:]
+. [comm]
+  forAll: a, b \"in\" X
+  then: a * b = b * a
 Appendix:
-. adjective: \"commutative\"
+. adjective: \"abelian\"
 . justification:
   . for: (:comm:)
     have:
     . forAll: a, b \"in\" X
       then: a * b = b * a
     asserting:
-    . G is? \(commutative)::magma
+    . G is? \(commutative)::monoid
     by:
-    . \commutativity.of.magma
+    . \commutativity.of.monoid
     because:
-    . G is? \(commutative)::magma
+    . \"commutativity of the underlying monoid holds on the carrier set $X$\"
+Id: \"4a5b6c7d-8e9f-4012-3a45-6789abcdef11\"
 ```
 
 Rules:
 
-- an entry's `have:` must restate the labeled formulation
-- every entry's `for:` labels (or `[label]` heading) must reference a label defined in the group
-- a label with no matching `Justification:` entry is checked inline as usual
-- `by:` and `because:` (accepting text \"...\" or clauses) are justification the checker only reference-validates;
-  it never proves them
+- `. justification:` takes no heading and may appear at most once inside `Appendix:`.
+- An entry's `have:` must restate the labeled formulation or clause.
+- Every entry's `for:` labels (or `[label]` heading) must reference a label defined in the item.
+- A label with no matching `. justification:` entry is checked inline as usual.
+- `by:` and `because:` (accepting quoted prose `\"...\"` or clauses) are justification that the checker only reference-validates; it never proves them.
 
-The same proof-style `have:` group is also an ordinary clause (see Have /
-Asserting), where `for:` is omitted and its label heading is optional."
+The same proof-style `have:` group is also an ordinary clause (see Have / Asserting) and an accepted item inside `specifies:`, where `for:` is omitted and its label heading is optional."
 Id: "4b6528c8-b596-45ae-87b5-74ce3419a2f6"

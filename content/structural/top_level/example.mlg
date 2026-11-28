@@ -1,36 +1,34 @@
 Title: "Example"
 Id: "bf36807b-f215-4d73-b75e-114ee734274e"
 
-Text: "`Example:` records a worked example without claiming a theorem. It may
-have an optional command heading and its body may freely interleave declarations,
-expressions, nested clause groups, and quoted Markdown prose.
+Text: "`Example:` records a worked example without claiming a theorem. It may have an optional command heading and its body may freely interleave declarations, expressions, nested clause groups, and quoted Markdown prose.
 
 ```mlg-fragment
 [\example.command]?
 Example: <ExampleItem>*
-Justification?: <HaveGroup>+
-Aliases?: <AliasItemUnion>+
-Writing?: \"<WritingAlias>\"+
-References?: <ResourceHeader>+
-Metadata?: <MetadataItemUnion>+
+Appendix?: <ExampleAppendixItem>+
 Id?: <OpenText>
 ```
 
-An example item is a declaration statement, an expression, a nested clause
-group, or quoted text. Items are checked in source order, so a declaration or
-assumption established by one item is available to the items that follow it.
-The `Example:` body is allowed to be empty.
+An example item is a declaration statement, an expression, a nested clause group, or quoted text. Items are checked in source order, so a declaration or assumption established by one item is available to the items that follow it. The `Example:` body is allowed to be empty.
 
-```mlg-fragment
+```mlg
+[\even.integers.subgroup.example]
 Example:
-. X is \set
-. \"Choose an element $x$ of $X$.\"
-. x is X
-. x = x
+. \"Consider the additive group of integers and the subset of even integers.\"
+. H := \set:of{2 * k}:where{k \"in\" \integer}
+. \"Zero is even because $0 = 2 \cdot 0$, so $H$ is nonempty.\"
+. 0 \"in\" H
+. \"Given any two even integers, their difference is again even.\"
+. forAll: a, b \"in\" H
+  then: a - b \"in\" H
+. \"By the one-step subgroup test, $H$ is a subgroup of $(\mathbb{Z}, +, 0)$.\"
+. H is? \subgroup:of{\additive.integers}
+Appendix:
+. references:
+  . $artin.algebra
 Id: \"ecf0e128-503a-4287-aaeb-e81de640ce26\"
 ```
 
-Quoted items render as prose between the rendered mathematical clauses.
-`Example:` supports `Justification:`, `Aliases:`, `Writing:`, `References:`, and
-`Metadata:`, but it does not have a `Documented:` section."
+Quoted items render as prose between the rendered mathematical clauses. Inside `Appendix:`, `Example:` supports `. justification:`, `. aliases:`, `. writing:` (item-level writing aliases), `. references:`, and `. metadata:`, but it does **not** accept documented entries (`called:`, `written:`, `description:`, etc.)."
 Id: "7300e066-c54c-4812-98ef-06b06342182b"

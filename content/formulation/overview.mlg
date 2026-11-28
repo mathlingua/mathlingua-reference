@@ -1,27 +1,45 @@
 Title: "Overview"
 Id: "ea8c2e2f-70ae-40c8-a473-5613bc95679f"
 
-Text: "The formulation language is the mathematical syntax used inside structural sections.
+Text: "The formulation language is the mathematical syntax used inside structural
+sections.
 
-Examples include:
+```mlg
+[\cartesian.product{A, B}]
+Defines: P := {z_ ::= (a_, b_) : a_ \"in\" A; b_ \"in\" B | z_ := \ordered.pair:of{a_}:and{b_}} is \set
+when:
+. A is \set
+. B is \set
+Appendix:
+. called: \"Cartesian product\"
+. written: \"A? \times B?\"
+```
+
+Common formulation phrases include:
 
 ```mlg-fragment
 x is \set
 x \"in\" X
 f(x, y)
 A \.set.union./ B
-{z_ ::= (a_, b_) : a_ \"in\" A; b_ \"in\" B | z_ := \ordered.pair:of{a_}:and{b_}}
+(x_ is \real) => x_^2 + 1
 ```
 
-Different structural sections call different formulation parsers. For example, command headers, expressions, declaration statements, aliases, label headers, author headers, and resource headers are separate parser entry points.
+Different structural sections invoke different formulation parsers. Command
+headers, disambiguation headers, expressions, declaration statements, aliases,
+label headers, author headers, resource headers, and topic headers (`#topic.name`)
+are separate parser entry points.
 
 Important rules:
 
-- whitespace is generally ignored by the formulation parser
+- whitespace is generally ignored by the formulation parser (except where
+  required by lexical rules such as prefix vs. postfix named operators)
 - command expressions start with `\`
 - builtin commands and builtin types start with `\\`
-- declaration statements use `::=`, `:=`, `is`, or a quoted spec operator
-- expressions and statements are checked later by the semantic checker"
+- declaration statements use `::=`, `:=`, `is`, a quoted spec operator, or an
+  infix specification `\:...:/`
+- expressions and statements are type-checked and semantically validated after
+  parsing"
 Id: "8209ecb3-b957-477f-9c09-ecf9be055488"
 
 SectionTitle: "Double-Backslash Builtins"
@@ -33,14 +51,22 @@ complete supported inventory is case-sensitive:
 - builtin types: `\\type`, `\\statement`, `\\expression`,
   `\\specification`, and `\\anything`
 - builtin statement commands: `\\not`, `\\and`, `\\allOf`, `\\or`,
-  `\\anyOf`, `\\oneOf`, `\\exists`, `\\existsUnique`, `\\forAll`,
-  `\\if`, `\\have`, `\\let`, and `\\piecewise`
+  `\\anyOf`, `\\oneOf`, `\\exists`, `\\existsUnique`, `\\forAll` (with
+  optional `:suchThat{...}` before `:then{...}`), `\\if`, `\\have`, `\\let`,
+  and `\\piecewise`
 - variadic expression commands: `\\map`, `\\leftReduce`, and
   `\\rightReduce`
 - builtin capability target: `\\abstract`
 
-`\\abstract` is a capability target, not a type. The grammar currently parses
-an arbitrary double-backslash chain in a builtin type or capability-target
+For example, an inline universal statement may constrain its bound variable with
+`:suchThat{...}`:
+
+```mlg-fragment
+\\forAll{n is \natural}:suchThat{n > 1}:then{\\exists{p is \prime}:then{\divides{p; n}}}
+```
+
+`\\abstract` is a capability target, not a type. The grammar parses an
+arbitrary double-backslash chain in a builtin type or capability-target
 position, but syntax acceptance does not give an unknown name builtin
 semantics. Unknown builtin statement or variadic commands are errors."
 Id: "dd52237b-f248-4bbc-a0c3-4b8264acdae4"

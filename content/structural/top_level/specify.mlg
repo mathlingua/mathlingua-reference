@@ -1,18 +1,28 @@
 Title: "Specify"
 Id: "cd988809-1ad1-40c0-979a-4dee01ecfb6c"
 
-Text: "Top-level `Specify:` groups collect numeric-domain metadata items.
+Text: "Top-level `Specify:` groups bind the four global numeric literal and variadic-index categories to `TypeExpression` types used by the checker.
 
-```mlg-fragment
+```mlg
 Specify:
-. positive:
-  int:
-  is: \"positive integer\"
-. negative:
-  decimal:
-  is: \"negative decimal\"
+. decimal:
+  is: \real
+. zeroOrPositiveInt:
+  is: \nonnegative.integer
+. positiveInt:
+  is: \positive.integer
+. int:
+  is: \integer
 Id: \"23e4567e-e89b-42d3-a456-426614174000\"
 ```
 
-`Specify:` does not take a bracket heading and must contain at least one nested specify item."
+### Structure
+
+```mlg-fragment
+Specify:
+  <SpecifyItemUnion>+
+Id?: <OpenText>
+```
+
+`Specify:` takes no bracket heading and must contain at least one nested numeric specification item (`decimal:`, `zeroOrPositiveInt:`, `positiveInt:`, or `int:`). Each nested group has no heading, an empty marker section, and a required `is: <TypeExpression>` section."
 Id: "248de633-e39c-4d35-8847-8d700256f881"

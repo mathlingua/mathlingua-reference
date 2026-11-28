@@ -1,12 +1,11 @@
 Title: "Declares"
 Id: "94516121-2dd0-4ec4-9a4e-b50a4ae45753"
 
-Text: "`Declares:` introduces a reusable type or interface: a shape and the facts
-that every instance carries. It does not supply a concrete value.
+Text: "`Declares:` introduces a reusable type or interface: a shape and the facts that every instance carries. It does not supply a concrete value.
 
 ```mlg-fragment
 [CommandHeader]
-Declares: <FormOrDeclaration>
+Declares: <DeclaresTarget> [via <FormOrDeclaration>]
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
 assuming?: <ClauseUnion>+
@@ -15,43 +14,42 @@ specifies?: <IsOrViaItem>+
 satisfies?: <ClauseUnion>+
 Requires?: <RequiresItemUnion>+
 Enables?: <EnablesItemUnion>+
-Documented?: <DocumentedItemUnion>+
-Justification?: <HaveGroup>+
-Aliases?: <AliasItemUnion>+
-Writing?: \"<WritingAlias>\"+
-References?: <ResourceHeader>+
-Metadata?: <MetadataItemUnion>+
+Appendix?: <FullAppendixItem>+
 Id?: <OpenText>
 ```
 
-The target may name the type it extends directly:
+Here `<DeclaresTarget>` is either a `<FormOrDeclaration>` (such as `X` or `M ::= (X, *)`) or a `<RefinedDeclarationStatement>` naming the type it extends (such as `M ::= (X, *) is \set`). When `<DeclaresTarget>` uses an `is` relation, it may be followed by `via <FormOrDeclaration>` to specify the structural view used to regard the defined item as that supertype:
 
-```mlg-fragment
+```mlg
 [\magma]
 Declares: M ::= (X, *) is \set via X
 specifies: * is \binary.operation:on{X}
 Appendix:
 . called: \"magma\"
+Id: \"a0b1c2d3-e4f5-4678-90ab-cdef12345601\"
 ```
 
-The equivalent `extends:` section is useful when one target extends several
-types through different views. A group may use the relation on the `Declares:`
-target or `extends:`, but not both.
+The equivalent `extends:` section is useful when one target extends several types through different views. A group may state an extended type on the `Declares:` target or in `extends:`, but not both:
 
-```mlg-fragment
-[\foo]
-Declares: F ::= (X, *, +, 0, 1)
+```mlg
+[\ring]
+Declares: R ::= (X, +, *, 0, 1)
 extends:
-. F is \bar via (X, +, 0)
-. F is \baz via (X, *, 1)
+. R is \(abelian)::group via (X, +, 0)
+. R is \monoid via (X, *, 1)
+satisfies:
+. [left.distributivity]
+  forAll: a, b, c \"in\" X
+  then: a * (b + c) = a * b + a * c
+. [right.distributivity]
+  forAll: a, b, c \"in\" X
+  then: (a + b) * c = a * c + b * c
+Appendix:
+. called: \"ring\"
+Id: \"b1c2d3e4-f506-4789-a1bc-def012345602\"
 ```
 
-`specifies:` gives type, specification, or assignment-backed facts for the
-target's components. `satisfies:` gives proposition clauses that every instance
-must satisfy. Facts are processed in order. A `:=` assignment may bind a part
-to an already-known value and participates in later capability reduction.
+`specifies:` gives type, specification, assignment-backed, or `have:`-backed facts for the target's components. `satisfies:` gives proposition clauses that every instance must satisfy. Facts are processed in order. A `:=` assignment may bind a part to an already-known value and participates in later capability reduction.
 
-The heading is required. Header parameters normally need facts in `when:`.
-`Documented:` must contain `called:` or `written:`. Only `Declares:` may use a
-spec-infix heading such as `[A \:subset:/ B]`."
+The heading is required. Header parameters normally need facts in `when:`. `Appendix:` must contain `. called:` or `. written:`. Only `Declares:` may use a spec-infix heading such as `[A \:subset:/ B]`."
 Id: "bf47cb67-b5e3-44de-add0-6b767a92aec8"

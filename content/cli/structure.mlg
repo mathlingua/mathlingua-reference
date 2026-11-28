@@ -7,32 +7,32 @@ Text: "`mlg structure` inspects the collection layout, table of contents, and it
 mlg structure [--json]
 ```
 
-In default human-readable mode, it prints the collection title, the discovered directory hierarchy (including whether each directory has a preface), each file's title and defined commands, and the individual items in each file with their UUIDs, kinds, headings, and definition keys.
+In default human-readable mode, it prints the collection title, the discovered directory hierarchy (including whether each directory has a preface), each file's title and defined commands, and the individual items in each file with their UUIDs, kinds, headings, and decoded commands (`[commands: ...]`).
 
-With `--json`, `mlg structure` emits a structured JSON object representing the entire collection hierarchy:
+With `--json`, `mlg structure` emits a structured JSON object representing the entire collection hierarchy, where `definitionKeys` holds hex-encoded keys and `commands` holds the decoded command signatures:
 
 ```text
 {
   \"title\": \"Collection Title\",
   \"directories\": [
     {
-      \"path\": \"content/path\",
-      \"title\": \"Section Title\",
+      \"path\": \"content/algebra\",
+      \"title\": \"Algebra\",
       \"hasPreface\": true
     }
   ],
   \"files\": [
     {
-      \"path\": \"content/path/file.mlg\",
-      \"title\": \"Page Title\",
-      \"definedCommands\": [\"\\command.name\"],
+      \"path\": \"content/algebra/groups.mlg\",
+      \"title\": \"Groups\",
+      \"definedCommands\": [\"\\group\", \"\\lagrange.theorem\"],
       \"items\": [
         {
           \"id\": \"uuid-here\",
           \"kind\": \"Theorem\",
-          \"heading\": \"\\theorem.name\",
-          \"definitionKeys\": [\"\\theorem.name\"],
-          \"commands\": []
+          \"heading\": \"\\lagrange.theorem\",
+          \"definitionKeys\": [\"5c6c616772616e67652e7468656f72656d\"],
+          \"commands\": [\"\\lagrange.theorem\"]
         }
       ]
     }

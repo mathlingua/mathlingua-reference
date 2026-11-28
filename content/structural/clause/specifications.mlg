@@ -1,22 +1,30 @@
 Title: "Specifications"
 Id: "3ff553e8-63eb-48aa-a658-1081c4de9713"
 
-Text: "A specification states a fact using the `is` relation or an infix specification command (`\:...:/`).
+Text: "A specification states a type or structural relationship using the `is` relation or an infix specification command (`\:...:/`).
 
 ```mlg-fragment
-x is \set
-A \:subset:/ B
+G ::= (X, *, e) is \group
+H \:subgroup:/ G
+U \:open.subset:/ X
 ```
 
-A specification introduces a symbol, so it is only allowed in binding positions
-(`exists:`, `existsUnique:`, `forAll:`, and `let:` arguments; theorem-like
-`given:` sections; and `where:` / `suchThat:` / `when:`). In statement positions
-(`then:`, `if:`, `iff:`, `that:`, `else:`, and the boolean combinators) a bare
-`is` or `\:...:/` specification is rejected — use the predicate forms `is?` and the predicate infix form `\:...?:/`:
+A specification introduces a symbol, so it is only allowed in binding positions (`exists:`, `existsUnique:`, `forAll:`, and `let:` arguments; theorem-like `given:` sections; and `where:` / `suchThat:` / `when:`). In statement positions (`then:`, `if:`, `elseIf:`, `iff:`, `that:`, `else:`, and the boolean combinators `not:`, `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`) a bare `is` or `\:...:/` specification is rejected — use the predicate forms `is?` and `\:...?:/`:
 
-```mlg-fragment
-x is? \set
-A \:subset?:/ B
+```mlg
+[\closed.under.finite.intersection]
+Theorem:
+given:
+. T ::= (X, tau) is \topological.space
+. U, V \:subset:/ X
+where:
+. U is? \(open)::subset:of{X}
+. V is? \(open)::subset:of{X}
+then:
+. U \.intersect./ V is? \(open)::subset:of{X}
+Appendix:
+. called: \"finite intersection of open sets\"
+Id: \"907ecdf8-2a1b-483c-69ba-f5061728394a\"
 ```
 
 A specification is valid only when the relevant operator is available from the target type's `Requires:` or `Enables:` capabilities, or from another checker rule that specifically allows it."

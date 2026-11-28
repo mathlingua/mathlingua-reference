@@ -29,17 +29,18 @@ or rank a least common ancestor. These paths do not fall back to
 reductions. The chosen capability's target is then checked with the actual
 operands substituted, so its requirements still apply to both operands.
 
-Plain named operators are function-call sugar: `x |op| y` means `op(x, y)`.
+Plain named operators are function-call sugar: `x |op| y` means `op(x, y)`, and
+prefix `op| x` and postfix `x |op` mean `op(x)`.
 Colon-qualified named operators use the same ownership modes as symbolic ones.
 Plain `=` and `!=` try a common-owner capability and otherwise remain builtin
 statements even when the operand types have no equality capability.
 
 Capabilities from `Requires:` and `Enables:` are considered together, and
-lookup follows `Declares:` extension chains. `from:` capabilities apply to a
-compatible built collection literal. Assignment-backed `specifies:` facts are
-normalized so capabilities stated in terms of a component can follow that
-component's assigned command value. Views do not select ordinary operator
-capabilities or disambiguation branches."
+lookup follows `Declares:` extension chains. `from:` capabilities (`capability:`
+and `as:` cast-as rules) apply to a compatible coerced collection literal.
+Assignment-backed `specifies:` facts are normalized so capabilities stated in
+terms of a component can follow that component's assigned command value. Views
+do not select ordinary operator capabilities or disambiguation branches."
 Id: "b4f93e01-3b86-4228-b3ed-512add4b38bf"
 
 SectionTitle: "Coercions And Views"

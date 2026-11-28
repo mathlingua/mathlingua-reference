@@ -1,33 +1,54 @@
 Title: "Overview"
 Id: "47336735-cb72-43c0-85a4-be6c2239485d"
 
-Text: "A structural group may have a bracketed heading.
+Text: "A structural group may have a bracketed heading written immediately above its
+first section.
 
-```mlg-fragment
-[\set]
-Declares: X
+```mlg
+[\group]
+Declares: G ::= (X, *, e)
+specifies:
+. X is \set
+. * is \binary.operation:on{X}
+. e \"in\" X
+Appendix:
+. called: \"group\"
 
-[theorem.ordinal.trichotomy]
+[\theorem.lagrange]
 Theorem:
-then: ...
+given:
+. G is \group
+. H \:subgroup:/ G
+suchThat:
+. G is? \(finite)::group
+then: \divides{\order{H}, \order{G}}
+
+[#group.theory]
+Topic: \"The algebraic study of groups, subgroups, and homomorphisms.\"
 ```
 
 The group kind determines which heading parser is used:
 
-- **command** headings, required on `Declares:`, `Defines:`, `Realizes:`, `Refines:`,
-  `States:`, and `Equivalent:`, and optional on `Axiom:`, `Theorem:`, and
-  `Conjecture:`
-- **label** headings, optional on alias items, `Requires:`/`Enables:` items,
-  documented items, specify items, and clause groups
-- **author** headings for `Person:`
-- **resource** headings for `Resource:`
-- **topic** headings for `Topic:`
+- **command** headings (`\...`, `\..../`, `\:...:/`, or refined `\(...)::...`),
+  required on `Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`, and
+  `Equivalent:`, and optional on `Axiom:`, `Theorem:`, `Conjecture:`, and
+  `Example:`
+- **disambiguation** headings (bare operator or function forms such as `[x_ - y_]`
+  or `[f(x_)]`), required on `Disambiguates:`
+- **label** headings (dotted names without a sigil), optional on alias items,
+  `Requires:`/`Enables:` items, documented items inside `Appendix:`, and clause
+  groups
+- **author** headings (`@...`), required on `Person:`
+- **resource** headings (`$...`), required on `Resource:`
+- **topic** headings (`#...`), required on `Topic:`
 
-`Disambiguates:` takes an operator or function form as its heading, and
-`Relation:`, `Specify:`, and the prose groups take no heading.
+`Relation:`, `Specify:`, top-level `Writing:`, and the prose groups (`Title:`,
+`SectionTitle:`, `SubsectionTitle:`, `Text:`) take no heading.
 
-Infix-specification headings (`\:...:/`) are allowed only on `Declares:`, and
-refined headings (`::`) only on `Refines:`.
+Unrefined infix-specification headings (`\:...:/`) are allowed only on
+`Declares:`. Refined headings — both ordinary refined command headings (`\(...)::...`)
+and refined infix-specification headings (`\:(...)::...:/`) — are allowed only
+on `Refines:`.
 
 A heading is never what determines the structural group kind. The first section
 label does that."

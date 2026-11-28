@@ -8,22 +8,38 @@ Id: "bb702f3d-ec0b-4fac-96a3-08620bf4b2ec"
 SectionTitle: "Page And Structural Syntax"
 Id: "dc6e57e6-0d51-4886-80bc-d0d11873903d"
 
-Text: "```mlg-fragment
-Title: \"A Page\"
-SectionTitle: \"A Section\"
-SubsectionTitle: \"A Subsection\"
-Text: \"Markdown prose with $x \in X$.\"
+Text: "```mlg
+Title: \"Algebra\"
 
-[\command:of{A}]
-Declares: X
-when: A is \set
+
+SectionTitle: \"Groups\"
+
+
+SubsectionTitle: \"Subgroups\"
+
+
+Text: \"A subgroup is closed under the group operation and inverses.\"
+
+
+[H \:subgroup:/ G]
+Declares: H is \group
+when: G ::= (X, *, e) is \group
+specifies:
+. H ::= (S, *', e')
+. S \:subset:/ X
+satisfies:
+. e' = e
+. forAll: a, b \"in\" S
+  then: a *' b = a * b
 Appendix:
-. called: \"example on $A?$\"
+. called: \"$H?$ is a subgroup of $G?$\"
+. written: \"H? \le G?\"
 ```
 
 The first section label chooses the group kind. Section spelling, capitalization,
 and order are exact. Dot arguments are indented under their parent section.
-Every top-level item has an `Id:`; `mlg check` generates a missing UUID."
+Every top-level item has an `Id:`; `mlg check` generates a missing UUID unless
+`--read-only` is passed."
 Id: "1c53c2b2-bfaf-4864-90e6-6b212f54a8e1"
 
 SectionTitle: "Commands, Builtins, And Expressions"
@@ -81,12 +97,13 @@ Id: "c9cffbac-b39e-4fb6-98bc-4ec80f018015"
 SectionTitle: "Definition-Like Groups"
 Id: "e680919e-adb2-4f6a-94f6-c01da6c517e4"
 
-Text: "```mlg-fragment
+Text: "```mlg
 [\magma]
 Declares: M ::= (X, *) is \set via X
 specifies: * is \operation:on{X}
 Appendix:
 . called: \"magma\"
+
 
 [\naturals]
 Defines: Nb ::= (N, 0, S(n_))
@@ -95,19 +112,26 @@ specifies:
 . N is \set
 . 0 \"in\" N
 . S is \function:on{N}:to{N}
+Appendix:
+. called: \"natural number system\"
+
 
 [\von.neumann.naturals]
 Realizes: Nb := \naturals
 specifies:
 . N := \omega
 . 0 := \empty.set
-. S(n_) := n_ \union \set@{n_}
+. S(n_) := n_ \.union./ \set@{n_}
+Appendix:
+. called: \"von Neumann naturals\"
 ```
 
-Common trailing order is `Requires:`, `Enables:`, `Documented:`,
-`Justification:`, `Aliases:`, `Writing:`, `References:`, `Metadata:`, `Id:`.
-`Declares:`, `Defines:`, `Realizes:`, and `States:` need `called:` or `written:`;
-`Refines:` needs `adjective:`."
+Common trailing order is `Requires:`, `Enables:`, `Appendix:`, `Id:`. Documentation
+items (`. called:`, `. written:`, `. adjective:`, `. description:`, `. overview:`,
+`. related:`, `. discoverer:`, `. writing:`/`as:`) sit directly inside `Appendix:`
+alongside lowercase container entries (`. justification:`, `. aliases:`, `. writing:`,
+`. references:`, `. metadata:`). `Declares:`, `Defines:`, `Realizes:`, and
+`States:` require `called:` or `written:`; `Refines:` requires `adjective:`."
 Id: "a6a2d152-2c25-4987-bd6f-d8e0068ec372"
 
 SectionTitle: "Requires, Enables, And Aliases"
@@ -167,8 +191,8 @@ Clause bindings are local and may use refined types. Clauses in `assuming:`
 (after `when:` on definitions and relations) and `suchThat:` (after `where:` on
 propositions and `forAll:`, or on `exists:`/`existsUnique:`) are implicitly
 asserted for type checking, extending `asserting:`. Builtin clause arguments
-are separated by semicolons. `allOf`, `anyOf`, `oneOf`, `not`, `exists`,
-`existsUnique`, `forAll`, `if`, `have`, `let`, and `piecewise` have
+are separated by semicolons. `and`, `allOf`, `or`, `anyOf`, `oneOf`, `not`,
+`exists`, `existsUnique`, `forAll`, `if`, `have`, `let`, and `piecewise` have
 inline builtin forms."
 Id: "2e364327-ac83-4e9d-945d-784b1b928f0e"
 
@@ -192,24 +216,31 @@ Id: "d468fdf4-8a98-41a9-963f-b7eb2b19a53e"
 SectionTitle: "Labels, Justifications, And References"
 Id: "a352059a-35ca-4e71-80e1-365fb0c16632"
 
-Text: "```mlg-fragment
-[theorem.name]
+Text: "```mlg
+[\unique.group.identity]
 Theorem:
-given: x is \real
+given:
+. G ::= (X, *, e) is \group
+. e' \"in\" X
+where:
+. forAll: x \"in\" X
+  then: x * e' = x
 then:
-. [step1]: x + 0 = x
-. (x = x)[:just1, ref1:]
-Proof: \"By &#39;&#39;Source&#39;&#39;[&#58;ref1&#58;], &#123;: \\reflexivity :&#125;, and (&#58;step1&#58;), the result holds.\"
+. [right_id]: e * e' = e
+. (e' = e)[:uniq:]
+Proof: \"By ''the identity axiom''[:src:] and {: \left.identity.law :}, (:right_id:) gives $e' = e * e' = e$.\"
 Appendix:
+. called: \"uniqueness of the group identity\"
 . justification:
-  . for: (:just1:)
-    have: x = x
-    asserting: x = x
-    by: \reflexivity
+  . for: (:uniq:)
+    have: e' = e
+    asserting: e * e' = e'
+    by: \left.identity.law
+    because: \"Both $e$ and $e'$ act as identities on the other.\"
 . references:
-  . for: (:ref1:)
-    entry: $foundations.book:page{12}
+  . for: (:src:)
+    entry: $artin.algebra:page{40}
 ```
 
-Structural groups take `[label]` headings. Single-line formulations and text take `. [label]: ...`. Grouped formulations take `[:label:]` and quoted prose takes &#39;&#39;quote&#39;&#39;[&#58;label&#58;]. Label references use `(:label:)` (or `(:l1, l2:)`) in `Justification: . for:`, `References: . for: / entry:`, and prose. Theorem citations in prose use &#123;: \\theorem :&#125;."
+Nested structural groups take `[label]` headings. Single-line formulations and text take `. [label]: ...`. Grouped formulations take a single `[:label:]` (chained and multi-labels are not permitted) and quoted prose takes `''quote''[:label:]`. Label references use `(:label:)` (or `(:l1, l2:)`) in `Appendix:` `. justification:` `. for:`, `Appendix:` `. references:` `. for:` / `entry:`, and prose. Theorem citations in prose use `{: \theorem :}`."
 Id: "ddb51b99-11de-4c04-8791-aeb0c73d6e39"

@@ -1,6 +1,5 @@
 overview.mlg -> Overview
+decimal.mlg -> Decimal
+zero_or_positive_int.mlg -> Zero Or Positive Int
 positive_int.mlg -> Positive Int
-negative_int.mlg -> Negative Int
-positive_decimal.mlg -> Positive Decimal
-negative_decimal.mlg -> Negative Decimal
-zero.mlg -> Zero
+int.mlg -> Int

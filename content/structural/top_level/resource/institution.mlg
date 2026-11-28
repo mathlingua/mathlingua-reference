@@ -1,13 +1,17 @@
 Title: "Institution"
 Id: "c1fd65cd-765e-4b1b-87de-e7aec1be6f61"
 
-Text: "`institution:` records institution information.
+Text: "`institution:` records the sponsoring university, laboratory, or research institution for a technical report, thesis, or lecture notes.
 
-```mlg-fragment
+```mlg
+[$milnor.topology.notes]
 Resource:
-. institution: \"Example University\"
+. title: \"Topology from the Differentiable Viewpoint\"
+. author: \"John W. Milnor\"
+. institution: \"University of Virginia\"
+. year: \"1965\"
+Id: \"461b2c3d-4e5f-4678-90ab-cdef01234527\"
 ```
 
-The value is `OpenText`: it must be quoted in source, the enclosing quotes are stripped. Ordinary quoted text decodes escaped double
-quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
+The value is `OpenText`: it must be quoted in source and the enclosing quotes are stripped. Ordinary quoted text decodes escaped double quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
 Id: "d319b13d-1b1d-416b-8e7f-2a3ea1c427ef"

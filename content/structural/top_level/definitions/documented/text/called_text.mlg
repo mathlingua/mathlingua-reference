@@ -1,13 +1,18 @@
 Title: "Called Text"
 Id: "d70d95e8-3200-4d3d-8920-3e5d89960a56"
 
-Text: "`CalledText` is a rendering template interpreted as prose with optional math fragments.
+Text: "`CalledText` is a rendering template interpreted as prose with optional `$...$` math fragments, used by `. called:` inside `Appendix:`.
 
-```mlg-fragment
-called: \"function on $A?$ to $B?$\"
+```mlg
+[\function:from{A}:to{B}]
+Declares: f(x_)
+when: A, B is \set
+Appendix:
+. called: \"function from $A?$ to $B?$\"
+Id: \"178293a4-b5c6-4def-0712-3456789abc1e\"
 ```
 
-`called:` is used for prose labels and card titles. If only `written:` is available, the renderer can synthesize a called form by using the written text in math mode. Rendered `is` statements prefer `written:` on the right-hand side and fall back to `called:`.
+`called:` is used for prose labels and card titles (including definitions, theorems, axioms, conjectures, and topics). If only `written:` is available on a definition, the renderer synthesizes a called form by placing the written text in math mode. Rendered `is` statements prefer `written:` on the right-hand side and fall back to `called:`.
 
 The same conditional fragment syntax supported by `written:` is also available in `called:`."
 Id: "ebe7c28c-d84b-442b-bcfb-1a7f9bc4330a"

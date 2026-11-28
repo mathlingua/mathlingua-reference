@@ -1,13 +1,20 @@
 Title: "Month"
 Id: "845eb212-7429-450e-97b0-5887a34de047"
 
-Text: "`month:` records month information.
+Text: "`month:` records the publication month of a resource.
 
-```mlg-fragment
+```mlg
+[$wiles.fermat]
 Resource:
-. month: \"July\"
+. title: \"Modular elliptic curves and Fermat's Last Theorem\"
+. author: \"Andrew Wiles\"
+. type: \"article\"
+. journal: \"Annals of Mathematics\"
+. volume: \"141\"
+. month: \"May\"
+. year: \"1995\"
+Id: \"483d4e5f-6071-489a-b2cd-ef0123456729\"
 ```
 
-The value is `OpenText`: it must be quoted in source, the enclosing quotes are stripped. Ordinary quoted text decodes escaped double
-quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
+The value is `OpenText`: it must be quoted in source and the enclosing quotes are stripped. Ordinary quoted text decodes escaped double quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
 Id: "0d1c3190-4a98-451f-a9ba-b8bc6f95eb5b"

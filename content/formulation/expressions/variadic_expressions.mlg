@@ -1,8 +1,8 @@
 Title: "Variadic Slices"
 Id: "2e12b00b-2bb1-4b07-9e5d-b0361bb9e707"
 
-Text: "A slice selects the elements of a variadic command parameter. The supported
-one-dimensional forms are:
+Text: "A variadic slice selects elements from a variadic command parameter. The
+supported one-dimensional forms are:
 
 ```mlg-fragment
 x...
@@ -15,51 +15,70 @@ x[1...i_...n]
 Individual elements are referenced with ordinary subset syntax such as `x[0]`,
 `x[1]`, or `x[i_]`.
 
+### Broadcasting
+
 A slice **broadcasts** when it is the left operand of `:=`, `=`, `!=`, `is`,
-`is?`, or a quoted specification operator, including that operator's predicate
-form. A slice may also appear on the right of `:=`, `=`, or `!=`; paired slices
-must spell exactly the same start, binder, and end.
+`is?`, or a quoted specification operator (including that operator's predicate
+form). A slice may also appear on the right of `:=`, `=`, or `!=`; paired
+slices must spell the exact same start, binder, and end.
 
-In a clause list, the broadcast produces one clause per element, so
-`. x[1...n] = 0` inside `anyOf:` means one alternative for every indexed `x`.
+In a clause list, broadcasting expands to one clause per element, so
+`. c[0...n] = 0` inside `allOf:` constrains every coefficient, and
+`. c[0...n] != 0` inside `anyOf:` asserts that at least one coefficient is
+nonzero.
 
-A two-dimensional slice gives each axis independently as a single index, a
+### Two-Dimensional Slices
+
+A two-dimensional slice specifies each axis independently as a single index, a
 range, or `...` for the whole axis:
 
 ```mlg-fragment
-x[a...i_...b, c...j_...d]
-x[a...b, c...d]
-x[a...b, ...]
-x[..., c...d]
-x[..., ...]
-x[a, ...]
-x[..., c]
+A[a...i_...b, c...j_...d]
+A[a...b, c...d]
+A[a...b, ...]
+A[..., c...d]
+A[..., ...]
+A[i, ...]
+A[..., j]
 ```
 
-At least one axis must be a range or `...`; `x[a, c]` is the ordinary single
+At least one axis must be a range or `...`; `A[i, j]` is an ordinary single
 element. A 2D slice broadcasts under the same relations as a 1D slice, so
-`x[a...b, c...d] is \real` applies to every selected `x[i,j]`. Paired 2D slices
-must use exactly the same two axis selections.
+`A[..., ...] is \real` applies to every matrix entry. Paired 2D slices must use
+the exact same two axis selections.
 
-Slices are accepted only by these broadcast operations and by the variadic
-builtins; a slice is rejected as an ordinary operand.
+### Variadic Builtins (`\\map`, `\\leftReduce`, `\\rightReduce`)
+
+Slices are accepted only by broadcast operations and the three variadic
+builtins; a slice is rejected as an ordinary operator operand.
+
+```mlg
+[\dot.product:left{u[i_ := 1...n]}:right{v[j_ := 1...n]}]
+Defines: s := \\leftReduce{`+`}:on{\\map{u[1...k_...n], v[1...k_...n]}:to{u[k_] * v[k_]}} is \real
+when:
+. u[1...n] is \real
+. v[1...n] is \real
+Appendix:
+. called: \"dot product\"
+. written: \"u? \cdot v?\"
+```
 
 ```mlg-fragment
-\\map{x[1...i_...n]}:to{x[i_] + 1}
-\\map{x[1...i_...n], y[1...i_...n]}:to{x[i_] + y[i_] + 1}
+\\map{x[1...i_...n]}:to{x[i_]^2}
+\\map{u[1...i_...n], v[1...i_...n]}:to{u[i_] + v[i_]}
 \\leftReduce{`+`}:on{x[1...n]}
-\\rightReduce{`+`}:on{x[1...i_...n]}
+\\rightReduce{`*`}:on{x[1...i_...n]}
 ```
 
-`\\map` maps aligned slices pointwise: all input slices must have exactly the
+`\\map` maps aligned slices pointwise: all input slices must have the exact
 same range spelling, and multiple slices are zipped rather than combined as a
-Cartesian product. The result expression may use the bound index.
+Cartesian product. The result expression may reference the bound index `i_`.
 
-The reduction builtins take a binary operator and one slice, select left and
-right association respectively, and render with an ellipsis such as
-`x_1 + ... + x_n`. A bound slice also displays its middle term, as in
-`x_1 + ... + x_i + ... + x_n`.
+`\\leftReduce` and `\\rightReduce` take a backtick-stropped binary operator and
+one slice, selecting left- and right-associative folding respectively, and
+render with an ellipsis (`x_1 + \cdots + x_n`, or `x_1 + \cdots + x_i + \cdots + x_n`
+when a middle binder `i_` is given).
 
-Equality chains such as `x = y = z` are ordinary left-associated equality
-expressions and are unrelated to slices."
+Chained equalities such as `a = b = c` are ordinary left-associated equality
+expressions and are unrelated to variadic slices."
 Id: "6d948156-7908-496a-830f-5f1ed9cdd5a1"

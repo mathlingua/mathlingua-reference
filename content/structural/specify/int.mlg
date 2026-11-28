@@ -1,0 +1,21 @@
+Title: "Int"
+Id: "c094c559-619f-4632-8cb3-9e42a8c32396"
+
+Text: "An `int:` group inside `Specify:` assigns a type expression to negative integer literals (and general integers).
+
+```mlg
+Specify:
+. int:
+  is: \integer
+Id: \"a05d4f71-b263-4ec4-d915-8f7e20413d66\"
+```
+
+### Structure
+
+```mlg-fragment
+int:
+is: <TypeExpression>
+```
+
+The group must not have a bracket heading. The `int:` label takes no content, and `is:` takes a single `TypeExpression` formulation (not quoted text)."
+Id: "27e0ffc4-69b9-433c-8a93-c19f11a29953"

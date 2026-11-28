@@ -1,17 +1,32 @@
 Title: "Overview"
 Id: "5f40c17f-8784-4957-807b-70e204f46952"
 
-Text: "Aliases introduce alternate notation or rendering behavior.
+Text: "Aliases introduce alternate mathematical notation, capability inferences, or
+LaTeX rendering rules.
 
-MathLingua currently uses three alias operators:
+MathLingua provides **four** alias operators:
 
-- `:=>` for expression aliases
-- `:->` for directed specification capabilities
-- `:<->:` for equivalent specification capabilities
-- `:~>` for writing aliases
+- `:=>` for expression aliases (expanding notation into another expression)
+- `:->` for directed specification capabilities (and statement-form expression aliases)
+- `:<->:` for bidirectional (equivalent) specification capabilities
+- `:~>` for writing aliases (mapping a plain name to raw LaTeX)
 
-Aliases can appear in `Aliases:`, `Requires:`, `Enables:`, `Documented:`, and
-top-level `Writing:` contexts, depending on the group kind. The surrounding
-structural section determines the exact meaning. `:->` infers only left to
-right; `:<->:` also infers right to left when all conclusions are available."
+```mlg
+[\set]
+Declares: X
+Requires:
+. capability: x_ \"in\" X :-> \\abstract
+Enables:
+. capability: A_ - B_ :=> A_ \.set.difference./ B_
+Appendix:
+. called: \"set\"
+. writing:
+  . \"emptyset :~> \varnothing\"
+```
+
+Aliases appear in `Appendix:` (`. aliases:`, `. writing:`, and documented
+mapping `. writing:`/`as:`), `Requires:`, `Enables:`, and top-level `Writing:`
+groups, depending on the alias kind. The enclosing structural section determines
+how the alias is applied: `:->` infers only left to right, whereas `:<->:` also
+infers right to left whenever all right-hand conclusions hold."
 Id: "8432dc35-def6-4279-a451-121e04d98c50"

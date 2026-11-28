@@ -17,14 +17,16 @@ mlg release --summary TEXT [--dry-run] [--diff]
 Before recording anything, `mlg release`:
 
 1. requires the collection to be a Git repository with a clean work tree, and
-2. runs `mlg check` (which also fills in any missing `Id:`
-   sections); it stops if the check reports errors.
+2. loads the collection (inserting any missing `Id:` sections) and runs the
+   parsing and semantic check passes; it stops if any errors are reported.
 
-It then hashes each top-level item, versions the items whose contents changed
-(and re-versions items that depend on them), appends entries to
-`metadata/collection.json` and `metadata/items/<id>.json`, and bumps the
-`version` field in `mlg.json`. It prints a grouped report of the new repository
-version, the HEAD commit, the summary, and which items were updated. A successful
-non-dry-run release also cleans and regenerates the exported site so `docs/`
-matches the recorded release."
+It then hashes each top-level item, versions every item whose contents changed,
+and when a definition (`Declares`, `Defines`, `Realizes`, `Refines`, `States`,
+`Disambiguates`) is versioned, transitively re-versions the definitions it uses
+(its dependencies). It appends entries to `metadata/collection.json` and
+`metadata/items/<id>.json`, and bumps the `version` field in `mlg.json`. It
+prints a grouped report of the new repository version, the HEAD commit, the
+summary, and which items were updated. A successful non-dry-run release also
+runs `mlg clean` and `mlg export` so the configured `outputDir` (default
+`docs/`) matches the recorded release."
 Id: "b36f33c3-1602-49c2-a3dc-1532c0a8c2cc"

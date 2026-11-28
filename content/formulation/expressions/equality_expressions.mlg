@@ -1,15 +1,34 @@
 Title: "Equality Expressions"
 Id: "7590cec7-867a-4b04-92c5-a1468c40dca7"
 
-Text: "Equality uses `=` and inequality uses `!=`.
+Text: "Equality is written with `=` and inequality with `!=`. Both are
+left-associative binary operators at equality precedence (level 4):
 
 ```mlg-fragment
-x = y
-x != y
-x = y = z
+(a + b)^2 = a^2 + 2 * a * b + b^2
+a * (b * c) = (a * b) * c
+a != 0
+d(x, y) = d(y, x) = 0
 ```
 
-The checker accepts `=` and `!=` for declared symbols of any type, even when a type-specific equality capability has not been defined. A type may still define its own equality or inequality capability when it wants special semantics or rendering.
+```mlg
+[\integral.domain]
+Declares: R ::= (X, +, *, 0, 1) is \(commutative)::ring via (X, +, *, 0, 1)
+satisfies:
+. 1 != 0
+. forAll: a, b \"in\" X
+  suchThat: a * b = 0
+  then: a = 0 \.or./ b = 0
+Appendix:
+. called: \"integral domain\"
+```
 
-Equality binds tighter than infix command expressions."
+The type checker accepts `=` and `!=` on declared symbols of any type, even
+when no type-specific equality capability has been declared. A type may still
+define its own equality or inequality capability when it requires specialized
+semantics or rendering.
+
+Because equality binds tighter than infix command expressions (`\. ... ./`),
+`a = 0 \.or./ b = 0` parses as `(a = 0) \.or./ (b = 0)` without extra
+parentheses."
 Id: "2e93253c-d251-464c-ba17-d404fea9ea65"

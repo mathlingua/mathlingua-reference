@@ -1,43 +1,29 @@
 Title: "Overview"
 Id: "4d980f35-73f3-4400-a0d0-ae79e2a7db57"
 
-Text: "The definition-like top-level groups are `Declares:`, `Defines:`, `Realizes:`,
-`Refines:`, and `States:`. Each is backed by a command heading, introduces that command's
-signature, and may carry the support sections shown below.
+Text: "The definition-like top-level groups are `Declares:`, `Defines:`, `Realizes:`, `Refines:`, and `States:`. Each is backed by a command heading, introduces that command's signature, and may carry the trailing support sections shown below:
 
 ```mlg-fragment
 Requires?: <RequiresItemUnion>+
 Enables?: <EnablesItemUnion>+
-Documented?: <DocumentedItemUnion>+
-Justification?: <HaveGroup>+
-Aliases?: <AliasItemUnion>+
-Writing?: \"<WritingAlias>\"+
-References?: <ResourceHeader>+
-Metadata?: <MetadataItemUnion>+
+Appendix?: <AppendixItemUnion>+
+Id?: <OpenText>
 ```
 
 Which one to use:
 
-- `Declares:` introduces a reusable type, interface, relation shape, or
-  statement shape. It supports `extends:`, `specifies:`, and `satisfies:`, and
-  is the only kind that may use an infix-specification heading
-  (`[A \:subset:/ B]`).
-- `Defines:` introduces a concrete typed value or operation. It may be marked
-  `abstractly:` and supports value-supplying `specifies:` plus `expresses:`.
+- `Declares:` introduces a reusable type, interface, relation shape, or statement shape. It supports `extends:`, `specifies:`, and `satisfies:`, and is the only kind that may use an infix-specification heading (`[A \:subset:/ B]`).
+- `Defines:` introduces a concrete typed value or operation. It may be marked `abstractly:` and supports value-supplying `specifies:` plus `expresses:`.
 - `Realizes:` supplies every component left open by an abstract `Defines:` item.
-- `Refines:` defines a refined command in terms of another command. It is the
-  only kind that may use a refined command header (`::`).
+- `Refines:` defines a refined command in terms of another command. It is the only kind that may use a refined command header (`::`).
 - `States:` defines a named statement with a required `that:` body.
 
-`Declares:`, `Defines:`, `Realizes:`, and `States:` must include at least one of `called:` or
-`written:` in `Documented:`. `Refines:` must instead include `adjective:`, and
-its `Documented:` rejects `called:`.
+All documentation, justifications, local aliases, item-level writing aliases, references, and metadata sit inside `Appendix:`:
 
-`Requires:` is used for definitional capabilities or required definitions,
-while `Enables:` is used for additional capabilities, coercion-backed forms, and
-views. For type checking, ordinary capabilities of both are combined. A
-`Requires:` `definition:` item refers to a top-level `Defines:` item.
+- Documented entries (`called:`, `written:`, `adjective:`, `writing:`/`as:`, `overview:`, `description:`, `related:`, `discoverer:`) appear directly inside `Appendix:` (with no `documented:` wrapper).
+- Container entries (`. justification:`, `. aliases:`, `. writing:` without `as:`, `. references:`, and `. metadata:`) are lowercase, single-occurrence groups inside `Appendix:`.
 
-Every non-prose top-level item may carry a `Justification:` section, and its
-own `Writing:` section after `Aliases:`."
+`Declares:`, `Defines:`, `Realizes:`, and `States:` must include at least one of `. called:` or `. written:` in `Appendix:`. `Refines:` must instead include `. adjective:`, and its `Appendix:` rejects `. called:`.
+
+`Requires:` is used for definitional capabilities or required definitions, while `Enables:` is used for additional capabilities, coercion-backed forms, and views. For type checking, ordinary capabilities of both are combined. A `Requires:` `definition:` item refers to a top-level `Defines:` item."
 Id: "1764c7bb-3657-4005-9490-4847e48be174"

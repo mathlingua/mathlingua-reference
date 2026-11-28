@@ -21,7 +21,9 @@ Dot-grouped expressions of the form `(. ... .)` are grouping syntax only and ren
 
 Names ending in digits render with numeric subscripts: `x1` renders as `x_1`. Prime marks render as LaTeX primes, so `X'` renders as $X'$ and `x'_a'` as $x'_{a'}$. A stropped symbolic name renders as the operator itself, without its backticks.
 
-The top-level `Writing:` block can map names to LaTeX, and that mapping is applied throughout expressions, statements, and specifications. For example, `alpha123` renders as `\alpha_{123}` when `alpha :~> \alpha` is defined. Any non-prose top-level item may override that mapping for itself with its own `Writing:` section.
+The top-level `Writing:` block can map names to LaTeX, and that mapping is applied throughout expressions, statements, and specifications. For example, `alpha123` renders as `\alpha_{123}` when `alpha :~> \alpha` is defined. Top-level items that accept a full or example `Appendix:` may override that mapping for themselves with an `Appendix:` `. writing:` entry (`Person`, `Resource`, `Specify`, `Equivalent`, and `Topic` do not accept `. writing:`).
+
+During `mlg check`, when a collection has no blocking errors, rendered LaTeX formulas are validated through KaTeX and any malformed LaTeX emits warning diagnostics.
 
 Builtin types such as `\\statement`, `\\expression`, `\\specification`, and
 `\\anything` render as plain text names. A template key may use either a source
@@ -81,67 +83,76 @@ Id: "8e2d5c73-1a49-4f80-b6e3-3a5f0c9d24e7"
 SectionTitle: "Card Titles"
 Id: "9a1c7f36-2e58-4b90-a3d7-6f81e5b0c2d4"
 
-Text: "When a `Documented:` section supplies both a `called:` and a `written:` form, the item's card is titled with both: the human name, a wide space, then the written notation, which the viewer renders muted so it reads as \"and here is its symbol\" rather than as a second, competing title.
+Text: "When an `Appendix:` section supplies both a `called:` and a `written:` form, the item's card is titled with both: the human name, a wide space, then the written notation, which the viewer renders muted so it reads as \"and here is its symbol\" rather than as a second, competing title.
 
-```mlg-fragment
-[\empty.set]
-Declares: X
+```mlg
+[\open.ball:around{x}:of.radius{r}:?in{M}]
+Defines: B := \set@{y_ : y_ \"in\" M | d(x, y_) < r}
+when:
+. M ::= (X, d) is \metric.space
+. x \"in\" X
+. r is \(positive)::real
 Appendix:
-. called: \"empty set\"
-. written: \"\emptyset\"
+. called: \"open ball around $x?$ of radius $r?$@[M]{ in $M?$}\"
+. written: \"B_{r?}(x?)@[M]{^{M?}}\"
 ```
 
-That card is titled \"Empty set  $\emptyset$\" with `$\emptyset$` muted. An item documented with only one of the two forms is titled with that form alone.
+An item documented with both `called:` and `written:` renders its card title as the human name followed by its muted mathematical notation (for example, `[\empty.set]` with `called: \"empty set\"` and `written: \"\emptyset\"` titles as \"Empty set  $\emptyset$\"). An item documented with only one of the two forms is titled with that form alone.
 
-The title always shows the name first and the notation second, whichever order the two are listed in. Listing order still decides which single form names the item *inline* — `called:` first makes `X is \empty.set` read \"X is empty set\", `written:` first makes it read \"X is $\emptyset$\" — but it does not reorder the card title.
+The card title always shows the name first and the notation second, whichever order the two are listed in. When rendering `is` statements inline, `written:` always takes precedence over `called:` whenever present (falling back to `called:` only when no `written:` exists), regardless of listing order.
 
-A `written:` nested inside a `called:` group documents that called form, so it pairs with it in the title just as a top-level `written:` would.
+A `written:` nested inside a `called:` group documents that called form, so it pairs with it in the title just as a direct `Appendix:` `. written:` would.
 
 `Refines:` items are named by the first `adjective:` rather than a `called:`, so
 their titles are unaffected. Later adjective texts remain documented
 alternatives. Theorem-like and axiom-like entries with no documentation fall
-back to their label, with dots converted to spaces and words capitalized.
+back to their command name, with dots converted to spaces and words capitalized.
 
 A theorem's `Proof:` renders as prose after its theorem card, with a separate
 source toggle. An `Example:` renders its clause items as mathematics and its
 quoted items as interleaved Markdown prose, preserving source order.
 
-`Documented:` `description:` renders as prose above the card, like a `Text:` block; the card's `Documented:` details show `description: <see above>`."
+An `Appendix:` `. description:` renders as prose above the card, like a `Text:` block; the card's `Appendix:` details show `description: <see above>`."
 Id: "4d7b0e91-8c25-4a63-9f14-5b2e7a3c86f0"
 
 SectionTitle: "MathLingua In Prose"
 Id: "f4b94591-6749-4774-b61b-bd20cb8a2d3a"
 
-Text: "Inline MathLingua opens with &#123;. and closes with .&#125;; display
-MathLingua uses &#123;&#123;. and .&#125;&#125;. The enclosed formulation is
-parsed, checked in the containing item's scope, and rendered as mathematics.
-For example, let {. A is \\anything .}. Then {{. A = A .}}.
+Text: "Inline MathLingua opens with `{.` and closes with `.}`; display
+MathLingua uses `{{.` and `.}}`. The enclosed formulation is parsed, checked in
+the containing item's scope, and rendered as mathematics. An optional relation
+wording modifier immediately after the closing delimiter overrides how `is` or a
+quoted operator reads in prose, such as `{. x is \natural .}[is=\"be a\"]` or
+`{. x \"in\" X .}[\"in\"=\"from\"]`.
 
-Theorem references use &#123;: and :&#125; and are reserved exclusively for
+Theorem references use `{:` and `:}` and are reserved exclusively for
 referencing defined axioms, conjectures, and theorems by a bare command name.
-Axioms, conjectures, and theorems cannot be used in &#123;. ... .&#125; or
-&#123;&#123;. ... .&#125;&#125;.
+Axioms, conjectures, and theorems cannot be used in `{. ... .}` or
+`{{. ... .}}`.
 
-Prose quotes use &#39;&#39;quoted text&#39;&#39;[&#58;label&#58;]
-to label quoted phrases that can be cited by `. for: (:label:) / entry: $resource`
-in the containing item's `References:` section. The enclosed text renders in
-italics followed by bracketed references, hyperlinked to the resource URL when
-available (e.g. *text* [[1](url)]). Standalone label references `(:label:)` in
-prose must match a label defined in the containing item; unknown labels are
-rejected by `mlg check`.
+Prose quotes use `''quoted text''[:label:]` to label quoted phrases that can be
+cited by `. for: (:label:) / entry: $resource` in the containing item's
+`Appendix:` `. references:` entry. The enclosed text renders in italics followed
+by bracketed references, hyperlinked to the resource URL when available (e.g.
+*text* [[1](url)]). Standalone label references `(:label:)` in prose must match
+a label defined in the containing item; unknown labels are rejected by
+`mlg check`.
 
 A declaration using `is`, a quoted specification operator, or `:=` introduces
 names for later fragments in the same text value. A named scope opens with
-&lt;&lt;name&gt;&gt; and closes with &lt;&lt;/name&gt;&gt;. Markers must balance
-and nest properly, and their local bindings disappear on closing. The markers
-themselves do not render. Each text value has its own initial scope.
+`<<name>>` and closes with `<</name>>`. Markers must balance and nest properly,
+and their local bindings disappear on closing. The markers themselves do not
+render. Each text value has its own initial scope.
 
-Theorem proof prose inherits heading, `given:`, and `where:` symbols, but not
-bindings local to the conclusion. Invalid fragments and references to names
-outside their scope are reported by `mlg check`.
+Theorem proof prose inherits heading, `given:`, `where:`, `suchThat:`, and
+item-local `aliases:` symbols, but not bindings local to the conclusion. Invalid
+fragments and references to names outside their scope are reported by
+`mlg check`.
 
-Markdown backticks and code fences do not disable fragment or scope-marker
-scanning. Use HTML character references in ordinary prose when showing these
-delimiters literally. An `mlg-fragment` fence skips structural example checking,
-but embedded prose fragments still receive their own checks."
+Inline Markdown backtick spans and fenced code blocks are skipped during
+prose-fragment and scope-marker scanning, so literal delimiters inside code
+spans or fences do not trigger fragment parsing. Outside of code spans and
+`$...$`/`$$...$$` math, HTML character entities (named, decimal, and hex) are
+decoded during rendering. A fence tagged `mlg` is structurally syntax-parsed as
+a standalone document; an `mlg-fragment` fence skips that check."
 Id: "93229297-84f8-4534-abc3-20be3394c44b"

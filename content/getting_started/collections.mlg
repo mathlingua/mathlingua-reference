@@ -1,9 +1,9 @@
 Title: "Collections"
 Id: "e7014b9d-b084-4951-a227-fbd35c1e8676"
 
-Text: "A MathLingua collection is a directory tree containing `.mlg` files. `mlg check` and `mlg view` operate on the collection rooted at the current directory.
+Text: "A MathLingua collection is a directory containing an `mlg.json` configuration file and a `content/` tree of `.mlg` files (if no `content/` directory exists, `.mlg` files are collected from the collection root). `mlg` commands find the nearest ancestor containing `mlg.json`, so you can run `mlg check` or `mlg view` from any subdirectory inside a collection.
 
-Directories may contain a `toc` file. Without a `toc`, files and directories are shown alphabetically in the viewer. With a `toc`, every `.mlg` file and subdirectory in that directory must be listed exactly once.
+Directories may contain a `toc` file. Without a `toc`, files and directories are shown alphabetically in the viewer. With a `toc`, every direct `.mlg` file and subdirectory in that directory — except `_preface_.mlg`, which is reserved for the directory's preface page and must not be listed — must be listed exactly once.
 
 A `toc` entry can rename or hide an item:
 
@@ -14,5 +14,5 @@ set_theory.mlg -> Set Theory
 algebra -> Algebra
 ```
 
-If a listed file or directory does not exist, or if a `.mlg` file or subdirectory is missing from the `toc`, `mlg check` reports an error."
+If a listed file or directory does not exist, if `_preface_.mlg` is listed, or if a non-preface `.mlg` file or subdirectory is missing from the `toc`, `mlg check` reports an error."
 Id: "5dc71550-5015-4df4-90a5-b4750df88be6"

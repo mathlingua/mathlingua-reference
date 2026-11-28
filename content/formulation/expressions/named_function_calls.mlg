@@ -1,30 +1,48 @@
 Title: "Named Function Calls"
 Id: "f787a585-0a72-496d-9060-b82bbfd57e42"
 
-Text: "A named function call supplies a function's arguments by name using `[| ... |]`.
+Text: "A named function call supplies one or more arguments to a mapping by parameter
+name using `[| ... |]`.
 
 ```mlg-fragment
-f[|value := x, index := n|]
+u[|t_ := 0|]
+f[|x_ := a, y_ := b|]
 ```
 
-Each entry has a left-hand side, then `:=`, then the argument expression.
-Only `:=` is accepted. That is, one can write `f[| x_ := 0 |]` but not `f[| x_ = 0 |]`.
+Each entry consists of a parameter selector, `:=`, and an argument expression.
+Only `:=` is accepted (for example `f[|x_ := 0|]`, never `f[|x_ = 0|]`).
 
-The left-hand side is a name, an inferred parameter name, a subset call, a
-ranged mapping selector, or the catch-all `...`:
+The left-hand side may be a name, a placeholder, an inferred parameter name, a
+subset call, a ranged mapping selector, or the catch-all `...`:
 
 ```mlg-fragment
-f[|value := x, Pair[left, right] := y, nested[outer[inner]] := z|]
-f[|x1?_ := 1, x2?_ := 2, ... := 0|]
+f[|x_ := a, y_ := b|]
+p[|c[0] := 1, c[1] := -2, ... := 0|]
+T[|x1?_ := u, x2?_ := v, ... := 0|]
 f[|x_[i_[1...m]] := 1, ... := 0|]
 ```
 
-The catch-all slot `... := value` supplies the value for every parameter no
-earlier element names. Omitting it represents a **partial application**, such as
-`f[|x1?_ := 1|]`.
+The catch-all entry `... := value` assigns a default value to every parameter
+not named by an earlier entry. Omitting `...` produces a **partial
+application** that fixes only the named parameters:
 
-The names identify which parameter each value fills. The call renders as a
-vertical bar with subscripts, so `f[| x_ := a, y_ := b |]` renders as
-$\left. f \right |_{x := a, y := b}$.
-This is distinct from a function literal, which uses `=>`."
+```mlg
+[\initial.value.condition]
+Theorem:
+given:
+. u is \function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+. g is \function:on{\reals}:to{\reals}
+suchThat:
+. u[|t_ := 0|] = g
+then:
+. forAll: x is \real
+  then: u(x, 0) = g(x)
+Appendix:
+. called: \"initial condition via partial evaluation\"
+```
+
+Named function calls render as a vertical evaluation bar with subscripted
+assignments, so `f[|x_ := a, y_ := b|]` renders as
+$\left. f \right|_{x := a, y := b}$. This is distinct from a function literal,
+which uses `=>`."
 Id: "c3a40261-4ef1-4014-8016-1c201655dcef"

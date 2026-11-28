@@ -1,51 +1,85 @@
 Title: "Command Expressions"
 Id: "1c8ef81d-1c7f-4d74-9a1c-9d74a52c8f3c"
 
-Text: "```mlg-fragment
-\a.b.foo
-\a.b.foo(x)
-\a.b.foo{a, b}(x)
-\a.b.foo:bar{a, b}
-\a.b.foo:bar{a, b}(x)
-\a.b.foo{a}:bar{b}:baz{c}
-```
-
-Command tails such as `:bar` require at least one `{...}` argument group.
-Command definitions may declare optional tails with `:?` in headers; references
-include only the optional tails they are actually using.
-
-A command argument may be an inferred parameter `X?`, which declares `X` inline
-with the type that position requires (see Inferred Parameters). Two argument
-shorthands also apply directly after a command chain:
-
-- Collection-literal argument: `\foo{x_ : x_ is \real | x_ > 0}` is shorthand for
-  the single set argument `\foo{{x_ : x_ is \real | x_ > 0}}`.
-- Function-literal argument: `\foo[x_ is \real]{x_ + 1}` is shorthand for
-  `\foo{(x_ is \real) => x_ + 1}` (see Function Literals).
-
-A curly argument group may also hold a rectangular two-dimensional argument,
-whose columns are separated by commas and whose rows are separated by
-semicolons:
+Text: "Command expressions invoke definitions, types, constants, and named theorems
+starting with `\`:
 
 ```mlg-fragment
-\foo{a, b, c;
-      x, y, z}
+\empty.set
+\sin(x)
+\polynomial.eval{p}(t)
+\function:on{A}:to{B}
+\bilinear.form:on{V}:over{F}(u, v)
+\open.ball:in{M}:at{x}:radius{r}
+\natural.+
+\algebra.$ring
 ```
 
-Semicolons are row separators only in curly command arguments, and every row
-must be nonempty.
+A command chain is made of dot-separated parts: plain names (`open`, `ball`),
+operator parts (`+`, `*`, `<=`), or `$`-prefixed alias segments (`$ring`).
 
-Command expressions may also carry context suffixes:
+### Command Tails and Conditional Optional Tails (`:?`)
+
+Colon-prefixed tails such as `:on{A}` require at least one `{...}` argument
+group. When a command header declares optional tails with `:?` (such as
+`[\function:?on{A}:?to{B}]`), ordinary use sites include only the tails they
+need with a plain colon (`\function:on{A}`).
+
+Inside a definition or template body, a command expression may also write `:?`
+on a tail as a **conditional optional tail** (for example
+`\function:?on{A}:?to{B}`): that tail is active whenever all argument names it
+references are bound in scope and omitted otherwise.
+
+### Direct Component Access (`..`)
+
+When a top-level `Defines:` or `Realizes:` command evaluates to a structured
+tuple, `..` accesses one of its named components directly without binding an
+intermediate variable:
+
+```mlg-fragment
+\reals..0
+\reals..1
+\naturals..succ(n)
+\reals..`*`
+```
+
+### Inferred Parameters and Argument Shorthands
+
+A command argument may be an inferred parameter `X?`, declaring `X` inline with
+the type demanded by that argument position (see Inferred Parameters). Two
+argument shorthands also apply directly after a command chain:
+
+- **Collection-literal argument**: `\set.cardinality{x_ : x_ \"in\" A | x_ > 0}`
+  is shorthand for `\set.cardinality{{x_ : x_ \"in\" A | x_ > 0}}`.
+- **Function-literal argument**: `\integral[x_ is \real]{x_^2}:d{x_}` is
+  shorthand for `\integral{(x_ is \real) => x_^2}:d{x_}` (see Function Literals).
+
+### Two-Dimensional Curly Arguments
+
+A curly argument group may hold a rectangular two-dimensional matrix argument,
+with commas separating columns and semicolons separating rows:
+
+```mlg-fragment
+\matrix{1, 0, 2;
+        -1, 3, 1}
+```
+
+Semicolons act as row separators only inside curly command arguments, and every
+row must have the same nonzero length.
+
+### Context Suffixes (`#using` and `#given`)
+
+A command expression may end with a single context suffix after all ordinary
+curly and parenthesized arguments:
 
 ```mlg-fragment
 \ordered.pair#using{A := X; B := Y}
-\some.theorem#given{A := X; B := Y}
+\theorem.lagrange#given{G is \group; H \:subgroup:/ G}
 ```
 
-`#using{...}` binds values for the referenced command's `using:` section.
-`#given{...}` binds values for a theorem-like item's `given:` section. Suffix
-arguments are semicolon-separated and may be assignments, declaration
-statements, expressions, or raw context text as required by the referenced
-definition. At most one context suffix is allowed, and it appears after all
-ordinary command arguments. Context bindings do not escape the command use."
+`#using{...}` supplies values for the referenced command's `using:` section,
+and `#given{...}` supplies values for a theorem-like item's `given:` section.
+Suffix entries are semicolon-separated and may be assignments, declarations,
+expressions, or raw context text; bindings introduced in the suffix do not
+escape the command call."
 Id: "20f8ae57-c7b6-4aa7-8013-7113ca1ac426"

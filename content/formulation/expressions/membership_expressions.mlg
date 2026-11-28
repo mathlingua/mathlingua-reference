@@ -8,16 +8,45 @@ collection.
 x memberOf X
 ```
 
-It is distinct from a spec operator such as `\"in\"`. A type usually exposes
-membership notation by reducing its spec operator to `memberOf` through a
-capability:
+It is distinct from surface specification operators such as `\"in\"`. Rather
+than writing `memberOf` directly in mathematical statements, a collection type
+exposes membership notation by reducing its spec operator to `memberOf` through
+a `Requires:` or `Enables:` capability:
 
-```mlg-fragment
+```mlg
+[\collection]
+Declares: X ::= {x__ : ...}
 Requires:
 . capability: x_ \"in\" X :-> x_ memberOf X
+Appendix:
+. called: \"collection\"
 ```
 
-`memberOf` reduces against a collection form (for example a set declared with
-`X ::= {x__ : ...}`), so it is the low-level relation that surface notation like
-`\"in\"` resolves to."
+### Exposing Coerced Literals With `Enables:` `from:`
+
+When a type's `Declares:` target is unstructured (such as `Declares: X` on
+`\set`), an `Enables:` `from:` capability connects `\"in\"` to `memberOf` for
+values constructed from coerced collection literals:
+
+```mlg
+[\set]
+Declares: X
+Requires:
+. capability: x_ \"in\" X :-> \\abstract
+Enables:
+. from: Y ::= {y__ : ...}
+  capability: x_ \"in\" X :-> x_ memberOf Y
+Appendix:
+. called: \"set\"
+
+[\unit.interval]
+Defines: I := \set@{x_ : x_ is \real | 0 <= x_ \.and./ x_ <= 1}
+Appendix:
+. called: \"unit interval\"
+. written: \"[0, 1]\"
+```
+
+With that `from:` capability in place, whenever `t \"in\" I` is in scope, the
+checker reduces `t \"in\" I` to `t memberOf I` and unpacks the coerced literal's
+element facts (`t is \real`, `0 <= t`, `t <= 1`)."
 Id: "251da0c7-30c1-4a64-b04e-35d359a711f1"

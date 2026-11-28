@@ -1,13 +1,23 @@
 Title: "Any Of"
 Id: "edfdd78d-0394-48c3-aa1b-f77d8ac9ab03"
 
-Text: "`anyOf:` contains alternative clauses where at least one should hold.
+Text: "`anyOf:` groups alternative clauses where at least one must hold (inclusive logical disjunction).
 
-```mlg-fragment
-anyOf:
-. P
-. Q
+```mlg
+[\integral.domain.zero.product]
+Theorem:
+given:
+. R ::= (X, +, *, 0, 1) is \integral.domain
+. a, b \"in\" X
+where: a * b = 0
+then:
+. anyOf:
+  . a = 0
+  . b = 0
+Appendix:
+. called: \"zero-product property\"
+Id: \"c3a1f02b-5d4e-4b6f-9c8d-2e3f4a5b6c7d\"
 ```
 
-The group may have an optional label heading. Nested clauses use the same clause syntax recursively."
+The group may have an optional label heading. Nested clauses use the same clause syntax recursively. Being a statement position, bare `is` and `\:...:/` specifications are rejected inside `anyOf:`; use `is?` and `\:...?:/` instead."
 Id: "fa1cb893-5d84-479f-b287-ee3a9a6fef32"

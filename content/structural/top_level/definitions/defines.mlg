@@ -1,14 +1,11 @@
 Title: "Defines"
 Id: "13d7dffc-b893-4883-8713-94f043308359"
 
-Text: "`Defines:` introduces a concrete typed value or operation. Its target is a
-refined-capable declaration statement. A simple value must state its type with
-`is` or a top-level coercion; a destructured component may inherit the known type
-of the command value assigned to it.
+Text: "`Defines:` introduces a concrete typed value or operation. Its target is a refined-capable declaration statement. A simple value may state its type explicitly with `is`, via a top-level coercion, or by inheriting the known type of an assigned `Defines:` or `Realizes:` command (such as `Defines: X := \cmd{...}` or an infix operation `A \.op./ B` whose definition supplies a type). A destructured component may likewise inherit the known type of the command value assigned to it.
 
 ```mlg-fragment
 [CommandHeader]
-Defines: <DeclarationStatement>
+Defines: <RefinedDeclarationStatement>
 abstractly?:
 using?: <DeclarationStatement>+
 when?: <ClauseUnion>+
@@ -17,54 +14,60 @@ specifies?: <IsOrViaItem>+
 expresses?: <ClauseUnion>+
 Requires?: <RequiresItemUnion>+
 Enables?: <EnablesItemUnion>+
-Documented?: <DocumentedItemUnion>+
-Justification?: <HaveGroup>+
-Aliases?: <AliasItemUnion>+
-Writing?: \"<WritingAlias>\"+
-References?: <ResourceHeader>+
-Metadata?: <MetadataItemUnion>+
+Appendix?: <FullAppendixItem>+
 Id?: <OpenText>
 ```
 
-```mlg-fragment
+```mlg
 [\intersection:of{A}:and{B}]
 Defines: I is \set
 when: A, B is \set
 expresses: I := \set@{x_ : x_ \"in\" A | x_ \"in\" B}
 Appendix:
 . called: \"intersection of $A?$ and $B?$\"
+Id: \"c2d3e4f5-0617-489a-b2cd-ef0123456703\"
 ```
 
-A top-level coercion on the right of `:=` supplies the explicit type:
+A top-level coercion on the right of `:=` supplies the explicit type directly:
 
-```mlg-fragment
-[\empty.set]
-Defines: E := \set@{x_ : ...}
+```mlg
+[\singleton:of{a}]
+Defines: S := \set@{x_ : x_ = a}
+when: a is \set
 Appendix:
-. called: \"empty set\"
+. called: \"singleton of $a?$\"
+. written: \"\{a?\}\"
+Id: \"d3e4f506-1728-49ab-c3de-f01234567804\"
 ```
 
-For a destructured definition, every component needs exactly one concrete value,
-through `:=` in `specifies:` or indirectly through `expresses:` for a callable
-body. Assignment-backed `specifies:` facts are followed by type and capability
-inference.
+When the right-hand side of `:=` invokes another `Defines:` or `Realizes:` command (including an infix operation), the target automatically inherits that command's type:
 
-The zero-argument `abstractly:` marker deliberately leaves typed components
-open for a later `Realizes:` item:
+```mlg
+[\symmetric.difference:of{A}:and{B}]
+Defines: D := (A \.set.minus./ B) \.union./ (B \.set.minus./ A)
+when: A, B is \set
+Appendix:
+. called: \"symmetric difference of $A?$ and $B?$\"
+. written: \"A? \triangle B?\"
+Id: \"e4f50617-2839-4abc-d4ef-012345678905\"
+```
 
-```mlg-fragment
+For a destructured definition, every component needs exactly one concrete value, through `:=` in `specifies:` or indirectly through `expresses:` for a callable body. Assignment-backed `specifies:` facts are followed by type and capability inference.
+
+The zero-argument `abstractly:` marker deliberately leaves typed components open for a later `Realizes:` item:
+
+```mlg
 [\naturals]
 Defines: Nb ::= (N, 0, succ(n_))
 abstractly:
 specifies:
 . N is \set
 . 0 \"in\" N
-. succ is \function:on{N}:to{N}
+. succ is \function:from{N}:to{N}
 Appendix:
 . called: \"natural number system\"
+Id: \"f5061728-394a-4bcd-e5f0-123456789a06\"
 ```
 
-Use `abstractly:` only when realizations are part of the design. A concrete
-definition may not leave a target component without a value. `Documented:` must
-contain `called:` or `written:`."
+Use `abstractly:` only when realizations are part of the design. A concrete definition may not leave a target component without a value. `Appendix:` must contain `. called:` or `. written:`."
 Id: "b2614ebb-ec03-4101-b137-fed2ef759073"

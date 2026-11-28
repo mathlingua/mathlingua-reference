@@ -1,13 +1,21 @@
 Title: "One Of"
 Id: "fa7cdc38-2dfb-4681-a5d7-3797905764f3"
 
-Text: "`oneOf:` contains mutually exclusive alternatives.
+Text: "`oneOf:` groups mutually exclusive alternatives of which exactly one must hold (exclusive disjunction).
 
-```mlg-fragment
-oneOf:
-. P
-. Q
+```mlg
+[\real.trichotomy]
+Theorem:
+given: x, y \"in\" \real
+then:
+. oneOf:
+  . x < y
+  . x = y
+  . x > y
+Appendix:
+. called: \"law of trichotomy\"
+Id: \"d4b2013c-6e5f-4c70-ad9e-3f4a5b6c7d8e\"
 ```
 
-The group may have an optional label heading. Nested clauses use the same clause syntax recursively."
+The group may have an optional label heading. Nested clauses use the same clause syntax recursively. Being a statement position, bare `is` and `\:...:/` specifications are rejected inside `oneOf:`; use `is?` and `\:...?:/` instead."
 Id: "a8d0c892-bd58-4c43-8bf9-b49b2c163137"

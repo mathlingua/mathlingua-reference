@@ -1,15 +1,19 @@
 Title: "Offset"
 Id: "4a28e62b-3a9f-456c-9503-0d913329272c"
 
-Text: "`offset:` records the physical PDF page on which the document's numbered page 1
-appears. It defaults to `1`, so a `References:` entry written `:page{n}` links to
-physical page `n + offset - 1`.
+Text: "`offset:` records the physical PDF page on which the document's numbered page 1 appears. It defaults to `1`, so an `Appendix:` `. references:` citation written with `:page{n}` links to physical page `n + offset - 1`.
 
-```mlg-fragment
+```mlg
+[$hatcher.algebraic.topology]
 Resource:
+. title: \"Algebraic Topology\"
+. author: \"Allen Hatcher\"
+. publisher: \"Cambridge University Press\"
+. year: \"2002\"
+. url: \"https://pi.math.cornell.edu/~hatcher/AT/AT.pdf\"
 . offset: \"12\"
+Id: \"494e5f60-7182-49ab-c3de-f0123456782a\"
 ```
 
-The value is `OpenText`: it must be quoted in source, the enclosing quotes are stripped. Ordinary quoted text decodes escaped double
-quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
+The value is `OpenText`: it must be quoted in source and the enclosing quotes are stripped. Ordinary quoted text decodes escaped double quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
 Id: "0ab1005e-6de3-4ec2-aa6e-fe18ede06ef6"

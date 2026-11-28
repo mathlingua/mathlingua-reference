@@ -1,16 +1,61 @@
 Title: "Infix Expression Command Headers"
 Id: "0216d1e6-c941-4c1d-8e67-d4601c8de727"
 
-Text: "An infix expression command header defines command notation used between two expressions.
+Text: "An infix expression command header defines command notation placed between two
+expressions, using `\.` to open the command core and `./` to close it.
 
-```mlg-fragment
+```mlg
 [P \.and./ Q]
 States:
 when: P, Q is \\statement
-that: \\and{P, Q}
+that: \\and{P; Q}
+Appendix:
+. written: \"P? \land Q?\"
 ```
 
-The command between `\.` and `./` is the signature (here `\and`). The operands in the header become command parameters and must be specified through `when:` unless the command form itself establishes the subject, as with certain specification forms.
+The signature of an infix expression command includes its delimiters — here
+`\.and./`, rather than `\and`. Plain operands in the header (`P`, `Q`) become
+command parameters that must be specified through `when:`.
 
-At use sites the operator is written between its operands, for example `P \.and./ Q` or, with dot grouping, `(.P.) \.and./ (.Q.)`."
+### Placeholder Operands
+
+When an infix command defines a callable operation, its operands may use
+placeholder spelling (`n_`, `m_`), mirroring parenthesized callable parameters
+such as `[\natural.succ(n_)]`:
+
+```mlg
+[n_ \.natural.+./ m_]
+Defines: s is \natural
+when: n_, m_ is \natural
+Appendix:
+. called: \"natural addition\"
+. written: \"n_? + m_?\"
+```
+
+### Curly Arguments and Tails Inside `\. ... ./`
+
+The command core between `\.` and `./` may carry curly argument groups and
+colon-prefixed tails (including optional `:?` tails), just like an ordinary
+command header (only trailing parenthesized groups are omitted):
+
+```mlg
+[A \.set.union:?in{U}./ B]
+Defines: C := {x_ : x_ \"in\" U | \\or{x_ \"in\"? A; x_ \"in\"? B}} is \set
+when:
+. U is \set
+. A, B \:subset:/ U
+Appendix:
+. called: \"union\"
+. written: \"A? \cup B?\"
+```
+
+### Operand-Less Infix Headers
+
+Both operands may be omitted together to write an operand-less infix header
+such as `[\.and./]` or `[\.set.union:in{U}./]`; supplying only a left operand
+or only a right operand is a syntax error.
+
+At use sites the operator is written between its operands, for example
+`P \.and./ Q`, `A \.set.union:in{U}./ B`, or, with dot grouping,
+`(.P.) \.and./ (.Q.)`."
 Id: "d1fa333e-6f24-40a5-a892-11ffb58679c2"

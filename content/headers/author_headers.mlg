@@ -1,12 +1,32 @@
 Title: "Author Headers"
 Id: "aed49374-2774-44ae-b74a-70d23da00b98"
 
-Text: "Author headers begin with `@` and are used by `Person:` groups.
+Text: "Author headers begin with `@` followed by a dot-separated path of name parts
+and are required on `Person:` groups.
 
-```mlg-fragment
-[@ada.lovelace]
-Person: \"Ada Lovelace\"
+```mlg
+[@emmy.noether]
+Person: \"Emmy Noether\"
+biography: \"Algebraist whose structural approach reshaped ring theory, ideal theory, and mathematical physics.\"
+
+[@leonhard.euler]
+Person: \"Leonhard Euler\"
+biography: \"Swiss mathematician who made foundational contributions to analysis, number theory, and graph theory.\"
 ```
 
-The header is a stable identifier. The displayed name comes from the `Person:` section."
+The `@`-prefixed heading serves as a stable identifier across the collection,
+while the `Person:` section supplies the displayed name. Other items reference
+people by quoted `@`-path inside `Resource:` `author:` entries or `Appendix:`
+`. discoverer:` metadata:
+
+```mlg
+[\noetherian.ring]
+Declares: R is \ring
+satisfies:
+. forAll: I \:ideal:/ R
+  then: I is? \(finitely.generated)::ideal:of{R}
+Appendix:
+. called: \"Noetherian ring\"
+. discoverer: \"@emmy.noether\"
+```"
 Id: "0674568c-2398-4e27-837c-7edba04a580a"

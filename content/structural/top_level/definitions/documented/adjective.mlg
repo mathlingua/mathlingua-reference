@@ -1,16 +1,25 @@
 Title: "Adjective"
 Id: "a7cb8bbd-b930-4dc3-a6f4-0ddbdfd69eec"
 
-Text: "`adjective:` is the required documented text item for `Refines:` entries.
+Text: "`. adjective:` is the required documented entry inside `Appendix:` for `Refines:` items.
 
-```mlg-fragment
+```mlg
+[\(surjective)::function:from{A}:to{B}]
+Refines: f(x__)
+when: A, B is \set
+satisfies:
+. forAll: y \"in\" B
+  then:
+  . exists: x \"in\" A
+    suchThat: f(x) = y
 Appendix:
-. adjective: \"injective\"
+. adjective: \"surjective\"
+Id: \"7d8e9f0a-1b2c-4345-6d78-9abcdef01214\"
 ```
 
 When a refined type is rendered, the adjective is placed before the base type's rendered name. A single refinement such as `\(a)::type` renders as `<a> <type>`, while `\(a, b, c)::type` renders as `(<a>, <b>, and <c>) <type>`.
 
-Refined **specification-infix** forms use the opposite order: the rendered base relation comes first, followed by the refinements in parentheses, so `X \:(a, b, c)::relation:/ Y` renders as `<X relation Y> (<a>, <b>, and <c>)`. An explicit `written:` template overrides either default.
+Refined **specification-infix** forms use the opposite order: the rendered base relation comes first, followed by the refinements in parentheses, so `X \:(a, b, c)::relation:/ Y` renders as `<X relation Y> (<a>, <b>, and <c>)`. An explicit `. written:` template overrides either default.
 
-`Refines:` may also contain `written:`, but it may not contain `called:`. The adjective supplies the prose name that would otherwise be carried by `called:`."
+`Refines:` may also include `. written:` inside `Appendix:`, but it rejects `. called:`. The adjective supplies the prose name that would otherwise be carried by `called:`."
 Id: "de66f7d9-1f4a-416b-9308-e08651b503b5"

@@ -1,13 +1,18 @@
 Title: "Url"
 Id: "7e2bdff5-cfd9-4e61-a78a-f310a10fd70e"
 
-Text: "`url:` records the URL for the resource.
+Text: "`url:` records a direct URL for accessing the resource (for example, a PDF or online edition).
 
-```mlg-fragment
+```mlg
+[$axler.mira]
 Resource:
-. url: \"https://example.com/resource\"
+. title: \"Measure, Integration & Real Analysis\"
+. author: \"Sheldon Axler\"
+. publisher: \"Springer\"
+. year: \"2020\"
+. url: \"https://measure.axler.net/MIRA.pdf\"
+Id: \"4d8293a4-b5c6-4def-0712-3456789abc2e\"
 ```
 
-The value is `OpenText`: it must be quoted in source, the enclosing quotes are stripped. Ordinary quoted text decodes escaped double
-quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
+The value is `OpenText`: it must be quoted in source and the enclosing quotes are stripped. Ordinary quoted text decodes escaped double quotes while preserving other backslashes; triple-quoted text is literal. Resource cards in `mlg view` use `title:` as the visible title and make it a hyperlink when `url:` is present."
 Id: "845f1c23-08f7-49f9-9306-4f517e1ed89c"

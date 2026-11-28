@@ -5,22 +5,20 @@ Text: "Statements in clauses are usually declaration statements or specification
 
 ```mlg-fragment
 X is \set
+G ::= (X, *, e) is \group
 x \"in\" X
-G is \set via X
+H \:subset:/ X
 ```
 
-Statements introduce symbols and facts when they appear in **binding positions**
-such as theorem-like `given:` sections; `when:`, `using:`, `where:`, and
-`suchThat:` sections; or `exists:`, `existsUnique:`, `forAll:`, and `let:`
-arguments. In these positions a bare `is` specification (`x is \set`) or infix
-spec operator (`A \:subset:/ B`) is allowed, because introducing the symbol is
-the point.
+Note that `via` view clauses (such as `G is \monoid via (X, *)`) are only valid in `Declares:` targets, `extends:`, and `specifies:` — not in general clause positions.
 
-In **statement positions** — `then:`, `if:`, `iff:`, `that:`, `else:`, and the boolean combinators `not:` / `allOf:` / `anyOf:` / `oneOf:` / `equivalently:` — a bare `is` specification or non-predicate infix spec operator is **rejected**, because it would silently introduce a symbol. Use the predicate forms instead: `is?`, and `\:...?:/`.
+Statements introduce symbols and facts when they appear in **binding positions** such as theorem-like `given:` sections; `when:`, `using:`, `where:`, and `suchThat:` sections; or `exists:`, `existsUnique:`, `forAll:`, and `let:` arguments. In these positions a bare `is` specification (`X is \set`) or infix spec operator (`H \:subset:/ X`) is allowed, because introducing the symbol is the point.
+
+In **statement positions** — `then:`, `if:`, `elseIf:`, `iff:`, `that:`, `else:`, and the boolean combinators `not:` / `allOf:` / `anyOf:` / `oneOf:` / `equivalently:` — a bare `is` specification or non-predicate infix spec operator is **rejected**, because it would silently introduce a symbol. Use the predicate forms instead: `is?` and `\:...?:/`:
 
 ```mlg-fragment
-if: x is? \set
-then: f(x) is? \real
+if: K is? \(compact)::subset:of{X}
+then: K is? \(closed)::subset:of{X}
 ```
 
 Quoted operator statements such as `x \"in\" X` are not affected by this rule and may appear in either position."

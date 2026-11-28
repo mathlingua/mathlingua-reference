@@ -1,9 +1,12 @@
 Title: "Overview"
 Id: "fa0854a4-2daf-4654-9288-87acf720bf2e"
 
-Text: "```mlg-fragment
+Text: "Top-level `Resource:` items record bibliographic entries (books, articles, lecture notes, websites) cited by `$`-sigil headers in `Appendix:` `. references:`.
+
+```mlg-fragment
 [ResourceHeader]
 Resource: <ResourceItemUnion>+
+Id?: <OpenText>
 ```
 
 ```mlg-fragment
@@ -25,5 +28,18 @@ ResourceItemUnion ::=
     | ResourceDescriptionGroup
 ```
 
-In `mlg view`, a resource card uses `title:` as the card title. If `url:` is present, the title links to that URL. The URL itself is shown in the hidden details accordion."
+```mlg
+[$rudin.principles]
+Resource:
+. title: \"Principles of Mathematical Analysis\"
+. author: \"Walter Rudin\"
+. type: \"book\"
+. edition: \"Third edition\"
+. publisher: \"McGraw-Hill\"
+. year: \"1976\"
+. description: \"Classic undergraduate introduction to real analysis covering metric spaces, continuity, differentiation, Riemann–Stieltjes integration, and sequences of functions.\"
+Id: \"40b5c6d7-e8f9-4012-3a45-6789abcdef21\"
+```
+
+The `[ResourceHeader]` heading (such as `[$rudin.principles]`) is required and `Resource:` must contain at least one nested resource field group. In `mlg view`, a resource card uses `title:` as the card title. If `url:` is present, the title links to that URL; the URL itself is shown in the hidden details accordion."
 Id: "b06e1ea5-aeb4-4f7c-beb3-17e2646340d6"

@@ -1,26 +1,73 @@
 Title: "Coercions"
 Id: "b8cfcb46-7573-4508-9e30-92f8a7c60664"
 
-Text: "A coercion views an expression at a stated type with `\type@value`.
+Text: "A coercion views an expression at a stated command type using `\type@value`.
 
 ```mlg-fragment
-\set@{x_ : x_ is \real}
+\set@{x_ : x_ is \real | x_ > 0}
 \rational@k
+\group@(X, *, e)
 ```
 
-A coercion succeeds when the value already has the target type, reaches it through
-a `Declares:` extension, or has an applicable `Enables: view:`. It is checked;
-`@` is not a way to force an unrelated value into a type.
+A coercion is type-checked — `@` never forces an unrelated value into a type.
+It succeeds when the value already has the target type, reaches it through a
+`Declares:` extension (`extends:` / `via`), matches the target type
+structurally (such as a tuple, collection, or function literal), or has an
+applicable `Enables:` `view:` or `from:` / `as:` conversion rule.
+
+### Coercion Function-Literal Sugar
+
+When coercing an anonymous function literal to a command type, `\cmd@[lhs]{rhs}`
+is shorthand for `\cmd@((lhs) => rhs)`:
 
 ```mlg-fragment
+\function:on{\reals}:to{\reals}@[x_ is \real]{x_^2 + 1}
+```
+
+which desugars to:
+
+```mlg-fragment
+\function:on{\reals}:to{\reals}@((x_ is \real) => x_^2 + 1)
+```
+
+### `Enables:` `view:` and `from:` / `as:` Conversions
+
+A type may declare how its values can be viewed as another type via
+`Enables:` `. view:` `as:`, or how values of another type can be cast into it
+via `Enables:` `. from:` `as:`:
+
+```mlg
 [\integer]
 Declares: n
 Enables:
 . view:
   as: r := \as.rational{n} is \rational
+Appendix:
+. called: \"integer\"
+
+[\rational]
+Declares: q
+Enables:
+. from: n is \integer
+  as: q := \fraction:numerator{n}:denominator{1}
+Appendix:
+. called: \"rational number\"
 ```
 
-A top-level coercion on the right of a `Defines:` assignment supplies its required
-explicit type: `Defines: X := \set@{...}` is the typed alternative to an `is`
-declaration plus separate body."
+### Typing `Defines:` Targets Without a Redundant `is`
+
+A top-level coercion on the right-hand side of a `Defines:` assignment supplies
+the target's explicit type without needing a trailing `is` clause:
+
+```mlg
+[\positive.reals]
+Defines: P := \set@{x_ : x_ is \real | x_ > 0}
+Appendix:
+. called: \"positive real numbers\"
+. written: \"\mathbb{R}_{>0}\"
+```
+
+Similarly, when a `Defines:` target assigns directly to another `Defines:` or
+`Realizes:` command (for example `Defines: S := \set.union{A; B}`), it inherits
+that command's declared type automatically."
 Id: "b76683ca-a9fb-48e3-9e79-5156e30e0a96"
