@@ -21,7 +21,7 @@ and attaching inline labels:
 Theorem:
 given:
 . a, b, c is \real
-suchThat:
+where:
 . (.a < b.) \.and./ (.b < c.)
 then:
 . (.a < c.)[:conclusion:]

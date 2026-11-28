@@ -38,10 +38,11 @@ of the statement or its negation.
 - **Statement positions** (`then:`, `iff:`, `that:`, `if:`, `elseIf:`, `else:`,
   `not:`, `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`) reject bare `is` and
   require `is?`.
-- **`assuming:` and `suchThat:`** accept both binding forms (`is`, `\"op\"`,
-  `\:...:/`) and predicate forms (`is?`, `\"op\"?`, `\:...?:/`). A predicate
-  form in `assuming:` or `suchThat:` implicitly asserts the tested type into
-  the downstream type-checking context:
+- **`assuming:`, `where:`, and `suchThat:`** accept both binding forms (`is`,
+  `\"op\"`, `\:...:/`) and predicate forms (`is?`, `\"op\"?`, `\:...?:/`). A
+  predicate form in `assuming:`, `where:` (on propositions and `forAll:`), or
+  `suchThat:` (on `exists:`/`existsUnique:`) implicitly asserts the tested type
+  into the downstream type-checking context:
 
 ```mlg
 [\abelian.subgroup.normality]
@@ -49,7 +50,7 @@ Theorem:
 given:
 . G is \group
 . H \:subgroup:/ G
-suchThat:
+where:
 . G is? \(abelian)::group
 then: H is? \(normal)::subgroup:of{G}
 ```

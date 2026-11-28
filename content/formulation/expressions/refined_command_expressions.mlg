@@ -45,7 +45,7 @@ from the heading:
 Refines: f(x_)
 satisfies:
 . forAll: x_1, x_2 \"in\" A
-  suchThat: f(x_1) = f(x_2)
+  where: f(x_1) = f(x_2)
   then: x_1 = x_2
 Appendix:
 . adjective: \"injective\"

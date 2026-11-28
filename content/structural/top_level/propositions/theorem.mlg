@@ -8,7 +8,6 @@ Text: "`Theorem:` is a theorem-like top-level item representing a proved mathema
 Theorem:
 given?: <RefinedDeclarationStatement>+
 where?: <ClauseUnion>+
-suchThat?: <ClauseUnion>+
 then: <ClauseUnion>+
 iff?: <ClauseUnion>+
 Proof?: <OpenText>

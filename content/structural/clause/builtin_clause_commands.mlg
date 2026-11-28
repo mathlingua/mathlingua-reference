@@ -12,7 +12,7 @@ Text: "The formulation language provides builtin **command** forms that can be u
 \\oneOf{x < y; x = y; x > y}
 \\exists{q, r \"in\" \integer}:suchThat{a = b * q + r; 0 <= r; r < b}
 \\existsUnique{e \"in\" X}:suchThat{e * a = a}
-\\forAll{x \"in\" X}:where{x != 0}:suchThat{x is? \real}:then{x^2 > 0}
+\\forAll{x \"in\" X}:where{x != 0; x is? \real}:then{x^2 > 0}
 \\if{f(x) = f(y)}:then{x = y}
 \\have{H is? \subgroup:of{G}}:iff{H != \empty.set}
 \\let{m := (a + b) / 2}:where{m \"in\" \real}:then{m \"in\" C}
@@ -24,7 +24,7 @@ They use the same clause scoping rules: the head arguments of `\\exists`, `\\exi
 The accepted tails are fixed per command:
 
 - `\\exists` and `\\existsUnique` take an optional `:suchThat{...}`
-- `\\forAll` takes an optional `:where{...}`, an optional `:suchThat{...}`, and a required `:then{...}`
+- `\\forAll` takes an optional `:where{...}` and a required `:then{...}`
 - `\\let` takes an optional `:where{...}` and a required `:then{...}`
 - `\\if` takes an optional `:then{...}`
 - `\\have` requires `:iff{...}`

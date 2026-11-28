@@ -27,7 +27,7 @@ given:
 . a, b is \real
 . f is \(continuous)::function:on{\closed.interval{a, b}}:to{\reals}
 . y is \real
-suchThat:
+where:
 . a < b
 . f(a) < y \.and./ y < f(b)
 then:

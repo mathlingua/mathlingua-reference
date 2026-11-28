@@ -212,8 +212,8 @@ to write mathematical knowledge.*
   - **Equivalently** — `equivalently:` all sub-clauses are equivalent.
   - **Exists** — `exists:` introduces symbols with optional `suchThat:`.
   - **Exists Unique** — `existsUnique:` unique-existence variant.
-  - **For All** — `forAll:` universal quantification with optional `where:` /
-    `suchThat:` and required `then:`.
+  - **For All** — `forAll:` universal quantification with optional `where:` and
+    required `then:`.
   - **If** — `if:` assumes a condition and checks `then:` in that context.
   - **Have / Iff** — the biconditional `have:` … `iff:`.
   - **Have / Asserting** — `have:` … `asserting:` with optional `by:` /

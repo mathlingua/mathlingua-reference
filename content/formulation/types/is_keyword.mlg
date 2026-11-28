@@ -11,12 +11,12 @@ satisfies:
 . forAll: n is \natural
   then: a(n) \"in\" X
 . forAll: epsilon is \real
-  suchThat: epsilon > 0
+  where: epsilon > 0
   then:
   . exists: N is \natural
     suchThat:
     . forAll: m, n is \natural
-      suchThat:
+      where:
       . m >= N
       . n >= N
       then: d(a(m), a(n)) < epsilon

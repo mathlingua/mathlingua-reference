@@ -80,13 +80,14 @@ when:
 - **Strict value conflict.** Given `A \:subset:/ \rationals` and
   `B \:subset:/ \reals`, the constraints pin `U` to two distinct values
   (`\rationals` and `\reals`), so the checker reports a unification conflict.
-- **Implicit assertions via `assuming:`, `suchThat:`, and `asserting:`.**
+- **Implicit assertions via `assuming:`, `where:`, `suchThat:`, and `asserting:`.**
   Definitions (`Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`,
   `Equivalent:`) and `Relation:` accept an optional `assuming:` section after
-  `when:`, while propositions (`Axiom:`, `Theorem:`, `Conjecture:`) and
-  quantifiers (`forAll:`, `exists:`, `existsUnique:`) accept an optional
-  `suchThat:` section. Clauses in `assuming:` and `suchThat:` are validated and
-  implicitly asserted as true — extending `asserting:` — so predicate forms
+  `when:`, propositions (`Axiom:`, `Theorem:`, `Conjecture:`) and `forAll:` use
+  their optional `where:` section, and `exists:` / `existsUnique:` accept an
+  optional `suchThat:` section. Clauses in `assuming:`, `where:` (on
+  propositions and `forAll:`), and `suchThat:` are validated and implicitly
+  asserted as true — extending `asserting:` — so predicate forms
   such as `A \:subset?:/ U`, `x \"in\"? X`, or `A is? \set` establish their
   underlying type facts (`A \:subset:/ U`, `x \"in\" X`, `A is \set`) for
   downstream type checks without needing to repeat them in a `have:` /

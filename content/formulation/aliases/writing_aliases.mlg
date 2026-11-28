@@ -45,13 +45,13 @@ then:
 . f is? \(continuous:at{x_0})::function:on{\reals}:to{\reals}
 iff:
 . forAll: epsilon is \real
-  suchThat: epsilon > 0
+  where: epsilon > 0
   then:
   . exists: delta is \real
     suchThat:
     . delta > 0
     . forAll: x is \real
-      suchThat: \abs{x - x_0} < delta
+      where: \abs{x - x_0} < delta
       then: \abs{f(x) - f(x_0)} < epsilon
 Appendix:
 . called: \"epsilon–delta characterization of continuity\"

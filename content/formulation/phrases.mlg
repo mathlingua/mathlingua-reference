@@ -31,7 +31,7 @@ an ordinary expression, while `x is? \real` parses as a predicate expression:
 Theorem:
 given:
 . x is \real
-suchThat:
+where:
 . x > 0
 then:
 . exists: n is \natural

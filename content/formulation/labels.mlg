@@ -24,11 +24,11 @@ MathLingua provides four ways to attach a label and one unified syntax
 Theorem:
 given:
 . P is \function:on{\naturals}:to{\\statement}
-suchThat:
+where:
 . [base.case]: P(0)
 . [inductive.step]
   forAll: n is \natural
-  suchThat: P(n)
+  where: P(n)
   then: P(n + 1)
 then:
 . forAll: n is \natural

@@ -19,7 +19,7 @@ Theorem:
 given:
 . G is \group
 . H \:subgroup:/ G
-suchThat:
+where:
 . G is? \(finite)::group
 then: \divides{\order{H}, \order{G}}
 

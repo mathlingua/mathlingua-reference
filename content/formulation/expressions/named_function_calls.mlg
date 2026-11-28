@@ -32,7 +32,7 @@ Theorem:
 given:
 . u is \function:on{\reals \.cartesian.product./ \reals}:to{\reals}
 . g is \function:on{\reals}:to{\reals}
-suchThat:
+where:
 . u[|t_ := 0|] = g
 then:
 . forAll: x is \real

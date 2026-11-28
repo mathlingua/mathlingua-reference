@@ -1,7 +1,7 @@
 Title: "For All"
 Id: "50c77f05-865e-4635-8bc4-0ff79e8b3cf2"
 
-Text: "`forAll:` introduces universally quantified symbols, optional `where:` assumptions, optional `suchThat:` implicit assertions, and required `then:` clauses.
+Text: "`forAll:` introduces universally quantified symbols, optional `where:` assumptions and implicit assertions, and required `then:` clauses.
 
 ```mlg
 [\uniform.continuity]
@@ -24,18 +24,19 @@ Appendix:
 Id: \"3a186792-c4b5-42d6-0354-9fa0b1c2d3e4\"
 ```
 
-With `suchThat:` to assert a predicate hypothesis for checking `then:`:
+With `where:` asserting a predicate hypothesis for checking `then:`:
 
 ```mlg-fragment
 forAll: A
-where: A is \set
-suchThat: A \:subset?:/ U
+where:
+. A is \set
+. A \:subset?:/ U
 then: \interior:of{A} is? \set
 ```
 
-Symbols introduced by `forAll:` are available in `where:`, `suchThat:`, and `then:`. `where:` and `suchThat:` are optional; `then:` is required.
+Symbols introduced by `forAll:` are available in `where:` and `then:`. `where:` is optional; `then:` is required.
 
-Clauses in `suchThat:` are validated and implicitly asserted for type checking (extending `asserting:`), so predicate forms such as `A \:subset?:/ U`, `x \"in\"? X`, or `A is? \set` establish their underlying facts while checking `then:`.
+Clauses in `where:` are validated and implicitly asserted for type checking (extending `asserting:`), so predicate forms such as `A \:subset?:/ U`, `x \"in\"? X`, or `A is? \set` establish their underlying facts while checking `then:`.
 
 `forAll:` and `where:` are binding positions, so bare `is` specifications may introduce symbols there. `then:` is a statement position, so use the predicate forms (`is?`, `\:...?:/`) rather than a bare `is` or `\:...:/` specification."
 Id: "2ec94783-285a-4a6a-a1d2-b85cbd726427"

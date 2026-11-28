@@ -8,7 +8,6 @@ Text: "`Conjecture:` records a theorem-shaped statement that is **not** claimed 
 Conjecture:
 given?: <RefinedDeclarationStatement>+
 where?: <ClauseUnion>+
-suchThat?: <ClauseUnion>+
 then: <ClauseUnion>+
 iff?: <ClauseUnion>+
 Appendix?: <FullAppendixItem>+

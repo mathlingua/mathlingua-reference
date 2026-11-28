@@ -107,8 +107,9 @@ The checker validates syntax, signatures, scope, tracked facts, requirements,
 target completeness, capabilities, coercions, views, and structural invariants,
 and when error-free runs a KaTeX LaTeX validation pass that emits warning
 diagnostics for malformed formulas. Clauses in `assuming:` (on definitions and
-relations) and `suchThat:` (on propositions and quantifiers) are validated and
-implicitly asserted for type checking, extending `have:`/`asserting:` groups. It
+relations), `where:` (on propositions and `forAll:`), and `suchThat:` (on
+`exists:`/`existsUnique:`) are validated and implicitly asserted for type
+checking, extending `have:`/`asserting:` groups. It
 does not prove mathematical truth. One-element tuples are not supported,
 refined command expressions are not general expressions, and subset syntax is
 intentionally narrow (while indexed calls support 1D/2D expression indices).

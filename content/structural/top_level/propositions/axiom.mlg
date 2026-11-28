@@ -8,7 +8,6 @@ Text: "`Axiom:` is a theorem-like top-level item recording an unproved foundatio
 Axiom:
 given?: <RefinedDeclarationStatement>+
 where?: <ClauseUnion>+
-suchThat?: <ClauseUnion>+
 then: <ClauseUnion>+
 iff?: <ClauseUnion>+
 Appendix?: <FullAppendixItem>+

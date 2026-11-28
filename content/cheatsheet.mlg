@@ -164,8 +164,9 @@ Id: "93fd5bdd-e376-467e-99fe-d087b887016c"
 
 Text: "```mlg-fragment
 forAll: x \"in\" X
-where: P(x)
-suchThat: x \:subset?:/ U
+where:
+. P(x)
+. x \:subset?:/ U
 then: Q(x)
 
 piecewise:
@@ -183,13 +184,13 @@ asserting: Q
 by: R
 because: S
 
-\\forAll{x \"in\" X}:where{P(x)}:suchThat{x \:subset?:/ U}:then{Q(x)}
+\\forAll{x \"in\" X}:where{P(x); x \:subset?:/ U}:then{Q(x)}
 \\allOf{P; Q}
 ```
 
 Clause bindings are local and may use refined types. Clauses in `assuming:`
-(after `when:` on definitions and relations) and `suchThat:` (after `where:` on
-propositions and `forAll:`, or on `exists:`/`existsUnique:`) are implicitly
+(after `when:` on definitions and relations), `where:` (on propositions and
+`forAll:`), and `suchThat:` (on `exists:`/`existsUnique:`) are implicitly
 asserted for type checking, extending `asserting:`. Builtin clause arguments
 are separated by semicolons. `and`, `allOf`, `or`, `anyOf`, `oneOf`, `not`,
 `exists`, `existsUnique`, `forAll`, `if`, `have`, `let`, and `piecewise` have

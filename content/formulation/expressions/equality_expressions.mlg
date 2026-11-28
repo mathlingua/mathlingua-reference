@@ -17,7 +17,7 @@ Declares: R ::= (X, +, *, 0, 1) is \(commutative)::ring via (X, +, *, 0, 1)
 satisfies:
 . 1 != 0
 . forAll: a, b \"in\" X
-  suchThat: a * b = 0
+  where: a * b = 0
   then: a = 0 \.or./ b = 0
 Appendix:
 . called: \"integral domain\"
