@@ -3,83 +3,95 @@ Id: "81e45c15-8710-41f6-a2db-2af8c1ff619b"
 
 
 Text: "A Mathlingua collection is a directory containing an `mlg.json` file at
-       its root and a `content/` subdirectory holding `.mlg` documents. Running
-       any `mlg` command from a subdirectory searches upward for the nearest
-       `mlg.json`.
+its root and a `content/` subdirectory holding `.mlg` documents. Running
+any `mlg` command from a subdirectory searches upward for the nearest
+`mlg.json`.
 
-       ```text
-       my-collection/
-         mlg.json
-         content/
-           _preface_.mlg
-           toc
-           sets.mlg
-           algebra/
-             _preface_.mlg
-             toc
-             groups.mlg
-             rings.mlg
-         metadata/            (created by mlg release)
-         docs/                (default outputDir created by mlg export)
-       ```
-
-       ### Configuration (`mlg.json`)
-
-       Every collection requires an `mlg.json` object containing five fields:
-
-       ```text
-       {
-         \"name\": \"Abstract Algebra\",
-         \"version\": \"1\",
-         \"margin\": 80,
-         \"formatOnCheck\": true,
-         \"outputDir\": \"docs\"
-       }
-       ```
-
-       | Field | Type | Default | Meaning |
-       | :--- | :--- | :--- | :--- |
-       | `name` | string | `\"\"` | Collection title displayed by `mlg view`, `mlg export`, and `mlg structure`. |
-       | `version` | string | `\"0\"` | Release version string, updated automatically by `mlg release`. |
-       | `margin` | positive integer | `80` | Target line width for `mlg format` (must be greater than `0`). The legacy key `print_margin` is rejected with a rename error. |
-       | `formatOnCheck` | boolean | `true` | When `true`, `mlg check` formats the collection before parsing and checking unless `--read-only` is passed. |
-       | `outputDir` | relative path | `\"docs\"` | Destination directory for `mlg export` and `mlg clean`. Must be non-empty, relative to the collection root, and free of `..` components. |
-
-       Additional unknown fields in `mlg.json` are ignored during checking and
-       preserved by `mlg init`.
-
-       ### Table of Contents (`toc`) and Prefaces (`_preface_.mlg`)
-
-       Any directory under `content/` may contain a `toc` file that specifies
-       the order, display titles, and visibility of its direct children. Each
-       non-empty line names a direct `.mlg` file or subdirectory:
-
-       ```text
-       sets.mlg -> Sets and Functions
-       algebra -> Abstract Algebra
-       scratch.mlg -> HIDDEN
-       ```
-
-       - `entry` lists a file or directory using its default title.
-       - `entry -> Title` overrides the display title in `mlg view` and `mlg
-         export`.
-       - `entry -> HIDDEN` hides the entry from navigation while still checking
-         it as part of the collection.
-
-       When a directory contains a `toc` file, `mlg check` verifies that every
-       direct `.mlg` file and subdirectory is listed exactly once and that every
-       listed entry exists.
-
-       An optional `_preface_.mlg` file provides introductory prose shown on the
-       directory's landing page (or the collection's home page when placed at
-       `content/_preface_.mlg`). A `_preface_.mlg` file must **not** be listed
-       in `toc`.
-
-       ### Cross-File Scope
-
-       All `.mlg` files in a collection share a single global definition
-       namespace. Order of files does not restrict visibility: a definition or
-       theorem in one file may reference commands declared in any other file in
-       the collection. Duplicate command signatures and duplicate `Id:` UUIDs
-       across the collection are errors."
+```text
+my-collection/
+  mlg.json
+  content/
+    _preface_.mlg
+    toc
+    sets.mlg
+    algebra/
+      _preface_.mlg
+      toc
+      groups.mlg
+      rings.mlg
+  metadata/            (created by mlg release)
+  docs/                (default outputDir created by mlg export)
+```"
 Id: "dae7323e-bbb3-43d0-8550-31d07ed54aae"
+
+
+SectionTitle: "Configuration (`mlg.json`)"
+Id: "c60b3212-c745-4e70-8549-96d7e15cb408"
+
+
+Text: "Every collection requires an `mlg.json` object containing five fields:
+
+```text
+{
+  \"name\": \"Abstract Algebra\",
+  \"version\": \"1\",
+  \"margin\": 80,
+  \"formatOnCheck\": true,
+  \"outputDir\": \"docs\"
+}
+```
+
+| Field | Type | Default | Meaning |
+| :--- | :--- | :--- | :--- |
+| `name` | string | `\"\"` | Collection title displayed by `mlg view`, `mlg export`, and `mlg structure`. |
+| `version` | string | `\"0\"` | Release version string, updated automatically by `mlg release`. |
+| `margin` | positive integer | `80` | Target line width for `mlg format` (must be greater than `0`). The legacy key `print_margin` is rejected with a rename error. |
+| `formatOnCheck` | boolean | `true` | When `true`, `mlg check` formats the collection before parsing and checking unless `--read-only` is passed. |
+| `outputDir` | relative path | `\"docs\"` | Destination directory for `mlg export` and `mlg clean`. Must be non-empty, relative to the collection root, and free of `..` components. |
+
+Additional unknown fields in `mlg.json` are ignored during checking and
+preserved by `mlg init`."
+Id: "9010709b-4e60-4acc-8c2b-f3ede3cec350"
+
+
+SectionTitle: "Table of Contents (`toc`) and Prefaces (`_preface_.mlg`)"
+Id: "cf73fc7b-5a44-4891-a352-7ece18d44291"
+
+
+Text: "Any directory under `content/` may contain a `toc` file that specifies
+the order, display titles, and visibility of its direct children. Each
+non-empty line names a direct `.mlg` file or subdirectory:
+
+```text
+sets.mlg -> Sets and Functions
+algebra -> Abstract Algebra
+scratch.mlg -> HIDDEN
+```
+
+- `entry` lists a file or directory using its default title.
+- `entry -> Title` overrides the display title in `mlg view` and `mlg
+  export`.
+- `entry -> HIDDEN` hides the entry from navigation while still checking
+  it as part of the collection.
+
+When a directory contains a `toc` file, `mlg check` verifies that every
+direct `.mlg` file and subdirectory is listed exactly once and that every
+listed entry exists.
+
+An optional `_preface_.mlg` file provides introductory prose shown on the
+directory's landing page (or the collection's home page when placed at
+`content/_preface_.mlg`). A `_preface_.mlg` file must **not** be listed
+in `toc`."
+Id: "578fb679-f878-4b6c-a505-4f92c89b3d80"
+
+
+SectionTitle: "Cross-File Scope"
+Id: "7e18048f-b3de-4208-88bb-18b5d8d64726"
+
+
+Text: "All `.mlg` files in a collection share a single global definition
+namespace. Order of files does not restrict visibility: a definition or
+theorem in one file may reference commands declared in any other file in
+the collection. Duplicate command signatures and duplicate `Id:` UUIDs
+across the collection are errors."
+Id: "b672b64b-f79d-41b8-81fb-c3990c23a18b"

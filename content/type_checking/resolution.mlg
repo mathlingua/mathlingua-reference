@@ -3,80 +3,96 @@ Id: "8d462acc-6a48-4c13-9b42-0b7bd6b1cbb9"
 
 
 Text: "Mathlingua resolves operators, capabilities, coercions, views, numeric
-       literals, and overloaded commands by deterministic, predictable rules.
-
-       ### Binary Operator Resolution
-
-       The spelling of a binary operator selects its resolution path.
-
-       For a **plain symbolic operator** such as `x * y`:
-
-       1. **Local binding**: If `*` is bound in the current lexical scope, `x *
-          y` resolves as `*(x, y)`.
-       2. **`Disambiguates:`**: Otherwise, if a `Disambiguates:` group exists
-          for `*`, its `when:` branches are tried in source order, falling back
-          to `else:` if present. Once a `Disambiguates:` entry exists for an
-          operator, it **owns plain resolution completely**: if no branch
-          matches and no `else:` exists, resolution fails without falling back
-          to capabilities.
-       3. **Common-owner capability**: Only when no `Disambiguates:` entry
-          exists does the checker look for a capability whose owner type both
-          operands satisfy, first materializing available specification and
-          membership reductions as type facts.
-
-       For a **colon-qualified operator**, lookup bypasses `Disambiguates:` and
-       goes directly to registered capabilities without pre-materializing
-       specification or membership reductions:
-
-       ```mlg-fragment
-       x :* y      -- owner type satisfied by x
-       x *: y      -- owner type satisfied by y
-       x :*: y     -- owner type satisfied by both x and y
-       ```
-
-       Extension chains (`extends:`) may supply the owner type; the checker
-       selects the first matching registered capability (it does not rank a
-       least common ancestor) and checks that capability's requirements against
-       both operands.
-
-       **Plain named operators** are function-call shorthand (`x |op| y` means
-       `op(x, y)`, `op| x` and `x |op` mean `op(x)`), while colon-qualified
-       named operators use the same capability modes as symbolic operators.
-       Plain `=` and `!=` try a common-owner capability and otherwise remain
-       valid builtin statements for any declared symbols.
-
-       ### Capabilities, Coercions, and Views
-
-       - **Capabilities**: Capabilities from `Requires:` and `Enables:` are
-         searched together and inherited along `Declares:` `extends:` chains.
-         Capabilities on a `Declares:` type apply to every instance;
-         capabilities on a `Defines:` or `Realizes:` item apply to that defined
-         value with its parameters substituted. Assignment-backed `specifies:`
-         facts normalize so capabilities follow the assigned command value.
-       - **Coercions (`\type@value`)**: Succeed when `value` matches a `from:`
-         rule in `Enables:`, structurally satisfies `\type`, already reaches
-         `\type` via `extends:`, or exposes an applicable `Enables: view:`.
-       - **Views (`Enables: view:`)**: Allow an instance to satisfy command
-         requirements, `\type@value` coercions, and infix specification operand
-         types at the view's target type. If the view expression is a name or
-         tuple of names, facts follow through those concrete components;
-         otherwise only the advertised type is known. Views **never** select
-         overloaded operators or `Disambiguates:` branches.
-
-       ### Numeric Literals and Variadic Indices (`Specify:`)
-
-       Numeric literals and arithmetic expressions inside variadic indices (such
-       as `x[i * j]`) are resolved first in lexical scope (so a local `0` in a
-       group `(X, +, 0)` binds locally), and fall back to the collection's
-       `Specify:` entries (`decimal`, `zeroOrPositiveInt`, `positiveInt`, `int`)
-       only when no lexical binding exists.
-
-       ### Command Overload Resolution
-
-       Definitions with mapping-parameter selectors may share a general
-       signature provided their specialized signatures are distinct. Resolution
-       prefers a matching fixed mapping arity over variadic `_(*)`, then exact
-       parameter positions (`#1`, `#2`, ...) in written order over arbitrary
-       selectors (`#?`), and finally variadic subsets (`#*`). Equally specific
-       matches are rejected as ambiguous."
+literals, and overloaded commands by deterministic, predictable rules."
 Id: "d8030796-223b-4f56-835e-91c979e40361"
+
+
+SectionTitle: "Binary Operator Resolution"
+Id: "ded87680-4077-4190-96ea-d5a75e076d4f"
+
+
+Text: "The spelling of a binary operator selects its resolution path.
+
+For a **plain symbolic operator** such as `x * y`:
+
+1. **Local binding**: If `*` is bound in the current lexical scope, `x *
+   y` resolves as `*(x, y)`.
+2. **`Disambiguates:`**: Otherwise, if a `Disambiguates:` construct exists
+   for `*`, its `when:` branches are tried in source order, falling back
+   to `else:` if present. Once a `Disambiguates:` entry exists for an
+   operator, it **owns plain resolution completely**: if no branch
+   matches and no `else:` exists, resolution fails without falling back
+   to capabilities.
+3. **Common-owner capability**: Only when no `Disambiguates:` entry
+   exists does the checker look for a capability whose owner type both
+   operands satisfy, first materializing available specification and
+   membership reductions as type facts.
+
+For a **colon-qualified operator**, lookup bypasses `Disambiguates:` and
+goes directly to registered capabilities without pre-materializing
+specification or membership reductions:
+
+```mlg-fragment
+x :* y      -- owner type satisfied by x
+x *: y      -- owner type satisfied by y
+x :*: y     -- owner type satisfied by both x and y
+```
+
+Extension chains (`extends:`) may supply the owner type; the checker
+selects the first matching registered capability (it does not rank a
+least common ancestor) and checks that capability's requirements against
+both operands.
+
+**Plain named operators** are function-call shorthand (`x |op| y` means
+`op(x, y)`, `op| x` and `x |op` mean `op(x)`), while colon-qualified
+named operators use the same capability modes as symbolic operators.
+Plain `=` and `!=` try a common-owner capability and otherwise remain
+valid builtin statements for any declared symbols."
+Id: "6cfba120-ce78-4ec7-97f2-7f8ca0aa0850"
+
+
+SectionTitle: "Capabilities, Coercions, and Views"
+Id: "956cd384-149e-4737-93e2-a44f49431a76"
+
+
+Text: "- **Capabilities**: Capabilities from `Requires:` and `Enables:` are
+  searched together and inherited along `Declares:` `extends:` chains.
+  Capabilities on a `Declares:` type apply to every instance;
+  capabilities on a `Defines:` or `Realizes:` item apply to that defined
+  value with its parameters substituted. Assignment-backed `specifies:`
+  facts normalize so capabilities follow the assigned command value.
+- **Coercions (`\type@value`)**: Succeed when `value` matches a `from:`
+  rule in `Enables:`, structurally satisfies `\type`, already reaches
+  `\type` via `extends:`, or exposes an applicable `Enables: view:`.
+- **Views (`Enables: view:`)**: Allow an instance to satisfy command
+  requirements, `\type@value` coercions, and infix specification operand
+  types at the view's target type. If the view expression is a name or
+  tuple of names, facts follow through those concrete components;
+  otherwise only the advertised type is known. Views **never** select
+  overloaded operators or `Disambiguates:` branches."
+Id: "a63652fa-305f-4ce3-9777-16955501330e"
+
+
+SectionTitle: "Numeric Literals and Variadic Indices (`Specify:`)"
+Id: "5bd3f7d3-e88c-4099-80f1-9e605f116665"
+
+
+Text: "Numeric literals and arithmetic expressions inside variadic indices (such
+as `x[i * j]`) are resolved first in lexical scope (so a local `0` in a
+group `(X, +, 0)` binds locally), and fall back to the collection's
+`Specify:` entries (`decimal`, `zeroOrPositiveInt`, `positiveInt`, `int`)
+only when no lexical binding exists."
+Id: "36dd4b3a-2e03-49d6-a0d1-b12c738cd8f3"
+
+
+SectionTitle: "Command Overload Resolution"
+Id: "d42b65cb-8063-460e-ab75-5b426533421d"
+
+
+Text: "Definitions with mapping-parameter selectors may share a general
+signature provided their specialized signatures are distinct. Resolution
+prefers a matching fixed mapping arity over variadic `_(*)`, then exact
+parameter positions (`#1`, `#2`, ...) in written order over arbitrary
+selectors (`#?`), and finally variadic subsets (`#*`). Equally specific
+matches are rejected as ambiguous."
+Id: "4121dab9-48bf-41b9-93ab-5b199fa0f0a1"

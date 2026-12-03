@@ -3,101 +3,113 @@ Id: "5517761c-f9bd-437b-bb4d-2009c5f4d193"
 
 
 Text: "`Declares:` introduces a reusable **type, interface, or specification
-       relation**. Any command declared with `Declares:` satisfies the builtin
-       type `\\type` and may appear on the right-hand side of `is`, `is?`, and
-       coercions `\type@value`.
+relation**. Any command declared with `Declares:` satisfies the builtin
+type `\\type` and may appear on the right-hand side of `is`, `is?`, and
+coercions `\type@value`.
 
-       ```mlg-fragment
-       [CommandHeader]
-       Declares: <target>
-       using?: ...
-       when?: ...
-       assuming?: ...
-       extends?: ...
-       specifies?: ...
-       satisfies?: ...
-       Requires?: ...
-       Enables?: ...
-       Appendix?: ...
-       Id?: \"...\"
-       ```
-
-       ### Target Shapes and Component Metadata
-
-       The `Declares:` target names the canonical instance of the type—an atomic
-       symbol (`X`), a callable form (`f(x__) ::= y_`), an operator (`x_ * y_`),
-       a collection (`X ::= {x_ : ...}`), or a tuple (`G ::= (X, *, e)`).
-
-       ```mlg
-       [\monoid]
-       Declares: M ::= (X, *, e)
-       specifies:
-       . X is \set
-       . * is \binary.operation:on{X}
-       . e \"in\" X
-       satisfies:
-       . forAll: a, b, c \"in\" X
-         then: (a * b) * c = a * (b * c)
-       . forAll: a \"in\" X
-         then:
-         . allOf:
-           . e * a = a
-           . a * e = a
-       Appendix:
-       . called: \"monoid\"
-       ```
-
-       Every component introduced by a tuple expansion must be specified—either
-       directly in `specifies:` or inherited from a supertype declared with
-       `extends:` (or `is <supertype>` on the `Declares:` target).
-
-       ### Subtyping with `extends:`
-
-       `extends:` states that every instance of the declared type is also an
-       instance of one or more supertypes, optionally through a `via` witness:
-
-       ```mlg
-       [\group]
-       Declares: G ::= (X, *, e)
-       extends: G is \monoid via (X, *, e)
-       satisfies:
-       . forAll: a \"in\" X
-         then:
-         . exists: b \"in\" X
-           suchThat:
-           . allOf:
-             . a * b = e
-             . b * a = e
-       Appendix:
-       . called: \"group\"
-       ```
-
-       `extends:` is unique to `Declares:`. Subtyping is transitive: if `\group`
-       extends `\monoid` and `\monoid` extends `\magma`, every `\group`
-       satisfies requirements expecting a `\magma` and inherits its
-       capabilities. Writing `Declares: A is \set` is shorthand for declaring
-       `A` and extending `\set`.
-
-       ### Infix Specification Declarations
-
-       A `Declares:` item may carry an infix specification heading such as `[A
-       \:subset:/ B]`. The left operand of the heading (`A`) must match the
-       `Declares:` target subject:
-
-       ```mlg
-       [A \:subset:/ B]
-       Declares: A is \set
-       when: B is \set
-       satisfies:
-       . forAll: x \"in\" A
-         then: x \"in\"? B
-       Requires:
-       . capability: x_ \"in\" A :-> x_ \"in\" B
-       Appendix:
-       . written: \"A? \subseteq B?\"
-       . called: \"$A?$ is a subset of $B?$\"
-       ```
-
-       Every `Declares:` item requires a non-empty `Appendix:` containing at
-       least `. called:` or `. written:`."
+```mlg-fragment
+[CommandHeader]
+Declares: <target>
+using?: ...
+when?: ...
+assuming?: ...
+extends?: ...
+specifies?: ...
+satisfies?: ...
+Requires?: ...
+Enables?: ...
+Appendix?: ...
+Id?: \"...\"
+```"
 Id: "0aede9de-b7f1-4b4e-b676-04a1843925c8"
+
+
+SectionTitle: "Target Shapes and Component Metadata"
+Id: "7e2c4141-71ef-4626-b781-e5916079d85e"
+
+
+Text: "The `Declares:` target names the canonical instance of the type—an atomic
+symbol (`X`), a callable form (`f(x__) ::= y_`), an operator (`x_ * y_`),
+a collection (`X ::= {x_ : ...}`), or a tuple (`G ::= (X, *, e)`).
+
+```mlg
+[\monoid]
+Declares: M ::= (X, *, e)
+specifies:
+. X is \set
+. * is \binary.operation:on{X}
+. e \"in\" X
+satisfies:
+. forAll: a, b, c \"in\" X
+  then: (a * b) * c = a * (b * c)
+. forAll: a \"in\" X
+  then:
+  . allOf:
+    . e * a = a
+    . a * e = a
+Appendix:
+. called: \"monoid\"
+```
+
+Every component introduced by a tuple expansion must be specified—either
+directly in `specifies:` or inherited from a supertype declared with
+`extends:` (or `is <supertype>` on the `Declares:` target)."
+Id: "5170f67a-fd81-4616-9878-1e4a7fe1bb3e"
+
+
+SectionTitle: "Subtyping with `extends:`"
+Id: "a241afa0-f289-463e-add4-591b2f1acb41"
+
+
+Text: "`extends:` states that every instance of the declared type is also an
+instance of one or more supertypes, optionally through a `via` witness:
+
+```mlg
+[\group]
+Declares: G ::= (X, *, e)
+extends: G is \monoid via (X, *, e)
+satisfies:
+. forAll: a \"in\" X
+  then:
+  . exists: b \"in\" X
+    suchThat:
+    . allOf:
+      . a * b = e
+      . b * a = e
+Appendix:
+. called: \"group\"
+```
+
+`extends:` is unique to `Declares:`. Subtyping is transitive: if `\group`
+extends `\monoid` and `\monoid` extends `\magma`, every `\group`
+satisfies requirements expecting a `\magma` and inherits its
+capabilities. Writing `Declares: A is \set` is shorthand for declaring
+`A` and extending `\set`."
+Id: "c1aca8b2-7801-4a7e-b4e4-dfcae18cd083"
+
+
+SectionTitle: "Infix Specification Declarations"
+Id: "88c96ab1-5b6e-4d74-9553-4c1fb0e0fd30"
+
+
+Text: "A `Declares:` item may carry an infix specification heading such as `[A
+\:subset:/ B]`. The left operand of the heading (`A`) must match the
+`Declares:` target subject:
+
+```mlg
+[A \:subset:/ B]
+Declares: A is \set
+when: B is \set
+satisfies:
+. forAll: x \"in\" A
+  then: x \"in\"? B
+Requires:
+. capability: x_ \"in\" A :-> x_ \"in\" B
+Appendix:
+. written: \"A? \subseteq B?\"
+. called: \"$A?$ is a subset of $B?$\"
+```
+
+Every `Declares:` item requires a non-empty `Appendix:` containing at
+least `. called:` or `. written:`."
+Id: "9a6dc42c-f743-4bf8-aece-236b34afdfc0"

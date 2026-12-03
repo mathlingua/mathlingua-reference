@@ -3,45 +3,52 @@ Id: "e2c9fab9-dea3-49cf-95e4-66e1f5026804"
 
 
 Text: "Mathlingua is designed to catch every structural, lexical, scoping,
-       typing, and rendering mistake automatically while keeping mathematical
-       proofs readable and lightweight.
-
-       ### What `mlg check` Verifies
-
-       - **Collection integrity**: Validates `mlg.json` (all five required
-         fields, positive `margin`, safe relative `outputDir`, rejection of
-         legacy `print_margin`), verifies `toc` completeness and syntax (`->
-         Title`, `-> HIDDEN`, `_preface_.mlg` excluded), and requires unique
-         valid UUID v4 `Id:` values on top-level items.
-       - **Structural and formulation syntax**: Checks indentation, section
-         ordering, group shapes, balanced delimiters, operator precedence, and
-         standalone
-       ````mlg```` code fences inside prose.
-       - **Global uniqueness and scoping**: Rejects duplicate command signatures across
-       the collection, undefined command or symbol references, and duplicate or
-       shadowed local bindings within an inherited scope.
-       - **Types, requirements, and capabilities**: Verifies every command argument
-       against `when:` and `using:` constraints, solves implicit holes with strict
-       conflict detection, validates `extends:` and `Refines:` base-type / component
-       / `implicitly:` / `explicitly:` rules, enforces statement-position vs.
-       binding-position rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`), checks
-       `Realizes:` completeness, and resolves all operators, coercions, and views.
-       - **Embedded prose and references**: Parses and semantically checks `{. ... .}`
-       and `{{. ... .}}` fragments in scope, verifies `{: \thm :}` targets only
-       defined axioms/theorems/conjectures, checks balanced `<<scope>>` /
-       `<</scope>>` markers, validates `(:label:)` references against labels in the
-       containing item, and validates `$resource` / `@person` / `#topic` references.
-       - **Rendered LaTeX**: When a collection has no blocking errors, validates every
-       rendered formula through KaTeX and reports malformed LaTeX as warnings.
-
-       ### What Mathlingua Does Not Check
-
-       - **Mathematical truth and proof validity**: Mathlingua is not an interactive
-       theorem prover. It does not check whether a `Theorem:` follows logically from
-       its `given:` and `where:` hypotheses, whether an `Axiom:` set is consistent,
-       or whether the logical steps inside a `Proof:` constitute a valid formal
-       deduction.
-       - **Semantic checking of standalone `mlg` code fences**: Fenced `mlg` code
-       blocks inside prose are structurally syntax-checked as standalone documents,
-       not semantically type-checked against the surrounding collection."
+typing, and rendering mistake automatically while keeping mathematical
+proofs readable and lightweight."
 Id: "2c2b8034-6e39-4c50-ba37-fd696a333e88"
+
+
+SectionTitle: "What `mlg check` Verifies"
+Id: "9e31cf58-e84b-4b30-a79c-c372130802db"
+
+
+Text: "- **Collection integrity**: Validates `mlg.json` (all five required
+  fields, positive `margin`, safe relative `outputDir`, rejection of
+  legacy `print_margin`), verifies `toc` completeness and syntax (`->
+  Title`, `-> HIDDEN`, `_preface_.mlg` excluded), and requires unique
+  valid UUID v4 `Id:` values on top-level items.
+- **Structural and formulation syntax**: Checks indentation, section
+  ordering, construct shapes, balanced delimiters, operator precedence, and
+  standalone `mlg` code fences inside prose.
+- **Global uniqueness and scoping**: Rejects duplicate command signatures across
+the collection, undefined command or symbol references, and duplicate or
+shadowed local bindings within an inherited scope.
+- **Types, requirements, and capabilities**: Verifies every command argument
+against `when:` and `using:` constraints, solves implicit holes with strict
+conflict detection, validates `extends:` and `Refines:` base-type / component
+/ `implicitly:` / `explicitly:` rules, enforces statement-position vs.
+binding-position rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`), checks
+`Realizes:` completeness, and resolves all operators, coercions, and views.
+- **Embedded prose and references**: Parses and semantically checks `{. ... .}`
+and `{{. ... .}}` fragments in scope, verifies `{: \thm :}` targets only
+defined axioms/theorems/conjectures, checks balanced `<<scope>>` /
+`<</scope>>` markers, validates `(:label:)` references against labels in the
+containing item, and validates `$resource` / `@person` / `#topic` references.
+- **Rendered LaTeX**: When a collection has no blocking errors, validates every
+rendered formula through KaTeX and reports malformed LaTeX as warnings."
+Id: "065cedd3-d1ce-450b-a9e6-0f869d4cbb64"
+
+
+SectionTitle: "What Mathlingua Does Not Check"
+Id: "1c490dcc-5a76-4979-983a-fcd7a1bf2c41"
+
+
+Text: "- **Mathematical truth and proof validity**: Mathlingua is not an interactive
+theorem prover. It does not check whether a `Theorem:` follows logically from
+its `given:` and `where:` hypotheses, whether an `Axiom:` set is consistent,
+or whether the logical steps inside a `Proof:` constitute a valid formal
+deduction.
+- **Semantic checking of standalone `mlg` code fences**: Fenced `mlg` code
+blocks inside prose are structurally syntax-checked as standalone documents,
+not semantically type-checked against the surrounding collection."
+Id: "419e86f2-0635-44f4-877a-d47e42a8cb27"

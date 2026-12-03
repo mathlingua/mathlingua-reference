@@ -4,11 +4,15 @@ Id: "3a0ec920-7bd3-458b-8b5d-9ca47689829c"
 
 Text: "Mathematical hierarchies grow in two ways: by **extending** a type with
 more structure (`extends:`) and by **refining** an existing type with an
-adjective (`Refines:`).
+adjective (`Refines:`)."
+Id: "5a754dc6-fed0-47e9-943c-08b017e7bcaf"
 
-### Subtypes with `extends:`
 
-Suppose we first declared a `\monoid` as a triple `(X, *, e)` with an
+SectionTitle: "Subtypes with `extends:`"
+Id: "c7654ff1-359d-4c73-b789-4c3e0b08f43c"
+
+
+Text: "Suppose we first declared a `\monoid` as a triple `(X, *, e)` with an
 associative operation and identity. A `\group` extends `\monoid` by adding
 inverses. Writing `extends:` (or placing `is \monoid` directly on `Declares:`)
 registers the subtype relationship:
@@ -49,11 +53,15 @@ Appendix:
 
 Because `\group` extends `\monoid`, every `\group` automatically satisfies any
 requirement expecting a `\monoid`, and inherits its component types and
-capabilities.
+capabilities."
+Id: "f2354e69-d432-40fa-963e-1a662859809b"
 
-### Adjectives with `Refines:`
 
-An adjective such as *abelian*, *finite*, or *injective* modifies an existing
+SectionTitle: "Adjectives with `Refines:`"
+Id: "6833ae02-dd10-4a89-9980-090eaca7f5e4"
+
+
+Text: "An adjective such as *abelian*, *finite*, or *injective* modifies an existing
 type without creating an unrelated nominal hierarchy. `Refines:` defines an
 adjective on a base command using `::`:
 
@@ -70,11 +78,15 @@ Appendix:
 The heading `[\(abelian)::group]` names both the adjective (`abelian`) and the
 base type (`group`), so `Refines: G ::= (X, *, e)` does not repeat `is \group`.
 Once defined, `G is \(abelian)::group` asserts that `G` is a group whose
-operation commutes.
+operation commutes."
+Id: "c3dd583b-e44e-49a2-b56a-fed4d5a166fd"
 
-### Composite and Component Refinements
 
-Refinements can imply other refinements in `specifies:` by repeating the exact
+SectionTitle: "Composite and Component Refinements"
+Id: "51c87b2d-e3ea-4db1-a98e-35bf5d9ae0fe"
+
+
+Text: "Refinements can imply other refinements in `specifies:` by repeating the exact
 base type from after `::` in the heading (omitting `?` optionality markers):
 
 ```mlg
@@ -103,4 +115,4 @@ Appendix:
 ```
 
 Any subtype of `\group` refined as `\(finite)::...` inherits `X is \(finite)::set`."
-Id: "5a754dc6-fed0-47e9-943c-08b017e7bcaf"
+Id: "af218b40-8971-4788-8eba-a32ea8b95b3f"

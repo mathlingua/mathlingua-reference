@@ -4,11 +4,15 @@ Id: "6e705217-71bf-4d2a-a627-437d108914b6"
 
 Text: "Prose blocks (`Text:`, `Proof:`, `description:`, and `Example:` prose)
 support checked embedded Mathlingua fragments, theorem references, labeled
-quotations, and lexical scope markers alongside standard Markdown.
+quotations, and lexical scope markers alongside standard Markdown."
+Id: "14d96273-d0c2-4fe3-a5a9-74eb67302b93"
 
-### Inline and Display Fragments (`{. ... .}` and `{{. ... .}}`)
 
-- **Inline Mathlingua** is enclosed in `{.` and `.}`.
+SectionTitle: "Inline and Display Fragments (`{. ... .}` and `{{. ... .}}`)"
+Id: "7695f20e-4fe3-421c-ae56-5062a702e9eb"
+
+
+Text: "- **Inline Mathlingua** is enclosed in `{.` and `.}`.
 - **Display Mathlingua** is enclosed in `{{.` and `.}}`.
 
 Every fragment is parsed, semantically checked in the containing item's scope,
@@ -18,11 +22,15 @@ in prose:
 
 ```text
 Let {. x is \natural .}[is=\"be a\"] and {. y \"in\" X .}[\"in\"=\"from\"].
-```
+```"
+Id: "8d9961fa-b287-4952-b2b1-6b8d4a50e270"
 
-### Theorem References (`{: ... :}`)
 
-References to defined `Axiom:`, `Theorem:`, and `Conjecture:` items use `{:`
+SectionTitle: "Theorem References (`{: ... :}`)"
+Id: "b22cc7c7-b03d-47f8-8e1c-1c7d62ed5611"
+
+
+Text: "References to defined `Axiom:`, `Theorem:`, and `Conjecture:` items use `{:`
 and `:}` around a bare command name:
 
 ```text
@@ -30,19 +38,27 @@ By {: \lagrange.theorem :}, the order of {. H .} divides the order of {. G .}.
 ```
 
 Axioms, theorems, and conjectures are reserved for `{: ... :}` and may not
-appear inside `{. ... .}` or `{{. ... .}}`.
+appear inside `{. ... .}` or `{{. ... .}}`."
+Id: "11a2d267-62f0-4ff0-b405-77ea3c4832b8"
 
-### Prose Quotations and Label Citations
 
-A quoted phrase may be labeled with `''quoted text''[:label:]` and cited in
+SectionTitle: "Prose Quotations and Label Citations"
+Id: "1d4ad741-efe9-4f68-9c2a-f5b2e4c5fd80"
+
+
+Text: "A quoted phrase may be labeled with `''quoted text''[:label:]` and cited in
 the containing item's `Appendix:` `. references:` via `. for: (:label:)` and
 `entry: $resource`. It renders in italics followed by a bracketed citation
 linked to the resource URL when present. Standalone `(:label:)` references in
-prose are checked to verify that the label is defined in the containing item.
+prose are checked to verify that the label is defined in the containing item."
+Id: "7fd50d64-78b9-4360-a382-e0007650cf5a"
 
-### Prose Scoping and `<<scope>>` Markers
 
-Each text value begins with its own scope. Inside a theorem's `Proof:`, that
+SectionTitle: "Prose Scoping and `<<scope>>` Markers"
+Id: "3a390656-7fcb-4563-904e-95cc0e85f140"
+
+
+Text: "Each text value begins with its own scope. Inside a theorem's `Proof:`, that
 initial scope inherits the theorem's heading, `given:`, `where:`, and
 item-local `aliases:`, `writing:`, and `references:` from `Appendix:` (but not
 bindings local to `then:`).
@@ -59,15 +75,19 @@ Suppose {. x := 0 .}. Then {. f(x) = 0 .}.
 ```
 
 The markers themselves do not render, must balance and nest cleanly, and drop
-all bindings introduced inside them upon closing.
+all bindings introduced inside them upon closing."
+Id: "c8be59c5-e1eb-43ca-aac6-3153bd299e51"
 
-### Code Spans, Code Fences, and Entities
 
-- Markdown backtick spans (`` `...` ``) and fenced code blocks suppress
+SectionTitle: "Code Spans, Code Fences, and Entities"
+Id: "1598d169-75b9-4d80-8d2d-d376476c4849"
+
+
+Text: "- Markdown backtick spans (`` `...` ``) and fenced code blocks suppress
   fragment (`{. ... .}`) and scope-marker (`<<...>>`) scanning.
 - A fenced code block tagged `mlg` is structurally syntax-parsed as a
   standalone Mathlingua document during `mlg check`; a block tagged
   `mlg-fragment` is highlighted without standalone parsing.
 - Outside code spans and `$...$`/`$$...$$` math, HTML character entities
   (named, decimal, and hex) are decoded during rendering."
-Id: "14d96273-d0c2-4fe3-a5a9-74eb67302b93"
+Id: "bc5e5cc2-d718-4914-8879-dba935ad682b"

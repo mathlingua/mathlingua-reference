@@ -21,18 +21,26 @@ Appendix:
   . $rudin.principles:page{32}
 . metadata:
   . version: \"1\"
-```
+```"
+Id: "08918d67-03e1-4289-be53-65a749c9f43f"
 
-### Ordering and Uniqueness Rules
 
-Unlike top-level sections, entries inside `Appendix:` may appear in **any
+SectionTitle: "Ordering and Uniqueness Rules"
+Id: "b296123d-4143-4935-a70a-e4d1e5585970"
+
+
+Text: "Unlike top-level sections, entries inside `Appendix:` may appear in **any
 order**. An `Appendix:` section must be non-empty. Each of the five lowercase
 container entries—`justification:`, `aliases:`, `writing:` (without `as:`),
-`references:`, and `metadata:`—may appear **at most once** per `Appendix:`.
+`references:`, and `metadata:`—may appear **at most once** per `Appendix:`."
+Id: "9a50db3f-5103-43d0-9395-2759f0c3c631"
 
-### Documented Entries
 
-| Entry | Multiplicity | Role |
+SectionTitle: "Documented Entries"
+Id: "20b02f79-b1db-4c8f-b257-e6633f40b83a"
+
+
+Text: "| Entry | Multiplicity | Role |
 | :--- | :--- | :--- |
 | `. called:` | one or more | Human-readable prose name(s) (may include an optional nested `written:` pairing a notation with that name). Not allowed on `Refines:`. |
 | `. written:` | one or more | LaTeX math-mode rendering template(s). |
@@ -41,11 +49,15 @@ container entries—`justification:`, `aliases:`, `writing:` (without `as:`),
 | `. overview:` | single text | Short summary of the item. |
 | `. description:` | single text | Extended exposition; rendered as prose above the item's card in `mlg view`. |
 | `. related:` | one or more | Links to related topics (`#topic`) or items. |
-| `. discoverer:` | zero or more | Historical attribution (such as `@euclid` or a quoted name). |
+| `. discoverer:` | zero or more | Historical attribution (such as `@euclid` or a quoted name). |"
+Id: "9c321e45-62a2-478c-ada6-68dd5c40aa40"
 
-### Container Entries
 
-- **`. justification:`** — justified `have:` entries referencing labels defined
+SectionTitle: "Container Entries"
+Id: "80a91420-5759-4c93-9ee5-59e0a1c296ef"
+
+
+Text: "- **`. justification:`** — justified `have:` entries referencing labels defined
   elsewhere in the item.
 - **`. aliases:`** — item-local expression aliases (`:=>`).
 - **`. writing:`** — item-local writing aliases (`:~>`), overriding top-level
@@ -53,15 +65,19 @@ container entries—`justification:`, `aliases:`, `writing:` (without `as:`),
 - **`. references:`** — bibliographic citations (`$resource` or
   `$resource:page{42}`), optionally scoped to a labeled clause or prose
   quotation via `. for: (:label:)` / `entry: $resource`.
-- **`. metadata:`** — item metadata; supports `. version: \"...\"`.
+- **`. metadata:`** — item metadata; supports `. version: \"...\"`."
+Id: "a67f3f98-f64c-485e-97fd-34af8c770ddc"
 
-### Allowed Entries by Group Kind
 
-| Group Kind | Documented Entries | Containers Allowed |
+SectionTitle: "Allowed Entries by Construct Kind"
+Id: "48610187-ddf0-47ee-aaca-55fb4734d652"
+
+
+Text: "| Construct Kind | Documented Entries | Containers Allowed |
 | :--- | :--- | :--- |
 | `Declares:`, `Defines:`, `Realizes:`, `States:`, `Disambiguates:`, `Axiom:`, `Theorem:`, `Conjecture:`, `Relation:` | Standard (`called:`, `written:`, `writing:`/`as:`, `overview:`, `description:`, `related:`, `discoverer:`) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
 | `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
 | `Example:` | None | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
 | `Equivalent:` | Standard | `justification:`, `references:` only |
 | `Topic:` | `called:` only | None |"
-Id: "08918d67-03e1-4289-be53-65a749c9f43f"
+Id: "bc57ae48-5dbd-4311-873d-771a31e6e4f1"

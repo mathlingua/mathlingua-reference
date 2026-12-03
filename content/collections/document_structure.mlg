@@ -1,9 +1,9 @@
-Title: "Document Layout and Groups"
+Title: "Document Layout and Constructs"
 Id: "c5173ce9-3581-42de-a055-8dfbf495dfdb"
 
 
-Text: "A Mathlingua file consists of a sequence of **top-level groups**
-separated by **two blank lines**. Every top-level group is built from the same
+Text: "A Mathlingua file consists of a sequence of **top-level constructs**
+separated by **two blank lines**. Every top-level construct is built from the same
 three syntactic elements: an optional **heading** in square brackets, one or
 more **sections** introduced by a label ending in `:`, and an optional final
 `Id:` section.
@@ -16,18 +16,22 @@ expresses: e := e
 Appendix:
 . called: \"identity element of $G?$\"
 Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
-```
+```"
+Id: "9f60d2d4-68eb-4f79-a917-44f951c97f6a"
 
-### Headings and Group Kinds
 
-A heading sits on the line immediately preceding the group's first section,
+SectionTitle: "Headings and Construct Kinds"
+Id: "602c3c21-0f55-4028-b4d1-0647d15b1ded"
+
+
+Text: "A heading sits on the line immediately preceding the construct's first section,
 enclosed in `[` and `]` (for example `[\group]`, `[$rudin.principles]`, or
-`[@euclid]`). The **first section label** always determines the kind of group,
+`[@euclid]`). The **first section label** always determines the kind of construct,
 never the heading.
 
-Mathlingua provides twenty-one top-level group kinds:
+Mathlingua provides twenty-one top-level construct kinds:
 
-| Category | Top-Level Groups |
+| Category | Top-Level Constructs |
 | :--- | :--- |
 | **Prose** | `Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:` |
 | **Definitions & Types** | `Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`, `Disambiguates:` |
@@ -36,14 +40,18 @@ Mathlingua provides twenty-one top-level group kinds:
 | **Notation & Literals** | `Writing:`, `Specify:` |
 | **Bibliographic Entities** | `Person:`, `Resource:` |
 
-Within a top-level group, sections must appear in the canonical order defined
-for that group (for example, `when:` before `assuming:` before `satisfies:`
+Within a top-level construct, sections must appear in the canonical order defined
+for that construct (for example, `when:` before `assuming:` before `satisfies:`
 before `Appendix:` before `Id:`). Inside `Appendix:`, however, entries may
-appear in any order.
+appear in any order."
+Id: "762e4e63-ff62-4b15-bb26-17ab276e8cae"
 
-### Sections, Indentation, and Lists
 
-A section takes either an inline argument on the same line as its label or one
+SectionTitle: "Sections, Indentation, and Lists"
+Id: "aa820685-b44f-46e9-adbc-ca82975a3f26"
+
+
+Text: "A section takes either an inline argument on the same line as its label or one
 or more indented bullet items introduced by `. ` (a period followed by a space):
 
 ```mlg-fragment
@@ -54,9 +62,9 @@ when:
 . B is \set
 ```
 
-Nested groups (such as clauses inside `satisfies:` or entries inside
+Nested constructs (such as clauses inside `satisfies:` or entries inside
 `Appendix:`) are written as bullet items whose first section starts after `. `,
-with subsequent sections of the same nested group aligned under that label:
+with subsequent sections of the same nested construct aligned under that label:
 
 ```mlg-fragment
 satisfies:
@@ -68,30 +76,38 @@ satisfies:
 ```
 
 Two spaces per nesting level is the canonical indentation produced by
-`mlg format`.
+`mlg format`."
+Id: "0b529e15-bfdd-4d5c-a5dc-14341a49f93b"
 
-### Comments and Quoted Text
 
-Line comments begin with `--` and extend to the end of the line. Comments may
-appear between top-level groups or inside indented blocks; `mlg format`
+SectionTitle: "Comments and Quoted Text"
+Id: "5b628dba-379f-4588-847f-81deb223176a"
+
+
+Text: "Line comments begin with `--` and extend to the end of the line. Comments may
+appear between top-level constructs or inside indented blocks; `mlg format`
 preserves them.
 
 Quoted text is enclosed in double quotes `\"...\"` and may span multiple lines.
 Within quoted text, `\"` produces a literal double quote; all other backslashes
 (such as `\set` or `\frac{1}{2}`) are preserved verbatim without double
-escaping.
+escaping."
+Id: "4fbadc4e-6bce-49a1-bc45-94dd6ab03f3b"
 
-### Stable Identifiers (`Id:`)
 
-Every top-level group accepts an optional final `Id:` section containing a
+SectionTitle: "Stable Identifiers (`Id:`)"
+Id: "ede57c4b-bb4c-40ef-8831-79a09e0ac26f"
+
+
+Text: "Every top-level construct accepts an optional final `Id:` section containing a
 UUID v4 string:
 
 ```mlg-fragment
 Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
 ```
 
-`Id:` is valid only on top-level items, never on nested groups. When
+`Id:` is valid only on top-level items, never on nested constructs. When
 `mlg check` or `mlg format --ids` runs without `--read-only`, any top-level
 item missing an `Id:` is automatically assigned a fresh UUID v4. Duplicate or
 malformed UUIDs are reported as errors."
-Id: "9f60d2d4-68eb-4f79-a917-44f951c97f6a"
+Id: "ada33769-01b4-4c6e-a284-da58197a778f"

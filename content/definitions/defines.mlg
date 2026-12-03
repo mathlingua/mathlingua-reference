@@ -3,85 +3,93 @@ Id: "1968e2bc-6534-4b36-9d24-77c210d9a258"
 
 
 Text: "`Defines:` introduces a concrete mathematical **value, operation,
-       function, or named structure**. Unlike `Declares:`, a `Defines:` command
-       denotes a specific object rather than a nominal type.
+function, or named structure**. Unlike `Declares:`, a `Defines:` command
+denotes a specific object rather than a nominal type.
 
-       ```mlg-fragment
-       [CommandHeader]
-       Defines: <target>
-       abstractly?:
-       using?: ...
-       when?: ...
-       assuming?: ...
-       specifies?: ...
-       expresses?: ...
-       Requires?: ...
-       Enables?: ...
-       Appendix?: ...
-       Id?: \"...\"
-       ```
-
-       ### Concrete Definitions
-
-       A concrete definition states the target's type (either inline with `is`
-       or in `specifies:`) and gives its value with `:=` or `expresses:`:
-
-       ```mlg
-       [A \.intersection./ B]
-       Defines: I := \set@{x_ : x_ \"in\" A | x_ \"in\"? B} is \set
-       when: A, B is \set
-       Appendix:
-       . called: \"intersection of $A?$ and $B?$\"
-       . written: \"A? \cap B?\"
-       ```
-
-       When a `Defines:` target is assigned directly to another `Defines:` or
-       `Realizes:` command (`Defines: x := \other.command{...}`), it inherits
-       the assigned command's type automatically. Components of a structured
-       `Defines:` value are accessed directly with `..` (for example
-       `\integers..Z` or ``\integers..`+` ``).
-
-       ### Abstract Definitions (`abstractly:`) and `Realizes:`
-
-       A `Defines:` item marked with the zero-argument section `abstractly:`
-       specifies a unique mathematical object (such as the natural numbers or
-       real numbers) by its axioms while leaving its concrete representation
-       open:
-
-       ```mlg
-       [\naturals]
-       Defines: N ::= (X, 0, succ) is \peano.system
-       abstractly:
-       specifies:
-       . X is \set
-       . 0 \"in\" X
-       . succ is \function:on{X}:to{X}
-       Appendix:
-       . called: \"natural numbers\"
-       . written: \"\mathbb{N}\"
-       ```
-
-       A later `Realizes:` group supplies concrete implementations for every
-       component left open by an abstract `Defines:` item:
-
-       ```mlg
-       [\von.neumann.naturals]
-       Realizes: Nb := \naturals
-       specifies:
-       . X := \von.neumann.omega
-       . 0 := \empty.set
-       . succ(n_) := n_ \.union./ (\set@{x_ : x_ = n_})
-       Appendix:
-       . called: \"von Neumann natural number system\"
-       ```
-
-       The `Realizes:` target has the form `<subject> := <abstract command>`,
-       where the right-hand side must resolve to an `abstractly:` `Defines:`
-       item (never a `Declares:` type). The realization inherits all component
-       types and capabilities from the abstract definition, must supply every
-       open component, may not invent extra components, and supports
-       `expresses:` for callable bodies as well as `..` member access.
-
-       Both `Defines:` and `Realizes:` require `Appendix:` to provide at least
-       `. called:` or `. written:`."
+```mlg-fragment
+[CommandHeader]
+Defines: <target>
+abstractly?:
+using?: ...
+when?: ...
+assuming?: ...
+specifies?: ...
+expresses?: ...
+Requires?: ...
+Enables?: ...
+Appendix?: ...
+Id?: \"...\"
+```"
 Id: "bfcc1491-9280-498a-bdd2-ebb6ce424fdf"
+
+
+SectionTitle: "Concrete Definitions"
+Id: "698aacb2-ac39-488e-9c77-ee3dfa516e33"
+
+
+Text: "A concrete definition states the target's type (either inline with `is`
+or in `specifies:`) and gives its value with `:=` or `expresses:`:
+
+```mlg
+[A \.intersection./ B]
+Defines: I := \set@{x_ : x_ \"in\" A | x_ \"in\"? B} is \set
+when: A, B is \set
+Appendix:
+. called: \"intersection of $A?$ and $B?$\"
+. written: \"A? \cap B?\"
+```
+
+When a `Defines:` target is assigned directly to another `Defines:` or
+`Realizes:` command (`Defines: x := \other.command{...}`), it inherits
+the assigned command's type automatically. Components of a structured
+`Defines:` value are accessed directly with `..` (for example
+`\integers..Z` or ``\integers..`+` ``)."
+Id: "fbe386d2-ad2d-4022-9453-fcd91a557761"
+
+
+SectionTitle: "Abstract Definitions (`abstractly:`) and `Realizes:`"
+Id: "1a780381-c356-4153-be06-326c82530e0c"
+
+
+Text: "A `Defines:` item marked with the zero-argument section `abstractly:`
+specifies a unique mathematical object (such as the natural numbers or
+real numbers) by its axioms while leaving its concrete representation
+open:
+
+```mlg
+[\naturals]
+Defines: N ::= (X, 0, succ) is \peano.system
+abstractly:
+specifies:
+. X is \set
+. 0 \"in\" X
+. succ is \function:on{X}:to{X}
+Appendix:
+. called: \"natural numbers\"
+. written: \"\mathbb{N}\"
+```
+
+A later `Realizes:` construct supplies concrete implementations for every
+component left open by an abstract `Defines:` item:
+
+```mlg
+[\von.neumann.naturals]
+Realizes: Nb := \naturals
+specifies:
+. X := \von.neumann.omega
+. 0 := \empty.set
+. succ(n_) := n_ \.union./ (\set@{x_ : x_ = n_})
+Appendix:
+. called: \"von Neumann natural number system\"
+```
+
+The `Realizes:` target has the form `<subject> := <abstract command>`,
+where the right-hand side must resolve to an `abstractly:` `Defines:`
+item (never a `Declares:` type). The realization inherits all component
+types and capabilities from the abstract definition, must supply every
+open component, may not invent extra components, and supports
+`expresses:` for callable bodies as well as `..` member access.
+
+Both `Defines:` and `Realizes:` require `Appendix:` to provide at least
+`. called:` or `. written:`."
+Id: "6208d8c6-198c-4589-bda0-2dc0cf3eab90"

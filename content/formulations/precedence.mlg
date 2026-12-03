@@ -3,56 +3,64 @@ Id: "b26a3b2d-89d2-476d-b5c0-13cd56bb0432"
 
 
 Text: "Formulation expressions bind from loosest (level 1) to tightest (level
-       11):
+11):
 
-       | Level | Operators / Forms | Associativity |
-       | :--- | :--- | :--- |
-       | 1 | Function literal `=>` | Right |
-       | 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies` | Non-associative |
-       | 3 | Infix command expressions `\.cmd./` | Left |
-       | 4 | Equality `=`, inequality `!=`, special binary operators (`<`, `<=`, `>`, `>=`, etc., including colon-directed variants) | Left |
-       | 5 | Additive `+`, `-` (and colon-directed variants `:+`, `+:`, `:+:`, `:-`, `-:`, `:-:`) | Left |
-       | 6 | Multiplicative `*`, `/` (and colon-directed `*` variants `:*`, `*:`, `:*:`) | Left |
-       | 7 | Exponentiation `^` (and colon-directed variants `:^`, `^:`, `:^:`) | Right |
-       | 8 | Named infix operators `|op|`, member paths `|M.*|`, and colon-directed variants | Left |
-       | 9 | Unary prefix (`+`, `-`, prefix named operators `op|`) | Right |
-       | 10 | Postfix named operators (`x |op`) | Left |
-       | 11 | Atoms: names, literals, calls, coercions, tuples, sets, parenthesized expressions | — |
-
-       ### Key Precedence Consequences
-
-       Two boundaries deserve special attention:
-
-       - **Infix commands (level 3) bind looser than equality and arithmetic
-         (levels 4–7), but tighter than specifications (level 2).**
-         Consequently:
-
-       ```mlg-fragment
-       a * x^2 + b * x + c = 0 \.and./ a != 0
-       ```
-
-       parses as `(((a * (x^2)) + (b * x)) + c = 0) \.and./ (a != 0)` without
-       extra parentheses. By contrast, combining two membership or `is?`
-       predicates with an infix command **requires parentheses** around each
-       specification operand:
-
-       ```mlg-fragment
-       (x \"in\"? A) \.or./ (x \"in\"? B)
-       ```
-
-       - **Named operators (level 8) bind tighter than exponentiation and
-         arithmetic (levels 5–7)**, whereas infix commands (level 3) bind
-         looser. Thus `a |f| b |g| c` parses left-to-right as `(a |f| b) |g| c`,
-         while `a^b^c` parses right-to-left as `a^(b^c)`.
-
-       ### Invisible Grouping (`(. ... .)`)
-
-       Standard parentheses `( ... )` both group an expression and render
-       visible parentheses in LaTeX output. To control parsing order without
-       forcing visible parentheses in the rendered mathematics, use dot-grouped
-       delimiters `(. ... .)`:
-
-       ```mlg-fragment
-       (. a + b .) / c
-       ```"
+| Level | Operators / Forms | Associativity |
+| :--- | :--- | :--- |
+| 1 | Function literal `=>` | Right |
+| 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies` | Non-associative |
+| 3 | Infix command expressions `\.cmd./` | Left |
+| 4 | Equality `=`, inequality `!=`, special binary operators (`<`, `<=`, `>`, `>=`, etc., including colon-directed variants) | Left |
+| 5 | Additive `+`, `-` (and colon-directed variants `:+`, `+:`, `:+:`, `:-`, `-:`, `:-:`) | Left |
+| 6 | Multiplicative `*`, `/` (and colon-directed `*` variants `:*`, `*:`, `:*:`) | Left |
+| 7 | Exponentiation `^` (and colon-directed variants `:^`, `^:`, `:^:`) | Right |
+| 8 | Named infix operators `|op|`, member paths `|M.*|`, and colon-directed variants | Left |
+| 9 | Unary prefix (`+`, `-`, prefix named operators `op|`) | Right |
+| 10 | Postfix named operators (`x |op`) | Left |
+| 11 | Atoms: names, literals, calls, coercions, tuples, sets, parenthesized expressions | — |"
 Id: "58196bad-582b-4c53-a89c-23b8a8408af9"
+
+
+SectionTitle: "Key Precedence Consequences"
+Id: "a2af2e9a-9cc9-41c1-aeb6-b6c2eb13b97e"
+
+
+Text: "Two boundaries deserve special attention:
+
+- **Infix commands (level 3) bind looser than equality and arithmetic
+  (levels 4–7), but tighter than specifications (level 2).**
+  Consequently:
+
+```mlg-fragment
+a * x^2 + b * x + c = 0 \.and./ a != 0
+```
+
+parses as `(((a * (x^2)) + (b * x)) + c = 0) \.and./ (a != 0)` without
+extra parentheses. By contrast, combining two membership or `is?`
+predicates with an infix command **requires parentheses** around each
+specification operand:
+
+```mlg-fragment
+(x \"in\"? A) \.or./ (x \"in\"? B)
+```
+
+- **Named operators (level 8) bind tighter than exponentiation and
+  arithmetic (levels 5–7)**, whereas infix commands (level 3) bind
+  looser. Thus `a |f| b |g| c` parses left-to-right as `(a |f| b) |g| c`,
+  while `a^b^c` parses right-to-left as `a^(b^c)`."
+Id: "851fd66d-796b-4dd3-b0fc-bc79a965cd5a"
+
+
+SectionTitle: "Invisible Grouping (`(. ... .)`)"
+Id: "c6847cc2-e628-42a7-8e37-7f52770f9363"
+
+
+Text: "Standard parentheses `( ... )` both group an expression and render
+visible parentheses in LaTeX output. To control parsing order without
+forcing visible parentheses in the rendered mathematics, use dot-grouped
+delimiters `(. ... .)`:
+
+```mlg-fragment
+(. a + b .) / c
+```"
+Id: "0fa96582-1548-41ca-be47-22d86113a5b7"

@@ -3,43 +3,47 @@ Id: "0b241967-65cc-4409-a277-3c6a8f39948f"
 
 
 Text: "Mathlingua has no hard-coded number system: collections define their own
-       natural numbers, integers, and real numbers. The top-level `Specify:`
-       group tells the type checker which user-defined types correspond to
-       numeric literals in source files.
+natural numbers, integers, and real numbers. The top-level `Specify:`
+construct tells the type checker which user-defined types correspond to
+numeric literals in source files.
 
-       ```mlg
-       Specify:
-       . decimal:
-         is: \real
-       . zeroOrPositiveInt:
-         is: \natural
-       . positiveInt:
-         is: \positive.integer
-       . int:
-         is: \integer
-       ```
+```mlg
+Specify:
+. decimal:
+  is: \real
+. zeroOrPositiveInt:
+  is: \natural
+. positiveInt:
+  is: \positive.integer
+. int:
+  is: \integer
+```
 
-       `Specify:` takes one or more of four nested entries, each containing a
-       single `is:` section naming a type expression:
+`Specify:` takes one or more of four nested entries, each containing a
+single `is:` section naming a type expression:
 
-       | Entry | Literals Matched |
-       | :--- | :--- |
-       | `decimal:` | Decimal literals with a fractional point (such as `0.5` or `3.14`). |
-       | `zeroOrPositiveInt:` | Non-negative integer literals (`0`, `1`, `2`, ...). |
-       | `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...). |
-       | `int:` | Signed integer literals (including negative integers such as `-1`). |
-
-       ### Resolution Order for Numeric Literals and Variadic Indices
-
-       When checking a numeric literal (or an arithmetic expression on variadic
-       indices such as `x[i * j]`):
-
-       1. The checker first consults the current lexical scope—so a local symbol
-          such as `0` bound in a group `(X, +, 0)` resolves to that local
-          binding, not the global `Specify:` type.
-       2. Only when no lexical binding exists does the checker fall back to the
-          types registered by `Specify:`.
-
-       Each `Specify:` entry may be configured at most once per collection;
-       duplicate entries for the same literal category are reported as errors."
+| Entry | Literals Matched |
+| :--- | :--- |
+| `decimal:` | Decimal literals with a fractional point (such as `0.5` or `3.14`). |
+| `zeroOrPositiveInt:` | Non-negative integer literals (`0`, `1`, `2`, ...). |
+| `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...). |
+| `int:` | Signed integer literals (including negative integers such as `-1`). |"
 Id: "d6fc35da-a14b-4bdf-a64d-6385fe2bac46"
+
+
+SectionTitle: "Resolution Order for Numeric Literals and Variadic Indices"
+Id: "569e2248-dbba-43ea-b037-8985fa0b2662"
+
+
+Text: "When checking a numeric literal (or an arithmetic expression on variadic
+indices such as `x[i * j]`):
+
+1. The checker first consults the current lexical scope—so a local symbol
+   such as `0` bound in a group `(X, +, 0)` resolves to that local
+   binding, not the global `Specify:` type.
+2. Only when no lexical binding exists does the checker fall back to the
+   types registered by `Specify:`.
+
+Each `Specify:` entry may be configured at most once per collection;
+duplicate entries for the same literal category are reported as errors."
+Id: "dd11f8df-9e19-4da7-8b20-2e9d89160f54"

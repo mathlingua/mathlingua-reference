@@ -5,11 +5,15 @@ Id: "ae481773-fd21-4f5b-8699-41da990f9662"
 Text: "Types and specifications state what kind of mathematical object a symbol
 is and what relationships it satisfies. Mathlingua separates **introducing or
 constraining** a type (`is`, `\:op:/`) from **asserting** it as a proposition
-(`is?`, `\:op?:/`).
+(`is?`, `\:op?:/`)."
+Id: "28baaefe-8c09-4be3-916d-a248b063253f"
 
-### Type Assertions with `is`
 
-The keyword `is` attaches a type expression to one or more subjects:
+SectionTitle: "Type Assertions with `is`"
+Id: "57e593ae-4475-4bc3-beaa-673d59cd6a69"
+
+
+Text: "The keyword `is` attaches a type expression to one or more subjects:
 
 ```mlg-fragment
 X is \set
@@ -40,11 +44,15 @@ exactly one parenthesized output spec.
 `Defines:`, `Realizes:`, `specifies:`, `using:`, `when:`, `assuming:`, `given:`,
 `where:`, `forAll:`, `exists:`, `existsUnique:`, `let:`, and `Declares:`
 `extends:`). It is rejected in pure statement positions such as `then:`,
-`satisfies:`, `that:`, `if:`, `iff:`, `allOf:`, `anyOf:`, `oneOf:`, and `not:`.
+`satisfies:`, `that:`, `if:`, `iff:`, `allOf:`, `anyOf:`, `oneOf:`, and `not:`."
+Id: "86b1097c-556a-4200-9523-fb4d7438d970"
 
-### Variadic `is`
 
-Inside a command's `when:` section, a variadic parameter may be typed either as
+SectionTitle: "Variadic `is`"
+Id: "552024c8-66ad-4aa8-b0e1-ac970e03e6c8"
+
+
+Text: "Inside a command's `when:` section, a variadic parameter may be typed either as
 a whole or elementwise:
 
 ```mlg-fragment
@@ -54,11 +62,15 @@ A[..., ...] is \real
 ```
 
 Elementwise variadic `is` constraints are instantiated once for each concrete
-argument supplied at a call site.
+argument supplied at a call site."
+Id: "3d8878e1-f2d2-45ae-b542-fa7060ca8d84"
 
-### Type Predicates with `is?`
 
-In statement positions—where a formula is being claimed rather than declaring a
+SectionTitle: "Type Predicates with `is?`"
+Id: "8f11b0f4-bdce-49d9-9c50-b6bfe4bd6797"
+
+
+Text: "In statement positions—where a formula is being claimed rather than declaring a
 variable—use `is?`:
 
 ```mlg-fragment
@@ -73,11 +85,15 @@ In **assumption positions**—`assuming:`, `where:` (on propositions and
 `forAll:`), and `suchThat:` (on `exists:` and `existsUnique:`)—both binding
 forms (`is`, `\:op:/`) and predicate forms (`is?`, `\:op?:/`) are accepted.
 Predicate forms appearing in these positions are implicitly asserted as true so
-that their underlying type facts become available to downstream type checks.
+that their underlying type facts become available to downstream type checks."
+Id: "7a950c21-5544-4bef-a2f7-2b24f6258fa8"
 
-### Witnessing Subtypes with `via`
 
-When a type `extends:` a supertype or declares a subtype relationship through a
+SectionTitle: "Witnessing Subtypes with `via`"
+Id: "5ca912f4-7b36-4e54-a289-f4aed88cbdd8"
+
+
+Text: "When a type `extends:` a supertype or declares a subtype relationship through a
 specific projection of its components, `via` supplies the witness expression:
 
 ```mlg-fragment
@@ -88,4 +104,4 @@ R ::= (X, +, *, 0, 1) is \group via (X, +, 0)
 Here `via (X, +, 0)` tells the checker that the additive reduct `(X, +, 0)` of
 the ring `R` witnesses `R` as a `\group`, making the additive group's
 operations and facts available through that witness."
-Id: "28baaefe-8c09-4be3-916d-a248b063253f"
+Id: "743531b5-0e66-4176-ba0f-b3eca5dca3ba"

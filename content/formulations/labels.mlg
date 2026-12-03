@@ -4,24 +4,32 @@ Id: "adc1d83e-7c84-45aa-b4e3-2c4a0fbdc688"
 
 Text: "Mathlingua uses a single label mechanism across clauses, statements,
 expressions, and prose quotations. A **label path** is one or more
-dot-separated identifiers such as `assoc`, `step.1`, or `case.base`.
+dot-separated identifiers such as `assoc`, `step.1`, or `case.base`."
+Id: "1f55a435-ce28-4948-bb05-45af79e7ebba"
 
-### Defining Labels
 
-Labels are attached using four uniform syntactic forms depending on context:
+SectionTitle: "Defining Labels"
+Id: "dd5c1749-ac9c-4366-9557-eacfae77faa8"
+
+
+Text: "Labels are attached using four uniform syntactic forms depending on context:
 
 | Context | Syntax | Example |
 | :--- | :--- | :--- |
-| Clause group | `[label]` before the clause keyword | `. [assoc]` followed by `forAll: ...` |
+| Clause construct | `[label]` before the clause keyword | `. [assoc]` followed by `forAll: ...` |
 | Nested statement or specification | `. [label]: <statement>` | `. [closure]: a * b \"in\"? X` |
 | Expression | `expr[:label:]` | `(a * b) * c = a * (b * c)[:assoc:]` |
 | Prose quotation | `''quoted text''[:label:]` | `''every finite group of prime order is cyclic''[:lagrange:]` |
 
-Within a single top-level item, every label must be unique.
+Within a single top-level item, every label must be unique."
+Id: "e9c53918-9383-41bb-b3cd-3c551fb4f3c4"
 
-### Referencing Labels (`(:label:)`)
 
-Once defined inside an item, a label is referenced with `(:label:)`, or several
+SectionTitle: "Referencing Labels (`(:label:)`)"
+Id: "0efc7658-d5c0-48ad-9d7b-34046d58ff8a"
+
+
+Text: "Once defined inside an item, a label is referenced with `(:label:)`, or several
 labels together with `(:label1, label2:)`:
 
 - **In `have:` / `by:` justifications**: cites earlier steps or axioms by
@@ -34,4 +42,4 @@ labels together with `(:label1, label2:)`:
 - **In prose (`Text:`, `Proof:`, `description:`)**: standalone `(:label:)`
   references are checked by `mlg check` to ensure the label exists in the
   containing item."
-Id: "1f55a435-ce28-4948-bb05-45af79e7ebba"
+Id: "7c7c7068-badf-44a4-985d-6555ee3a5215"

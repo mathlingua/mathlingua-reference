@@ -3,67 +3,79 @@ Id: "8039990c-808a-4985-a5bd-57512d080f7f"
 
 
 Text: "Double-backslash commands (`\\...`) name constructs built into the
-       Mathlingua language itself. Only the fixed set of builtins documented
-       here has built-in semantics; arbitrary `\\...` names do not acquire
-       special meaning.
-
-       ### Builtin Types
-
-       | Builtin | Meaning |
-       | :--- | :--- |
-       | `\\type` | Satisfied by command references whose top-level definition is `Declares:`. |
-       | `\\statement` | Classifies logical statement formulations. |
-       | `\\expression` | Classifies value expressions. |
-       | `\\specification` | Classifies specification clauses. |
-       | `\\anything` | Universal type satisfied by every declared value; adds no concrete type fact. |
-
-       In addition, `\\abstract` serves as the target of an abstract capability
-       declaration inside `Requires:` or `Enables:`—it is not a type expression.
-
-       ### Builtin Clause Commands
-
-       Every structural logical clause has an inline expression-level
-       counterpart for use inside formulations (such as set-builder predicates
-       or compact conditions):
-
-       | Builtin | Accepted Tails / Form |
-       | :--- | :--- |
-       | `\\not{P}` | Negation of a single statement `P`. |
-       | `\\and{P, Q}` / `\\allOf{P, Q, ...}` | Conjunction. |
-       | `\\or{P, Q}` / `\\anyOf{P, Q, ...}` | Disjunction. |
-       | `\\oneOf{P, Q, ...}` | Exclusive disjunction (exactly one holds). |
-       | `\\if{P}:then{Q}` | Implication. |
-       | `\\forAll{bindings}:?where{cond}:then{body}` | Universal quantification (`:where` optional, `:then` required; no `:suchThat`). |
-       | `\\exists{bindings}:?suchThat{cond}` | Existential quantification (`:suchThat` optional; no `:then`). |
-       | `\\existsUnique{bindings}:?suchThat{cond}` | Unique existential quantification (`:suchThat` optional; no `:then`). |
-       | `\\let{bindings}:?where{cond}:then{body}` | Local binding (`:where` optional, `:then` required). |
-       | `\\have{P}:iff{Q}` | Inline equivalence assertion. |
-       | `\\piecewise{...}` | Inline piecewise branch expression. |
-
-       ```mlg-fragment
-       \\forAll{n is \natural}:where{n > 1}:then{\\exists{p is \prime}:suchThat{\divides{p; n}}}
-       \\exists{x is \real}:suchThat{x^2 = 2}
-       ```
-
-       ### Coercions (`\type@value`)
-
-       A **coercion** constructs or views a value at a target nominal type using
-       `@`:
-
-       ```mlg-fragment
-       \set@{1, 2, 3}
-       \set@{x_ : x_ \"in\" A | x_ > 0}
-       \rational@n
-       \function@((x_, y_) => x_ + y_)
-       ```
-
-       A coercion `\type@value` succeeds when:
-
-       1. `value` is a literal (collection, tuple, or function literal) that
-          structurally satisfies `\type` or matches a `from:` rule in
-          `Enables:`;
-       2. `value` already has type `\type` or reaches `\type` along `extends:`
-          chains; or
-       3. `value`'s type exposes an applicable `Enables: view:` targeting
-          `\type`."
+Mathlingua language itself. Only the fixed set of builtins documented
+here has built-in semantics; arbitrary `\\...` names do not acquire
+special meaning."
 Id: "a02ac423-a847-42bc-a5d5-96bce5799ff1"
+
+
+SectionTitle: "Builtin Types"
+Id: "249ef264-2e83-4f03-a793-e3c817abdeb4"
+
+
+Text: "| Builtin | Meaning |
+| :--- | :--- |
+| `\\type` | Satisfied by command references whose top-level definition is `Declares:`. |
+| `\\statement` | Classifies logical statement formulations. |
+| `\\expression` | Classifies value expressions. |
+| `\\specification` | Classifies specification clauses. |
+| `\\anything` | Universal type satisfied by every declared value; adds no concrete type fact. |
+
+In addition, `\\abstract` serves as the target of an abstract capability
+declaration inside `Requires:` or `Enables:`—it is not a type expression."
+Id: "5afef692-d3e0-42d6-878f-b8df6bf66e34"
+
+
+SectionTitle: "Builtin Clause Commands"
+Id: "0ca12257-80ab-4cbd-bfc2-6f372517a3d4"
+
+
+Text: "Every structural logical clause has an inline expression-level
+counterpart for use inside formulations (such as set-builder predicates
+or compact conditions):
+
+| Builtin | Accepted Tails / Form |
+| :--- | :--- |
+| `\\not{P}` | Negation of a single statement `P`. |
+| `\\and{P, Q}` / `\\allOf{P, Q, ...}` | Conjunction. |
+| `\\or{P, Q}` / `\\anyOf{P, Q, ...}` | Disjunction. |
+| `\\oneOf{P, Q, ...}` | Exclusive disjunction (exactly one holds). |
+| `\\if{P}:then{Q}` | Implication. |
+| `\\forAll{bindings}:?where{cond}:then{body}` | Universal quantification (`:where` optional, `:then` required; no `:suchThat`). |
+| `\\exists{bindings}:?suchThat{cond}` | Existential quantification (`:suchThat` optional; no `:then`). |
+| `\\existsUnique{bindings}:?suchThat{cond}` | Unique existential quantification (`:suchThat` optional; no `:then`). |
+| `\\let{bindings}:?where{cond}:then{body}` | Local binding (`:where` optional, `:then` required). |
+| `\\have{P}:iff{Q}` | Inline equivalence assertion. |
+| `\\piecewise{...}` | Inline piecewise branch expression. |
+
+```mlg-fragment
+\\forAll{n is \natural}:where{n > 1}:then{\\exists{p is \prime}:suchThat{\divides{p; n}}}
+\\exists{x is \real}:suchThat{x^2 = 2}
+```"
+Id: "3d063a92-3805-4329-970b-7d7f23b4d16c"
+
+
+SectionTitle: "Coercions (`\type@value`)"
+Id: "67279915-ac12-41b7-8120-dc28e88ff5d1"
+
+
+Text: "A **coercion** constructs or views a value at a target nominal type using
+`@`:
+
+```mlg-fragment
+\set@{1, 2, 3}
+\set@{x_ : x_ \"in\" A | x_ > 0}
+\rational@n
+\function@((x_, y_) => x_ + y_)
+```
+
+A coercion `\type@value` succeeds when:
+
+1. `value` is a literal (collection, tuple, or function literal) that
+   structurally satisfies `\type` or matches a `from:` rule in
+   `Enables:`;
+2. `value` already has type `\type` or reaches `\type` along `extends:`
+   chains; or
+3. `value`'s type exposes an applicable `Enables: view:` targeting
+   `\type`."
+Id: "9f05f85a-4978-432d-bf33-f63dc124fd42"

@@ -4,12 +4,16 @@ Id: "f4e2c814-8aa3-4698-bbc9-be56283cd7de"
 
 Text: "Top-level definitions, refinements, propositions, and bibliographic
 entries are named by a **heading** enclosed in `[` and `]` immediately above
-the first section label.
+the first section label."
+Id: "5a3934bb-4b0a-4ef3-8861-f70c7b7bc9ad"
 
-### Ordinary, Optional, and Callable Command Headings
 
-An ordinary command heading names a dot-separated command chain, optional
-curly-brace parameter groups, colon-introduced tails, and optional parenthesized
+SectionTitle: "Ordinary, Optional, and Callable Command Headings"
+Id: "2b787ecd-d6b5-4f94-8c30-8a8a914aca69"
+
+
+Text: "An ordinary command heading names a dot-separated command chain, optional
+curly-brace parameter blocks, colon-introduced tails, and optional parenthesized
 invocation parameters:
 
 ```mlg-fragment
@@ -20,11 +24,15 @@ invocation parameters:
 
 Prefixing a colon tail with `?` (as in `:?on{A}:?to{B}`) marks that tail as
 optional at call sites. Omitted optional tails behave as implicit holes solved
-by unification.
+by unification."
+Id: "175e9c21-f6d5-4e01-b310-1f7bd26249d7"
 
-### Infix, Spec-Infix, Refined, and Special-Operator Headings
 
-- **Infix expression heading**: `[A \.union./ B]` or
+SectionTitle: "Infix, Spec-Infix, Refined, and Special-Operator Headings"
+Id: "e13de49b-04ac-48e3-ab64-267cbeca0fac"
+
+
+Text: "- **Infix expression heading**: `[A \.union./ B]` or
   `[f \.compose:?on{X}./ g]`. Used by `Defines:`, `Realizes:`, and `States:`.
 - **Infix specification heading**: `[A \:subset:/ B]` or
   `[A \:congruent:mod{n}:/ B]`. Used by `Declares:` and `States:`. For
@@ -33,12 +41,16 @@ by unification.
   `[\(continuous:at{x_0})::function:?on{A}:?to{B}]`, or refined spec-infix
   `[A \:(proper)::subset:/ B]`. Valid only on `Refines:`.
 - **Special-operator heading**: `[x_ + y_]`, `[-x_]`, `[x_ <= y_]`. Used on
-  `Disambiguates:` to declare resolution rules for an overloaded operator.
+  `Disambiguates:` to declare resolution rules for an overloaded operator."
+Id: "deb2552d-39f9-4fa0-addb-c071e995ea1f"
 
-### Variadic Command Parameters
 
-Only curly-brace `{...}` groups may be variadic, and a variadic parameter must
-occupy the entire group.
+SectionTitle: "Variadic Command Parameters"
+Id: "a438fe0c-561c-4978-b241-69d24b9dde26"
+
+
+Text: "Only curly-brace `{...}` blocks may be variadic, and a variadic parameter must
+occupy the entire block.
 
 **One-dimensional variadics** accept one or more comma-separated arguments:
 
@@ -51,7 +63,7 @@ x[i_ := 0...n]      -- 0-based index and length n
 x[i_ := 1...n]      -- 1-based index and length n
 ```
 
-Reusing a length name across two groups constrains them to equal arity:
+Reusing a length name across two parameter blocks constrains them to equal arity:
 
 ```mlg
 [\linear.combination:coefficients{a...n}:vectors{v...n}]
@@ -76,12 +88,16 @@ A[(i_, j_) := (0, 0)...]
 
 At call sites, rows are separated by `;` and columns by `,`; every row must
 have the same nonzero length. Individual entries are addressed as `A[i, j]`,
-and `A[..., ...] is T` in `when:` constrains every cell.
+and `A[..., ...] is T` in `when:` constrains every cell."
+Id: "9805ffcb-9782-450b-bf73-ca751b604caf"
 
-### Mapping-Parameter Selectors
 
-An ordinary command heading may select parameters from a mapping declared in
-another curly group:
+SectionTitle: "Mapping-Parameter Selectors"
+Id: "8f5fcb20-fa9d-44c4-aaa3-cb4a4b591e11"
+
+
+Text: "An ordinary command heading may select parameters from a mapping declared in
+another curly block:
 
 - **Exact selector** (`f.x_`): matches the mapping's parameter at that exact
   position (`#1`, `#2`, ...).
@@ -99,16 +115,20 @@ Appendix:
 . written: \"\frac{\partial}{\partial x_?} f?\"
 ```
 
-All selectors must appear in a single curly group with the same owner, whose
-mapping is declared with explicit parameters in exactly one other curly group.
+All selectors must appear in a single curly block with the same owner, whose
+mapping is declared with explicit parameters in exactly one other curly block.
 Several definitions may share the same general signature (such as
 `\integral:d`) provided their specialized signatures (`#1`, `#?`, `#*`) are
 distinct. Overload resolution prefers fixed mapping arity over variadic,
-then exact positions over `#?`, then `#*`; ties are reported as ambiguous.
+then exact positions over `#?`, then `#*`; ties are reported as ambiguous."
+Id: "c040e93d-01f5-42b9-b1c1-f652d2922e7d"
 
-### Entity Headings
 
-Non-command top-level items use sigil-prefixed headings:
+SectionTitle: "Entity Headings"
+Id: "b0617578-bcd2-4e3f-9064-71d93d218ae7"
+
+
+Text: "Non-command top-level items use sigil-prefixed headings:
 
 - `[@person.name]` — `Person:` entries (for example `[@euclid]`,
   `[@emmy.noether]`).
@@ -116,4 +136,4 @@ Non-command top-level items use sigil-prefixed headings:
   `[$rudin.principles]`).
 - `[#topic.name]` — `Topic:` taxonomy entries (for example
   `[#algebra.groups]`)."
-Id: "5a3934bb-4b0a-4ef3-8861-f70c7b7bc9ad"
+Id: "e36c7365-1e23-4e95-8a31-4c8bbe94f403"

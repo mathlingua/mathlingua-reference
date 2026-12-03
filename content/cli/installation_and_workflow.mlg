@@ -3,60 +3,80 @@ Id: "cb6168fc-4d48-4d58-b033-96d9a9231077"
 
 
 Text: "Every `mlg` command operates on the nearest enclosing collection found by
-       searching upward from the current working directory for `mlg.json`.
-
-       ### Installing `mlg`
-
-       Build and install the release binary from the `mathlingua` source
-       repository:
-
-       ```text
-       cargo build --release
-       ```
-
-       Place `target/release/mlg` on your `PATH` (for example by symlinking it
-       into `~/.local/bin/mlg`). Verify the installation with `mlg version`.
-
-       ### Global Event Options
-
-       All subcommands accept three global options that filter and annotate
-       diagnostic and log output:
-
-       ```text
-       --event-audience <user|system>          (alias: --event-scope; comma-separated, default: user)
-       --event-level <log|warning|error|debug> (comma-separated, default: all)
-       --event-markers                         (prefix each event with machine-readable markers)
-       ```
-
-       ### `mlg init`
-
-       Initializes a collection in the current directory:
-
-       ```text
-       mlg init
-       ```
-
-       Creates `content/` if absent and writes `mlg.json` with default values
-       (`\"name\": \"\"`, `\"version\": \"0\"`, `\"margin\": 80`,
-       `\"formatOnCheck\": true`, `\"outputDir\": \"docs\"`). If `mlg.json`
-       already exists, `mlg init` fills in missing required fields while
-       preserving existing values and any custom fields.
-
-       ### `mlg clean`
-
-       Removes the collection's configured `outputDir` (default `docs/`):
-
-       ```text
-       mlg clean
-       ```
-
-       `mlg clean` leaves `content/`, `metadata/`, and `mlg.json` untouched.
-
-       ### `mlg version`
-
-       Prints the package name and version of the `mlg` executable:
-
-       ```text
-       mlg version
-       ```"
+searching upward from the current working directory for `mlg.json`."
 Id: "cede25b5-d2a6-4429-a325-ca8461935505"
+
+
+SectionTitle: "Installing `mlg`"
+Id: "28f44e23-2f98-449d-b1e2-bb5db4e52461"
+
+
+Text: "Build and install the release binary from the `mathlingua` source
+repository:
+
+```text
+cargo build --release
+```
+
+Place `target/release/mlg` on your `PATH` (for example by symlinking it
+into `~/.local/bin/mlg`). Verify the installation with `mlg version`."
+Id: "2e4580bc-7653-410f-9d66-324977f3671f"
+
+
+SectionTitle: "Global Event Options"
+Id: "11a9130f-745f-4ce1-ae86-7cff8823a2ad"
+
+
+Text: "All subcommands accept three global options that filter and annotate
+diagnostic and log output:
+
+```text
+--event-audience <user|system>          (alias: --event-scope; comma-separated, default: user)
+--event-level <log|warning|error|debug> (comma-separated, default: all)
+--event-markers                         (prefix each event with machine-readable markers)
+```"
+Id: "16de42ba-3db3-4583-b631-0b15e3302566"
+
+
+SectionTitle: "`mlg init`"
+Id: "0575e281-60de-46b3-81ab-26ffdd77a9f1"
+
+
+Text: "Initializes a collection in the current directory:
+
+```text
+mlg init
+```
+
+Creates `content/` if absent and writes `mlg.json` with default values
+(`\"name\": \"\"`, `\"version\": \"0\"`, `\"margin\": 80`,
+`\"formatOnCheck\": true`, `\"outputDir\": \"docs\"`). If `mlg.json`
+already exists, `mlg init` fills in missing required fields while
+preserving existing values and any custom fields."
+Id: "a5220794-f809-4c25-9539-9bc273a9e793"
+
+
+SectionTitle: "`mlg clean`"
+Id: "5cff4b39-854e-4e49-ab0b-38d9d7a35f6b"
+
+
+Text: "Removes the collection's configured `outputDir` (default `docs/`):
+
+```text
+mlg clean
+```
+
+`mlg clean` leaves `content/`, `metadata/`, and `mlg.json` untouched."
+Id: "e34b2993-88cd-4af1-9213-59b82b2a61dc"
+
+
+SectionTitle: "`mlg version`"
+Id: "dacb3dab-ba54-47f9-bdd8-c265cf18efde"
+
+
+Text: "Prints the package name and version of the `mlg` executable:
+
+```text
+mlg version
+```"
+Id: "c2113e85-58f7-409f-925c-219323ecb976"

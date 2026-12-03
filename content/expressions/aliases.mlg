@@ -3,63 +3,75 @@ Id: "97bd409a-f810-4944-a7fa-926facce3ec4"
 
 
 Text: "Mathlingua provides three alias forms: **expression aliases** (`:=>`),
-       **writing aliases** (`:~>`), and **specification-operator aliases**
-       (`:->` and `:<->:`).
-
-       ### Expression Aliases (`:=>`)
-
-       An expression alias introduces a local shorthand for a command or
-       expression inside `Appendix:` `. aliases:` (or inside `Requires:` /
-       `Enables:`):
-
-       ```mlg-fragment
-       \f{x_} :=> \function.value{f, x_}
-       e :=> G..e
-       ```
-
-       Expression aliases apply within their enclosing scope (or to instances of
-       the owning type when placed in `Requires:` / `Enables:`). Refined command
-       headers are not valid on the left-hand side of `:=>`.
-
-       ### Writing Aliases (`:~>`)
-
-       A writing alias is a double-quoted string mapping an identifier to a
-       LaTeX template for rendering:
-
-       ```mlg
-       Writing:
-       . \"alpha :~> \alpha\"
-       . \"beta :~> \beta\"
-       . \"epsilon :~> \varepsilon\"
-       ```
-
-       Top-level `Writing:` blocks apply across the entire collection, so
-       writing `alpha123` renders as $\alpha_{123}$ when `\"alpha :~> \alpha\"`
-       is defined. Individual items may override collection-wide writing rules
-       locally inside `Appendix:` `. writing:`.
-
-       ### Specification-Operator Aliases (`:->` and `:<->:`)
-
-       Specification-operator aliases define how a quoted specification operator
-       (such as `\"in\"`) behaves as a capability inside `Requires:` or
-       `Enables:`:
-
-       - **One-way implication (`:->`)**: knowing the left specification
-         establishes the right-hand type or specification facts:
-
-       ```mlg-fragment
-       capability: x_ \"in\" A :-> x_ \"in\" B
-       capability: x_ \"in\" X :-> x_ is \\anything
-       ```
-
-       - **Bidirectional equivalence (`:<->:`)**: the left specification is
-         equivalent to the semicolon-separated facts on the right:
-
-       ```mlg-fragment
-       capability: x_ \"in\" H :<->: x_ \"in\" G; x_ is \subgroup.member:of{H}
-       ```
-
-       The right-hand side of `:->` and `:<->:` contains declaration-form facts
-       using `is` or specification operators (not predicate forms such as
-       `is?`)."
+**writing aliases** (`:~>`), and **specification-operator aliases**
+(`:->` and `:<->:`)."
 Id: "58827a5d-89e3-48ad-9031-8c29dbeb70da"
+
+
+SectionTitle: "Expression Aliases (`:=>`)"
+Id: "be362e39-cdc0-4f30-b30c-f3970d07cc93"
+
+
+Text: "An expression alias introduces a local shorthand for a command or
+expression inside `Appendix:` `. aliases:` (or inside `Requires:` /
+`Enables:`):
+
+```mlg-fragment
+\f{x_} :=> \function.value{f, x_}
+e :=> G..e
+```
+
+Expression aliases apply within their enclosing scope (or to instances of
+the owning type when placed in `Requires:` / `Enables:`). Refined command
+headers are not valid on the left-hand side of `:=>`."
+Id: "88a1e613-9c6b-4ce4-ae50-1d9196592c94"
+
+
+SectionTitle: "Writing Aliases (`:~>`)"
+Id: "033ee0cb-5bcb-4c59-86f8-61626c325215"
+
+
+Text: "A writing alias is a double-quoted string mapping an identifier to a
+LaTeX template for rendering:
+
+```mlg
+Writing:
+. \"alpha :~> \alpha\"
+. \"beta :~> \beta\"
+. \"epsilon :~> \varepsilon\"
+```
+
+Top-level `Writing:` blocks apply across the entire collection, so
+writing `alpha123` renders as $\alpha_{123}$ when `\"alpha :~> \alpha\"`
+is defined. Individual items may override collection-wide writing rules
+locally inside `Appendix:` `. writing:`."
+Id: "79ef9c9d-ddc1-4e4f-8a32-144abd0721b7"
+
+
+SectionTitle: "Specification-Operator Aliases (`:->` and `:<->:`)"
+Id: "ee647f0b-4d26-47af-a67e-f5d68295e105"
+
+
+Text: "Specification-operator aliases define how a quoted specification operator
+(such as `\"in\"`) behaves as a capability inside `Requires:` or
+`Enables:`:
+
+- **One-way implication (`:->`)**: knowing the left specification
+  establishes the right-hand type or specification facts:
+
+```mlg-fragment
+capability: x_ \"in\" A :-> x_ \"in\" B
+capability: x_ \"in\" X :-> x_ is \\anything
+```
+
+- **Bidirectional equivalence (`:<->:`)**: the left specification is
+  equivalent to the semicolon-separated facts on the right:
+
+```mlg-fragment
+capability: x_ \"in\" H :<->: x_ \"in\" G; x_ is \subgroup.member:of{H}
+```
+
+The right-hand side of `:->` and `:<->:` contains declaration-form facts
+using `is` or specification operators (not predicate forms such as
+`is?`)."
+Id: "6486840f-978f-4c5b-91e8-54e640c109d3"

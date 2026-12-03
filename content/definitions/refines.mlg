@@ -20,11 +20,15 @@ Requires?: ...
 Enables?: ...
 Appendix?: ...
 Id?: \"...\"
-```
+```"
+Id: "c1ffe20d-12c0-494f-a5c1-9c81e4645fef"
 
-### Target Form and Inferred Base Type
 
-Because the base construct is already given after `::` in the heading, the
+SectionTitle: "Target Form and Inferred Base Type"
+Id: "71e420d9-0ec1-42d9-99ef-caa29b92d5a0"
+
+
+Text: "Because the base construct is already given after `::` in the heading, the
 `Refines:` target names only the refined subject form—it does **not** repeat
 `is <base>`:
 
@@ -47,11 +51,15 @@ every structural shape that is present must agree with the base. For tuple
 expansions, component shapes match positionally while component names act as
 local aliases. When rendered, the viewer makes the inferred base type explicit
 (for example, displaying `Refines: G ::= (X, *, e)` under `[\(finite)::group]`
-as `G ::= (X, *, e) is \group`).
+as `G ::= (X, *, e) is \group`)."
+Id: "fe08cf79-1416-4948-b413-554df4d5a676"
 
-### Implied Refinements in `specifies:`
 
-Inside a `Refines:` group, `specifies:` may state that the refinement implies
+SectionTitle: "Implied Refinements in `specifies:`"
+Id: "99af65d1-18ac-4fe9-ac24-80c0d3d1504b"
+
+
+Text: "Inside a `Refines:` construct, `specifies:` may state that the refinement implies
 other refinements on the subject. For a refinement without `implicitly:` or
 `explicitly:`, the right-hand side of `is` **must repeat the exact base type
 from after `::` in the heading** (omitting `?` optionality markers):
@@ -68,11 +76,15 @@ Appendix:
 Semantically, this adapts dynamically to the subject's concrete type, including
 subtypes: if `\real.function` extends `\function:on{\reals}:to{\reals}` and
 `f is \(bijective)::real.function`, the checker deduces
-`f is \(injective, surjective)::real.function`.
+`f is \(injective, surjective)::real.function`."
+Id: "d0d2c199-5dcf-4585-919b-80f67c718e86"
 
-### Refining Tuple Components
 
-When refining a structured tuple, `specifies:` may add one or more adjectives
+SectionTitle: "Refining Tuple Components"
+Id: "db3315c1-fbbc-4b38-8095-fd0878541fd8"
+
+
+Text: "When refining a structured tuple, `specifies:` may add one or more adjectives
 to a destructured component's inherited type without changing its underlying
 base type:
 
@@ -88,11 +100,15 @@ The component refinement composes additively with any refinements the component
 already carries and propagates to subtypes of the refined type: if
 `\cool.group` extends `\group` and `G ::= (X, *, e) is \(finite)::cool.group`,
 then `X is \(finite)::set` follows automatically. A component `specifies:` that
-replaces the underlying base type is rejected.
+replaces the underlying base type is rejected."
+Id: "a4515bbb-c075-4e22-9d63-4e4d2f30581a"
 
-### Refined Infix Specifications
 
-An infix specification operator may be refined with the same parenthesized
+SectionTitle: "Refined Infix Specifications"
+Id: "9dbfdb89-5b66-491a-b80f-a810974e5012"
+
+
+Text: "An infix specification operator may be refined with the same parenthesized
 syntax:
 
 ```mlg
@@ -105,20 +121,24 @@ satisfies:
 Appendix:
 . adjective: \"proper\"
 . written: \"A? \subsetneq B?\"
-```
+```"
+Id: "8677fcdb-4b59-4a68-8a41-5ed7937df8f9"
 
-### Subtype Refinement Markers (`implicitly:` and `explicitly:`)
 
-A refinement of a base type is automatically available on its subtypes: if
+SectionTitle: "Subtype Refinement Markers (`implicitly:` and `explicitly:`)"
+Id: "06443db0-2532-4a30-841b-1858788de3b0"
+
+
+Text: "A refinement of a base type is automatically available on its subtypes: if
 `\(finite)::magma` refines `\magma` and `\group` extends `\magma`, then
 `\(finite)::group` is already valid without redeclaration. When an author
 chooses to write out the subtype refinement anyway—either for documentation or
 to add stronger properties—one of two mutually exclusive zero-argument markers
 immediately after `Refines:` states the intent:
 
-- **`implicitly:`** declares that the group merely restates the inherited
+- **`implicitly:`** declares that the construct merely restates the inherited
   refinement. Its `specifies:` clause must literally name the direct parent
-  type's refinement (such as `specifies: G is \(finite)::magma`), and the group
+  type's refinement (such as `specifies: G is \(finite)::magma`), and the construct
   may not add properties (`satisfies:`, `Requires:`, `Enables:`, or
   `justification:`), though scaffolding `using:`, `when:`, and `assuming:`
   sections remain allowed.
@@ -131,4 +151,4 @@ another type.
 
 `Appendix:` for a `Refines:` item requires `. adjective:` (and rejects
 `. called:`)."
-Id: "c1ffe20d-12c0-494f-a5c1-9c81e4645fef"
+Id: "fa4887ab-213e-4022-844b-94ed6b3c32bf"

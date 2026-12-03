@@ -4,11 +4,15 @@ Id: "60be64a1-dce7-42af-a2cc-0bd5f242f07e"
 
 Text: "Alongside formal definitions and propositions, Mathlingua includes
 top-level items for document narrative, global notation mappings, historical
-people, and bibliographic citations.
+people, and bibliographic citations."
+Id: "1bc82a01-2453-4bfb-be5e-316fcd1c4b8c"
 
-### Document Prose (`Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:`)
 
-Four unheaded top-level groups structure exposition within a file:
+SectionTitle: "Document Prose (`Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:`)"
+Id: "c33807af-50fd-4d52-8b08-519c05215720"
+
+
+Text: "Four unheaded top-level constructs structure exposition within a file:
 
 ```mlg
 Title: \"Group Theory\"
@@ -27,11 +31,15 @@ inherited operation.\"
 Each accepts a single quoted Markdown string. `Title:` names the page;
 `SectionTitle:` and `SubsectionTitle:` divide it into headings; `Text:` renders
 explanatory prose (which may include checked embedded Mathlingua fragments and
-code blocks).
+code blocks)."
+Id: "1e90b4e4-7105-4de6-967c-1ca830a440b9"
 
-### Global Notation (`Writing:`)
 
-A top-level `Writing:` group registers collection-wide writing aliases as
+SectionTitle: "Global Notation (`Writing:`)"
+Id: "17e7018c-9f38-40ba-b3b1-17ea219eebf6"
+
+
+Text: "A top-level `Writing:` construct registers collection-wide writing aliases as
 double-quoted strings mapping identifiers to LaTeX:
 
 ```mlg
@@ -43,22 +51,30 @@ Writing:
 
 Top-level `Writing:` rules apply across expressions, statements, and
 specifications throughout the collection. Individual items may override them
-locally with `Appendix:` `. writing:`.
+locally with `Appendix:` `. writing:`."
+Id: "1cf30dbd-f69f-4cc8-b8ba-3c2103ee3239"
 
-### People (`Person:`)
 
-`Person:` records a mathematician or author under an `@`-prefixed heading, with
+SectionTitle: "People (`Person:`)"
+Id: "d6f3eef6-22fe-4811-b013-25d13fbc923b"
+
+
+Text: "`Person:` records a mathematician or author under an `@`-prefixed heading, with
 one or more names and an optional `biography:`:
 
 ```mlg
 [@emmy.noether]
 Person: \"Emmy Noether\"
 biography: \"German mathematician whose work founded modern abstract algebra.\"
-```
+```"
+Id: "edcddade-b1d1-462d-a37a-4113f46fc007"
 
-### Bibliographic Entries (`Resource:`)
 
-`Resource:` records a book, paper, lecture note, or web page under a
+SectionTitle: "Bibliographic Entries (`Resource:`)"
+Id: "b4a5f100-d9b8-4899-9d81-f4b886a724fe"
+
+
+Text: "`Resource:` records a book, paper, lecture note, or web page under a
 `$`-prefixed heading so items can cite it inside `Appendix:` `. references:`:
 
 ```mlg
@@ -73,7 +89,7 @@ Resource:
 . description: \"Classic introduction to real analysis.\"
 ```
 
-A `Resource:` group must contain at least one field from the table below. Every
+A `Resource:` construct must contain at least one field from the table below. Every
 field takes a single quoted string **except `author:`**, which takes one or
 more quoted author names:
 
@@ -94,4 +110,4 @@ more quoted author names:
 | `url:` | single | Direct link to the resource. |
 | `homepage:` | single | Link to the work's or author's home page. |
 | `description:` | single | Short summary of the resource. |"
-Id: "1bc82a01-2453-4bfb-be5e-316fcd1c4b8c"
+Id: "9efd0f6e-7d32-450c-afe0-b6461713b4b4"

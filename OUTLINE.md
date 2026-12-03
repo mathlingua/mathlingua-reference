@@ -13,7 +13,7 @@ reference summary.
   - **Propositions and Proofs** (`propositions_and_proofs.mlg`) — `Theorem:`, `given:`/`where:`/`then:`, and checked prose proofs.
 - **Collections and Document Layout** (`collections/`)
   - **Collections and `mlg.json`** (`collections_and_config.mlg`) — Directory layout, `mlg.json`, `toc`, `_preface_.mlg`, and global scope.
-  - **Document Layout and Groups** (`document_structure.mlg`) — Headings, top-level group kinds, sections, indentation, comments, quoted text, and `Id:`.
+  - **Document Layout and Constructs** (`document_structure.mlg`) — Headings, top-level construct kinds, sections, indentation, comments, quoted text, and `Id:`.
 - **Forms, Types, and Operators** (`formulations/`)
   - **Names, Placeholders, and Forms** (`lexical_forms.mlg`) — Identifiers, backtick stropping, `x_`/`x__`, structured forms, and variadics.
   - **Declarations, Bindings, and Equality** (`declarations_and_equality.mlg`) — `::=`, `:=`, `=`, and `!=`.
@@ -41,7 +41,7 @@ reference summary.
   - **Assertions and Justifications** (`have_and_justification.mlg`) — `have:`/`iff:`, `have:`/`asserting:`/`by:`/`because:`, and `Appendix:` `. justification:`.
 - **Appendix, Prose, and Rendering** (`documentation/`)
   - **Prose, Writing, People, and Resources** (`prose_and_entities.mlg`) — Prose headings, `Writing:`, `Person:`, and `Resource:` fields.
-  - **`Appendix:` and Metadata** (`appendix.mlg`) — Unordered rules, documented entries, containers, per-group matrix, and `metadata:`.
+  - **`Appendix:` and Metadata** (`appendix.mlg`) — Unordered rules, documented entries, containers, per-construct matrix, and `metadata:`.
   - **Templates and Rendering** (`templates_and_rendering.mlg`) — `written:`/`called:`/`adjective:`, `A?`/`A+?`/`A-?`, `@[...]{...}`, variadic placeholders, card layout, and KaTeX checks.
   - **Mathlingua in Prose** (`embedded_prose.mlg`) — `{. ... .}`, `{{. ... .}}`, `{: \thm :}`, quotations, `<<scope>>` markers, and code fences.
 - **Type Checking and Resolution** (`type_checking/`)

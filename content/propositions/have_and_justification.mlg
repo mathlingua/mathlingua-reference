@@ -3,61 +3,73 @@ Id: "6abeeee6-466e-4daf-b3a2-cdfc7f81763b"
 
 
 Text: "The `have:` clause records an intermediate assertion, equivalence, or
-       justified step inside a definition or theorem, and `Appendix:` `.
-       justification:` attaches structured justifications to labeled items.
-
-       ### Biconditional Assertions (`have:` / `iff:`)
-
-       `have:` paired with `iff:` asserts that two clauses are logically
-       equivalent:
-
-       ```mlg-fragment
-       . have: G is? \(abelian)::group
-         iff:
-         . forAll: a, b \"in\" X
-           then: a * b = b * a
-       ```
-
-       ### Justified Assertions (`have:` / `asserting:` / `by:` / `because:`)
-
-       `have:` may also state one or more clauses accompanied by optional local
-       assumptions (`asserting:`), citations (`by:`), and prose explanation
-       (`because:`):
-
-       ```mlg-fragment
-       . have:
-         . let:
-           . C := A \.union./ B
-           then:
-           . C is? \set
-         asserting: A \:subset?:/ \reals
-         by: (:hyp.1:)
-         because: \"Because A is already contained in the real numbers.\"
-       ```
-
-       - **`asserting:`** introduces local facts (such as `A \:subset?:/ \reals`
-         or `x is? \positive.real`) that are assumed while checking the `have:`
-         body—for example to resolve a unification conflict or supply a fact
-         established by an earlier step.
-       - **`by:`** cites labels (`(:label:)`) or theorem/axiom commands that
-         justify the step.
-       - **`because:`** provides a quoted prose explanation.
-
-       ### Item-Level `justification:` in `Appendix:`
-
-       A top-level item's `Appendix:` may include a single `. justification:`
-       container whose entries target labels elsewhere in the item (`for:
-       (:label:)` or a `[label]` heading), restate the labeled formulation in
-       `have:`, and supply optional `asserting:`, `by:`, and `because:` (text or
-       clauses):
-
-       ```mlg-fragment
-       Appendix:
-       . called: \"uniqueness of identity\"
-       . justification:
-         . for: (:step.1:)
-           have: e' = e
-           by: \group.identity
-           because: \"Follows directly from the left-identity axiom.\"
-       ```"
+justified step inside a definition or theorem, and `Appendix:` `.
+justification:` attaches structured justifications to labeled items."
 Id: "2bdbb04f-dfb6-4b16-98d3-8e5260ce2242"
+
+
+SectionTitle: "Biconditional Assertions (`have:` / `iff:`)"
+Id: "6d30797c-498a-428f-a228-64aa0a161429"
+
+
+Text: "`have:` paired with `iff:` asserts that two clauses are logically
+equivalent:
+
+```mlg-fragment
+. have: G is? \(abelian)::group
+  iff:
+  . forAll: a, b \"in\" X
+    then: a * b = b * a
+```"
+Id: "d222e66a-d1d6-470c-93df-772242831570"
+
+
+SectionTitle: "Justified Assertions (`have:` / `asserting:` / `by:` / `because:`)"
+Id: "da64ff78-34c9-4c61-a32d-e7b1cc0962aa"
+
+
+Text: "`have:` may also state one or more clauses accompanied by optional local
+assumptions (`asserting:`), citations (`by:`), and prose explanation
+(`because:`):
+
+```mlg-fragment
+. have:
+  . let:
+    . C := A \.union./ B
+    then:
+    . C is? \set
+  asserting: A \:subset?:/ \reals
+  by: (:hyp.1:)
+  because: \"Because A is already contained in the real numbers.\"
+```
+
+- **`asserting:`** introduces local facts (such as `A \:subset?:/ \reals`
+  or `x is? \positive.real`) that are assumed while checking the `have:`
+  body—for example to resolve a unification conflict or supply a fact
+  established by an earlier step.
+- **`by:`** cites labels (`(:label:)`) or theorem/axiom commands that
+  justify the step.
+- **`because:`** provides a quoted prose explanation."
+Id: "e2bac729-9697-43b5-9024-d77130b13f46"
+
+
+SectionTitle: "Item-Level `justification:` in `Appendix:`"
+Id: "bbb80306-3499-4eb7-a27f-6ee8384c01da"
+
+
+Text: "A top-level item's `Appendix:` may include a single `. justification:`
+container whose entries target labels elsewhere in the item (`for:
+(:label:)` or a `[label]` heading), restate the labeled formulation in
+`have:`, and supply optional `asserting:`, `by:`, and `because:` (text or
+clauses):
+
+```mlg-fragment
+Appendix:
+. called: \"uniqueness of identity\"
+. justification:
+  . for: (:step.1:)
+    have: e' = e
+    by: \group.identity
+    because: \"Follows directly from the left-identity axiom.\"
+```"
+Id: "79ffc8ff-d1f2-4b7d-bcf5-292f94e25628"

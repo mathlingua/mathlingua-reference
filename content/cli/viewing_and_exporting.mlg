@@ -3,81 +3,93 @@ Id: "1cb30ffe-5ed4-4b9e-8bab-368a15f39db1"
 
 
 Text: "The `mlg` executable embeds all web viewer assets directly, so serving a
-       live preview, exporting a static website, and publishing versioned
-       releases require no Node.js or external build tools.
-
-       ### `mlg view`
-
-       ```text
-       mlg view [--port PORT] [--watch] [--read-only]
-       ```
-
-       Starts a local HTTP server (listening on `0.0.0.0`, default port `3000`)
-       serving an interactive rendered view of the collection.
-
-       - **`--port PORT`** chooses a different port.
-       - **`--watch`** starts immediately even if initial files contain errors,
-         watches `.mlg`, `toc`, and `mlg.json` files, rebuilds on every change,
-         and triggers connected browser tabs to reload automatically. If an edit
-         introduces an error, the last valid view stays displayed while
-         diagnostics print to the terminal.
-       - **`--read-only`** loads and watches the collection without inserting
-         missing `Id:` sections on disk.
-
-       Appending `?embedded` to the viewer URL hides the top navigation bar and
-       breadcrumbs for embedding inside an editor. The viewer toolbar provides
-       font selection (`Default` and `Euler`), font-size controls, spacing tiers
-       (`Compact`, `Comfortable`, `Spacious`), an **Expression types** toggle
-       showing inferred per-line types, clickable definition drawers, source
-       toggles, and ten color themes (`Atomic`, `Classic`, `Field Guide`, `Flat
-       Gray`, `Journal`, `LCD`, `Manuscript`, `Mono`, `Retro`, `Sepia`) in
-       `light`, `dark`, and `auto` modes.
-
-       ### `mlg export`
-
-       ```text
-       mlg export [--base-path PATH] [--cname DOMAIN] [--force]
-       ```
-
-       Checks and renders the collection, then writes a standalone static copy
-       of the viewer into the collection's configured `outputDir` (`docs/` by
-       default, alongside `content/` and `metadata/`).
-
-       - **`--force`** allows replacing a non-empty `outputDir` (without
-         `--force`, export refuses to overwrite a non-empty directory; it always
-         errors if `outputDir` exists as a regular file).
-       - **`--base-path PATH`** configures hosting beneath a domain subpath
-         (such as `/mathlingua-reference`). Must be a path, not a URL, with no
-         query string or fragment. When omitted, it is inferred from the Git
-         remote for GitHub Pages project sites; pass `/` to serve at a domain
-         root.
-       - **`--cname DOMAIN`** writes a GitHub Pages `CNAME` file containing a
-         bare domain name and suppresses automatic GitHub Pages `--base-path`
-         inference so the site serves at `/`.
-
-       Every export includes `.nojekyll` and per-route JSON data files. Export
-       stops without writing if the collection has no files or fails checking.
-
-       ### `mlg release`
-
-       ```text
-       mlg release --summary TEXT [--dry-run] [--diff]
-       ```
-
-       Records an immutable version snapshot of the collection:
-
-       - **`--summary TEXT`** (required) describes the release.
-       - **`--dry-run`** previews the release report without modifying any
-         files.
-       - **`--diff`** prints per-item diffs for every item changed since the
-         previous release.
-
-       Before writing anything, `mlg release` requires a Git repository with a
-       clean working tree and a clean `mlg check` pass. It hashes every
-       top-level item, versions changed items, and transitively re-versions
-       definitions whose dependencies changed. It appends history entries to
-       `metadata/collection.json` and `metadata/items/<id>.json`, increments
-       `version` in `mlg.json`, and—on a non-dry-run release—automatically runs
-       `mlg clean` and `mlg export --force` (with default `--base-path` and
-       `--cname`) so `outputDir` matches the release."
+live preview, exporting a static website, and publishing versioned
+releases require no Node.js or external build tools."
 Id: "24090cce-3114-4cfd-9df0-28d5bd43db42"
+
+
+SectionTitle: "`mlg view`"
+Id: "22475e59-8773-40ea-9ae7-0ff47827c690"
+
+
+Text: "```text
+mlg view [--port PORT] [--watch] [--read-only]
+```
+
+Starts a local HTTP server (listening on `0.0.0.0`, default port `3000`)
+serving an interactive rendered view of the collection.
+
+- **`--port PORT`** chooses a different port.
+- **`--watch`** starts immediately even if initial files contain errors,
+  watches `.mlg`, `toc`, and `mlg.json` files, rebuilds on every change,
+  and triggers connected browser tabs to reload automatically. If an edit
+  introduces an error, the last valid view stays displayed while
+  diagnostics print to the terminal.
+- **`--read-only`** loads and watches the collection without inserting
+  missing `Id:` sections on disk.
+
+Appending `?embedded` to the viewer URL hides the top navigation bar and
+breadcrumbs for embedding inside an editor. The viewer toolbar provides
+font selection (`Default` and `Euler`), font-size controls, spacing tiers
+(`Compact`, `Comfortable`, `Spacious`), an **Expression types** toggle
+showing inferred per-line types, clickable definition drawers, source
+toggles, and ten color themes (`Atomic`, `Classic`, `Field Guide`, `Flat
+Gray`, `Journal`, `LCD`, `Manuscript`, `Mono`, `Retro`, `Sepia`) in
+`light`, `dark`, and `auto` modes."
+Id: "bc67f1ee-0e75-4b25-abd5-7e267afdc20f"
+
+
+SectionTitle: "`mlg export`"
+Id: "0900f084-ea7e-4a5f-811b-199977cb864d"
+
+
+Text: "```text
+mlg export [--base-path PATH] [--cname DOMAIN] [--force]
+```
+
+Checks and renders the collection, then writes a standalone static copy
+of the viewer into the collection's configured `outputDir` (`docs/` by
+default, alongside `content/` and `metadata/`).
+
+- **`--force`** allows replacing a non-empty `outputDir` (without
+  `--force`, export refuses to overwrite a non-empty directory; it always
+  errors if `outputDir` exists as a regular file).
+- **`--base-path PATH`** configures hosting beneath a domain subpath
+  (such as `/mathlingua-reference`). Must be a path, not a URL, with no
+  query string or fragment. When omitted, it is inferred from the Git
+  remote for GitHub Pages project sites; pass `/` to serve at a domain
+  root.
+- **`--cname DOMAIN`** writes a GitHub Pages `CNAME` file containing a
+  bare domain name and suppresses automatic GitHub Pages `--base-path`
+  inference so the site serves at `/`.
+
+Every export includes `.nojekyll` and per-route JSON data files. Export
+stops without writing if the collection has no files or fails checking."
+Id: "5fc3948d-9457-4b17-a6ad-b534cdec0785"
+
+
+SectionTitle: "`mlg release`"
+Id: "24c10cbf-ccf4-4499-9935-5a8b0e422316"
+
+
+Text: "```text
+mlg release --summary TEXT [--dry-run] [--diff]
+```
+
+Records an immutable version snapshot of the collection:
+
+- **`--summary TEXT`** (required) describes the release.
+- **`--dry-run`** previews the release report without modifying any
+  files.
+- **`--diff`** prints per-item diffs for every item changed since the
+  previous release.
+
+Before writing anything, `mlg release` requires a Git repository with a
+clean working tree and a clean `mlg check` pass. It hashes every
+top-level item, versions changed items, and transitively re-versions
+definitions whose dependencies changed. It appends history entries to
+`metadata/collection.json` and `metadata/items/<id>.json`, increments
+`version` in `mlg.json`, and—on a non-dry-run release—automatically runs
+`mlg clean` and `mlg export --force` (with default `--base-path` and
+`--cname`) so `outputDir` matches the release."
+Id: "57f71f32-7c5d-447b-9b65-bd73f6627452"

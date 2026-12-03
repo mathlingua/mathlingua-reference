@@ -3,107 +3,123 @@ Id: "8095b1c5-dc8a-40e9-8810-c192fc8c79f1"
 
 
 Text: "In addition to authoring and publishing workflows, `mlg` provides
-       commands for inspecting collections, integrating with editors, and
-       isolating reproducible bug reports.
-
-       ### `mlg search`
-
-       ```text
-       mlg search [--json] <QUERY>
-       ```
-
-       Loads the collection (auto-inserting any missing top-level `Id:` sections
-       on disk) and performs a case-insensitive search across each item's
-       definition keys, heading, group kind, UUID `id`, and—if none of those
-       matched—raw source text. With `--json`, it outputs:
-
-       ```text
-       {
-         \"query\": \"group\",
-         \"totalMatches\": 1,
-         \"matches\": [
-           {
-             \"filePath\": \"content/algebra/groups.mlg\",
-             \"id\": \"bc7fdaea-a45a-4569-8607-78555d8a03eb\",
-             \"kind\": \"Declares\",
-             \"heading\": \"\\group\",
-             \"definitionKeys\": [\"5c67726f7570\"],
-             \"matchReasons\": [\"heading: \\\"\\group\\\"\"],
-             \"snippet\": \"Declares: G ::= (X, *, e) is \\monoid via (X, *, e)\"
-           }
-         ]
-       }
-       ```
-
-       ### `mlg structure`
-
-       ```text
-       mlg structure [--json]
-       ```
-
-       Loads the collection (auto-inserting any missing top-level `Id:` sections
-       on disk) and prints the collection title, directory tree (noting which
-       directories have a `_preface_.mlg`), each file's title and defined
-       commands, and each item's UUID, kind, heading, and decoded command
-       signatures. With `--json`, it emits:
-
-       ```text
-       {
-         \"title\": \"Collection Title\",
-         \"directories\": [
-           { \"path\": \"content/algebra\", \"title\": \"Algebra\", \"hasPreface\": true }
-         ],
-         \"files\": [
-           {
-             \"path\": \"content/algebra/groups.mlg\",
-             \"title\": \"Groups\",
-             \"definedCommands\": [\"\\group\", \"\\lagrange.theorem\"],
-             \"items\": [
-               {
-                 \"id\": \"uuid-here\",
-                 \"kind\": \"Theorem\",
-                 \"heading\": \"\\lagrange.theorem\",
-                 \"definitionKeys\": [\"5c6c616772616e67652e7468656f72656d\"],
-                 \"commands\": [\"\\lagrange.theorem\"]
-               }
-             ]
-           }
-         ]
-       }
-       ```
-
-       ### Language Server (`mlg lsp`)
-
-       ```text
-       mlg lsp [--read-only]
-       ```
-
-       Runs a Language Server Protocol (LSP) server over standard input and
-       output for editor integration, providing live diagnostics, formatting,
-       hover information, and navigation. Pass `--read-only` to prevent `mlg
-       lsp` from inserting missing `Id:` sections on disk.
-
-       ### Hidden and Diagnostic Commands
-
-       Five subcommands are intentionally omitted from `mlg --help` (`mlg lsp`
-       plus the four below):
-
-       ```text
-       mlg debug
-       mlg extract ID
-       mlg report ID [ID...]
-       mlg whte_rbt.obj
-       ```
-
-       - **`mlg debug`** opens an interactive terminal UI for testing
-         formulation, structural, and command-header parsing directly.
-       - **`mlg extract ID`** loads and checks the collection, locates the
-         top-level item with that `Id:`, and prints a self-contained Mathlingua
-         slice containing the item and all of its transitive dependencies in
-         dependency-first order (followed by any check diagnostics).
-       - **`mlg report ID [ID...]`** extracts one or more items into a Markdown
-         bug report template, opens an editor in an interactive terminal,
-         and—upon confirmation—submits via `gh` or opens a prefilled GitHub
-         issue URL.
-       - **`mlg whte_rbt.obj`** prints an animated terminal easter egg."
+commands for inspecting collections, integrating with editors, and
+isolating reproducible bug reports."
 Id: "a02faf8d-ca17-4c29-8d5b-c7b0d117d0c7"
+
+
+SectionTitle: "`mlg search`"
+Id: "77fc3291-7c0f-4b2a-8ee6-f1742dbd3202"
+
+
+Text: "```text
+mlg search [--json] <QUERY>
+```
+
+Loads the collection (auto-inserting any missing top-level `Id:` sections
+on disk) and performs a case-insensitive search across each item's
+definition keys, heading, construct kind, UUID `id`, and—if none of those
+matched—raw source text. With `--json`, it outputs:
+
+```text
+{
+  \"query\": \"group\",
+  \"totalMatches\": 1,
+  \"matches\": [
+    {
+      \"filePath\": \"content/algebra/groups.mlg\",
+      \"id\": \"bc7fdaea-a45a-4569-8607-78555d8a03eb\",
+      \"kind\": \"Declares\",
+      \"heading\": \"\\group\",
+      \"definitionKeys\": [\"5c67726f7570\"],
+      \"matchReasons\": [\"heading: \\\"\\group\\\"\"],
+      \"snippet\": \"Declares: G ::= (X, *, e) is \\monoid via (X, *, e)\"
+    }
+  ]
+}
+```"
+Id: "ad2cef30-234a-41eb-b02b-01512ddaa84d"
+
+
+SectionTitle: "`mlg structure`"
+Id: "1e429f50-f9da-42c9-b8f5-e80723a49e03"
+
+
+Text: "```text
+mlg structure [--json]
+```
+
+Loads the collection (auto-inserting any missing top-level `Id:` sections
+on disk) and prints the collection title, directory tree (noting which
+directories have a `_preface_.mlg`), each file's title and defined
+commands, and each item's UUID, kind, heading, and decoded command
+signatures. With `--json`, it emits:
+
+```text
+{
+  \"title\": \"Collection Title\",
+  \"directories\": [
+    { \"path\": \"content/algebra\", \"title\": \"Algebra\", \"hasPreface\": true }
+  ],
+  \"files\": [
+    {
+      \"path\": \"content/algebra/groups.mlg\",
+      \"title\": \"Groups\",
+      \"definedCommands\": [\"\\group\", \"\\lagrange.theorem\"],
+      \"items\": [
+        {
+          \"id\": \"uuid-here\",
+          \"kind\": \"Theorem\",
+          \"heading\": \"\\lagrange.theorem\",
+          \"definitionKeys\": [\"5c6c616772616e67652e7468656f72656d\"],
+          \"commands\": [\"\\lagrange.theorem\"]
+        }
+      ]
+    }
+  ]
+}
+```"
+Id: "cd106ab9-e845-45ba-93c5-8bc561672cf9"
+
+
+SectionTitle: "Language Server (`mlg lsp`)"
+Id: "13360eb9-1e84-4254-8411-67dc7973a70f"
+
+
+Text: "```text
+mlg lsp [--read-only]
+```
+
+Runs a Language Server Protocol (LSP) server over standard input and
+output for editor integration, providing live diagnostics, formatting,
+hover information, and navigation. Pass `--read-only` to prevent `mlg
+lsp` from inserting missing `Id:` sections on disk."
+Id: "6f472e05-9142-487b-8262-8b99f2ea3963"
+
+
+SectionTitle: "Hidden and Diagnostic Commands"
+Id: "4e25cb93-f3d5-494e-ac23-13e64da8b5ae"
+
+
+Text: "Five subcommands are intentionally omitted from `mlg --help` (`mlg lsp`
+plus the four below):
+
+```text
+mlg debug
+mlg extract ID
+mlg report ID [ID...]
+mlg whte_rbt.obj
+```
+
+- **`mlg debug`** opens an interactive terminal UI for testing
+  formulation, structural, and command-header parsing directly.
+- **`mlg extract ID`** loads and checks the collection, locates the
+  top-level item with that `Id:`, and prints a self-contained Mathlingua
+  slice containing the item and all of its transitive dependencies in
+  dependency-first order (followed by any check diagnostics).
+- **`mlg report ID [ID...]`** extracts one or more items into a Markdown
+  bug report template, opens an editor in an interactive terminal,
+  and—upon confirmation—submits via `gh` or opens a prefilled GitHub
+  issue URL.
+- **`mlg whte_rbt.obj`** prints an animated terminal easter egg."
+Id: "241e3f98-add3-44e2-ba92-30ddb1a02051"

@@ -2,12 +2,16 @@ Title: "Reference Summary"
 Id: "7ee163a6-9ef2-4175-9b94-8df0d94084ce"
 
 
-Text: "A compact summary of Mathlingua's top-level groups, clauses, formulation
-syntax, rendering templates, and CLI commands.
+Text: "A compact summary of Mathlingua's top-level constructs, clauses, formulation
+syntax, rendering templates, and CLI commands."
+Id: "c6b29493-8b49-4049-b5f5-1f818c4968b5"
 
-### Top-Level Groups
 
-| Group | Heading | Purpose |
+SectionTitle: "Top-Level Constructs"
+Id: "d11c7c25-d60f-409b-8f0a-a22d60f678cf"
+
+
+Text: "| Construct | Heading | Purpose |
 | :--- | :--- | :--- |
 | `Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:` | none | Page headings and Markdown exposition |
 | `Declares:` | command / spec-infix | Reusable types, interfaces, and specification relations (supports `extends:`) |
@@ -26,15 +30,19 @@ syntax, rendering templates, and CLI commands.
 | `Person:` | `[@person]` | Mathematician entry (`Person:`, `biography?:`) |
 | `Resource:` | `[$resource]` | Bibliographic entry (`title:`, `author:` [1+], `editor:` [1], `year:`, `url:`, ...) |
 
-Every top-level group ends with an optional `Id: \"<uuid>\"`. Non-prose items
+Every top-level construct ends with an optional `Id: \"<uuid>\"`. Non-prose items
 place documentation (`called:`, `written:`, `adjective:`, `description:`,
 `overview:`, `related:`, `discoverer:`) and containers (`justification:`,
 `aliases:`, `writing:`, `references:`, `metadata:`) in `Appendix:` in any
-order (at most one per container).
+order (at most one per container)."
+Id: "ca2ae53c-81f4-4ce7-9e14-5fde2ece9135"
 
-### Formulation Syntax
 
-```mlg-fragment
+SectionTitle: "Formulation Syntax"
+Id: "94eae05d-4f65-4c3b-8808-d43e36b7a983"
+
+
+Text: "```mlg-fragment
 -- Structural expansion, value binding, equality
 G ::= (X, *, e)                      -- structural expansion
 I := A \.intersection./ B            -- value definition
@@ -61,11 +69,15 @@ A \:(proper)::subset:/ B             -- refined infix specification
 f[|x_ := a|]                         -- named function call
 \rational@n                          -- coercion
 (. a + b .) / c                      -- invisible grouping
-```
+```"
+Id: "a4e4a118-79b0-476c-a0e9-89c5fe92c2a1"
 
-### Precedence (Loosest → Tightest)
 
-1. `=>` (right)
+SectionTitle: "Precedence (Loosest → Tightest)"
+Id: "1ab9a972-6191-4fb1-a64b-bf2956ac2424"
+
+
+Text: "1. `=>` (right)
 2. `is`, `is?`, `\"op\"`, `\:...:/`, `memberOf`, `satisfies` (non-assoc)
 3. `\.cmd./` (left — wrap specs in parens: `(x \"in\"? A) \.or./ (x \"in\"? B)`)
 4. `=`, `!=`, `<`, `<=`, `>`, `>=`, special binary ops (left)
@@ -75,11 +87,15 @@ f[|x_ := a|]                         -- named function call
 8. `|op|` named infix ops (left)
 9. Unary prefix `+`, `-`, `op|` (right)
 10. Postfix `x |op` (left)
-11. Atoms: names, literals, calls, coercions, tuples, sets, grouping
+11. Atoms: names, literals, calls, coercions, tuples, sets, grouping"
+Id: "2d544272-4bc8-4a5f-80ae-b91e924d2760"
 
-### Clauses & Builtins
 
-- **Quantifiers**: `forAll:` (`where?`, `then:` — no `suchThat:`), `exists:` /
+SectionTitle: "Clauses & Builtins"
+Id: "5bdfbad5-501c-4adf-89f3-bd6cf7728dee"
+
+
+Text: "- **Quantifiers**: `forAll:` (`where?`, `then:` — no `suchThat:`), `exists:` /
   `existsUnique:` (`suchThat?`), `let:` (1+ bindings, `where?`, `then:`)
 - **Connectives**: `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`, `not:`,
   `if:`/`then:`, `iff:`, `piecewise:` (`if:`/`then:`/`elseIf:`/`else:`)
@@ -89,32 +105,44 @@ f[|x_ := a|]                         -- named function call
   clauses `\\not`, `\\and`, `\\allOf`, `\\or`, `\\anyOf`, `\\oneOf`,
   `\\forAll` (`:where`, `:then`), `\\exists` / `\\existsUnique` (`:suchThat`),
   `\\if`, `\\let`, `\\have`, `\\piecewise`; variadic `\\map`, `\\leftReduce`,
-  `\\rightReduce`
+  `\\rightReduce`"
+Id: "96035c15-ebd0-4ff9-82d6-602be633bf4f"
 
-### `Refines:` `specifies:` Rules
 
-- Subject refinement (without `implicitly:`/`explicitly:`): repeat the exact
+SectionTitle: "`Refines:` `specifies:` Rules"
+Id: "55e419e5-1930-4211-a17e-6b62e3ec0739"
+
+
+Text: "- Subject refinement (without `implicitly:`/`explicitly:`): repeat the exact
   base type from after `::` in the heading (omitting `?`), e.g. under
   `[\(bijective)::function:?on{A}:?to{B}]` write
   `specifies: f is \(injective, surjective)::function:on{A}:to{B}`. Adapts
   dynamically to subtypes.
 - Tuple component refinement: refine the component's inherited base type
   additively (e.g. `specifies: X is \(finite)::set` under `[\(finite)::group]`).
-  Propagates to subtypes.
+  Propagates to subtypes."
+Id: "ffddd0e5-b969-44f1-8f8a-e3c07b0509d7"
 
-### Rendering & Embedded Prose
 
-- Placeholders: `A?` (verbatim), `A+?` (wrap once unless atom), `A-?` (strip
+SectionTitle: "Rendering & Embedded Prose"
+Id: "6eed5c8c-dbbe-4fbd-a121-d0913b5edfd3"
+
+
+Text: "- Placeholders: `A?` (verbatim), `A+?` (wrap once unless atom), `A-?` (strip
   outer parens); conditionals `@[U]{...}:{...}`; variadics `x?{...A}`,
   `x?{B...}`, `x?{...C...}`, 2D `x?{L...{...C}...R}`.
 - Prose math: inline `{. ... .}`, display `{{. ... .}}`, wording modifier
   `{. x is \natural .}[is=\"be a\"]`, theorem citation `{: \thm :}`,
   quotation `''text''[:label:]`, label ref `(:label:)`, balanced scope
-  `<<name>> ... <</name>>`.
+  `<<name>> ... <</name>>`."
+Id: "5361083c-dc0b-4bfc-83fc-97defa9439d4"
 
-### `mlg` Commands
 
-```text
+SectionTitle: "`mlg` Commands"
+Id: "d9c7e847-a6ef-4baa-a149-708e96d93afb"
+
+
+Text: "```text
 mlg init
 mlg check [--json] [--diagnostic-schema] [--watch] [--read-only] [PATH...]
 mlg format [--ids]
@@ -127,4 +155,4 @@ mlg clean
 mlg version
 mlg lsp [--read-only]
 ```"
-Id: "c6b29493-8b49-4049-b5f5-1f818c4968b5"
+Id: "7fceb444-eceb-4971-b29c-04789eb6158a"

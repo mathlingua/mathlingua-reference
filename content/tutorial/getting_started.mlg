@@ -14,8 +14,9 @@ Text: "A Mathlingua project is a **collection**: a directory containing an
        ```
 
        This creates `mlg.json` and an empty `content/` directory. Every `.mlg`
-       file is a sequence of **top-level groups** separated by two blank lines.
-       The simplest groups are prose items such as `Title:` and `Text:`. Save
+       file is a sequence of **top-level constructs** separated by two blank
+       lines. The simplest constructs are prose items such as `Title:` and
+       `Text:`. Save
        the following as `content/sets.mlg`:
 
        ```mlg
@@ -33,8 +34,9 @@ Text: "A Mathlingua project is a **collection**: a directory containing an
        ```
 
        By default, `mlg check` formats the file to the configured margin,
-       inserts a unique `Id:` section on each top-level group that lacks one,
-       parses every structural group and mathematical formulation, and verifies
+       inserts a unique `Id:` section on each top-level construct that lacks
+       one, parses every structural construct and mathematical formulation, and
+       verifies
        all semantic rules. To inspect the rendered document in a browser with
        live reload, run:
 
