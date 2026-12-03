@@ -1,0 +1,88 @@
+Title: "Command, Refined, and Infix Expressions"
+Id: "af809f60-7f25-413d-9ee6-329c4a9c5af8"
+
+
+Text: "Defined mathematical concepts are invoked by **command expressions**
+       starting with a backslash `\`.
+
+       ### Ordinary Commands and Member Access
+
+       A command consists of a dot-separated name chain, optional curly-brace
+       arguments, optional colon-introduced named tails, optional parenthesized
+       call arguments, and an optional `#using{...}` block that supplies
+       explicit values for a command's `using:` parameters:
+
+       ```mlg-fragment
+       \empty.set
+       \cos{theta}
+       \function:on{A}:to{B}
+       \polynomial:coefficients{1, 0, -2}(x)
+       \subset#using{U := \reals}
+       ```
+
+       When a command defines a structured object (via `Defines:` or
+       `Realizes:`), its named components may be accessed directly with `..`:
+
+       ```mlg-fragment
+       \integers..Z
+       \integers..`+`
+       G..X
+       ```
+
+       Because `..` requires a name token on its right, symbolic component names
+       such as `+` or `*` must be backtick-stropped (``\integers..`+` ``).
+
+       ### Refined Command Expressions
+
+       Refined command expressions attach one or more adjective refinements to a
+       base command using `::`:
+
+       ```mlg-fragment
+       \(injective)::function
+       \(injective, surjective)::function:on{A}:to{B}
+       \(continuous:at{x_0})::function:on{\reals}:to{\reals}
+       \topology.(open, connected)::subset:of{X}
+       ```
+
+       - **Multiple refinements** are comma-separated inside `(...)` and compose
+         on the same base type.
+       - **Parameterized refinements** carry colon-introduced tails inside the
+         parentheses, such as `continuous:at{x_0}` or `bounded:by{M}`.
+       - **Prefix namespaces** precede the parenthesized list with a trailing
+         dot, as in `\topology.(open, connected)::subset:of{X}`.
+
+       The target after `::` is always a command chain (with its arguments and
+       tails). Infix specification commands accept the same refinement syntax
+       inside `\:(...)::...:/` and `\:(...)::...?:/`, as in `A
+       \:(nonempty)::subset:/ B`.
+
+       ### Infix Command Expressions
+
+       An infix command wraps a command chain and any arguments between `\.` and
+       `./`:
+
+       ```mlg-fragment
+       A \.union./ B
+       A \.intersection./ B
+       f \.compose:on{X}./ g
+       ```
+
+       Infix commands associate to the left at precedence level 3 (looser than
+       equality and arithmetic, tighter than specification operators).
+
+       ### Inferred Parameters (`X?`)
+
+       Appending `?` to a name in a parameter slot asks the type checker to
+       solve that parameter from surrounding facts via unification, rather than
+       requiring the caller to bind it explicitly. Inferred parameters are
+       supported in three positions:
+
+       ```mlg-fragment
+       f is \function:on{A?}:to{B?}    -- command arguments
+       A \:subset:/ U?                  -- infix-specification targets
+       x \"in\" U?                        -- quoted-specification targets
+       ```
+
+       Inferred parameters follow the same strict unification rules as `using:`
+       symbols and omitted optional tails."
+Id: "6277c6f2-d7f2-4cbb-bcc4-56b58f6c349c"

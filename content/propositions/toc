@@ -1,0 +1,4 @@
+theorems_axioms_conjectures.mlg -> Theorems, Axioms, Conjectures, and Examples
+quantifiers_and_bindings.mlg -> Quantifiers and Local Bindings
+logical_clauses.mlg -> Logical Connectives, Conditionals, and Statements
+have_and_justification.mlg -> Assertions and Justifications

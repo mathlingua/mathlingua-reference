@@ -1,5 +1,5 @@
-Text: "The mlg section documents the collection command-line tool: installation,
-project creation, checking, formatting, exporting, cleaning, releases, editor
-integration, local viewing, and version reporting. Command pages state the
-accepted arguments and the filesystem effects that matter to authors."
-Id: "755d72c0-62fa-480a-ba2c-3c3ab78d12c2"
+Text: "The `mlg` executable initializes, formats, checks, searches, serves,
+exports, and versions Mathlingua collections. It ships as a single
+self-contained binary with embedded viewer assets—requiring no external runtime
+or build tools to view or export a collection."
+Id: "57c42d52-cf09-4c33-9ba8-1d408d8b98b4"

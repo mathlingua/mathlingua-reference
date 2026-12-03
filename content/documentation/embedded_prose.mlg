@@ -1,0 +1,73 @@
+Title: "Mathlingua in Prose"
+Id: "6e705217-71bf-4d2a-a627-437d108914b6"
+
+
+Text: "Prose blocks (`Text:`, `Proof:`, `description:`, and `Example:` prose)
+support checked embedded Mathlingua fragments, theorem references, labeled
+quotations, and lexical scope markers alongside standard Markdown.
+
+### Inline and Display Fragments (`{. ... .}` and `{{. ... .}}`)
+
+- **Inline Mathlingua** is enclosed in `{.` and `.}`.
+- **Display Mathlingua** is enclosed in `{{.` and `.}}`.
+
+Every fragment is parsed, semantically checked in the containing item's scope,
+and rendered to LaTeX. An optional wording modifier immediately after the
+closing delimiter customizes how `is` or a quoted specification operator reads
+in prose:
+
+```text
+Let {. x is \natural .}[is=\"be a\"] and {. y \"in\" X .}[\"in\"=\"from\"].
+```
+
+### Theorem References (`{: ... :}`)
+
+References to defined `Axiom:`, `Theorem:`, and `Conjecture:` items use `{:`
+and `:}` around a bare command name:
+
+```text
+By {: \lagrange.theorem :}, the order of {. H .} divides the order of {. G .}.
+```
+
+Axioms, theorems, and conjectures are reserved for `{: ... :}` and may not
+appear inside `{. ... .}` or `{{. ... .}}`.
+
+### Prose Quotations and Label Citations
+
+A quoted phrase may be labeled with `''quoted text''[:label:]` and cited in
+the containing item's `Appendix:` `. references:` via `. for: (:label:)` and
+`entry: $resource`. It renders in italics followed by a bracketed citation
+linked to the resource URL when present. Standalone `(:label:)` references in
+prose are checked to verify that the label is defined in the containing item.
+
+### Prose Scoping and `<<scope>>` Markers
+
+Each text value begins with its own scope. Inside a theorem's `Proof:`, that
+initial scope inherits the theorem's heading, `given:`, `where:`, and
+item-local `aliases:`, `writing:`, and `references:` from `Appendix:` (but not
+bindings local to `then:`).
+
+Declarations inside fragments using `is`, a specification operator, or `:=`
+introduce symbols for subsequent fragments in the same text value. To limit
+local bindings to a subsection of a proof or paragraph, bracket them with
+balanced named scope markers `<<name>>` and `<</name>>`:
+
+```text
+<<case1>>
+Suppose {. x := 0 .}. Then {. f(x) = 0 .}.
+<</case1>>
+```
+
+The markers themselves do not render, must balance and nest cleanly, and drop
+all bindings introduced inside them upon closing.
+
+### Code Spans, Code Fences, and Entities
+
+- Markdown backtick spans (`` `...` ``) and fenced code blocks suppress
+  fragment (`{. ... .}`) and scope-marker (`<<...>>`) scanning.
+- A fenced code block tagged `mlg` is structurally syntax-parsed as a
+  standalone Mathlingua document during `mlg check`; a block tagged
+  `mlg-fragment` is highlighted without standalone parsing.
+- Outside code spans and `$...$`/`$$...$$` math, HTML character entities
+  (named, decimal, and hex) are decoded during rendering."
+Id: "14d96273-d0c2-4fe3-a5a9-74eb67302b93"

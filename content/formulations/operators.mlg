@@ -1,0 +1,78 @@
+Title: "Operators and Specification Operators"
+Id: "ea413359-86a7-4400-9905-988cb4a70cd5"
+
+
+Text: "Mathlingua supports four families of operators: standard arithmetic and
+       relational operators, special symbolic operators, named operators, and
+       specification operators.
+
+       ### Standard and Special Operators
+
+       The standard binary and unary operators are `+`, `-`, `*`, `/`, `^`, `=`,
+       and `!=`. Special operators cover common mathematical relations and
+       symbols such as `<`, `<=`, `>`, `>=`, `~`, and custom symbolic sequences
+       declared via special-operator headings.
+
+       To select which operand owns an overloaded binary operator—bypassing
+       `Disambiguates:` and going straight to capability lookup—attach a colon
+       `:` toward the owning operand(s):
+
+       ```mlg-fragment
+       x :* y      -- resolve * from the type of x
+       x *: y      -- resolve * from the type of y
+       x :*: y     -- resolve * from a common owner type of x and y
+       ```
+
+       Colon direction applies to `+`, `-`, `*`, `^`, special binary operators,
+       and named operators (`:|op|`, `|op|:`, `:|op|:`).
+
+       ### Named Operators (`|op|`)
+
+       Any identifier or dotted member path enclosed in vertical bars acts as an
+       infix, prefix, or postfix operator:
+
+       ```mlg-fragment
+       a |op| b          -- equivalent to op(a, b)
+       a |M.*| b         -- member-path infix operator
+       op| x             -- prefix operator, equivalent to op(x)
+       x |op             -- postfix operator, equivalent to op(x)
+       ```
+
+       Named operators bind tightly (above `^` and arithmetic; see **Precedence
+       and Associativity**). Colon-qualified forms such as `a :|op| b` use
+       capability lookup just like symbolic operators.
+
+       ### Specification Operators (`\"op\"` and `\:op:/`)
+
+       **Specification operators** express typing relations between a subject
+       and a target, such as set membership or subset inclusion. They come in
+       two forms:
+
+       1. **Quoted specification operators** wrap an operator name in double
+          quotes, such as `x \"in\" X`. They are introduced by `Requires:` or
+          `Enables:` capabilities on a type or definition. An explicit predicate
+          form appends `?`: `x \"in\"? X`. Quoted specification operators such
+          as `x \"in\" X` may appear in both binding positions and statement
+          positions; `x \"in\"? X` is available whenever an explicit predicate
+          form is preferred.
+
+       2. **Infix specification commands** are enclosed in `\:` and `:/` for
+          binding positions, and `\:` and `?:/` for statement (predicate)
+          positions:
+
+       ```mlg-fragment
+       A \:subset:/ B                -- binding / declaration form
+       A \:subset?:/ B               -- statement / predicate form
+       A \:(proper)::subset:/ B      -- refined binding form
+       A \:(proper)::subset?:/ B     -- refined statement form
+       ```
+
+       Infix specification commands are declared with a `Declares:` heading such
+       as `[A \:subset:/ B]` and may be refined with `Refines:` using `[A
+       \:(proper)::subset:/ B]`. Just like `is` and `is?`, the non-predicate
+       form `\:op:/` is rejected in pure statement positions (`then:`,
+       `satisfies:`, `that:`, `if:`, `not:`, `allOf:`, etc.), where `\:op?:/`
+       must be used instead. In assumption positions (`assuming:`, `where:`, and
+       `suchThat:`), both forms are accepted and predicates are implicitly
+       asserted as facts."
+Id: "4b843ca4-e916-4f8a-ae19-6b5f802afda1"

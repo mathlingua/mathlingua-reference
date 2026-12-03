@@ -1,0 +1,6 @@
+lexical_forms.mlg -> Names, Placeholders, and Forms
+declarations_and_equality.mlg -> Declarations, Bindings, and Equality
+types_and_specifications.mlg -> Types and Specifications
+operators.mlg -> Operators and Specification Operators
+precedence.mlg -> Precedence and Associativity
+labels.mlg -> Labels and References

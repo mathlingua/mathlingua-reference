@@ -1,10 +1,11 @@
-introduction.mlg -> Introduction
-getting_started -> Getting Started
-current_implementation.mlg -> Current Implementation Notes
-cli -> mlg
-formulation -> Formulation
-structural -> Structural
-headers -> Headers
-type_checking -> Type Checking
-rendering.mlg -> Rendering
-cheatsheet.mlg -> Cheatsheet
+preface.mlg -> Preface
+tutorial -> Tutorial Introduction
+collections -> Collections and Document Layout
+formulations -> Forms, Types, and Operators
+expressions -> Expressions, Headings, and Aliases
+definitions -> Definitions, Refinements, and Relations
+propositions -> Propositions, Clauses, and Proofs
+documentation -> Appendix, Prose, and Rendering
+type_checking -> Type Checking and Resolution
+cli -> The mlg Tool
+cheatsheet.mlg -> Reference Summary

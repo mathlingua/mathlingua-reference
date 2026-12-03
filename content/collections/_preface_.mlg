@@ -1,0 +1,5 @@
+Text: "Mathlingua documents live inside a **collection** configured by
+`mlg.json`. This chapter specifies the directory layout of a collection, the
+rules governing `toc` files and `_preface_.mlg` pages, and the indentation-based
+structure of an `.mlg` file."
+Id: "c43fbb25-9058-4f04-bd14-8e7697f5873e"

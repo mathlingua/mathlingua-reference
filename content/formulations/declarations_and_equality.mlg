@@ -1,0 +1,60 @@
+Title: "Declarations, Bindings, and Equality"
+Id: "7fc4a367-912b-4d34-becf-a981a5e1b900"
+
+
+Text: "Mathlingua distinguishes three operators that are often conflated in
+       informal writing: **structural expansion** (`::=`), **value definition**
+       (`:=`), and **mathematical equality** (`=`).
+
+       ### Structural Expansion (`::=`)
+
+       The operator `::=` binds a symbol together with its internal structure:
+
+       ```mlg-fragment
+       G ::= (X, *, e)
+       f(x_, y_) ::= z_
+       X ::= {x_ : ...}
+       ```
+
+       In `G ::= (X, *, e)`, the name `G` denotes the whole tuple while `X`,
+       `*`, and `e` name its components in the same scope. In `f(x_, y_) ::=
+       z_`, `z_` names the single output placeholder of `f`. Structural
+       expansion appears in `Declares:`, `Defines:`, `Refines:`, `when:`,
+       `given:`, and quantifier bindings to destructure compound objects
+       cleanly.
+
+       ### Value Definition (`:=`)
+
+       The operator `:=` binds a name or callable form to a defining expression:
+
+       ```mlg-fragment
+       I := A \.intersection./ B
+       f(x_) := x_^2 + 1
+       G ::= (X, *, e) := (A, +, 0) is \group
+       ```
+
+       When `::=` and `:=` appear together on the same subject, `::=` comes
+       first (giving the structural shape) and `:=` follows (giving the concrete
+       value), optionally followed by an `is` or specification relation.
+
+       In binding positions (`Defines:`, `Realizes:`, `specifies:`,
+       `expresses:`, `let:`, `using:`, and inline prose declarations), `:=`
+       introduces the symbol on its left; every symbol on the right must already
+       be in scope. Inside a named function call such as `f[|x_ := a|]`, `:=`
+       binds a named argument rather than introducing a local variable.
+
+       ### Mathematical Equality (`=` and `!=`)
+
+       The operators `=` and `!=` form mathematical statements asserting that
+       two expressions denote the same value (or distinct values):
+
+       ```mlg-fragment
+       a * (b * c) = (a * b) * c
+       x != 0
+       ```
+
+       Equality never introduces new names. Plain `=` and `!=` check for a
+       common-owner capability when one exists and otherwise remain valid
+       builtin statements for any declared symbols, so types do not need to
+       declare a custom equality capability merely to compare values."
+Id: "fbb0eb3c-3bb9-43be-99f3-c3ca8c6b47d0"

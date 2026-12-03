@@ -1,0 +1,66 @@
+Title: "Quantifiers and Local Bindings"
+Id: "e8c5f196-ba4d-4e2e-84d7-24365a7d1b68"
+
+
+Text: "Four clause groups introduce bound variables inside `satisfies:`,
+       `that:`, `then:`, and nested clauses: `forAll:`, `exists:`,
+       `existsUnique:`, and `let:`.
+
+       ### Universal Quantification (`forAll:`)
+
+       `forAll:` binds one or more variables, optionally filters them with
+       `where:`, and asserts one or more clauses in `then:`:
+
+       ```mlg-fragment
+       . forAll: a, b \"in\" X
+         where: a != b
+         then: f(a) != f(b)
+       ```
+
+       `forAll:` accepts only `where:` (optional) and `then:` (required). It
+       does not accept `suchThat:`. Predicate forms in `where:` (such as `a is?
+       \positive.real` or `A \:subset?:/ B`) are implicitly asserted as facts
+       while checking `then:`.
+
+       ### Existential Quantification (`exists:` and `existsUnique:`)
+
+       `exists:` and `existsUnique:` introduce one or more witnesses and
+       optionally constrain them with `suchThat:`:
+
+       ```mlg-fragment
+       . exists: y \"in\" X
+         suchThat: x * y = e
+
+       . existsUnique: e \"in\" X
+         suchThat:
+         . forAll: g \"in\" X
+           then:
+           . allOf:
+             . e * g = g
+             . g * e = g
+       ```
+
+       `exists:` and `existsUnique:` accept only an optional `suchThat:` section
+       (they do not take `then:`). Predicate forms in `suchThat:` are implicitly
+       asserted as facts for downstream checks within `suchThat:`.
+
+       ### Local Bindings (`let:`)
+
+       `let:` introduces one or more local bindings (`:=`, `::=`, `is`, or
+       specification operators), optionally filtered by `where:`, and evaluates
+       its body in `then:`:
+
+       ```mlg-fragment
+       . let:
+         . m := (a + b) / 2
+         . d := b - a
+         where: d > 0
+         then:
+         . a < m
+         . m < b
+       ```
+
+       Like `forAll:`, `let:` accepts optional `where:` and required `then:`
+       (and does not accept `suchThat:`). Bindings are processed in order and
+       cannot shadow a name already bound in an enclosing scope."
+Id: "1816fe62-9246-4259-b089-ca22ca67017c"

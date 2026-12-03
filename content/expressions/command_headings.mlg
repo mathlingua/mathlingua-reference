@@ -1,0 +1,119 @@
+Title: "Command and Entity Headings"
+Id: "f4e2c814-8aa3-4698-bbc9-be56283cd7de"
+
+
+Text: "Top-level definitions, refinements, propositions, and bibliographic
+entries are named by a **heading** enclosed in `[` and `]` immediately above
+the first section label.
+
+### Ordinary, Optional, and Callable Command Headings
+
+An ordinary command heading names a dot-separated command chain, optional
+curly-brace parameter groups, colon-introduced tails, and optional parenthesized
+invocation parameters:
+
+```mlg-fragment
+[\group]
+[\function:?on{A}:?to{B}]
+[\polynomial:coefficients{c[i_ := 0...n]}(x_)]
+```
+
+Prefixing a colon tail with `?` (as in `:?on{A}:?to{B}`) marks that tail as
+optional at call sites. Omitted optional tails behave as implicit holes solved
+by unification.
+
+### Infix, Spec-Infix, Refined, and Special-Operator Headings
+
+- **Infix expression heading**: `[A \.union./ B]` or
+  `[f \.compose:?on{X}./ g]`. Used by `Defines:`, `Realizes:`, and `States:`.
+- **Infix specification heading**: `[A \:subset:/ B]` or
+  `[A \:congruent:mod{n}:/ B]`. Used by `Declares:` and `States:`. For
+  `Declares:`, the left operand `A` must match the `Declares:` subject.
+- **Refined heading**: `[\(abelian)::group]`,
+  `[\(continuous:at{x_0})::function:?on{A}:?to{B}]`, or refined spec-infix
+  `[A \:(proper)::subset:/ B]`. Valid only on `Refines:`.
+- **Special-operator heading**: `[x_ + y_]`, `[-x_]`, `[x_ <= y_]`. Used on
+  `Disambiguates:` to declare resolution rules for an overloaded operator.
+
+### Variadic Command Parameters
+
+Only curly-brace `{...}` groups may be variadic, and a variadic parameter must
+occupy the entire group.
+
+**One-dimensional variadics** accept one or more comma-separated arguments:
+
+```mlg-fragment
+x...                -- unnamed length, no index
+x...n               -- binds length n
+x[i_ := 0...]       -- 0-based index, unnamed length
+x[i_ := 1...]       -- 1-based index, unnamed length
+x[i_ := 0...n]      -- 0-based index and length n
+x[i_ := 1...n]      -- 1-based index and length n
+```
+
+Reusing a length name across two groups constrains them to equal arity:
+
+```mlg
+[\linear.combination:coefficients{a...n}:vectors{v...n}]
+Defines: w is \vector:over{\reals}
+when:
+. a... is \real
+. v... is \vector:over{\reals}
+Appendix:
+. called: \"linear combination\"
+. written: \"a?{...+...}\"
+```
+
+**Two-dimensional variadics** accept rectangular semicolon-separated rows of
+comma-separated columns, with matching `0`- or `1`-based origin:
+
+```mlg-fragment
+A[(i_, j_) := (1, 1)...(m, n)]
+A[(i_, j_) := (0, 0)...(m, n)]
+A[(i_, j_) := (1, 1)...]
+A[(i_, j_) := (0, 0)...]
+```
+
+At call sites, rows are separated by `;` and columns by `,`; every row must
+have the same nonzero length. Individual entries are addressed as `A[i, j]`,
+and `A[..., ...] is T` in `when:` constrains every cell.
+
+### Mapping-Parameter Selectors
+
+An ordinary command heading may select parameters from a mapping declared in
+another curly group:
+
+- **Exact selector** (`f.x_`): matches the mapping's parameter at that exact
+  position (`#1`, `#2`, ...).
+- **Arbitrary selector** (`f.u?_`): matches any parameter of `f` without
+  duplicating a declared parameter name (`#?`).
+- **Variadic subset** (`f.x_[i_[j_ := 1...m]]`): matches a subset of a ranged
+  variadic mapping (`#*`).
+
+```mlg
+[\partial.derivative{f(x_, y_)}:withRespectTo{f.x_}]
+Defines: g is \function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+when: f is \(differentiable)::function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+Appendix:
+. called: \"partial derivative with respect to the first variable\"
+. written: \"\frac{\partial}{\partial x_?} f?\"
+```
+
+All selectors must appear in a single curly group with the same owner, whose
+mapping is declared with explicit parameters in exactly one other curly group.
+Several definitions may share the same general signature (such as
+`\integral:d`) provided their specialized signatures (`#1`, `#?`, `#*`) are
+distinct. Overload resolution prefers fixed mapping arity over variadic,
+then exact positions over `#?`, then `#*`; ties are reported as ambiguous.
+
+### Entity Headings
+
+Non-command top-level items use sigil-prefixed headings:
+
+- `[@person.name]` — `Person:` entries (for example `[@euclid]`,
+  `[@emmy.noether]`).
+- `[$resource.name]` — `Resource:` bibliographic entries (for example
+  `[$rudin.principles]`).
+- `[#topic.name]` — `Topic:` taxonomy entries (for example
+  `[#algebra.groups]`)."
+Id: "5a3934bb-4b0a-4ef3-8861-f70c7b7bc9ad"

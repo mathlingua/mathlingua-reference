@@ -1,0 +1,97 @@
+Title: "Document Layout and Groups"
+Id: "c5173ce9-3581-42de-a055-8dfbf495dfdb"
+
+
+Text: "A Mathlingua file consists of a sequence of **top-level groups**
+separated by **two blank lines**. Every top-level group is built from the same
+three syntactic elements: an optional **heading** in square brackets, one or
+more **sections** introduced by a label ending in `:`, and an optional final
+`Id:` section.
+
+```mlg
+[\identity.element:of{G}]
+Defines: e \"in\" X
+when: G ::= (X, *, e) is \group
+expresses: e := e
+Appendix:
+. called: \"identity element of $G?$\"
+Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
+```
+
+### Headings and Group Kinds
+
+A heading sits on the line immediately preceding the group's first section,
+enclosed in `[` and `]` (for example `[\group]`, `[$rudin.principles]`, or
+`[@euclid]`). The **first section label** always determines the kind of group,
+never the heading.
+
+Mathlingua provides twenty-one top-level group kinds:
+
+| Category | Top-Level Groups |
+| :--- | :--- |
+| **Prose** | `Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:` |
+| **Definitions & Types** | `Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`, `Disambiguates:` |
+| **Propositions & Examples** | `Axiom:`, `Theorem:`, `Conjecture:`, `Example:` |
+| **Relationships & Taxonomy** | `Relation:`, `Equivalent:`, `Topic:` |
+| **Notation & Literals** | `Writing:`, `Specify:` |
+| **Bibliographic Entities** | `Person:`, `Resource:` |
+
+Within a top-level group, sections must appear in the canonical order defined
+for that group (for example, `when:` before `assuming:` before `satisfies:`
+before `Appendix:` before `Id:`). Inside `Appendix:`, however, entries may
+appear in any order.
+
+### Sections, Indentation, and Lists
+
+A section takes either an inline argument on the same line as its label or one
+or more indented bullet items introduced by `. ` (a period followed by a space):
+
+```mlg-fragment
+when: A, B is \set
+
+when:
+. A is \set
+. B is \set
+```
+
+Nested groups (such as clauses inside `satisfies:` or entries inside
+`Appendix:`) are written as bullet items whose first section starts after `. `,
+with subsequent sections of the same nested group aligned under that label:
+
+```mlg-fragment
+satisfies:
+. forAll: x \"in\" X
+  where: x != 0
+  then:
+  . exists: y \"in\" X
+    suchThat: x * y = 1
+```
+
+Two spaces per nesting level is the canonical indentation produced by
+`mlg format`.
+
+### Comments and Quoted Text
+
+Line comments begin with `--` and extend to the end of the line. Comments may
+appear between top-level groups or inside indented blocks; `mlg format`
+preserves them.
+
+Quoted text is enclosed in double quotes `\"...\"` and may span multiple lines.
+Within quoted text, `\"` produces a literal double quote; all other backslashes
+(such as `\set` or `\frac{1}{2}`) are preserved verbatim without double
+escaping.
+
+### Stable Identifiers (`Id:`)
+
+Every top-level group accepts an optional final `Id:` section containing a
+UUID v4 string:
+
+```mlg-fragment
+Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
+```
+
+`Id:` is valid only on top-level items, never on nested groups. When
+`mlg check` or `mlg format --ids` runs without `--read-only`, any top-level
+item missing an `Id:` is automatically assigned a fresh UUID v4. Duplicate or
+malformed UUIDs are reported as errors."
+Id: "9f60d2d4-68eb-4f79-a917-44f951c97f6a"

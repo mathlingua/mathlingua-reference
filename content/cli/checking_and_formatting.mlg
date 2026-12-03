@@ -1,0 +1,52 @@
+Title: "Checking and Formatting"
+Id: "e0df8ea7-83cd-4f69-a55d-864735a74d19"
+
+
+Text: "Checking and formatting are the core edit-compile loop for authoring
+       Mathlingua collections.
+
+       ### `mlg check`
+
+       ```text
+       mlg check [--json] [--diagnostic-schema] [--watch] [--read-only] [PATH...]
+       ```
+
+       Checks the entire collection for structural, formulation, scoping,
+       typing, `toc`, `mlg.json`, and KaTeX LaTeX issues.
+
+       - **`[PATH...]`** filters reported diagnostics to the specified files or
+         directories while still parsing and checking the full collection so
+         cross-file references remain valid.
+       - **`--json`** prints a machine-readable JSON diagnostic report;
+         **`--diagnostic-schema`** prints the JSON Schema for that report.
+       - **`--watch`** performs an initial check and rechecks whenever an `.mlg`
+         file, a `toc`, or `mlg.json` changes, staying alive across errors.
+         `--watch` conflicts with `--json` and `--diagnostic-schema`.
+       - **`--read-only`** makes no modifications on disk: it skips pre-check
+         formatting, skips auto-inserting missing `Id:` sections, and permits
+         top-level items without `Id:` during validation.
+
+       Unless `--read-only` is passed:
+
+       1. If `mlg.json` sets `\"formatOnCheck\": true`, `mlg check` formats the
+          collection first so reported line numbers match the files on disk.
+       2. Any top-level item missing an `Id:` section is assigned a fresh UUID
+          v4.
+       3. When checking succeeds with no blocking errors, rendered LaTeX
+          formulas are validated through KaTeX, emitting warnings for malformed
+          LaTeX.
+
+       ### `mlg format`
+
+       ```text
+       mlg format [--ids]
+       ```
+
+       Formats every `.mlg` file in `content/` to canonical indentation,
+       spacing, two blank lines between top-level items, and the line width
+       configured by `margin` in `mlg.json`, while preserving comments and
+       `{. ... .}` / `{: ... :}` prose fragments.
+
+       Pass `--ids` to also insert fresh UUID v4 `Id:` sections on any top-level
+       items that lack one."
+Id: "041902fc-bf19-40ee-91d9-49829fa49917"

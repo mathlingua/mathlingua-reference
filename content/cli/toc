@@ -1,15 +1,4 @@
-overview.mlg -> Overview
-introduction.mlg -> Introduction
-installation.mlg -> Installation
-init.mlg -> Init
-check.mlg -> Check
-search.mlg -> Search
-structure.mlg -> Structure
-format.mlg -> Format
-export.mlg -> Export
-clean.mlg -> Clean
-release.mlg -> Release
-lsp.mlg -> Language Server
-advanced.mlg -> Hidden and Advanced Commands
-view.mlg -> View
-version.mlg -> Version
+installation_and_workflow.mlg -> Setup, Global Options, and Basic Commands
+checking_and_formatting.mlg -> Checking and Formatting
+viewing_and_exporting.mlg -> Viewing, Exporting, and Releasing
+inspection_and_ide.mlg -> Search, Structure, LSP, and Advanced Commands

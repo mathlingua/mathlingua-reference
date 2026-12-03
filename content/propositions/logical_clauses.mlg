@@ -1,0 +1,87 @@
+Title: "Logical Connectives, Conditionals, and Statements"
+Id: "8998eba8-5268-4426-bbcb-0398c6372b5c"
+
+
+Text: "Compound logical propositions and conditional expressions are built from
+       structural clause groups that nest arbitrarily inside `satisfies:`,
+       `that:`, `then:`, `where:`, `assuming:`, and `suchThat:`.
+
+       ### Logical Connectives
+
+       - **`allOf:`** — conjunction: every nested clause holds.
+       - **`anyOf:`** — disjunction: at least one nested clause holds.
+       - **`oneOf:`** — exclusive disjunction: exactly one nested clause holds.
+       - **`equivalently:`** — mutual equivalence: all nested clauses are
+         logically equivalent.
+       - **`not:`** — negation: negates its nested clause.
+
+       ```mlg-fragment
+       . oneOf:
+         . x < 0
+         . x = 0
+         . x > 0
+
+       . not:
+         . x = 0
+       ```
+
+       ### Conditionals (`if:` / `then:`, `iff:`, and `piecewise:`)
+
+       **Implication** pairs `if:` with `then:`:
+
+       ```mlg-fragment
+       . if: f(x) = f(y)
+         then: x = y
+       ```
+
+       **Biconditional** connects two clauses with `iff:` (typically via `have:`
+       / `iff:` or nested `iff:`):
+
+       ```mlg-fragment
+       . have: x \"in\"? A \.intersection./ B
+         iff:
+         . allOf:
+           . x \"in\"? A
+           . x \"in\"? B
+       ```
+
+       **Case analysis** uses `piecewise:` with `if:`/`then:`, zero or more
+       `elseIf:`/`then:` pairs, and an optional `else:` branch:
+
+       ```mlg-fragment
+       . piecewise:
+         . if: x > 0
+           then: y = 1
+         . elseIf: x = 0
+           then: y = 0
+         . else: y = -1
+       ```
+
+       ### Statement Positions vs. Binding Positions
+
+       Every clause position is classified as a **binding position**, an
+       **assumption position**, or a **statement position**:
+
+       - **Binding positions** (`given:`, `when:`, `using:`, `specifies:`,
+         `extends:`, `forAll:`, `exists:`, `existsUnique:`, `let:`): introduce
+         or constrain symbols using `is`, `\:op:/`, `\"in\"`, `::=`, and `:=`.
+       - **Assumption positions** (`assuming:`, `where:` on propositions and
+         `forAll:`, `suchThat:` on `exists:` and `existsUnique:`): accept both
+         binding forms and predicate forms; predicates (`is?`, `\:op?:/`,
+         `\"in\"?`) are implicitly asserted as type facts for the remainder of
+         the scope.
+       - **Statement positions** (`then:`, `satisfies:`, `that:`, `if:`, `iff:`,
+         `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`, `not:`): assert
+         propositions. Bare `is` and non-predicate `\:op:/` are rejected
+         here—use `is?` and `\:op?:/` instead. Quoted specification operators
+         such as `x \"in\" X` are permitted in both binding and statement
+         positions (and `x \"in\"? X` is also accepted).
+
+       Note that when combining two specification expressions with an infix
+       logical command in a statement, parentheses are required because
+       specification operators bind looser than infix commands:
+
+       ```mlg-fragment
+       . (x \"in\"? A) \.and./ (x \"in\"? B)
+       ```"
+Id: "356a4bf4-13cb-4215-b639-b2dbc8c1b8ef"

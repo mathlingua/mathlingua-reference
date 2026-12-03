@@ -1,0 +1,93 @@
+Title: "Collections, Mappings, and Indexing"
+Id: "df29ae63-2d25-4d73-9b54-cdaa529631ba"
+
+
+Text: "Mathlingua provides concise literal syntax for tuples, sets, set
+       builders, function literals, indexed lookups, and variadic operations.
+
+       ### Tuples and Collections
+
+       Tuples enclose two or more comma-separated expressions in parentheses:
+
+       ```mlg-fragment
+       (x, y)
+       (X, *, e)
+       ```
+
+       Enumerated collections enclose comma-separated elements in braces or
+       apply a coercion constructor such as `\set`:
+
+       ```mlg-fragment
+       {1, 2, 3}
+       \set@{1, 2, 3}
+       ```
+
+       A **set builder** (or general collection comprehension) separates the
+       element form, the specification clauses, and an optional filter condition
+       with `:` and `|`:
+
+       ```mlg-fragment
+       {x_ : x_ \"in\" S | x_ > 0}
+       \set@{y_ : y_ \"in\" X | d(x, y_) < r}
+       \set@{(x_, y_) : x_ \"in\" A, y_ \"in\" B | x_ < y_}
+       ```
+
+       The element expression before `:` gives the produced element (using
+       placeholder names such as `x_`); the comma-separated specifications after
+       `:` bind those placeholders; and the optional clause after `|` restricts
+       membership.
+
+       ### Function Literals and Mapping Sugar
+
+       Anonymous functions use `=>` (right-associative, loosest precedence):
+
+       ```mlg-fragment
+       x_ => x_^2 + 1
+       (x_, y_) => x_ + y_
+       (x_ \"in\" \reals) => x_^2
+       ```
+
+       When a command expects a mapping argument—especially a command with
+       mapping parameter selectors—brackets immediately after the command head
+       provide compact **mapping-literal sugar** that binds parameters for the
+       curly body:
+
+       ```mlg-fragment
+       \integral[x_, y_ is \real]{x_^2 + y_^2}:d{x_}
+       ```
+
+       ### Calls, Named Calls, and Indexing
+
+       Ordinary function calls use parentheses: `f(x)` or `g(a, b)`. When a
+       callable form declares named placeholders, arguments may also be supplied
+       by name inside `[| ... |]`:
+
+       ```mlg-fragment
+       f[|x_ := a, y_ := b|]
+       ```
+
+       Subscript indexing uses square brackets:
+
+       ```mlg-fragment
+       c[0]
+       c[i]
+       A[i, j]
+       ```
+
+       ### Variadic Slices and Higher-Order Builtins
+
+       When a command declares a one-dimensional variadic parameter such as
+       `c[i_ := 1...n]`, contiguous subranges are written as slices:
+
+       ```mlg-fragment
+       c[1...k]
+       c[k...n]
+       ```
+
+       Three builtin variadic expressions transform and fold variadic sequences:
+
+       - `\\map{x...}:using{t_ => expr}` applies a mapping to each element of a
+         variadic sequence.
+       - `\\leftReduce{x...}:using{(acc_, t_) => expr}` folds left-to-right.
+       - `\\rightReduce{x...}:using{(t_, acc_) => expr}` folds right-to-left."
+Id: "f77093e6-6f17-4757-aebf-df3387b72d4d"

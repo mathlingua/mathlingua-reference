@@ -1,5 +1,3 @@
-overview.mlg -> Overview
-type_system.mlg -> Type System
-type_resolution.mlg -> Type Resolution
-what_is_checked.mlg -> What is Checked
-what_is_not_checked.mlg -> What is Not Checked
+type_system.mlg -> Type System and Unification
+resolution.mlg -> Operator, Capability, and View Resolution
+diagnostics_and_scope.mlg -> What Is Checked and What Is Not

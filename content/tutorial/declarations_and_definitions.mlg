@@ -1,0 +1,99 @@
+Title: "Declarations and Definitions"
+Id: "fb031e62-cc13-476f-b2f8-a3b4eb14eb95"
+
+
+Text: "Mathematical concepts enter a collection through two complementary
+       constructs: `Declares:` introduces a reusable **type or interface**,
+       while `Defines:` introduces a **concrete value, operation, or named
+       object** of a type.
+
+       A type declaration begins with a command heading in square brackets,
+       followed by `Declares:` and an `Appendix:` supplying how the concept is
+       named and typeset:
+
+       ```mlg
+       [\set]
+       Declares: X
+       Requires:
+       . capability: x_ \"in\" X :-> x_ is \\anything
+       Appendix:
+       . called: \"set\"
+       . written: \"\operatorname{set}\"
+       ```
+
+       Here `[\set]` introduces the command `\set`. The `Requires:` section
+       states that any set `X` supports the membership specification `x "in" X`,
+       where `x_` is a placeholder bound by the specification and `\\anything`
+       is the universal builtin type.
+
+       Using `\set`, we can declare a binary operation and a group as a
+       structured tuple:
+
+       ```mlg
+       [\binary.operation:on{X}]
+       Declares: x_ * y_
+       when: X is \set
+       satisfies:
+       . forAll: a, b \"in\" X
+         then: a * b \"in\"? X
+       Appendix:
+       . called: \"binary operation on $X?$\"
+
+
+       [\group]
+       Declares: G ::= (X, *, e)
+       specifies:
+       . X is \set
+       . * is \binary.operation:on{X}
+       . e \"in\" X
+       satisfies:
+       . forAll: a, b, c \"in\" X
+         then: (a * b) * c = a * (b * c)
+       . forAll: a \"in\" X
+         then:
+         . allOf:
+           . e * a = a
+           . a * e = a
+       . forAll: a \"in\" X
+         then:
+         . exists: b \"in\" X
+           suchThat:
+           . allOf:
+             . a * b = e
+             . b * a = e
+       Appendix:
+       . called: \"group\"
+       ```
+
+       Notice the role of each section:
+
+       - `Declares: G ::= (X, *, e)` names the group `G` and binds its
+         structural components—the underlying set `X`, operation `*`, and
+         identity `e`.
+       - `specifies:` assigns types to those components.
+       - `satisfies:` states the group axioms (associativity, identity, and
+         inverses).
+       - `Appendix:` records the reader-facing name (`called:`) and optional
+         math notation (`written:`), where `$X?$` substitutes the parameter `X`.
+
+       With `\group` in place, `Defines:` introduces concrete objects and
+       functions derived from a group. For example, we can define the square of
+       an element:
+
+       ```mlg
+       [\group.square:in{G}{a}]
+       Defines: b := a * a
+       when:
+       . G ::= (X, *, e) is \group
+       . a \"in\" X
+       Appendix:
+       . called: \"square of $a?$ in $G?$\"
+       . written: \"a?^2\"
+       ```
+
+       Here `when:` destructures `G` into `(X, *, e)` so the operation `*` and
+       identity `e` are directly in scope throughout the definition. The checker
+       verifies that `a * a` is well-typed using the `\binary.operation:on{X}`
+       declaration on `*`, and `written:` tells the renderer to typeset
+       `\group.square:in{G}{a}` as $a^2$."
+Id: "f3527fc4-8430-4bd9-951f-22e4954f1604"

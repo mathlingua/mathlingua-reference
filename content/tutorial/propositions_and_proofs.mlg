@@ -1,0 +1,56 @@
+Title: "Propositions and Proofs"
+Id: "b00e4cc7-e731-4f9b-b122-f27fc33c8901"
+
+
+Text: "Theorems, axioms, and conjectures are written with `Theorem:`, `Axiom:`,
+       and `Conjecture:`. A proposition introduces its hypotheses in `given:`,
+       optional assumptions in `where:`, and its conclusion in `then:`. Inside
+       statement positions such as `then:`, predicates use the question-mark
+       forms `is?` and `\:...?:/` to distinguish assertions from declarations:
+
+       ```mlg
+       [A \:subset:/ B]
+       Declares: A is \set
+       when: B is \set
+       satisfies:
+       . forAll: x \"in\" A
+         then: x \"in\"? B
+       Requires:
+       . capability: x_ \"in\" A :-> x_ \"in\" B
+       Appendix:
+       . written: \"A? \subseteq B?\"
+       . called: \"$A?$ is a subset of $B?$\"
+
+
+       [\subset.transitivity]
+       Theorem:
+       given:
+       . A, B, C is \set
+       where:
+       . A \:subset:/ B
+       . B \:subset:/ C
+       then:
+       . A \:subset?:/ C
+       Proof: \"Let {. x \"in\" A .}. Since {. A \:subset?:/ B .}, we have
+       {. x \"in\"? B .}, and since {. B \:subset?:/ C .}, it follows that
+       {. x \"in\"? C .}.\"
+       Appendix:
+       . called: \"transitivity of set inclusion\"
+       ```
+
+       Notice how `Proof:` weaves natural prose with checked mathematics:
+
+       - Inline fragments `{. ... .}` and display fragments `{{. ... .}}` are
+         parsed, type-checked in the theorem's scope (including `given:`,
+         `where:`, and `Appendix:` aliases and writing rules), and rendered as
+         LaTeX.
+       - Declarations inside prose—such as `{. x \"in\" A .}`—introduce `x` for
+         the remainder of that proof text.
+       - Another theorem or axiom can be cited by name inside prose using
+         `{: \subset.transitivity :}`.
+
+       This completes the tour of Mathlingua's core workflow: collections,
+       types, definitions, refinements, propositions, and checked prose proofs.
+       The chapters that follow define each part of the language in full
+       precision."
+Id: "e9e032b1-fc6d-4c79-9756-42783d1e0f7f"

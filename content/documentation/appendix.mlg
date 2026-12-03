@@ -1,0 +1,67 @@
+Title: "`Appendix:` and Metadata"
+Id: "162e026f-2c9d-41b9-ab2b-d24ec03d374b"
+
+
+Text: "Non-prose mathematical items carry their documentation, justifications,
+local aliases, writing overrides, bibliographic references, and metadata inside
+an optional `Appendix:` section placed immediately before `Id:`.
+
+```mlg
+[\open.ball:around{x}:of.radius{r}:?in{M}]
+Defines: B := \set@{y_ : y_ \"in\" X | d(x, y_) < r}
+when:
+. M ::= (X, d) is \metric.space
+. x \"in\" X
+. r is \(positive)::real
+Appendix:
+. called: \"open ball around $x?$ of radius $r?$@[M]{ in $M?$}\"
+. written: \"B_{r?}(x?)@[M]{^{M?}}\"
+. description: \"The set of points at distance strictly less than $r$ from $x$.\"
+. references:
+  . $rudin.principles:page{32}
+. metadata:
+  . version: \"1\"
+```
+
+### Ordering and Uniqueness Rules
+
+Unlike top-level sections, entries inside `Appendix:` may appear in **any
+order**. An `Appendix:` section must be non-empty. Each of the five lowercase
+container entries—`justification:`, `aliases:`, `writing:` (without `as:`),
+`references:`, and `metadata:`—may appear **at most once** per `Appendix:`.
+
+### Documented Entries
+
+| Entry | Multiplicity | Role |
+| :--- | :--- | :--- |
+| `. called:` | one or more | Human-readable prose name(s) (may include an optional nested `written:` pairing a notation with that name). Not allowed on `Refines:`. |
+| `. written:` | one or more | LaTeX math-mode rendering template(s). |
+| `. adjective:` | one or more | Adjective name(s) for `Refines:` items (required on `Refines:`, forbidden elsewhere). |
+| `. writing:` / `as:` | text + `as:` | Prose reading rule explaining how a construct is read aloud or written in running text. |
+| `. overview:` | single text | Short summary of the item. |
+| `. description:` | single text | Extended exposition; rendered as prose above the item's card in `mlg view`. |
+| `. related:` | one or more | Links to related topics (`#topic`) or items. |
+| `. discoverer:` | zero or more | Historical attribution (such as `@euclid` or a quoted name). |
+
+### Container Entries
+
+- **`. justification:`** — justified `have:` entries referencing labels defined
+  elsewhere in the item.
+- **`. aliases:`** — item-local expression aliases (`:=>`).
+- **`. writing:`** — item-local writing aliases (`:~>`), overriding top-level
+  `Writing:` within this item and its `Proof:`.
+- **`. references:`** — bibliographic citations (`$resource` or
+  `$resource:page{42}`), optionally scoped to a labeled clause or prose
+  quotation via `. for: (:label:)` / `entry: $resource`.
+- **`. metadata:`** — item metadata; supports `. version: \"...\"`.
+
+### Allowed Entries by Group Kind
+
+| Group Kind | Documented Entries | Containers Allowed |
+| :--- | :--- | :--- |
+| `Declares:`, `Defines:`, `Realizes:`, `States:`, `Disambiguates:`, `Axiom:`, `Theorem:`, `Conjecture:`, `Relation:` | Standard (`called:`, `written:`, `writing:`/`as:`, `overview:`, `description:`, `related:`, `discoverer:`) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
+| `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
+| `Example:` | None | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
+| `Equivalent:` | Standard | `justification:`, `references:` only |
+| `Topic:` | `called:` only | None |"
+Id: "08918d67-03e1-4289-be53-65a749c9f43f"

@@ -1,0 +1,91 @@
+Title: "Types and Specifications"
+Id: "ae481773-fd21-4f5b-8699-41da990f9662"
+
+
+Text: "Types and specifications state what kind of mathematical object a symbol
+is and what relationships it satisfies. Mathlingua separates **introducing or
+constraining** a type (`is`, `\:op:/`) from **asserting** it as a proposition
+(`is?`, `\:op?:/`).
+
+### Type Assertions with `is`
+
+The keyword `is` attaches a type expression to one or more subjects:
+
+```mlg-fragment
+X is \set
+a, b, c is \real
+f is \function:on{A}:to{B}
+f is \(injective, surjective)::function:on{A}:to{B}
+```
+
+Multiple subjects may share a single `is` clause when separated by commas. The
+right-hand side of `is` must be a **type expression**, which takes one of six
+forms:
+
+- **Command type**: `\set`, `\function:on{A}:to{B}`, `\group`
+- **Refined command type**: `\(abelian)::group`,
+  `\(continuous:at{x_0})::function:on{\reals}:to{\reals}`
+- **Builtin type**: `\\type`, `\\statement`, `\\expression`,
+  `\\specification`, `\\anything`
+- **Structural function type**: `(_ \"in\" A, _ \"in\" B) -> (_ \"in\" C)`
+- **Structural tuple type**: `(_ is \set, _ is \binary.operation:on{X})`
+- **Structural set type**: `{_ is \real : ...}`
+
+Structural literal types use `_` specification literals (`_ is T` or
+`_ \"op\" Target`) at every leaf. Function types always use `->` (whereas
+function literals use `=>`), with one or more parenthesized input specs and
+exactly one parenthesized output spec.
+
+`is` is permitted in binding and declaration positions (`Declares:`,
+`Defines:`, `Realizes:`, `specifies:`, `using:`, `when:`, `assuming:`, `given:`,
+`where:`, `forAll:`, `exists:`, `existsUnique:`, `let:`, and `Declares:`
+`extends:`). It is rejected in pure statement positions such as `then:`,
+`satisfies:`, `that:`, `if:`, `iff:`, `allOf:`, `anyOf:`, `oneOf:`, and `not:`.
+
+### Variadic `is`
+
+Inside a command's `when:` section, a variadic parameter may be typed either as
+a whole or elementwise:
+
+```mlg-fragment
+a... is \real
+c[0...n] is \real
+A[..., ...] is \real
+```
+
+Elementwise variadic `is` constraints are instantiated once for each concrete
+argument supplied at a call site.
+
+### Type Predicates with `is?`
+
+In statement positions—where a formula is being claimed rather than declaring a
+variable—use `is?`:
+
+```mlg-fragment
+f is? \(continuous)::function:on{\reals}:to{\reals}
+a + b is? \real
+```
+
+Unlike `is`, `is?` accepts arbitrary expressions on its left-hand side and
+never introduces new bindings.
+
+In **assumption positions**—`assuming:`, `where:` (on propositions and
+`forAll:`), and `suchThat:` (on `exists:` and `existsUnique:`)—both binding
+forms (`is`, `\:op:/`) and predicate forms (`is?`, `\:op?:/`) are accepted.
+Predicate forms appearing in these positions are implicitly asserted as true so
+that their underlying type facts become available to downstream type checks.
+
+### Witnessing Subtypes with `via`
+
+When a type `extends:` a supertype or declares a subtype relationship through a
+specific projection of its components, `via` supplies the witness expression:
+
+```mlg-fragment
+G ::= (X, *, e) is \monoid via (X, *, e)
+R ::= (X, +, *, 0, 1) is \group via (X, +, 0)
+```
+
+Here `via (X, +, 0)` tells the checker that the additive reduct `(X, +, 0)` of
+the ring `R` witnesses `R` as a `\group`, making the additive group's
+operations and facts available through that witness."
+Id: "28baaefe-8c09-4be3-916d-a248b063253f"

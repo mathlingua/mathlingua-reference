@@ -1,0 +1,106 @@
+Title: "Subtypes and Refinements"
+Id: "3a0ec920-7bd3-458b-8b5d-9ca47689829c"
+
+
+Text: "Mathematical hierarchies grow in two ways: by **extending** a type with
+more structure (`extends:`) and by **refining** an existing type with an
+adjective (`Refines:`).
+
+### Subtypes with `extends:`
+
+Suppose we first declared a `\monoid` as a triple `(X, *, e)` with an
+associative operation and identity. A `\group` extends `\monoid` by adding
+inverses. Writing `extends:` (or placing `is \monoid` directly on `Declares:`)
+registers the subtype relationship:
+
+```mlg
+[\monoid]
+Declares: M ::= (X, *, e)
+specifies:
+. X is \set
+. * is \binary.operation:on{X}
+. e \"in\" X
+satisfies:
+. forAll: a, b, c \"in\" X
+  then: (a * b) * c = a * (b * c)
+. forAll: a \"in\" X
+  then:
+  . allOf:
+    . e * a = a
+    . a * e = a
+Appendix:
+. called: \"monoid\"
+
+
+[\group]
+Declares: G ::= (X, *, e)
+extends: G is \monoid
+satisfies:
+. forAll: a \"in\" X
+  then:
+  . exists: b \"in\" X
+    suchThat:
+    . allOf:
+      . a * b = e
+      . b * a = e
+Appendix:
+. called: \"group\"
+```
+
+Because `\group` extends `\monoid`, every `\group` automatically satisfies any
+requirement expecting a `\monoid`, and inherits its component types and
+capabilities.
+
+### Adjectives with `Refines:`
+
+An adjective such as *abelian*, *finite*, or *injective* modifies an existing
+type without creating an unrelated nominal hierarchy. `Refines:` defines an
+adjective on a base command using `::`:
+
+```mlg
+[\(abelian)::group]
+Refines: G ::= (X, *, e)
+satisfies:
+. forAll: a, b \"in\" X
+  then: a * b = b * a
+Appendix:
+. adjective: \"abelian\"
+```
+
+The heading `[\(abelian)::group]` names both the adjective (`abelian`) and the
+base type (`group`), so `Refines: G ::= (X, *, e)` does not repeat `is \group`.
+Once defined, `G is \(abelian)::group` asserts that `G` is a group whose
+operation commutes.
+
+### Composite and Component Refinements
+
+Refinements can imply other refinements in `specifies:` by repeating the exact
+base type from after `::` in the heading (omitting `?` optionality markers):
+
+```mlg
+[\(bijective)::function:?on{A}:?to{B}]
+Refines: f
+when: A, B is \set
+specifies: f is \(injective, surjective)::function:on{A}:to{B}
+Appendix:
+. adjective: \"bijective\"
+```
+
+Semantically, `specifies:` adapts dynamically to the subject's actual type: if
+`\real.function` is a subtype of `\function:on{A}:to{B}` and
+`f is \(bijective)::real.function`, the checker deduces
+`f is \(injective, surjective)::real.function`.
+
+Similarly, a refinement of a structured tuple may refine one of its components
+without changing that component's underlying type:
+
+```mlg
+[\(finite)::group]
+Refines: G ::= (X, *, e)
+specifies: X is \(finite)::set
+Appendix:
+. adjective: \"finite\"
+```
+
+Any subtype of `\group` refined as `\(finite)::...` inherits `X is \(finite)::set`."
+Id: "5a754dc6-fed0-47e9-943c-08b017e7bcaf"

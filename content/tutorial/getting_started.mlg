@@ -1,0 +1,49 @@
+Title: "Getting Started"
+Id: "81eec5ba-c9d5-493e-aa6c-46a1c437c130"
+
+
+Text: "A Mathlingua project is a **collection**: a directory containing an
+       `mlg.json` configuration file and a `content/` tree of `.mlg` source
+       files. To create a new collection, initialize an empty directory with
+       `mlg init`:
+
+       ```text
+       mkdir groups
+       cd groups
+       mlg init
+       ```
+
+       This creates `mlg.json` and an empty `content/` directory. Every `.mlg`
+       file is a sequence of **top-level groups** separated by two blank lines.
+       The simplest groups are prose items such as `Title:` and `Text:`. Save
+       the following as `content/sets.mlg`:
+
+       ```mlg
+       Title: \"Sets and Inclusion\"
+
+
+       Text: \"A set is a collection of elements. Two sets are equal when they have the
+       same elements.\"
+       ```
+
+       Run `mlg check` from anywhere inside the collection:
+
+       ```text
+       mlg check
+       ```
+
+       By default, `mlg check` formats the file to the configured margin,
+       inserts a unique `Id:` section on each top-level group that lacks one,
+       parses every structural group and mathematical formulation, and verifies
+       all semantic rules. To inspect the rendered document in a browser with
+       live reload, run:
+
+       ```text
+       mlg view --watch
+       ```
+
+       As you add files and subdirectories under `content/`, you may place a
+       `toc` file in any directory to fix the display order and titles of its
+       entries. A directory may also contain a `_preface_.mlg` file whose prose
+       introduces that section on its landing page."
+Id: "9abc8d12-211c-4477-a8d0-632662c7db0b"

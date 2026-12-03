@@ -1,0 +1,37 @@
+Title: "Labels and References"
+Id: "adc1d83e-7c84-45aa-b4e3-2c4a0fbdc688"
+
+
+Text: "Mathlingua uses a single label mechanism across clauses, statements,
+expressions, and prose quotations. A **label path** is one or more
+dot-separated identifiers such as `assoc`, `step.1`, or `case.base`.
+
+### Defining Labels
+
+Labels are attached using four uniform syntactic forms depending on context:
+
+| Context | Syntax | Example |
+| :--- | :--- | :--- |
+| Clause group | `[label]` before the clause keyword | `. [assoc]` followed by `forAll: ...` |
+| Nested statement or specification | `. [label]: <statement>` | `. [closure]: a * b \"in\"? X` |
+| Expression | `expr[:label:]` | `(a * b) * c = a * (b * c)[:assoc:]` |
+| Prose quotation | `''quoted text''[:label:]` | `''every finite group of prime order is cyclic''[:lagrange:]` |
+
+Within a single top-level item, every label must be unique.
+
+### Referencing Labels (`(:label:)`)
+
+Once defined inside an item, a label is referenced with `(:label:)`, or several
+labels together with `(:label1, label2:)`:
+
+- **In `have:` / `by:` justifications**: cites earlier steps or axioms by
+  label alongside theorem commands.
+- **In `Appendix:` `. justification:`**: connects a label in the item to an
+  argument or citation.
+- **In `Appendix:` `. references:`**: `. for: (:label:)` followed by
+  `entry: $resource` binds a bibliographic citation to a specific labeled
+  clause or prose quotation.
+- **In prose (`Text:`, `Proof:`, `description:`)**: standalone `(:label:)`
+  references are checked by `mlg check` to ensure the label exists in the
+  containing item."
+Id: "1f55a435-ce28-4948-bb05-45af79e7ebba"

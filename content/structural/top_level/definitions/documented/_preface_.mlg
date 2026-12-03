@@ -1,6 +1,0 @@
-Text: "Documented items sit directly inside `Appendix:` and control human-facing
-names, adjectives, math notation, overviews, descriptions, related prose, and
-discoverer attribution for definition-like and proposition cards. This section
-describes every implemented documented field, its quoted-text wrapper, which
-fields are required for each group kind, and how rendering consumes them."
-Id: "788ba4af-bda3-4303-b0f4-abdef87419bc"

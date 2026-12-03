@@ -1,0 +1,60 @@
+Title: "Support Sections, `Requires:`, and `Enables:`"
+Id: "c18eb20d-59f2-48af-b0d5-1c485dbec4e2"
+
+
+Text: "Definitional groups share a consistent vocabulary of support sections
+       that introduce ambient parameters, constrain inputs, state defining
+       properties, and expose capabilities.
+
+       ### Context and Constraint Sections
+
+       | Section | Role |
+       | :--- | :--- |
+       | `using:` | Introduces ambient context parameters (such as an ambient set `U is \set`). Omitted at call sites unless passed via `#using{...}`; otherwise solved as an implicit hole by unification. |
+       | `when:` | Declares the types and input requirements of heading parameters. |
+       | `assuming:` | States additional preconditions after `when:`. Predicate forms (`is?`, `\:op?:/`, `\"in\"?`) appearing here are validated and implicitly asserted as facts for downstream checking. |
+       | `specifies:` | Types structural components (`Declares:`, `Defines:`, `Realizes:`) or states implied/component refinements (`Refines:`). |
+       | `expresses:` | Gives the defining expression or body of a `Defines:` or `Realizes:` item. |
+       | `satisfies:` | States invariant mathematical properties satisfied by the declared type or refinement (`Declares:`, `Refines:`). |
+
+       ### `Requires:` and `Enables:`
+
+       `Requires:` (obligations a type or definition demands of its instances)
+       and `Enables:` (operations, coercions, and views a type or definition
+       provides) attach semantic capabilities to `Declares:`, `Defines:`,
+       `Realizes:`, `Refines:`, and `States:` items.
+
+       - **`Requires:`** accepts `. capability:` entries (binding a
+         specification operator such as `x_ \"in\" X :-> x_ is \\anything`, an
+         operator rule, or an abstract capability `\\abstract`) and
+         `. definition:` entries (requiring a supporting definition or alias).
+       - **`Enables:`** accepts `. capability:` entries plus two specialized
+         constructs for coercions and type adaptation:
+
+       ```mlg-fragment
+       Enables:
+       . from: Y ::= {y__ : ...}
+         capability: x_ \"in\" X :<->: x_ memberOf Y
+         written: \"x_? \in X\"
+       . from: P ::= {(p_, q_) : ...}
+         as: f(p_) := q_
+       . view:
+         as: r := \as.rational{n} is \rational
+         signifies: n \.embedded.to./ r
+       ```
+
+       - **Coercion rules (`. from:`)**: Describes the literal structure
+         accepted by a coercion `\type@value`. Each `from:` entry must contain
+         **exactly one** of `capability:` or `as:`:
+       - `from:` + `capability:` propagates specification facts from the coerced
+         literal and accepts an optional `written:` template.
+       - `from:` + `as:` defines how the coerced structure maps to a value or
+         callable form and does **not** accept `written:`.
+       - **Views (`. view:`)**: A zero-argument marker with a required `as:
+         <symbol> := <expression> is <type>` and an optional single-clause
+         `signifies:`. The introduced symbol, expression, and type are in scope
+         inside `signifies:`. A view lets an instance of the owning construct
+         satisfy command requirements, infix specification operand types, and
+         `\type@value` coercions at the view's type—without affecting overloaded
+         operator resolution or `Disambiguates:` selection."
+Id: "dfe056f0-f43c-4f51-9403-438310f6e5cb"

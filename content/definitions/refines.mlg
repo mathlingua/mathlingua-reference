@@ -1,0 +1,134 @@
+Title: "`Refines:`"
+Id: "88c458cf-dbcc-4086-97bc-db7d88feb493"
+
+
+Text: "`Refines:` attaches an adjective-like refinement to an existing
+`Declares:` type or infix specification operator. Only `Refines:` items accept
+a refined heading (`[\(adj)::base]` or `[A \:(adj)::op:/ B]`).
+
+```mlg-fragment
+[RefinedCommandHeader]
+Refines: <subject>
+implicitly?:
+explicitly?:
+using?: ...
+when?: ...
+assuming?: ...
+specifies?: ...
+satisfies?: ...
+Requires?: ...
+Enables?: ...
+Appendix?: ...
+Id?: \"...\"
+```
+
+### Target Form and Inferred Base Type
+
+Because the base construct is already given after `::` in the heading, the
+`Refines:` target names only the refined subject form—it does **not** repeat
+`is <base>`:
+
+```mlg
+[\(injective)::function:?on{A}:?to{B}]
+Refines: f(x__)
+when: A, B is \set
+satisfies:
+. forAll: x_1, x_2 \"in\" A
+  where: f(x_1) = f(x_2)
+  then: x_1 = x_2
+Appendix:
+. adjective: \"injective\"
+```
+
+The target may repeat the base `Declares:` target in full or omit trailing
+detail it does not need. If `\function` declares `f(x__) ::= y_`, then
+`Refines: f(x__) ::= y_`, `Refines: f(x__)`, and `Refines: f` are all valid;
+every structural shape that is present must agree with the base. For tuple
+expansions, component shapes match positionally while component names act as
+local aliases. When rendered, the viewer makes the inferred base type explicit
+(for example, displaying `Refines: G ::= (X, *, e)` under `[\(finite)::group]`
+as `G ::= (X, *, e) is \group`).
+
+### Implied Refinements in `specifies:`
+
+Inside a `Refines:` group, `specifies:` may state that the refinement implies
+other refinements on the subject. For a refinement without `implicitly:` or
+`explicitly:`, the right-hand side of `is` **must repeat the exact base type
+from after `::` in the heading** (omitting `?` optionality markers):
+
+```mlg
+[\(bijective)::function:?on{A}:?to{B}]
+Refines: f
+when: A, B is \set
+specifies: f is \(injective, surjective)::function:on{A}:to{B}
+Appendix:
+. adjective: \"bijective\"
+```
+
+Semantically, this adapts dynamically to the subject's concrete type, including
+subtypes: if `\real.function` extends `\function:on{\reals}:to{\reals}` and
+`f is \(bijective)::real.function`, the checker deduces
+`f is \(injective, surjective)::real.function`.
+
+### Refining Tuple Components
+
+When refining a structured tuple, `specifies:` may add one or more adjectives
+to a destructured component's inherited type without changing its underlying
+base type:
+
+```mlg
+[\(finite)::group]
+Refines: G ::= (X, *, e)
+specifies: X is \(finite)::set
+Appendix:
+. adjective: \"finite\"
+```
+
+The component refinement composes additively with any refinements the component
+already carries and propagates to subtypes of the refined type: if
+`\cool.group` extends `\group` and `G ::= (X, *, e) is \(finite)::cool.group`,
+then `X is \(finite)::set` follows automatically. A component `specifies:` that
+replaces the underlying base type is rejected.
+
+### Refined Infix Specifications
+
+An infix specification operator may be refined with the same parenthesized
+syntax:
+
+```mlg
+[A \:(proper)::subset:/ B]
+Refines: A
+when: B is \set
+satisfies:
+. exists: y \"in\" B
+  suchThat: \\not{y \"in\"? A}
+Appendix:
+. adjective: \"proper\"
+. written: \"A? \subsetneq B?\"
+```
+
+### Subtype Refinement Markers (`implicitly:` and `explicitly:`)
+
+A refinement of a base type is automatically available on its subtypes: if
+`\(finite)::magma` refines `\magma` and `\group` extends `\magma`, then
+`\(finite)::group` is already valid without redeclaration. When an author
+chooses to write out the subtype refinement anyway—either for documentation or
+to add stronger properties—one of two mutually exclusive zero-argument markers
+immediately after `Refines:` states the intent:
+
+- **`implicitly:`** declares that the group merely restates the inherited
+  refinement. Its `specifies:` clause must literally name the direct parent
+  type's refinement (such as `specifies: G is \(finite)::magma`), and the group
+  may not add properties (`satisfies:`, `Requires:`, `Enables:`, or
+  `justification:`), though scaffolding `using:`, `when:`, and `assuming:`
+  sections remain allowed.
+- **`explicitly:`** declares that the subtype refinement strengthens or adds
+  properties beyond the inherited refinement, and requires at least one new
+  property (`satisfies:`, `Requires:`, `Enables:`, or `justification:`).
+
+Both markers are permitted only when the refined base type is a subtype of
+another type.
+
+`Appendix:` for a `Refines:` item requires `. adjective:` (and rejects
+`. called:`)."
+Id: "c1ffe20d-12c0-494f-a5c1-9c81e4645fef"

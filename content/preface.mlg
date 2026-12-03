@@ -1,0 +1,43 @@
+Title: "Preface"
+Id: "939459ea-bcbe-4c85-adbd-ab0eae676054"
+
+
+Text: "Mathlingua is a language for recording mathematical definitions,
+       theorems, and exposition in a form that is both natural for
+       mathematicians to read and structured enough for software to check,
+       index, and render.
+
+       Informal mathematical writing excels at conveying intuition, but hides
+       notation conventions, implicit hypotheses, and dependencies inside prose.
+       Interactive theorem provers enforce complete logical rigor, but require
+       encoding every elementary step in a proof script that obscures the
+       mathematical narrative. Mathlingua occupies the middle ground: it
+       captures the structure of definitions, types, refinements, statements,
+       and dependencies explicitly, checks that every symbol and requirement is
+       well-formed and well-typed, and renders documents as typeset
+       mathematics—while leaving proofs in human prose enhanced with checked
+       embedded mathematics.
+
+       This reference is organized to serve both first-time readers and working
+       authors:
+
+       - **Tutorial Introduction** walks through a complete mathematical
+         example—from sets and functions to groups, refinements, and a proved
+         theorem—introducing the core idioms in the order they are needed.
+       - **Collections and Document Layout** describes how `.mlg` files, `toc`
+         files, and `mlg.json` assemble into a checked collection.
+       - **Forms, Types, and Operators** and **Expressions, Headings, and
+         Aliases** define the notation used inside mathematical statements.
+       - **Definitions, Refinements, and Relations** and **Propositions,
+         Clauses, and Proofs** specify every top-level construct and logical
+         clause.
+       - **Appendix, Prose, and Rendering** explains documentation templates,
+         bibliographic entries, embedded prose mathematics, and LaTeX display.
+       - **Type Checking and Resolution** states the semantic rules enforced by
+         the checker: subtyping, unification, operator resolution, capabilities,
+         and views.
+       - **The mlg Tool** documents the command-line interface, live viewer,
+         static exporter, versioning, and language server.
+       - **Reference Summary** provides a dense, single-page reminder of the
+         syntax."
+Id: "8d6f7652-80d7-49f4-bad9-33fcad4ea92b"

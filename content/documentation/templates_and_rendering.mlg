@@ -1,0 +1,96 @@
+Title: "Templates and Rendering"
+Id: "93e00289-3a1a-4167-b71d-1080e9274dd5"
+
+
+Text: "Mathlingua renders every definition, statement, and card to LaTeX and
+       Markdown directly from `Appendix:` templates and `Writing:` rules.
+
+       ### `written:` vs. `called:` Templates
+
+       - **`written:`** renders in **math mode** and is used when a command
+         appears in an expression or on the right-hand side of an inline `is`
+         statement (falling back to `called:` only if no `written:` exists).
+       - **`called:`** renders as **prose** (with inline `$...$` math) and is
+         used for card titles, labels, and verbal type names. If only one of
+         `written:` or `called:` is provided, the renderer derives the other
+         from it.
+       - **`adjective:`** names `Refines:` items; the first adjective titles the
+         card while later entries remain documented alternatives.
+
+       ### Placeholders and Parenthesis Modifiers
+
+       Parameter placeholders end in `?` (for example `x?`, `A?`). For a heading
+       parameter `n_`, both `n_?` and `n?` substitute the same rendered value
+       without exposing the trailing `_`.
+
+       A `+` or `-` immediately before `?` controls parentheses around the
+       substituted value:
+
+       | Placeholder | Effect | `1 + 2` | `(1 + 2)` | `(((1 + 2)))` | `a` |
+       | :--- | :--- | :--- | :--- | :--- | :--- |
+       | `A?` | Substitute as rendered | `1 + 2` | `(1 + 2)` | `(((1 + 2)))` | `a` |
+       | `A+?` | Strip outer parens, then wrap once unless single atom | `(1 + 2)` | `(1 + 2)` | `(1 + 2)` | `a` |
+       | `A-?` | Strip every pair of outer parentheses wrapping the whole value | `1 + 2` | `1 + 2` | `1 + 2` | `a` |
+
+       A value counts as a **single atom** (left unwrapped by `A+?`) when it
+       contains no space or comma outside brackets—covering names (`a`, `x_1`),
+       single commands (`\emptyset`), and calls (`f(x)`), but not compound
+       expressions (`1 + 2`) or tuples (`X, Y`). Only parentheses enclosing the
+       *entire* value are stripped by `A-?`, so `(1 + 2) + (3 + 4)` stays
+       intact. A modifier applies only directly before `?`, so `A?-B?` is still
+       `A?`, literal `-`, and `B?`.
+
+       ### Conditional Fragments (`@[...]{...}`)
+
+       Templates support optional-parameter conditionals, which may be nested:
+
+       ```text
+       @[U]{_{U?}}
+       @[U]{_{U?}}:{_X}
+       @[x, y]{x? + @[z]{z?}:{*}}
+       ```
+
+       The first `{...}` body renders only when every listed variable has a
+       value; the optional `:{...}` body renders otherwise.
+
+       ### Variadic Placeholders
+
+       One-dimensional variadic parameters accept three suffix forms in
+       templates:
+
+       - `x?{...A}` — appends `A` to every element.
+       - `x?{B...}` — prepends `B` to every element.
+       - `x?{...C...}` — inserts `C` between adjacent elements (for example,
+         `x?{...\text{ and }...}` renders three items as `x_1 \text{ and } x_2
+         \text{ and } x_3`).
+
+       Two-dimensional variadic parameters nest the column separator inside row
+       prefix and suffix text:
+
+       ```text
+       x?{R...{...C}}
+       x?{{...C}...R}
+       x?{L...{...C}...R}
+       ```
+
+       For example, `\begin{bmatrix} A?{{...&...}\\} \end{bmatrix}` joins
+       columns with `&` and terminates each row with `\\`.
+
+       ### Automatic Identifier Formatting and Card Layout
+
+       - Identifiers ending in digits render with numeric subscripts (`x1` →
+         $x_1$); prime marks render as LaTeX primes (`X'` → $X'$, `x'_a'` →
+         $x'_{a'}$); backtick-stropped operators render without backticks.
+       - Dot-grouped expressions `(. ... .)` group without visible parentheses.
+       - Builtin types (`\\statement`, `\\expression`, `\\specification`,
+         `\\anything`) render as plain text names.
+       - When both `called:` and `written:` are present, a card's title displays
+         the `called:` name first followed by the muted `written:` symbol,
+         regardless of section order.
+       - An item's `Appendix:` `. description:` renders as prose **above** the
+         card; a theorem's `Proof:` renders below the card with its own source
+         toggle.
+       - During `mlg check`, when a collection has no blocking errors, every
+         rendered LaTeX formula is validated through KaTeX, emitting warnings
+         for malformed LaTeX."
+Id: "b658dc73-4594-4268-ad20-9609421057e3"

@@ -1,0 +1,97 @@
+Title: "Prose, Writing, People, and Resources"
+Id: "60be64a1-dce7-42af-a2cc-0bd5f242f07e"
+
+
+Text: "Alongside formal definitions and propositions, Mathlingua includes
+top-level items for document narrative, global notation mappings, historical
+people, and bibliographic citations.
+
+### Document Prose (`Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:`)
+
+Four unheaded top-level groups structure exposition within a file:
+
+```mlg
+Title: \"Group Theory\"
+
+
+SectionTitle: \"Basic Definitions\"
+
+
+SubsectionTitle: \"Subgroups\"
+
+
+Text: \"A subgroup is a subset of a group that is itself a group under the
+inherited operation.\"
+```
+
+Each accepts a single quoted Markdown string. `Title:` names the page;
+`SectionTitle:` and `SubsectionTitle:` divide it into headings; `Text:` renders
+explanatory prose (which may include checked embedded Mathlingua fragments and
+code blocks).
+
+### Global Notation (`Writing:`)
+
+A top-level `Writing:` group registers collection-wide writing aliases as
+double-quoted strings mapping identifiers to LaTeX:
+
+```mlg
+Writing:
+. \"alpha :~> \alpha\"
+. \"epsilon :~> \varepsilon\"
+. \"lambda :~> \lambda\"
+```
+
+Top-level `Writing:` rules apply across expressions, statements, and
+specifications throughout the collection. Individual items may override them
+locally with `Appendix:` `. writing:`.
+
+### People (`Person:`)
+
+`Person:` records a mathematician or author under an `@`-prefixed heading, with
+one or more names and an optional `biography:`:
+
+```mlg
+[@emmy.noether]
+Person: \"Emmy Noether\"
+biography: \"German mathematician whose work founded modern abstract algebra.\"
+```
+
+### Bibliographic Entries (`Resource:`)
+
+`Resource:` records a book, paper, lecture note, or web page under a
+`$`-prefixed heading so items can cite it inside `Appendix:` `. references:`:
+
+```mlg
+[$rudin.principles]
+Resource:
+. title: \"Principles of Mathematical Analysis\"
+. author: \"Walter Rudin\"
+. type: \"book\"
+. edition: \"Third edition\"
+. publisher: \"McGraw-Hill\"
+. year: \"1976\"
+. description: \"Classic introduction to real analysis.\"
+```
+
+A `Resource:` group must contain at least one field from the table below. Every
+field takes a single quoted string **except `author:`**, which takes one or
+more quoted author names:
+
+| Field | Multiplicity | Purpose |
+| :--- | :--- | :--- |
+| `title:` | single | Work title (used as the card title in `mlg view`, hyperlinked if `url:` is set). |
+| `author:` | one or more | Author name(s). |
+| `editor:` | single | Editor name. |
+| `type:` | single | Publication kind (such as `\"book\"`, `\"article\"`, `\"notes\"`). |
+| `edition:` | single | Edition label (such as `\"Third edition\"`). |
+| `publisher:` | single | Publisher name. |
+| `journal:` | single | Journal name. |
+| `institution:` | single | Issuing university or institution. |
+| `volume:` | single | Volume number or identifier. |
+| `month:` | single | Publication month. |
+| `year:` | single | Publication year. |
+| `offset:` | single | Page-numbering offset between printed pages and PDF pages. |
+| `url:` | single | Direct link to the resource. |
+| `homepage:` | single | Link to the work's or author's home page. |
+| `description:` | single | Short summary of the resource. |"
+Id: "1bc82a01-2453-4bfb-be5e-316fcd1c4b8c"

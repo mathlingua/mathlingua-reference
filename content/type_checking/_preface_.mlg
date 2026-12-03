@@ -1,5 +1,5 @@
-Text: "Type Checking explains the semantic pass after parsing: the facts and
-builtin categories it tracks, name and requirement resolution, capabilities,
-coercions and views, target completeness, construct-specific validations, and the
-deliberate boundary between consistency checking and proving mathematics."
-Id: "d8a5474b-72f6-4466-9753-4b817c5bd697"
+Text: "Mathlingua checks that every symbol is bound, every command invocation
+satisfies its preconditions, and every operator resolves unambiguously—without
+attempting to prove mathematical theorems. This chapter specifies the type
+system, unification rules, resolution algorithms, and diagnostic boundaries."
+Id: "beaa2c02-9450-48b4-b4fe-21318151527f"

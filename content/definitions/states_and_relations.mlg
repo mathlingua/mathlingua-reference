@@ -1,0 +1,117 @@
+Title: "States, Disambiguates, Relations, and Topics"
+Id: "12c18d4c-e70f-4e34-8de6-cb506e25b2f7"
+
+
+Text: "Beyond nominal types (`Declares:`), objects (`Defines:` / `Realizes:`),
+       and adjectives (`Refines:`), five top-level groups capture reusable
+       predicates, operator overloading, conceptual links, equivalences, and
+       taxonomy.
+
+       ### `States:`
+
+       `States:` defines a named, reusable mathematical proposition backed by a
+       command heading:
+
+       ```mlg
+       [\divides{a, b}]
+       States:
+       when: a, b is \integer
+       that:
+       . exists: k is \integer
+         suchThat: b = a * k
+       Appendix:
+       . called: \"$a?$ divides $b?$\"
+       . written: \"a? \mid b?\"
+       ```
+
+       `States:` accepts optional `using:`, `when:`, and `assuming:`, a required
+       `that:` section containing one or more clauses, optional `Requires:` and
+       `Enables:`, and an `Appendix:` with `. called:` or `. written:`.
+
+       ### `Disambiguates:`
+
+       `Disambiguates:` resolves an overloaded operator (such as `+`, `*`, `-`,
+       or `<=`) across unrelated types by matching operand types in order:
+
+       ```mlg
+       [x_ + y_]
+       Disambiguates:
+       when: x_, y_ is \integer
+       to: x_ \.integer.addition./ y_
+       when: x_, y_ is \real
+       to: x_ \.real.addition./ y_
+       else: x_ \.generic.addition./ y_
+       Appendix:
+       . called: \"addition\"
+       ```
+
+       A `Disambiguates:` group requires an operator or function-form heading
+       and contains zero or more ordered `when:` / `to:` branches followed by an
+       optional `else:` fallback (at least one branch or `else:` is required).
+
+       For a plain binary operator such as `x + y`, resolution checks:
+
+       1. whether `+` is bound in local scope (applying it as `+(x, y)`);
+       2. otherwise, if a `Disambiguates:` entry exists for `+`, its branches
+          are tried in source order (falling back to `else:` if present). **Once
+          a `Disambiguates:` entry exists for an operator, it owns plain
+          resolution completely**: if no branch matches and there is no `else:`,
+          resolution fails without falling back to capabilities;
+       3. only when no `Disambiguates:` entry exists does the checker look up a
+          common-owner capability.
+
+       Views (`Enables: view:`) are not used to select `Disambiguates:`
+       branches.
+
+       ### `Relation:`
+
+       `Relation:` records a conceptual relationship between two items, either
+       undirected (`between:` / `and:`) or directed (`from:` / `to:`). Subjects
+       may be typed usages (such as `G ::= (X, *, e) is \group`) or quoted
+       command/topic references (`\"\group\"`, `\"#algebra\"`):
+
+       ```mlg
+       Relation:
+       from: \"\group\"
+       to: \"\monoid\"
+       specifies: \"Every group is a monoid in which every element has an inverse.\"
+       Appendix:
+       . called: \"groups generalize monoids\"
+       ```
+
+       ### `Equivalent:`
+
+       `Equivalent:` declares interchangeable expressions under one shared
+       command name, allowing the type checker to translate facts between them
+       during subtyping and unification:
+
+       ```mlg
+       [\identity:in{M}]
+       Equivalent:
+       when: M is \(commutative)::magma
+       to:
+       . \left.identity:in{M}
+       . \right.identity:in{M}
+       Appendix:
+       . called: \"identity element in a commutative magma $M?$\"
+       ```
+
+       `Equivalent:` is a zero-argument marker followed by optional `using:`,
+       `when:`, and `assuming:`, a required `to:` section of one or more
+       expressions, and an `Appendix:` (documented items plus `justification:`
+       and `references:` only).
+
+       ### `Topic:`
+
+       `Topic:` introduces a named subject category headed by `#`, referenced by
+       `. related:` entries elsewhere in the collection:
+
+       ```mlg
+       [#algebra.group.theory]
+       Topic:
+       Appendix:
+       . called: \"Group Theory\"
+       ```
+
+       `Topic:` accepts only `. called:` in its `Appendix:`."
+Id: "68c1ed1f-9cd7-45c4-9c84-4400785847d5"

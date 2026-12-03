@@ -1,0 +1,94 @@
+Title: "Theorems, Axioms, Conjectures, and Examples"
+Id: "b68db66d-0c6c-4652-b3d1-13e5f2037d0b"
+
+
+Text: "Four top-level groups state mathematical claims and worked illustrations:
+       `Axiom:`, `Theorem:`, `Conjecture:`, and `Example:`. All four accept an
+       optional command heading so they can be cited from proofs and prose with
+       `{: \name :}`.
+
+       ### `Theorem:`, `Axiom:`, and `Conjecture:`
+
+       The three proposition groups share the same structural shape (`Theorem:`
+       additionally accepts an optional `Proof:` section):
+
+       ```mlg-fragment
+       [CommandHeader]?
+       Theorem:
+       given?: ...
+       where?: ...
+       then: ...
+       Proof?: \"...\"
+       Appendix?: ...
+       Id?: \"...\"
+       ```
+
+       - **`given:`** introduces universally quantified variables and their
+         types or specifications (binding positions: `is`, `\:op:/`, `\"in\"`,
+         `::=`, `:=`).
+       - **`where:`** states hypotheses constraining those variables. Both
+         binding forms and predicate forms (`is?`, `\:op?:/`, `\"in\"?`) are
+         accepted; predicate forms in `where:` are implicitly asserted as facts
+         for checking `then:` and `Proof:`.
+       - **`then:`** states one or more conclusion clauses (statement positions:
+         use `is?` and `\:op?:/`).
+
+       ```mlg
+       [\group.identity.unique]
+       Theorem:
+       given: G ::= (X, *, e) is \group
+       then:
+       . forAll: e' \"in\" X
+         where:
+         . forAll: g \"in\" X
+           then: e' * g = g
+         then: e' = e
+       Proof: \"Take {. g := e .} in the hypothesis for {. e' .}. Then
+       {. e' * e = e .}, and because {. e .} is the identity of {. G .},
+       {. e' * e = e' .}. Therefore {. e' = e .}.\"
+       Appendix:
+       . called: \"uniqueness of the group identity\"
+       ```
+
+       `Axiom:` states foundational assumptions without a `Proof:` section;
+       `Conjecture:` records open statements whose proof is not yet known.
+       (Mathlingua does not define separate `Lemma:` or `Corollary:` groups; use
+       `Theorem:` for all proved results.)
+
+       ### `Proof:` Scope and Embedded Mathematics
+
+       A theorem's `Proof:` section contains Markdown prose that renders after
+       the theorem card. Inside `Proof:`:
+
+       - Inline `{. ... .}` and display `{{. ... .}}` fragments are parsed and
+         semantically checked in the theorem's complete scope—inheriting its
+         heading, `given:`, `where:`, and any item-local `aliases:`, `writing:`,
+         and `references:` declared in `Appendix:` (but not bindings local to
+         `then:`).
+       - References to other theorems, axioms, or conjectures use `{: \name :}`.
+       - Standalone fenced code blocks tagged `mlg` are structurally
+         syntax-parsed as independent documents and do **not** inherit the
+         theorem's scope; use `{. ... .}` or `{{. ... .}}` for mathematics
+         checked in the proof's scope.
+
+       ### `Example:`
+
+       `Example:` mixes checked formal clauses with quoted Markdown exposition
+       in source order:
+
+       ```mlg
+       [\even.integers.example]
+       Example:
+       . \"The even integers form a subgroup of the integers under addition.\"
+       . let: E := \set@{2 * k_ : k_ \"in\" \integers}
+         then: E \:subset?:/ \integers
+       Appendix:
+       . metadata:
+         . version: \"1\"
+       ```
+
+       In `mlg view`, quoted items render as interleaved Markdown prose and
+       formal items render as mathematics. `Example:` accepts an `Appendix:`
+       containing `justification:`, `aliases:`, `writing:`, `references:`, and
+       `metadata:` (no `called:` or `written:`)."
+Id: "6446678f-6cb6-428e-9b63-dbb1a50a2cf2"
