@@ -3,17 +3,22 @@ Id: "6abeeee6-466e-4daf-b3a2-cdfc7f81763b"
 
 
 Text: "The `have:` clause records an intermediate assertion, equivalence, or
-justified step inside a definition or theorem, and `Appendix:` `.
-justification:` attaches structured justifications to labeled items."
+justified step inside a definition or theorem, and a `justification:` container
+inside `Appendix:` attaches structured justifications to labeled items."
 Id: "2bdbb04f-dfb6-4b16-98d3-8e5260ce2242"
 
 
-SectionTitle: "Biconditional Assertions (`have:` / `iff:`)"
+SectionTitle: "Biconditional Assertions"
 Id: "6d30797c-498a-428f-a228-64aa0a161429"
 
 
 Text: "`have:` paired with `iff:` asserts that two clauses are logically
 equivalent:
+
+```mlg-fragment
+. have: <clause>+
+  iff: <clause>+
+```
 
 ```mlg-fragment
 . have: G is? \(abelian)::group
@@ -24,13 +29,20 @@ equivalent:
 Id: "d222e66a-d1d6-470c-93df-772242831570"
 
 
-SectionTitle: "Justified Assertions (`have:` / `asserting:` / `by:` / `because:`)"
+SectionTitle: "Justified Assertions"
 Id: "da64ff78-34c9-4c61-a32d-e7b1cc0962aa"
 
 
 Text: "`have:` may also state one or more clauses accompanied by optional local
 assumptions (`asserting:`), citations (`by:`), and prose explanation
 (`because:`):
+
+```mlg-fragment
+. have: <clause>+
+  asserting?: <clause>+
+  by?: <label-or-command>+
+  because?: <text>
+```
 
 ```mlg-fragment
 . have:

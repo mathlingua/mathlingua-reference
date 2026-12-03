@@ -45,7 +45,7 @@ Text: "| Entry | Multiplicity | Role |
 | `. called:` | one or more | Human-readable prose name(s) (may include an optional nested `written:` pairing a notation with that name). Not allowed on `Refines:`. |
 | `. written:` | one or more | LaTeX math-mode rendering template(s). |
 | `. adjective:` | one or more | Adjective name(s) for `Refines:` items (required on `Refines:`, forbidden elsewhere). |
-| `. writing:` / `as:` | text + `as:` | Prose reading rule explaining how a construct is read aloud or written in running text. |
+| `. writing:` (with `as:`) | `<text>` + `as:` | Prose reading rule explaining how a construct is read aloud or written in running text. |
 | `. overview:` | single text | Short summary of the item. |
 | `. description:` | single text | Extended exposition; rendered as prose above the item's card in `mlg view`. |
 | `. related:` | one or more | Links to related topics (`#topic`) or items. |
@@ -57,15 +57,37 @@ SectionTitle: "Container Entries"
 Id: "80a91420-5759-4c93-9ee5-59e0a1c296ef"
 
 
-Text: "- **`. justification:`** — justified `have:` entries referencing labels defined
+Text: "Each of the five lowercase containers may appear at most once inside
+`Appendix:`:
+
+```mlg-fragment
+Appendix:
+. justification:
+  . for: (:label:)
+    have: <clause>
+    by?: <label-or-command>+
+    because?: <text>
+. aliases:
+  . <expression-alias>+
+. writing:
+  . <writing-alias>+
+. references:
+  . $resource
+  . for: (:label:)
+    entry: $resource
+. metadata:
+  . version: <text>
+```
+
+- **`. justification:`** — justified `have:` entries referencing labels defined
   elsewhere in the item.
 - **`. aliases:`** — item-local expression aliases (`:=>`).
 - **`. writing:`** — item-local writing aliases (`:~>`), overriding top-level
   `Writing:` within this item and its `Proof:`.
 - **`. references:`** — bibliographic citations (`$resource` or
   `$resource:page{42}`), optionally scoped to a labeled clause or prose
-  quotation via `. for: (:label:)` / `entry: $resource`.
-- **`. metadata:`** — item metadata; supports `. version: \"...\"`."
+  quotation.
+- **`. metadata:`** — item metadata; supports `. version: <text>`."
 Id: "a67f3f98-f64c-485e-97fd-34af8c770ddc"
 
 
@@ -75,9 +97,9 @@ Id: "48610187-ddf0-47ee-aaca-55fb4734d652"
 
 Text: "| Construct Kind | Documented Entries | Containers Allowed |
 | :--- | :--- | :--- |
-| `Declares:`, `Defines:`, `Realizes:`, `States:`, `Disambiguates:`, `Axiom:`, `Theorem:`, `Conjecture:`, `Relation:` | Standard (`called:`, `written:`, `writing:`/`as:`, `overview:`, `description:`, `related:`, `discoverer:`) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
-| `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
-| `Example:` | None | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
-| `Equivalent:` | Standard | `justification:`, `references:` only |
+| `Declares:`, `Defines:`, `Realizes:`, `States:`, `Disambiguates:`, `Axiom:`, `Theorem:`, `Conjecture:`, `Relation:` | Standard (`called:`, `written:`, `writing:` with `as:`, `overview:`, `description:`, `related:`, `discoverer:`) | All five containers |
+| `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | All five containers |
+| `Example:` | None | All five containers |
+| `Equivalent:` | Standard | `justification:` and `references:` only |
 | `Topic:` | `called:` only | None |"
 Id: "bc57ae48-5dbd-4311-873d-771a31e6e4f1"

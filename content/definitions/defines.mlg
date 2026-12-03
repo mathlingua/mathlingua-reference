@@ -7,18 +7,18 @@ function, or named structure**. Unlike `Declares:`, a `Defines:` command
 denotes a specific object rather than a nominal type.
 
 ```mlg-fragment
-[CommandHeader]
+[<command-heading>]
 Defines: <target>
 abstractly?:
-using?: ...
-when?: ...
-assuming?: ...
-specifies?: ...
-expresses?: ...
-Requires?: ...
-Enables?: ...
-Appendix?: ...
-Id?: \"...\"
+using?: <declaration>+
+when?: <clause>+
+assuming?: <clause>+
+specifies?: <spec-or-via>+
+expresses?: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
 ```"
 Id: "bfcc1491-9280-498a-bdd2-ebb6ce424fdf"
 
@@ -71,6 +71,20 @@ Appendix:
 
 A later `Realizes:` construct supplies concrete implementations for every
 component left open by an abstract `Defines:` item:
+
+```mlg-fragment
+[<command-heading>]
+Realizes: <subject> := <abstract-command>
+using?: <declaration>+
+when?: <clause>+
+assuming?: <clause>+
+specifies?: <spec-or-via>+
+expresses?: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
 
 ```mlg
 [\von.neumann.naturals]

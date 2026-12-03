@@ -16,6 +16,19 @@ Id: "b4d6a8c3-1b2b-44e0-bfc6-c55a13ae361a"
 Text: "`States:` defines a named, reusable mathematical proposition backed by a
 command heading:
 
+```mlg-fragment
+[<command-heading>]
+States:
+using?: <declaration>+
+when?: <clause>+
+assuming?: <clause>+
+that: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
 ```mlg
 [\divides{a, b}]
 States:
@@ -28,9 +41,8 @@ Appendix:
 . written: \"a? \mid b?\"
 ```
 
-`States:` accepts optional `using:`, `when:`, and `assuming:`, a required
-`that:` section containing one or more clauses, optional `Requires:` and
-`Enables:`, and an `Appendix:` with `. called:` or `. written:`."
+The `Appendix:` of a `States:` construct must include `. called:` or
+`. written:`."
 Id: "5205fc28-6a55-4135-8721-5796ea0771f4"
 
 
@@ -40,6 +52,16 @@ Id: "40c8b7fd-64e5-451e-affd-59543ff50233"
 
 Text: "`Disambiguates:` resolves an overloaded operator (such as `+`, `*`, `-`,
 or `<=`) across unrelated types by matching operand types in order:
+
+```mlg-fragment
+[<operator-heading>]
+Disambiguates:
+when: <clause>+
+to: <expression>
+else?: <expression>
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
 
 ```mlg
 [x_ + y_]
@@ -54,7 +76,7 @@ Appendix:
 ```
 
 A `Disambiguates:` construct requires an operator or function-form heading
-and contains zero or more ordered `when:` / `to:` branches followed by an
+and contains zero or more ordered `when:` and `to:` branch pairs followed by an
 optional `else:` fallback (at least one branch or `else:` is required).
 
 For a plain binary operator such as `x + y`, resolution checks:
@@ -68,7 +90,7 @@ For a plain binary operator such as `x + y`, resolution checks:
 3. only when no `Disambiguates:` entry exists does the checker look up a
    common-owner capability.
 
-Views (`Enables: view:`) are not used to select `Disambiguates:`
+Views declared in `Enables:` are not used to select `Disambiguates:`
 branches."
 Id: "ecc3ced3-728b-43ba-82fa-763f51495779"
 
@@ -78,9 +100,23 @@ Id: "4c0f9451-1f3e-4eab-9de2-27a93ee4975b"
 
 
 Text: "`Relation:` records a conceptual relationship between two items, either
-undirected (`between:` / `and:`) or directed (`from:` / `to:`). Subjects
-may be typed usages (such as `G ::= (X, *, e) is \group`) or quoted
-command/topic references (`\"\group\"`, `\"#algebra\"`):
+undirected (`between:` and `and:`) or directed (`from:` and `to:`):
+
+```mlg-fragment
+Relation: <text>*
+using?: <declaration>+
+from: <relation-subject>
+to: <relation-subject>
+when?: <clause>+
+assuming?: <clause>+
+specifies?: <text>
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+For an undirected relationship, replace `from:` and `to:` with `between:` and
+`and:`. Subjects may be typed usages (such as `G ::= (X, *, e) is \group`) or
+quoted command/topic references (`\"\group\"`, `\"#algebra\"`):
 
 ```mlg
 Relation:
@@ -101,6 +137,17 @@ Text: "`Equivalent:` declares interchangeable expressions under one shared
 command name, allowing the type checker to translate facts between them
 during subtyping and unification:
 
+```mlg-fragment
+[<command-heading>]
+Equivalent:
+using?: <declaration>+
+when?: <clause>+
+assuming?: <clause>+
+to: <expression>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
 ```mlg
 [\identity:in{M}]
 Equivalent:
@@ -112,10 +159,8 @@ Appendix:
 . called: \"identity element in a commutative magma $M?$\"
 ```
 
-`Equivalent:` is a zero-argument marker followed by optional `using:`,
-`when:`, and `assuming:`, a required `to:` section of one or more
-expressions, and an `Appendix:` (documented items plus `justification:`
-and `references:` only)."
+In `Equivalent:`, `Appendix:` accepts standard documented entries plus
+`justification:` and `references:` only."
 Id: "7da4d561-66c6-4b57-bb15-79ce66286892"
 
 
@@ -126,6 +171,16 @@ Id: "26b76e75-b0e1-4e2e-adb5-f058a97e41ac"
 Text: "`Topic:` introduces a named subject category headed by `#`, referenced by
 `. related:` entries elsewhere in the collection:
 
+```mlg-fragment
+[#<topic-name>]
+Topic: <text>*
+within?: <text>
+Related?: <topic-related-entry>+
+Appendix?:
+. called: <text>+
+Id?: <uuid>
+```
+
 ```mlg
 [#algebra.group.theory]
 Topic:
@@ -133,5 +188,5 @@ Appendix:
 . called: \"Group Theory\"
 ```
 
-`Topic:` accepts only `. called:` in its `Appendix:`."
+`Topic:` accepts only `. called:` inside `Appendix:`."
 Id: "30122ef9-616b-49ee-9014-e0030f817408"

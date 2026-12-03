@@ -107,7 +107,7 @@ Text: "- Identifiers ending in digits render with numeric subscripts (`x1` →
 - When both `called:` and `written:` are present, a card's title displays
   the `called:` name first followed by the muted `written:` symbol,
   regardless of section order.
-- An item's `Appendix:` `. description:` renders as prose **above** the
+- A `description:` entry inside `Appendix:` renders as prose **above** the
   card; a theorem's `Proof:` renders below the card with its own source
   toggle.
 - During `mlg check`, when a collection has no blocking errors, every

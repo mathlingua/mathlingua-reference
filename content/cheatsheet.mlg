@@ -13,28 +13,54 @@ Id: "d11c7c25-d60f-409b-8f0a-a22d60f678cf"
 
 Text: "| Construct | Heading | Purpose |
 | :--- | :--- | :--- |
-| `Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:` | none | Page headings and Markdown exposition |
-| `Declares:` | command / spec-infix | Reusable types, interfaces, and specification relations (supports `extends:`) |
-| `Defines:` | command / infix | Concrete values, operations, or `abstractly:` open definitions |
-| `Realizes:` | command / infix | Concrete implementation of an `abstractly:` `Defines:` item |
-| `Refines:` | refined (`::`) | Adjectives on a type or spec-infix (supports `implicitly:` / `explicitly:`) |
-| `States:` | command / infix / spec-infix | Reusable named proposition (`that:`) |
-| `Disambiguates:` | operator / function form | Ordered `when:`/`to:` + `else:` operator resolution |
-| `Axiom:`, `Theorem:`, `Conjecture:` | optional command | Propositions (`given:`, `where:`, `then:`; `Theorem:` adds `Proof:`) |
-| `Example:` | optional command | Interleaved Markdown prose and checked clauses |
-| `Relation:` | none | Directed (`from:`/`to:`) or undirected (`between:`/`and:`) link |
-| `Equivalent:` | command | Equivalence (`when:`, `to:`) between expressions |
-| `Topic:` | `[#topic]` | Taxonomy node (`Appendix: . called:`) |
-| `Writing:` | none | Collection-wide `name :~> LaTeX` writing aliases |
-| `Specify:` | none | Numeric literal types (`decimal:`, `zeroOrPositiveInt:`, `positiveInt:`, `int:`) |
-| `Person:` | `[@person]` | Mathematician entry (`Person:`, `biography?:`) |
-| `Resource:` | `[$resource]` | Bibliographic entry (`title:`, `author:` [1+], `editor:` [1], `year:`, `url:`, ...) |
+| `Title:` | none | Page title |
+| `SectionTitle:` | none | Section heading |
+| `SubsectionTitle:` | none | Subsection heading |
+| `Text:` | none | Markdown exposition and embedded prose math |
+| `Declares:` | `<command-heading>` | Reusable types, interfaces, and specification relations |
+| `Defines:` | `<command-heading>` | Concrete values, operations, or abstract open definitions |
+| `Realizes:` | `<command-heading>` | Concrete implementation of an abstract `Defines:` item |
+| `Refines:` | `<refined-heading>` | Adjectives on a type or specification operator |
+| `States:` | `<command-heading>` | Reusable named proposition |
+| `Disambiguates:` | `<operator-heading>` | Ordered operator resolution rules |
+| `Axiom:` | `<command-heading>?` | Foundational assumption |
+| `Theorem:` | `<command-heading>?` | Proved mathematical claim (accepts `Proof:`) |
+| `Conjecture:` | `<command-heading>?` | Open mathematical claim |
+| `Example:` | `<command-heading>?` | Interleaved Markdown prose and checked clauses |
+| `Relation:` | none | Directed or undirected conceptual link |
+| `Equivalent:` | `<command-heading>` | Interchangeable command expressions |
+| `Topic:` | `[#topic]` | Taxonomy category |
+| `Writing:` | none | Collection-wide writing aliases |
+| `Specify:` | none | Numeric literal type bindings |
+| `Person:` | `[@person]` | Mathematician entry |
+| `Resource:` | `[$resource]` | Bibliographic entry |
 
-Every top-level construct ends with an optional `Id: \"<uuid>\"`. Non-prose items
-place documentation (`called:`, `written:`, `adjective:`, `description:`,
-`overview:`, `related:`, `discoverer:`) and containers (`justification:`,
-`aliases:`, `writing:`, `references:`, `metadata:`) in `Appendix:` in any
-order (at most one per container)."
+Every top-level construct ends with an optional `Id: <uuid>`. Non-prose items
+place documented entries and containers inside `Appendix:` in any order (at
+most one per container):
+
+```mlg-fragment
+Appendix:
+. called: <text>+
+. written: <text>+
+. description: <text>
+. overview: <text>
+. related: <text>+
+. discoverer: <text>*
+. justification:
+  . <have-entry>+
+. aliases:
+  . <expression-alias>+
+. writing:
+  . <writing-alias>+
+. references:
+  . <resource-ref>+
+. metadata:
+  . version: <text>
+```
+
+(`Refines:` uses `. adjective: <text>+` in place of `. called:`, and `Topic:`
+accepts only `. called:`.)"
 Id: "ca2ae53c-81f4-4ce7-9e14-5fde2ece9135"
 
 
@@ -95,17 +121,83 @@ SectionTitle: "Clauses & Builtins"
 Id: "5bdfbad5-501c-4adf-89f3-bd6cf7728dee"
 
 
-Text: "- **Quantifiers**: `forAll:` (`where?`, `then:` — no `suchThat:`), `exists:` /
-  `existsUnique:` (`suchThat?`), `let:` (1+ bindings, `where?`, `then:`)
-- **Connectives**: `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`, `not:`,
-  `if:`/`then:`, `iff:`, `piecewise:` (`if:`/`then:`/`elseIf:`/`else:`)
-- **Assertions**: `have:`/`iff:`, `have:`/`asserting?`/`by?`/`because?`
-- **Builtins**: types `\\type`, `\\statement`, `\\expression`,
-  `\\specification`, `\\anything` (plus `\\abstract` capability target);
-  clauses `\\not`, `\\and`, `\\allOf`, `\\or`, `\\anyOf`, `\\oneOf`,
-  `\\forAll` (`:where`, `:then`), `\\exists` / `\\existsUnique` (`:suchThat`),
-  `\\if`, `\\let`, `\\have`, `\\piecewise`; variadic `\\map`, `\\leftReduce`,
-  `\\rightReduce`"
+Text: "Quantifiers and local bindings:
+
+```mlg-fragment
+. forAll: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+
+. exists: <declaration>+
+  suchThat?: <clause>+
+
+. existsUnique: <declaration>+
+  suchThat?: <clause>+
+
+. let: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+```
+
+Logical connectives, conditionals, and assertions:
+
+```mlg-fragment
+. allOf: <clause>+
+. anyOf: <clause>+
+. oneOf: <clause>+
+. equivalently: <clause>+
+. not: <clause>
+
+. if: <clause>+
+  then: <clause>+
+
+. piecewise:
+  . if: <clause>+
+    then: <clause>+
+  . elseIf: <clause>+
+    then: <clause>+
+  . else?: <clause>+
+
+. have: <clause>+
+  iff: <clause>+
+
+. have: <clause>+
+  asserting?: <clause>+
+  by?: <label-or-command>+
+  because?: <text>
+```
+
+Builtins:
+
+```mlg-fragment
+-- Builtin types (and \\abstract capability target)
+\\type
+\\statement
+\\expression
+\\specification
+\\anything
+\\abstract
+
+-- Inline clause builtins
+\\not{<clause>}
+\\and{<clause>, <clause>}
+\\allOf{<clause>+}
+\\or{<clause>, <clause>}
+\\anyOf{<clause>+}
+\\oneOf{<clause>+}
+\\if{<clause>}:then{<clause>}
+\\forAll{<declaration>+}:?where{<clause>+}:then{<clause>+}
+\\exists{<declaration>+}:?suchThat{<clause>+}
+\\existsUnique{<declaration>+}:?suchThat{<clause>+}
+\\let{<declaration>+}:?where{<clause>+}:then{<clause>+}
+\\have{<clause>}:iff{<clause>}
+\\piecewise{...}
+
+-- Variadic expression builtins
+\\map{x...}:using{t_ => <expression>}
+\\leftReduce{x...}:using{(acc_, t_) => <expression>}
+\\rightReduce{x...}:using{(t_, acc_) => <expression>}
+```"
 Id: "96035c15-ebd0-4ff9-82d6-602be633bf4f"
 
 

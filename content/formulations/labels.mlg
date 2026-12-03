@@ -16,7 +16,7 @@ Text: "Labels are attached using four uniform syntactic forms depending on conte
 
 | Context | Syntax | Example |
 | :--- | :--- | :--- |
-| Clause construct | `[label]` before the clause keyword | `. [assoc]` followed by `forAll: ...` |
+| Clause construct | `[label]` before the clause keyword | `. [assoc]` above `forAll:` |
 | Nested statement or specification | `. [label]: <statement>` | `. [closure]: a * b \"in\"? X` |
 | Expression | `expr[:label:]` | `(a * b) * c = a * (b * c)[:assoc:]` |
 | Prose quotation | `''quoted text''[:label:]` | `''every finite group of prime order is cyclic''[:lagrange:]` |
@@ -32,14 +32,21 @@ Id: "0efc7658-d5c0-48ad-9d7b-34046d58ff8a"
 Text: "Once defined inside an item, a label is referenced with `(:label:)`, or several
 labels together with `(:label1, label2:)`:
 
-- **In `have:` / `by:` justifications**: cites earlier steps or axioms by
+- **In `by:` justifications on `have:`**: cites earlier steps or axioms by
   label alongside theorem commands.
-- **In `Appendix:` `. justification:`**: connects a label in the item to an
-  argument or citation.
-- **In `Appendix:` `. references:`**: `. for: (:label:)` followed by
-  `entry: $resource` binds a bibliographic citation to a specific labeled
-  clause or prose quotation.
-- **In prose (`Text:`, `Proof:`, `description:`)**: standalone `(:label:)`
+- **In a `justification:` container inside `Appendix:`**: connects a label in
+  the item to a restated `have:` entry and reason.
+- **In a `references:` container inside `Appendix:`**: binds a bibliographic
+  citation to a specific labeled clause or prose quotation:
+
+```mlg-fragment
+Appendix:
+. references:
+  . for: (:lagrange:)
+    entry: $dummit.foote:page{90}
+```
+
+- **In prose (`Text:`, `Proof:`, and `description:`)**: standalone `(:label:)`
   references are checked by `mlg check` to ensure the label exists in the
   containing item."
 Id: "7c7c7068-badf-44a4-985d-6555ee3a5215"

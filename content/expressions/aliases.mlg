@@ -13,16 +13,18 @@ Id: "be362e39-cdc0-4f30-b30c-f3970d07cc93"
 
 
 Text: "An expression alias introduces a local shorthand for a command or
-expression inside `Appendix:` `. aliases:` (or inside `Requires:` /
-`Enables:`):
+expression inside an `aliases:` container of `Appendix:` (or inside `Requires:`
+or `Enables:`):
 
 ```mlg-fragment
-\f{x_} :=> \function.value{f, x_}
-e :=> G..e
+Appendix:
+. aliases:
+  . \f{x_} :=> \function.value{f, x_}
+  . e :=> G..e
 ```
 
 Expression aliases apply within their enclosing scope (or to instances of
-the owning type when placed in `Requires:` / `Enables:`). Refined command
+the owning type when placed in `Requires:` or `Enables:`). Refined command
 headers are not valid on the left-hand side of `:=>`."
 Id: "88a1e613-9c6b-4ce4-ae50-1d9196592c94"
 
@@ -44,7 +46,7 @@ Writing:
 Top-level `Writing:` blocks apply across the entire collection, so
 writing `alpha123` renders as $\alpha_{123}$ when `\"alpha :~> \alpha\"`
 is defined. Individual items may override collection-wide writing rules
-locally inside `Appendix:` `. writing:`."
+locally inside a `writing:` container in `Appendix:`."
 Id: "79ef9c9d-ddc1-4e4f-8a32-144abd0721b7"
 
 

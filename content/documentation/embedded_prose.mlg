@@ -47,10 +47,18 @@ Id: "1d4ad741-efe9-4f68-9c2a-f5b2e4c5fd80"
 
 
 Text: "A quoted phrase may be labeled with `''quoted text''[:label:]` and cited in
-the containing item's `Appendix:` `. references:` via `. for: (:label:)` and
-`entry: $resource`. It renders in italics followed by a bracketed citation
-linked to the resource URL when present. Standalone `(:label:)` references in
-prose are checked to verify that the label is defined in the containing item."
+the containing item's `Appendix:`:
+
+```mlg-fragment
+Appendix:
+. references:
+  . for: (:label:)
+    entry: $resource
+```
+
+It renders in italics followed by a bracketed citation linked to the resource
+URL when present. Standalone `(:label:)` references in prose are checked to
+verify that the label is defined in the containing item."
 Id: "7fd50d64-78b9-4360-a382-e0007650cf5a"
 
 

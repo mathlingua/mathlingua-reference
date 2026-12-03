@@ -76,6 +76,6 @@ A coercion `\type@value` succeeds when:
    `Enables:`;
 2. `value` already has type `\type` or reaches `\type` along `extends:`
    chains; or
-3. `value`'s type exposes an applicable `Enables: view:` targeting
+3. `value`'s type exposes an applicable `view:` entry inside `Enables:` targeting
    `\type`."
 Id: "9f05f85a-4978-432d-bf33-f63dc124fd42"

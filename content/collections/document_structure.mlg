@@ -44,6 +44,36 @@ Within a top-level construct, sections must appear in the canonical order define
 for that construct (for example, `when:` before `assuming:` before `satisfies:`
 before `Appendix:` before `Id:`). Inside `Appendix:`, however, entries may
 appear in any order."
+Id: "dd9a6665-16f7-462a-b83f-188d7346cfac"
+
+
+SectionTitle: "Syntax Metavariables"
+Id: "a1eb4b73-3668-4339-b200-3d2a88655bc1"
+
+
+Text: "Layout schemas throughout this reference use angle-bracket metavariables
+to show what kind of formulation or entry each section accepts, together with
+three multiplicity suffixes: `?` (optional), `+` (one or more), and `*` (zero
+or more).
+
+| Metavariable | Meaning |
+| :--- | :--- |
+| `<command-heading>` | A command, infix, or spec-infix heading such as `\group`, `\function:?on{A}:?to{B}`, `A \.union./ B`, or `A \:subset:/ B`. |
+| `<refined-heading>` | A refined heading such as `\(abelian)::group` or `A \:(proper)::subset:/ B`. |
+| `<operator-heading>` | An operator or function-form heading such as `x_ + y_` or `-x_`. |
+| `<target>` | A declared or defined subject form, optionally expanded with `::=`, assigned with `:=`, or typed with `is`. |
+| `<subject>` | A bare or structured subject form (such as `f`, `f(x__)`, or `G ::= (X, *, e)`) without an `is` relation. |
+| `<declaration>` | A binding, type, or specification statement (`X is \set`, `x \"in\" X`, `G ::= (X, *, e) is \group`, `y := expr`). |
+| `<spec-or-via>` | A `<declaration>` with an optional `via <expression>` subtype witness. |
+| `<clause>` | A formulation statement or nested clause construct (`forAll:`, `exists:`, `allOf:`, `if:`, `have:`, etc.). |
+| `<expression>` | A formulation expression (value, command invocation, operator expression, literal, or builtin). |
+| `<type>` | A type expression (`\set`, `\(abelian)::group`, `\\anything`, or a structural literal type). |
+| `<text>` | A double-quoted prose or Markdown string (`\"...\"`). |
+| `<uuid>` | A double-quoted UUID v4 string (`\"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"`). |
+| `<requires-entry>` | A `. capability:` or `. definition:` entry inside `Requires:`. |
+| `<enables-entry>` | A `. capability:`, `. from:`, or `. view:` entry inside `Enables:`. |
+| `<appendix-entry>` | A documented entry (`. called:`, `. written:`, `. description:`, etc.) or container (`. references:`, `. aliases:`, `. writing:`, `. justification:`, `. metadata:`). |
+| `<refines-appendix-entry>` | An `Appendix:` entry for `Refines:` (using `. adjective:` in place of `. called:`). |"
 Id: "762e4e63-ff62-4b15-bb26-17ab276e8cae"
 
 

@@ -7,19 +7,19 @@ Text: "`Refines:` attaches an adjective-like refinement to an existing
 a refined heading (`[\(adj)::base]` or `[A \:(adj)::op:/ B]`).
 
 ```mlg-fragment
-[RefinedCommandHeader]
+[<refined-heading>]
 Refines: <subject>
 implicitly?:
 explicitly?:
-using?: ...
-when?: ...
-assuming?: ...
-specifies?: ...
-satisfies?: ...
-Requires?: ...
-Enables?: ...
-Appendix?: ...
-Id?: \"...\"
+using?: <declaration>+
+when?: <clause>+
+assuming?: <clause>+
+specifies?: <declaration>
+satisfies?: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <refines-appendix-entry>+
+Id?: <uuid>
 ```"
 Id: "c1ffe20d-12c0-494f-a5c1-9c81e4645fef"
 

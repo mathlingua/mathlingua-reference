@@ -51,7 +51,7 @@ Writing:
 
 Top-level `Writing:` rules apply across expressions, statements, and
 specifications throughout the collection. Individual items may override them
-locally with `Appendix:` `. writing:`."
+locally using a `writing:` container inside `Appendix:`."
 Id: "1cf30dbd-f69f-4cc8-b8ba-3c2103ee3239"
 
 
@@ -75,7 +75,8 @@ Id: "b4a5f100-d9b8-4899-9d81-f4b886a724fe"
 
 
 Text: "`Resource:` records a book, paper, lecture note, or web page under a
-`$`-prefixed heading so items can cite it inside `Appendix:` `. references:`:
+`$`-prefixed heading so items can cite it inside the `references:` container of
+`Appendix:`:
 
 ```mlg
 [$rudin.principles]

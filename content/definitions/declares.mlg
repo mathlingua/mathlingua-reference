@@ -8,18 +8,18 @@ type `\\type` and may appear on the right-hand side of `is`, `is?`, and
 coercions `\type@value`.
 
 ```mlg-fragment
-[CommandHeader]
+[<command-heading>]
 Declares: <target>
-using?: ...
-when?: ...
-assuming?: ...
-extends?: ...
-specifies?: ...
-satisfies?: ...
-Requires?: ...
-Enables?: ...
-Appendix?: ...
-Id?: \"...\"
+using?: <declaration>+
+when?: <clause>+
+assuming?: <clause>+
+extends?: <spec-or-via>+
+specifies?: <spec-or-via>+
+satisfies?: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
 ```"
 Id: "0aede9de-b7f1-4b4e-b676-04a1843925c8"
 

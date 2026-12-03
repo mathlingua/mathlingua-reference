@@ -40,11 +40,39 @@ Structural literal types use `_` specification literals (`_ is T` or
 function literals use `=>`), with one or more parenthesized input specs and
 exactly one parenthesized output spec.
 
-`is` is permitted in binding and declaration positions (`Declares:`,
-`Defines:`, `Realizes:`, `specifies:`, `using:`, `when:`, `assuming:`, `given:`,
-`where:`, `forAll:`, `exists:`, `existsUnique:`, `let:`, and `Declares:`
-`extends:`). It is rejected in pure statement positions such as `then:`,
-`satisfies:`, `that:`, `if:`, `iff:`, `allOf:`, `anyOf:`, `oneOf:`, and `not:`."
+`is` is permitted in binding and declaration positions:
+
+```mlg-fragment
+Declares: <target>
+Defines: <target>
+Realizes: <subject> := <abstract-command>
+extends: <spec-or-via>+
+specifies: <spec-or-via>+
+using: <declaration>+
+when: <clause>+
+assuming: <clause>+
+given: <declaration>+
+where: <clause>+
+forAll: <declaration>+
+exists: <declaration>+
+existsUnique: <declaration>+
+let: <declaration>+
+```
+
+It is rejected in pure statement positions:
+
+```mlg-fragment
+then: <clause>+
+satisfies: <clause>+
+that: <clause>+
+if: <clause>+
+iff: <clause>+
+allOf: <clause>+
+anyOf: <clause>+
+oneOf: <clause>+
+equivalently: <clause>+
+not: <clause>
+```"
 Id: "86b1097c-556a-4200-9523-fb4d7438d970"
 
 

@@ -17,14 +17,15 @@ Text: "The three proposition constructs share the same structural shape (`Theore
 additionally accepts an optional `Proof:` section):
 
 ```mlg-fragment
-[CommandHeader]?
+[<command-heading>]?
 Theorem:
-given?: ...
-where?: ...
-then: ...
-Proof?: \"...\"
-Appendix?: ...
-Id?: \"...\"
+given?: <declaration>+
+where?: <clause>+
+then: <clause>+
+iff?: <clause>+
+Proof?: <text>
+Appendix?: <appendix-entry>+
+Id?: <uuid>
 ```
 
 - **`given:`** introduces universally quantified variables and their

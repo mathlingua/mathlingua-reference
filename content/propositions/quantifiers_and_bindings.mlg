@@ -3,8 +3,23 @@ Id: "e8c5f196-ba4d-4e2e-84d7-24365a7d1b68"
 
 
 Text: "Four clause constructs introduce bound variables inside `satisfies:`,
-`that:`, `then:`, and nested clauses: `forAll:`, `exists:`,
-`existsUnique:`, and `let:`."
+`that:`, `then:`, and nested clauses:
+
+```mlg-fragment
+. forAll: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+
+. exists: <declaration>+
+  suchThat?: <clause>+
+
+. existsUnique: <declaration>+
+  suchThat?: <clause>+
+
+. let: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+```"
 Id: "1816fe62-9246-4259-b089-ca22ca67017c"
 
 

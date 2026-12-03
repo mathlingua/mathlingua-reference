@@ -12,12 +12,17 @@ SectionTitle: "Logical Connectives"
 Id: "98f5b69f-2844-4a85-84c9-eb9e9ff99c22"
 
 
-Text: "- **`allOf:`** — conjunction: every nested clause holds.
-- **`anyOf:`** — disjunction: at least one nested clause holds.
-- **`oneOf:`** — exclusive disjunction: exactly one nested clause holds.
-- **`equivalently:`** — mutual equivalence: all nested clauses are
-  logically equivalent.
-- **`not:`** — negation: negates its nested clause.
+Text: "The five logical connectives combine or negate nested clauses:
+
+```mlg-fragment
+. allOf: <clause>+          -- conjunction (every clause holds)
+. anyOf: <clause>+          -- disjunction (at least one holds)
+. oneOf: <clause>+          -- exclusive disjunction (exactly one holds)
+. equivalently: <clause>+   -- mutual equivalence
+. not: <clause>             -- negation
+```
+
+For example:
 
 ```mlg-fragment
 . oneOf:
@@ -31,19 +36,28 @@ Text: "- **`allOf:`** — conjunction: every nested clause holds.
 Id: "b696a41d-ddea-4661-b9cd-39d9d1b2989f"
 
 
-SectionTitle: "Conditionals (`if:` / `then:`, `iff:`, and `piecewise:`)"
+SectionTitle: "Conditionals and Case Analysis"
 Id: "85fdf618-b8a3-4adc-9170-58189c955cf5"
 
 
 Text: "**Implication** pairs `if:` with `then:`:
 
 ```mlg-fragment
+. if: <clause>+
+  then: <clause>+
+```
+
+```mlg-fragment
 . if: f(x) = f(y)
   then: x = y
 ```
 
-**Biconditional** connects two clauses with `iff:` (typically via `have:`
-/ `iff:` or nested `iff:`):
+**Biconditional** connects two clauses using `have:` with `iff:`:
+
+```mlg-fragment
+. have: <clause>+
+  iff: <clause>+
+```
 
 ```mlg-fragment
 . have: x \"in\"? A \.intersection./ B
@@ -53,8 +67,17 @@ Text: "**Implication** pairs `if:` with `then:`:
     . x \"in\"? B
 ```
 
-**Case analysis** uses `piecewise:` with `if:`/`then:`, zero or more
-`elseIf:`/`then:` pairs, and an optional `else:` branch:
+**Case analysis** uses `piecewise:` with an initial `if:` branch, zero or more
+`elseIf:` branches, and an optional `else:` branch:
+
+```mlg-fragment
+. piecewise:
+  . if: <clause>+
+    then: <clause>+
+  . elseIf: <clause>+
+    then: <clause>+
+  . else?: <clause>+
+```
 
 ```mlg-fragment
 . piecewise:
@@ -74,20 +97,48 @@ Id: "626f0ade-cd74-4a46-ace4-04e362d45bb9"
 Text: "Every clause position is classified as a **binding position**, an
 **assumption position**, or a **statement position**:
 
-- **Binding positions** (`given:`, `when:`, `using:`, `specifies:`,
-  `extends:`, `forAll:`, `exists:`, `existsUnique:`, `let:`): introduce
-  or constrain symbols using `is`, `\:op:/`, `\"in\"`, `::=`, and `:=`.
-- **Assumption positions** (`assuming:`, `where:` on propositions and
-  `forAll:`, `suchThat:` on `exists:` and `existsUnique:`): accept both
-  binding forms and predicate forms; predicates (`is?`, `\:op?:/`,
-  `\"in\"?`) are implicitly asserted as type facts for the remainder of
-  the scope.
-- **Statement positions** (`then:`, `satisfies:`, `that:`, `if:`, `iff:`,
-  `allOf:`, `anyOf:`, `oneOf:`, `equivalently:`, `not:`): assert
-  propositions. Bare `is` and non-predicate `\:op:/` are rejected
-  here—use `is?` and `\:op?:/` instead. Quoted specification operators
-  such as `x \"in\" X` are permitted in both binding and statement
-  positions (and `x \"in\"? X` is also accepted).
+**Binding positions** introduce or constrain symbols using `is`, `\:op:/`,
+`\"in\"`, `::=`, and `:=`:
+
+```mlg-fragment
+given: <declaration>+
+when: <clause>+
+using: <declaration>+
+specifies: <spec-or-via>+
+extends: <spec-or-via>+
+forAll: <declaration>+
+exists: <declaration>+
+existsUnique: <declaration>+
+let: <declaration>+
+```
+
+**Assumption positions** accept both binding forms and predicate forms;
+predicates (`is?`, `\:op?:/`, `\"in\"?`) are implicitly asserted as type facts
+for the remainder of the scope:
+
+```mlg-fragment
+assuming: <clause>+
+where: <clause>+      -- on propositions and forAll:
+suchThat: <clause>+   -- on exists: and existsUnique:
+```
+
+**Statement positions** assert propositions. Bare `is` and non-predicate
+`\:op:/` are rejected here—use `is?` and `\:op?:/` instead. Quoted
+specification operators such as `x \"in\" X` are permitted in both binding and
+statement positions (and `x \"in\"? X` is also accepted):
+
+```mlg-fragment
+then: <clause>+
+satisfies: <clause>+
+that: <clause>+
+if: <clause>+
+iff: <clause>+
+allOf: <clause>+
+anyOf: <clause>+
+oneOf: <clause>+
+equivalently: <clause>+
+not: <clause>
+```
 
 Note that when combining two specification expressions with an infix
 logical command in a statement, parentheses are required because

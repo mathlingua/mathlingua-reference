@@ -63,8 +63,9 @@ Text: "- **Capabilities**: Capabilities from `Requires:` and `Enables:` are
   facts normalize so capabilities follow the assigned command value.
 - **Coercions (`\type@value`)**: Succeed when `value` matches a `from:`
   rule in `Enables:`, structurally satisfies `\type`, already reaches
-  `\type` via `extends:`, or exposes an applicable `Enables: view:`.
-- **Views (`Enables: view:`)**: Allow an instance to satisfy command
+  `\type` via `extends:`, or exposes an applicable `view:` entry inside
+  `Enables:`.
+- **Views (`view:` inside `Enables:`)**: Allow an instance to satisfy command
   requirements, `\type@value` coercions, and infix specification operand
   types at the view's target type. If the view expression is a name or
   tuple of names, facts follow through those concrete components;
