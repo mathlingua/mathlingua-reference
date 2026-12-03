@@ -9,7 +9,6 @@ type or specification operator using `::`.
 \(injective, surjective)::function:on{A}:to{B}
 \(continuous:at{x_0})::function:on{\reals}:to{\reals}
 \topology.(open, connected)::subset:of{X}
-\(bijective)::[[f]]
 A \:(nonempty)::subset:/ B
 A \:(nonempty)::subset?:/ B
 ```
@@ -26,9 +25,6 @@ A \:(nonempty)::subset?:/ B
 - **Prefix chains**: A dotted namespace prefix ending with `.` may precede the
   parenthesized refinement list, such as `\topology.(open, connected)::subset:of{X}`,
   qualifying the refinement parts.
-- **Subject-type tail (`[[f]]`)**: Valid only inside refined command syntax,
-  `[[f]]` means \"the type of `f`\". It allows a refinement definition to adapt
-  to the subject's concrete type.
 - **Refined infix specifications**: Infix specifications accept the same
   refinement syntax inside `\:`...`:/` (binding) and `\:`...`?:/` (predicate),
   such as `A \:(nonempty)::subset:/ B` and `A \:(nonempty)::subset?:/ B`.

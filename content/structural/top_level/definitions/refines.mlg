@@ -42,7 +42,7 @@ A refinement may add one or more adjectives to an inherited component specificat
 
 The target may repeat the base `Declares:` target in full or omit trailing detail it does not need. For a base `f(x__) ::= y_`, valid refinement targets include `f(x__) ::= y_`, `f(x__)`, and `f`. Every shape that is present must agree with the base.
 
-`specifies:` may state that one refinement implies other refinements, including dynamic target syntax such as `\(injective, surjective)::[[f]]`.
+`specifies:` may state that one refinement implies other refinements by repeating the exact base type from after `::` in the header (omitting `?` optionality markers), such as `f is \(injective, surjective)::function:from{A}:to{B}` under `[\(bijective)::function:?from{A}:?to{B}]`. Semantically this adapts dynamically to the subject's type, including subtypes.
 
 `Appendix:` for a `Refines:` item requires `. adjective:` and may also include `. written:` and the other documented and container entries, but it rejects `. called:`."
 Id: "6a2cef98-ca86-4edd-a8b6-133474ecb68b"
