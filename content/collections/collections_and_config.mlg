@@ -47,7 +47,7 @@ Text: "Every collection requires an `mlg.json` object containing five fields:
 | `name` | string | `\"\"` | Collection title displayed by `mlg view`, `mlg export`, and `mlg structure` (falls back to the folder name or `\"Mathlingua Collection\"` when blank). |
 | `version` | string | `\"0\"` | Release version string, updated automatically by `mlg release` (must parse as a non-negative integer when running `mlg release`). |
 | `margin` | positive integer | `80` | Target line width for `mlg format` (must be greater than `0`). The legacy key `print_margin` is rejected with a rename error. |
-| `formatOnCheck` | boolean | `true` | When `true`, `mlg check` formats the collection before parsing and checking unless `--read-only` is passed. |
+| `formatOnCheck` | boolean | `true` | Required boolean configuration field (`mlg check` never modifies files on disk; run `mlg format` explicitly to format). |
 | `outputDir` | relative path | `\"docs\"` | Destination directory for `mlg export` and `mlg clean`. Must be non-empty, relative to the collection root, and free of `..` components (rejected by `mlg check`; `mlg clean`/`mlg export` fall back to `\"docs\"` if unsafe). |
 
 Additional unknown fields in `mlg.json` are ignored during checking and

@@ -27,18 +27,21 @@ Text: "A Mathlingua project is a **collection**: a directory containing an
        same elements.\"
        ```
 
-       Run `mlg check` from anywhere inside the collection:
+       Generate `Id:` sections for new top-level items with `mlg id`, then
+       run `mlg check` from anywhere inside the collection:
 
        ```text
+       mlg id
        mlg check
        ```
 
-       By default, `mlg check` reflows quoted text to the configured margin
-       and normalizes top-level blank-line spacing, inserts a unique `Id:`
-       section on top-level constructs that lack one, parses every structural
-       construct, mathematical formulation, and embedded ```` ```mlg ````
-       code block, verifies all semantic rules, and validates rendered LaTeX
-       with KaTeX. To inspect the rendered document in a browser (with
+       `mlg check` inspects files as they are on disk without modifying the
+       filesystem: it parses every structural construct, mathematical
+       formulation, and embedded ```` ```mlg ```` code block, verifies all
+       semantic rules (including unique `Id:` sections), and validates
+       rendered LaTeX with KaTeX. Run `mlg format` whenever you want to reflow
+       quoted text to the configured margin and normalize blank lines between
+       top-level items. To inspect the rendered document in a browser (with
        automatic live reload on edits, staying running across initial
        errors), run:
 

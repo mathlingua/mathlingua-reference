@@ -12,11 +12,13 @@ Id: "4c927034-3ffb-4eae-a2ff-d6c63df3b8ea"
 
 
 Text: "```text
-mlg check [--json] [--diagnostic-schema] [--watch] [--read-only] [PATH...]
+mlg check [--json] [--diagnostic-schema] [--watch] [PATH...]
 ```
 
-Checks the entire collection for structural, formulation, scoping,
-typing, `toc`, `mlg.json`, embedded ```` ```mlg ```` fence syntax, and
+Checks the entire collection as it exists on disk without making any
+filesystem changes (it never reformats files and never inserts `Id:`
+sections). Reports structural, formulation, scoping, typing, `toc`,
+`mlg.json`, embedded ```` ```mlg ```` fence syntax, missing `Id:`, and
 KaTeX LaTeX issues (fenced blocks tagged `mlg-fragment`, `mathlingua`, or
 other languages are not syntax-checked).
 
@@ -30,21 +32,11 @@ other languages are not syntax-checked).
   file, a `toc`, or `mlg.json` changes, clearing interactive terminals
   between runs and staying alive across errors. `--watch` conflicts with
   `--json` and `--diagnostic-schema`.
-- **`--read-only`** makes no modifications on disk: it skips pre-check
-  formatting, skips auto-inserting missing `Id:` sections, and permits
-  top-level items without `Id:` during validation.
 
-Unless `--read-only` is passed:
-
-1. If `mlg.json` sets `\"formatOnCheck\": true` (the default when running
-   inside a collection), `mlg check` formats the full collection first
-   (even when `[PATH...]` narrows diagnostics) so reported line numbers
-   match the files on disk. Outside a collection, pre-check formatting is
-   skipped.
-2. Top-level items missing an `Id:` section are assigned a fresh UUID v4.
-3. When checking succeeds with no blocking errors, rendered LaTeX
-   formulas are validated through KaTeX, emitting warnings for malformed
-   LaTeX."
+If any top-level item is missing an `Id:` section, `mlg check` reports an
+error directing you to run `mlg id` before checking again. When checking
+succeeds with no blocking errors, rendered LaTeX formulas are validated
+through KaTeX, emitting warnings for malformed LaTeX."
 Id: "c508f7c2-84dd-475e-a3f5-a55e17ea4eb0"
 
 
@@ -53,7 +45,7 @@ Id: "7157924d-8b3e-4f12-9d19-63b80189ed5d"
 
 
 Text: "```text
-mlg format [--ids]
+mlg format
 ```
 
 Reflows quoted text values (`\"...\"` and `\"\"\"...\"\"\"`) in source `.mlg`
@@ -67,6 +59,21 @@ treated as indivisible units; if any unit contains a newline or exceeds
 the available width, that text value is left untouched. `mlg format`
 aborts if `mlg.json` still contains the legacy `print_margin` key.
 
-Pass `--ids` to also insert fresh UUID v4 `Id:` sections on top-level
-items that lack one (across both source files and `_preface_.mlg`)."
+`mlg format` only performs formatting and never inserts `Id:` sections;
+use `mlg id` to generate missing IDs."
 Id: "e3ce3cf4-000d-42c0-9cac-7e2501040909"
+
+
+SectionTitle: "`mlg id`"
+Id: "6a69340c-1297-4502-8cc4-a9a38ec4b1c3"
+
+
+Text: "```text
+mlg id
+```
+
+Generates and inserts fresh UUID v4 `Id:` sections on any top-level items
+that lack one across both source `.mlg` files and `_preface_.mlg` files in
+the collection. `mlg id` is the only command that appends missing `Id:`
+sections, and it does not reformat surrounding prose or blank lines."
+Id: "17773428-61b5-4117-a755-1b1d5a5295ea"

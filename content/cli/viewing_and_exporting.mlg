@@ -13,21 +13,19 @@ Id: "22475e59-8773-40ea-9ae7-0ff47827c690"
 
 
 Text: "```text
-mlg view [--port PORT] [--watch] [--read-only]
+mlg view [--port PORT] [--watch]
 ```
 
 Starts a local HTTP server (listening on `0.0.0.0`, default port `3000`)
-serving an interactive rendered view of the collection. The server watches
-source files and connected browser tabs live-reload automatically on edits
-even without `--watch`.
+serving an interactive rendered view of the collection without modifying
+source files on disk. The server watches source files and connected
+browser tabs live-reload automatically on edits even without `--watch`.
 
 - **`--port PORT`** chooses a different port.
 - **`--watch`** starts immediately even if no files exist yet or initial
   files contain errors, clears the terminal on edits, and prints live
   rebuild status and diagnostics. If an edit introduces an error, the last
   valid view stays displayed while diagnostics print to the terminal.
-- **`--read-only`** loads and watches the collection without inserting
-  missing `Id:` sections on disk.
 - **`--focus-file PATH`** (hidden) restricts incremental rebuilds to a
   single file.
 
@@ -73,11 +71,12 @@ default, alongside `content/` and `metadata/`).
   bare domain name and suppresses automatic GitHub Pages `--base-path`
   inference so the site serves at `/`.
 
-Every export auto-inserts any missing `Id:` sections on disk (there is no
-`--read-only` flag) and writes `index.html`, per-route `<route>/index.html`
-pages, `404.html`, `.nojekyll`, an optional `CNAME`, and sharded JSON
-under `data/` (`manifest.json`, `pages/`, and `items/`). Export stops
-without writing if the collection has no files or fails checking."
+Every export reads source files without modifying them (requiring valid
+`Id:` sections on top-level items; run `mlg id` first if any are missing)
+and writes `index.html`, per-route `<route>/index.html` pages, `404.html`,
+`.nojekyll`, an optional `CNAME`, and sharded JSON under `data/`
+(`manifest.json`, `pages/`, and `items/`). Export stops without writing if
+the collection has no files or fails checking."
 Id: "5fc3948d-9457-4b17-a6ad-b534cdec0785"
 
 

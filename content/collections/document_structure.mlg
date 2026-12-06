@@ -141,9 +141,10 @@ Text: "Every top-level construct accepts an optional final `Id:` section contain
 Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
 ```
 
-`Id:` is valid only on top-level items, never on nested constructs. When
-`mlg check` (without `--read-only`) or `mlg format --ids` runs, top-level
-items missing an `Id:` are automatically assigned a fresh UUID v4.
-Validation accepts any well-formed 36-character hex UUID (`8-4-4-4-12`),
-and reports duplicate or malformed UUIDs as errors."
+`Id:` is valid only on top-level items, never on nested constructs. Run
+`mlg id` to generate and insert fresh UUID v4 `Id:` sections on any
+top-level items that lack one (`mlg id` is the only command that appends
+`Id:` sections; `mlg check` and `mlg format` never insert IDs). Validation
+accepts any well-formed 36-character hex UUID (`8-4-4-4-12`), and reports
+missing, duplicate, or malformed UUIDs as errors."
 Id: "ada33769-01b4-4c6e-a284-da58197a778f"

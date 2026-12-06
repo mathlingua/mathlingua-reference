@@ -16,8 +16,8 @@ Text: "- **Collection integrity**: Validates `mlg.json` (all five required
   fields, positive `margin`, safe relative `outputDir`, rejection of
   legacy `print_margin`), verifies `toc` completeness and syntax (`->
   Title`, `-> HIDDEN`, `_preface_.mlg` excluded), and requires unique
-  valid 36-character hex UUID `Id:` values on top-level items (auto-generated
-  IDs are UUID v4).
+  valid 36-character hex UUID `Id:` values on top-level items (generated
+  with `mlg id`).
 - **Structural and formulation syntax**: Checks indentation, section
   ordering, construct shapes, balanced delimiters, operator precedence, and
   standalone `mlg` code fences inside prose.

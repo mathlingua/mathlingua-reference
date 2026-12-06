@@ -242,9 +242,10 @@ Id: "d9c7e847-a6ef-4baa-a149-708e96d93afb"
 
 Text: "```text
 mlg init
-mlg check [--json] [--diagnostic-schema] [--watch] [--read-only] [PATH...]
-mlg format [--ids]
-mlg view [--port PORT] [--watch] [--read-only]
+mlg check [--json] [--diagnostic-schema] [--watch] [PATH...]
+mlg format
+mlg id
+mlg view [--port PORT] [--watch]
 mlg export [--base-path PATH] [--cname DOMAIN] [--force]
 mlg release --summary TEXT [--dry-run] [--diff]
 mlg clean
@@ -252,8 +253,8 @@ mlg version
 ```
 
 Hidden subcommands (`mlg search [--json] <QUERY>`, `mlg structure [--json]`,
-`mlg lsp [--read-only]`, `mlg debug`, `mlg extract ID`, `mlg report ID
-[ID...]`, `mlg whte_rbt.obj`), hidden `mlg view --focus-file PATH`, and
-hidden global event flags (`--scope`, `--level`, `--show-markers`) are
-omitted from `mlg --help`."
+`mlg lsp`, `mlg debug`, `mlg extract ID`, `mlg report ID [ID...]`,
+`mlg whte_rbt.obj`), hidden `mlg view --focus-file PATH`, and hidden
+global event flags (`--scope`, `--level`, `--show-markers`) are omitted
+from `mlg --help`."
 Id: "7fceb444-eceb-4971-b29c-04789eb6158a"

@@ -36,12 +36,11 @@ make build   # export the static site into ./docs
 make clean   # remove ./docs
 ```
 
-`mlg.json` sets `formatOnCheck: false` to preserve the reference's manually
-arranged prose during checks. The current formatter preserves fenced code and
-Markdown list structure, and treats LaTeX blobs (`$...$`, `$$...$$`, `\(...\)`,
-`\[...\]`) and Mathlingua prose fragments (`{. ... .}`, `{{. ... .}}`,
-`{: ... :}`) as indivisible units. Run `mlg format` explicitly when reflowing
-prose is wanted.
+`mlg check` never modifies files on disk; run `mlg id` to generate missing
+`Id:` sections and `mlg format` explicitly when reflowing prose is wanted.
+The formatter preserves fenced code and Markdown list structure, and treats
+LaTeX blobs (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`) and Mathlingua prose
+fragments (`{. ... .}`, `{{. ... .}}`, `{: ... :}`) as indivisible units.
 
 The pages under `content/` are the authoritative reference for Mathlingua's
 syntax, semantics, rendering, and CLI. `syntax.txt` is a historical design
