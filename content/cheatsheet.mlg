@@ -22,7 +22,7 @@ Text: "| Construct | Heading | Purpose |
 | `Realizes:` | `<command-heading>` | Concrete implementation of an abstract `Defines:` item |
 | `Refines:` | `<refined-heading>` | Adjectives on a type or specification operator |
 | `States:` | `<command-heading>` | Reusable named proposition |
-| `Disambiguates:` | `<operator-heading>` | Ordered operator resolution rules |
+| `Disambiguates:` | `<operator-heading>` | Ordered operator or function resolution rules |
 | `Axiom:` | `<command-heading>?` | Foundational assumption |
 | `Theorem:` | `<command-heading>?` | Proved mathematical claim (accepts `Proof:`) |
 | `Conjecture:` | `<command-heading>?` | Open mathematical claim |
@@ -43,6 +43,8 @@ most one per container):
 Appendix:
 . called: <text>+
 . written: <text>+
+. writing: <mapping-form>
+  as: <text>+
 . description: <text>
 . overview: <text>
 . related: <text>+
@@ -50,9 +52,10 @@ Appendix:
 . justification:
   . <have-entry>+
 . aliases:
-  . <expression-alias>+
+  . alias: <expression-or-spec-alias>
+    written?: <text>+
 . writing:
-  . <writing-alias>+
+  . \"<name> :~> <latex>\"+
 . references:
   . <resource-ref>+
 . metadata:
@@ -104,7 +107,7 @@ Id: "1ab9a972-6191-4fb1-a64b-bf2956ac2424"
 
 
 Text: "1. `=>` (right)
-2. `is`, `is?`, `\"op\"`, `\:...:/`, `memberOf`, `satisfies` (non-assoc)
+2. `is`, `is?`, `\"op\"`, `\:...:/`, `memberOf`, `satisfies`, spec literals `_ is T` (non-assoc)
 3. `\.cmd./` (left — wrap specs in parens: `(x \"in\"? A) \.or./ (x \"in\"? B)`)
 4. `=`, `!=`, `<`, `<=`, `>`, `>=`, special binary ops (left)
 5. `+`, `-` (left)
@@ -112,8 +115,8 @@ Text: "1. `=>` (right)
 7. `^` (right)
 8. `|op|` named infix ops (left)
 9. Unary prefix `+`, `-`, `op|` (right)
-10. Postfix `x |op` (left)
-11. Atoms: names, literals, calls, coercions, tuples, sets, grouping"
+10. Postfix `x |op` (non-assoc)
+11. Atoms: names, literals, calls, indexing, slices, member access, coercions, builtins, tuples, sets, grouping"
 Id: "2d544272-4bc8-4a5f-80ae-b91e924d2760"
 
 
@@ -151,23 +154,26 @@ Logical connectives, conditionals, and assertions:
 . if: <clause>+
   then: <clause>+
 
+. iff: <clause>+
+  then: <clause>+
+
 . piecewise:
-  . if: <clause>+
-    then: <clause>+
-  . elseIf: <clause>+
-    then: <clause>+
-  . else?: <clause>+
+  if: <clause>+
+  then: <clause>+
+  elseIf: <clause>+
+  then: <clause>+
+  else?: <clause>+
 
 . have: <clause>+
   iff: <clause>+
 
 . have: <clause>+
   asserting?: <clause>+
-  by?: <label-or-command>+
-  because?: <text>
+  by?: <expression>+
+  because?: <clause-or-text>+
 ```
 
-Builtins:
+Builtins (arguments inside `{...}` are semicolon-separated `;`):
 
 ```mlg-fragment
 -- Builtin types (and \\abstract capability target)
@@ -180,23 +186,23 @@ Builtins:
 
 -- Inline clause builtins
 \\not{<clause>}
-\\and{<clause>, <clause>}
-\\allOf{<clause>+}
-\\or{<clause>, <clause>}
-\\anyOf{<clause>+}
-\\oneOf{<clause>+}
+\\and{<clause>; <clause>}
+\\allOf{<clause>; ...}
+\\or{<clause>; <clause>}
+\\anyOf{<clause>; ...}
+\\oneOf{<clause>; ...}
 \\if{<clause>}:then{<clause>}
-\\forAll{<declaration>+}:?where{<clause>+}:then{<clause>+}
-\\exists{<declaration>+}:?suchThat{<clause>+}
-\\existsUnique{<declaration>+}:?suchThat{<clause>+}
-\\let{<declaration>+}:?where{<clause>+}:then{<clause>+}
+\\forAll{<declaration>+}[:where{<clause>+}]:then{<clause>+}
+\\exists{<declaration>+}[:suchThat{<clause>+}]
+\\existsUnique{<declaration>+}[:suchThat{<clause>+}]
+\\let{<declaration>+}[:where{<clause>+}]:then{<clause>+}
 \\have{<clause>}:iff{<clause>}
-\\piecewise{...}
+\\piecewise:if{<clause>+}:then{<clause>+}[:else{<clause>+}]
 
 -- Variadic expression builtins
-\\map{x...}:using{t_ => <expression>}
-\\leftReduce{x...}:using{(acc_, t_) => <expression>}
-\\rightReduce{x...}:using{(t_, acc_) => <expression>}
+\\map{<slice>, ...}:to{<expression>}
+\\leftReduce{<binary-op>}:on{<slice>}
+\\rightReduce{<binary-op>}:on{<slice>}
 ```"
 Id: "96035c15-ebd0-4ff9-82d6-602be633bf4f"
 
@@ -222,11 +228,11 @@ Id: "6eed5c8c-dbbe-4fbd-a121-d0913b5edfd3"
 
 Text: "- Placeholders: `A?` (verbatim), `A+?` (wrap once unless atom), `A-?` (strip
   outer parens); conditionals `@[U]{...}:{...}`; variadics `x?{...A}`,
-  `x?{B...}`, `x?{...C...}`, 2D `x?{L...{...C}...R}`.
+  `x?{B...}`, `x?{...C...}`, 2D `x?{L...{...C...}...R}` / `x?{{...C...}R}`.
 - Prose math: inline `{. ... .}`, display `{{. ... .}}`, wording modifier
   `{. x is \natural .}[is=\"be a\"]`, theorem citation `{: \thm :}`,
-  quotation `''text''[:label:]`, label ref `(:label:)`, balanced scope
-  `<<name>> ... <</name>>`."
+  quotation `''text''[:label:]`, label ref `(:label:)` / `(:l1, l2:)`,
+  balanced scope `<<name>> ... <</name>>`."
 Id: "5361083c-dc0b-4bfc-83fc-97defa9439d4"
 
 
@@ -241,10 +247,13 @@ mlg format [--ids]
 mlg view [--port PORT] [--watch] [--read-only]
 mlg export [--base-path PATH] [--cname DOMAIN] [--force]
 mlg release --summary TEXT [--dry-run] [--diff]
-mlg search [--json] <QUERY>
-mlg structure [--json]
 mlg clean
 mlg version
-mlg lsp [--read-only]
-```"
+```
+
+Hidden subcommands (`mlg search [--json] <QUERY>`, `mlg structure [--json]`,
+`mlg lsp [--read-only]`, `mlg debug`, `mlg extract ID`, `mlg report ID
+[ID...]`, `mlg whte_rbt.obj`), hidden `mlg view --focus-file PATH`, and
+hidden global event flags (`--scope`, `--level`, `--show-markers`) are
+omitted from `mlg --help`."
 Id: "7fceb444-eceb-4971-b29c-04789eb6158a"

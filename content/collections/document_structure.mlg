@@ -60,16 +60,16 @@ or more).
 | :--- | :--- |
 | `<command-heading>` | A command, infix, or spec-infix heading such as `\group`, `\function:?on{A}:?to{B}`, `A \.union./ B`, or `A \:subset:/ B`. |
 | `<refined-heading>` | A refined heading such as `\(abelian)::group` or `A \:(proper)::subset:/ B`. |
-| `<operator-heading>` | An operator or function-form heading such as `x_ + y_` or `-x_`. |
+| `<operator-heading>` | An operator or function-form heading such as `x_ + y_`, `-x_`, `x_!`, or `f(x_, y_)`. |
 | `<target>` | A declared or defined subject form, optionally expanded with `::=`, assigned with `:=`, or typed with `is`. |
 | `<subject>` | A bare or structured subject form (such as `f`, `f(x__)`, or `G ::= (X, *, e)`) without an `is` relation. |
 | `<declaration>` | A binding, type, or specification statement (`X is \set`, `x \"in\" X`, `G ::= (X, *, e) is \group`, `y := expr`). |
-| `<spec-or-via>` | A `<declaration>` with an optional `via <expression>` subtype witness. |
+| `<spec-or-via>` | A `<declaration>` with an optional `via <form-or-declaration>` subtype witness. |
 | `<clause>` | A formulation statement or nested clause construct (`forAll:`, `exists:`, `allOf:`, `if:`, `have:`, etc.). |
 | `<expression>` | A formulation expression (value, command invocation, operator expression, literal, or builtin). |
-| `<type>` | A type expression (`\set`, `\(abelian)::group`, `\\anything`, or a structural literal type). |
-| `<text>` | A double-quoted prose or Markdown string (`\"...\"`). |
-| `<uuid>` | A double-quoted UUID v4 string (`\"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"`). |
+| `<type>` | A type expression (`\set`, `\(abelian)::group`, `\\anything`, a bare type parameter `T`, or a structural literal type). |
+| `<text>` | A double-quoted (`\"...\"`) or triple-quoted (`\"\"\"...\"\"\"`) prose or Markdown string. |
+| `<uuid>` | A double-quoted 36-character hex UUID string (`\"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"`). |
 | `<requires-entry>` | A `. capability:` or `. definition:` entry inside `Requires:`. |
 | `<enables-entry>` | A `. capability:`, `. from:`, or `. view:` entry inside `Enables:`. |
 | `<appendix-entry>` | A documented entry (`. called:`, `. written:`, `. description:`, etc.) or container (`. references:`, `. aliases:`, `. writing:`, `. justification:`, `. metadata:`). |
@@ -105,8 +105,10 @@ satisfies:
     suchThat: x * y = 1
 ```
 
-Two spaces per nesting level is the canonical indentation produced by
-`mlg format`."
+Two spaces per nesting level is the standard convention (`mlg format`
+preserves existing structural indentation and reflows only quoted text
+and top-level blank-line separators). Single-line bullet entries may
+also carry an optional line label: `. [label]: <content>`."
 Id: "0b529e15-bfdd-4d5c-a5dc-14341a49f93b"
 
 
@@ -114,14 +116,17 @@ SectionTitle: "Comments and Quoted Text"
 Id: "5b628dba-379f-4588-847f-81deb223176a"
 
 
-Text: "Line comments begin with `--` and extend to the end of the line. Comments may
-appear between top-level constructs or inside indented blocks; `mlg format`
-preserves them.
+Text: "Line comments begin with `--` and extend to the end of the line;
+horizontal divider lines consisting of three or more hyphens (`---`) are
+likewise ignored. Comments may appear between top-level constructs or
+inside indented blocks; `mlg format` preserves them.
 
-Quoted text is enclosed in double quotes `\"...\"` and may span multiple lines.
-Within quoted text, `\"` produces a literal double quote; all other backslashes
-(such as `\set` or `\frac{1}{2}`) are preserved verbatim without double
-escaping."
+Quoted text may be enclosed in double quotes `\"...\"` or triple quotes
+`\"\"\"...\"\"\"` and may span multiple lines. Within `\"...\"`, `\"`
+produces a literal double quote and all other backslashes (such as
+`\set` or `\frac{1}{2}`) are preserved verbatim without double escaping.
+Within `\"\"\"...\"\"\"`, single and double quotes appear verbatim with no
+`\"` unescaping."
 Id: "4fbadc4e-6bce-49a1-bc45-94dd6ab03f3b"
 
 
@@ -130,14 +135,15 @@ Id: "ede57c4b-bb4c-40ef-8831-79a09e0ac26f"
 
 
 Text: "Every top-level construct accepts an optional final `Id:` section containing a
-UUID v4 string:
+36-character hex UUID string:
 
 ```mlg-fragment
 Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
 ```
 
 `Id:` is valid only on top-level items, never on nested constructs. When
-`mlg check` or `mlg format --ids` runs without `--read-only`, any top-level
-item missing an `Id:` is automatically assigned a fresh UUID v4. Duplicate or
-malformed UUIDs are reported as errors."
+`mlg check` (without `--read-only`) or `mlg format --ids` runs, top-level
+items missing an `Id:` are automatically assigned a fresh UUID v4.
+Validation accepts any well-formed 36-character hex UUID (`8-4-4-4-12`),
+and reports duplicate or malformed UUIDs as errors."
 Id: "ada33769-01b4-4c6e-a284-da58197a778f"

@@ -4,7 +4,8 @@ Id: "8998eba8-5268-4426-bbcb-0398c6372b5c"
 
 Text: "Compound logical propositions and conditional expressions are built from
 structural clause constructs that nest arbitrarily inside `satisfies:`,
-`that:`, `then:`, `where:`, `assuming:`, and `suchThat:`."
+`that:`, `then:`, `where:`, `assuming:`, and `suchThat:`. Every clause
+construct also accepts an optional `[label]` heading."
 Id: "356a4bf4-13cb-4215-b639-b2dbc8c1b8ef"
 
 
@@ -52,11 +53,15 @@ Text: "**Implication** pairs `if:` with `then:`:
   then: x = y
 ```
 
-**Biconditional** connects two clauses using `have:` with `iff:`:
+**Biconditional** connects two clauses using `have:` with `iff:` (or
+`iff:` with `then:`):
 
 ```mlg-fragment
 . have: <clause>+
   iff: <clause>+
+
+. iff: <clause>+
+  then: <clause>+
 ```
 
 ```mlg-fragment
@@ -67,25 +72,26 @@ Text: "**Implication** pairs `if:` with `then:`:
     . x \"in\"? B
 ```
 
-**Case analysis** uses `piecewise:` with an initial `if:` branch, zero or more
-`elseIf:` branches, and an optional `else:` branch:
+**Case analysis** uses the zero-argument marker `piecewise:` with sibling
+`if:`/`then:`, zero or more `elseIf:`/`then:`, and an optional `else:`
+section at the same indentation level:
 
 ```mlg-fragment
 . piecewise:
-  . if: <clause>+
-    then: <clause>+
-  . elseIf: <clause>+
-    then: <clause>+
-  . else?: <clause>+
+  if: <clause>+
+  then: <clause>+
+  elseIf: <clause>+
+  then: <clause>+
+  else?: <clause>+
 ```
 
 ```mlg-fragment
 . piecewise:
-  . if: x > 0
-    then: y = 1
-  . elseIf: x = 0
-    then: y = 0
-  . else: y = -1
+  if: x > 0
+  then: y = 1
+  elseIf: x = 0
+  then: y = 0
+  else: y = -1
 ```"
 Id: "e38c58f1-658a-473f-86b0-fa50c14dfdf0"
 
@@ -114,24 +120,27 @@ let: <declaration>+
 
 **Assumption positions** accept both binding forms and predicate forms;
 predicates (`is?`, `\:op?:/`, `\"in\"?`) are implicitly asserted as type facts
-for the remainder of the scope:
+for the remainder of the scope (note that `where:` on `let:` assumes
+clauses without implicitly asserting `?` predicates):
 
 ```mlg-fragment
 assuming: <clause>+
-where: <clause>+      -- on propositions and forAll:
+where: <clause>+      -- on propositions, forAll:, and let:
 suchThat: <clause>+   -- on exists: and existsUnique:
 ```
 
 **Statement positions** assert propositions. Bare `is` and non-predicate
 `\:op:/` are rejected here—use `is?` and `\:op?:/` instead. Quoted
 specification operators such as `x \"in\" X` are permitted in both binding and
-statement positions (and `x \"in\"? X` is also accepted):
+statement positions (and `x \"in\"? X` is also accepted; `satisfies:` on
+`Declares:` and `Refines:` also permits `is` and `\:op:/`):
 
 ```mlg-fragment
 then: <clause>+
-satisfies: <clause>+
 that: <clause>+
 if: <clause>+
+elseIf: <clause>+
+else: <clause>+
 iff: <clause>+
 allOf: <clause>+
 anyOf: <clause>+

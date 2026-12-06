@@ -8,7 +8,7 @@ Text: "Formulation expressions bind from loosest (level 1) to tightest (level
 | Level | Operators / Forms | Associativity |
 | :--- | :--- | :--- |
 | 1 | Function literal `=>` | Right |
-| 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies` | Non-associative |
+| 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies`, and spec literals (`_ is T`, `_ \"op\" X`) | Non-associative |
 | 3 | Infix command expressions `\.cmd./` | Left |
 | 4 | Equality `=`, inequality `!=`, special binary operators (`<`, `<=`, `>`, `>=`, etc., including colon-directed variants) | Left |
 | 5 | Additive `+`, `-` (and colon-directed variants `:+`, `+:`, `:+:`, `:-`, `-:`, `:-:`) | Left |
@@ -16,8 +16,8 @@ Text: "Formulation expressions bind from loosest (level 1) to tightest (level
 | 7 | Exponentiation `^` (and colon-directed variants `:^`, `^:`, `:^:`) | Right |
 | 8 | Named infix operators `|op|`, member paths `|M.*|`, and colon-directed variants | Left |
 | 9 | Unary prefix (`+`, `-`, prefix named operators `op|`) | Right |
-| 10 | Postfix named operators (`x |op`) | Left |
-| 11 | Atoms: names, literals, calls, coercions, tuples, sets, parenthesized expressions | — |"
+| 10 | Postfix named operators (`x |op`; chaining requires parens `(x |f) |g`) | Non-associative |
+| 11 | Atoms: names, literals, calls, named calls `f[|...|]`, indexing `x[i]`, variadic slices `x...`, member access `x.y` / `\cmd..y`, coercions, builtins `\\...`, inferred names `X?`, tuples, sets, grouping | — |"
 Id: "58196bad-582b-4c53-a89c-23b8a8408af9"
 
 

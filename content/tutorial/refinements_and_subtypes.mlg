@@ -14,8 +14,8 @@ Id: "c7654ff1-359d-4c73-b789-4c3e0b08f43c"
 
 Text: "Suppose we first declared a `\monoid` as a triple `(X, *, e)` with an
 associative operation and identity. A `\group` extends `\monoid` by adding
-inverses. Writing `extends:` (or placing `is \monoid` directly on `Declares:`)
-registers the subtype relationship:
+inverses. Writing `extends:` (or placing `is \monoid` directly on `Declares:`,
+though not both in the same construct) registers the subtype relationship:
 
 ```mlg
 [\monoid]
@@ -38,7 +38,7 @@ Appendix:
 
 [\group]
 Declares: G ::= (X, *, e)
-extends: G is \monoid
+extends: G is \monoid via (X, *, e)
 satisfies:
 . forAll: a \"in\" X
   then:

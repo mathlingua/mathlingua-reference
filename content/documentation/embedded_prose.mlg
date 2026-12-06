@@ -2,8 +2,10 @@ Title: "Mathlingua in Prose"
 Id: "6e705217-71bf-4d2a-a627-437d108914b6"
 
 
-Text: "Prose blocks (`Text:`, `Proof:`, `description:`, and `Example:` prose)
-support checked embedded Mathlingua fragments, theorem references, labeled
+Text: "Quoted text across Mathlingua items (including `Text:`, `Proof:`,
+`Title:`, `SectionTitle:`, `SubsectionTitle:`, `description:`, `overview:`,
+`biography:`, `because:`, `Example:`, and `_preface_.mlg`) supports
+checked embedded Mathlingua fragments, theorem references, labeled
 quotations, and lexical scope markers alongside standard Markdown."
 Id: "14d96273-d0c2-4fe3-a5a9-74eb67302b93"
 
@@ -57,8 +59,11 @@ Appendix:
 ```
 
 It renders in italics followed by a bracketed citation linked to the resource
-URL when present. Standalone `(:label:)` references in prose are checked to
-verify that the label is defined in the containing item."
+URL when present. Standalone `(:label:)` and comma-separated
+`(:label1, label2:)` references in prose are checked to verify that each
+label is defined in the containing item. Inside a theorem's `Proof:`,
+direct `$resource` or `$resource:page{n}` mentions matching entries in
+`Appendix:` `. references:` are automatically formatted and linked."
 Id: "7fd50d64-78b9-4360-a382-e0007650cf5a"
 
 
@@ -94,8 +99,11 @@ Id: "1598d169-75b9-4d80-8d2d-d376476c4849"
 Text: "- Markdown backtick spans (`` `...` ``) and fenced code blocks suppress
   fragment (`{. ... .}`) and scope-marker (`<<...>>`) scanning.
 - A fenced code block tagged `mlg` is structurally syntax-parsed as a
-  standalone Mathlingua document during `mlg check`; a block tagged
-  `mlg-fragment` is highlighted without standalone parsing.
-- Outside code spans and `$...$`/`$$...$$` math, HTML character entities
-  (named, decimal, and hex) are decoded during rendering."
+  standalone Mathlingua document during `mlg check`; blocks tagged
+  `mlg-fragment` or `mathlingua` are syntax-highlighted without
+  standalone parsing.
+- Outside `$...$` and `$$...$$` math (including inside prose, inline code
+  spans, and non-Mathlingua fenced code blocks), HTML character entities
+  — named, decimal (`&#126;` or `&126;`), and hex (`&#x7e;` or `&x7e;`) —
+  are decoded during rendering."
 Id: "bc5e5cc2-d718-4914-8879-dba935ad682b"

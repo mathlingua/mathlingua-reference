@@ -82,7 +82,7 @@ Text: "Mathematical concepts enter a collection through two complementary
 
        ```mlg
        [\group.square:in{G}{a}]
-       Defines: b := a * a
+       Defines: b := a * a \"in\" X
        when:
        . G ::= (X, *, e) is \group
        . a \"in\" X

@@ -63,7 +63,10 @@ Text: "Templates support optional-parameter conditionals, which may be nested:
 ```
 
 The first `{...}` body renders only when every listed variable has a
-value; the optional `:{...}` body renders otherwise."
+value; the optional `:{...}` body renders otherwise. When an entire
+`written:` template consists of a single `@[...]{...}` conditional with
+no `:{...}` branch and its listed variables are unbound, `written:` is
+treated as absent and rendering falls back to `called:`."
 Id: "8f1f771c-b2fd-4d0f-af22-7f151ab79553"
 
 
@@ -80,13 +83,15 @@ templates:
   `x?{...\text{ and }...}` renders three items as `x_1 \text{ and } x_2
   \text{ and } x_3`).
 
-Two-dimensional variadic parameters nest the column separator inside row
-prefix and suffix text:
+Two-dimensional variadic parameters nest any 1D inner column form
+(`{...C}`, `{C...}`, or `{...C...}`) inside optional row prefix (`L...`)
+and suffix (`...R` or bare `R`) text:
 
 ```text
-x?{R...{...C}}
-x?{{...C}...R}
-x?{L...{...C}...R}
+x?{L...{...C...}}
+x?{{...C...}...R}
+x?{{...C...}R}
+x?{L...{...C...}...R}
 ```
 
 For example, `\begin{bmatrix} A?{{...&...}\\} \end{bmatrix}` joins
@@ -98,12 +103,16 @@ SectionTitle: "Automatic Identifier Formatting and Card Layout"
 Id: "68d9ef3b-ca1d-4e7e-b248-eecfc0e2b539"
 
 
-Text: "- Identifiers ending in digits render with numeric subscripts (`x1` →
-  $x_1$); prime marks render as LaTeX primes (`X'` → $X'$, `x'_a'` →
-  $x'_{a'}$); backtick-stropped operators render without backticks.
+Text: "- Identifiers of ASCII letters followed by digits render with numeric
+  subscripts (`x1` → $x_1$); underscore-separated segments render as
+  subscripts (`x_a` → $x_a$, `x_a_b` → $x_{a,b}$); prime marks render as
+  LaTeX primes (`X'` → $X'$, `x'_a'` → $x'_{a'}$); backtick-stropped
+  operators render without backticks.
 - Dot-grouped expressions `(. ... .)` group without visible parentheses.
-- Builtin types (`\\statement`, `\\expression`, `\\specification`,
-  `\\anything`) render as plain text names.
+- Builtin types (`\\type`, `\\abstract`, `\\statement`, `\\expression`,
+  `\\specification`, `\\anything`) render as plain text names.
+- Ordinary refined types render as `(<a>, <b>, and <c>) <type>`, whereas
+  refined infix specifications render as `<X rel Y> (<a>, <b>, and <c>)`.
 - When both `called:` and `written:` are present, a card's title displays
   the `called:` name first followed by the muted `written:` symbol,
   regardless of section order.

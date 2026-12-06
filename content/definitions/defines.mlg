@@ -27,12 +27,15 @@ SectionTitle: "Concrete Definitions"
 Id: "698aacb2-ac39-488e-9c77-ee3dfa516e33"
 
 
-Text: "A concrete definition states the target's type (either inline with `is`
-or in `specifies:`) and gives its value with `:=` or `expresses:`:
+Text: "A concrete definition states the target's type in one of four ways—inline
+with `is` or a specification relation, via a top-level coercion
+`\<type>@<value>`, by assigning another `Defines:` or `Realizes:` command,
+or in `specifies:`—and supplies its value with `:=` or `expresses:`
+(stating only a type in `specifies:` without `abstractly:` is an error):
 
 ```mlg
 [A \.intersection./ B]
-Defines: I := \set@{x_ : x_ \"in\" A | x_ \"in\"? B} is \set
+Defines: I := \set@{x_ : x_ \"in\" A | x_ \"in\"? B}
 when: A, B is \set
 Appendix:
 . called: \"intersection of $A?$ and $B?$\"
@@ -101,8 +104,8 @@ The `Realizes:` target has the form `<subject> := <abstract command>`,
 where the right-hand side must resolve to an `abstractly:` `Defines:`
 item (never a `Declares:` type). The realization inherits all component
 types and capabilities from the abstract definition, must supply every
-open component, may not invent extra components, and supports
-`expresses:` for callable bodies as well as `..` member access.
+open component, and supports `expresses:` for callable bodies as well as
+`..` member access.
 
 Both `Defines:` and `Realizes:` require `Appendix:` to provide at least
 `. called:` or `. written:`."

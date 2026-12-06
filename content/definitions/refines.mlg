@@ -59,10 +59,11 @@ SectionTitle: "Implied Refinements in `specifies:`"
 Id: "99af65d1-18ac-4fe9-ac24-80c0d3d1504b"
 
 
-Text: "Inside a `Refines:` construct, `specifies:` may state that the refinement implies
-other refinements on the subject. For a refinement without `implicitly:` or
-`explicitly:`, the right-hand side of `is` **must repeat the exact base type
-from after `::` in the heading** (omitting `?` optionality markers):
+Text: "Inside a `Refines:` construct, `specifies:` (which is singular and takes
+one declaration) may state that the refinement implies other refinements
+on the subject. For a refinement without `implicitly:` or `explicitly:`,
+the right-hand side of `is` **must repeat the exact base type from after
+`::` in the heading** (omitting `?` optionality markers):
 
 ```mlg
 [\(bijective)::function:?on{A}:?to{B}]
@@ -121,7 +122,15 @@ satisfies:
 Appendix:
 . adjective: \"proper\"
 . written: \"A? \subsetneq B?\"
-```"
+```
+
+If a base infix specification operator (such as `\:subset:/`) extends its
+left operand to a type `\set` that has a refinement `\(nonempty)::set`,
+then `X' \:(nonempty)::subset:/ X` resolves implicitly without a separate
+`Refines:` definition, establishing both `X' \:subset:/ X` and `X' is
+\(nonempty)::set`. When rendered without a custom `written:` template,
+ordinary refined types display as `(<a>, <b>, and <c>) <type>`, while
+refined infix specifications display as `<X rel Y> (<a>, <b>, and <c>)`."
 Id: "8677fcdb-4b59-4a68-8a41-5ed7937df8f9"
 
 

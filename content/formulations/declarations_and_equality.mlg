@@ -22,9 +22,11 @@ X ::= {x_ : ...}
 
 In `G ::= (X, *, e)`, the name `G` denotes the whole tuple while `X`,
 `*`, and `e` name its components in the same scope. In `f(x_, y_) ::=
-z_`, `z_` names the single output placeholder of `f`. Structural
-expansion appears in `Declares:`, `Defines:`, `Refines:`, `when:`,
-`given:`, and quantifier bindings to destructure compound objects
+z_`, the right-hand side must be a single output placeholder (`z_`).
+Chained expansions such as `X ::= x(i_) ::= y_` split on the last `::=`
+to bind an alias, mapping, input, and output placeholder together.
+Structural expansion appears in `Declares:`, `Defines:`, `Refines:`,
+`when:`, `given:`, and quantifier bindings to destructure compound objects
 cleanly."
 Id: "3efd0c6c-c42b-4b3b-9801-7defdd05e4ce"
 
@@ -38,6 +40,8 @@ Text: "The operator `:=` binds a name or callable form to a defining expression:
 ```mlg-fragment
 I := A \.intersection./ B
 f(x_) := x_^2 + 1
+(a_, b_) * (c_, d_) := (a_ * c_, b_ * d_)
+x[1...n] := 0
 G ::= (X, *, e) := (A, +, 0) is \group
 ```
 
@@ -46,7 +50,8 @@ first (giving the structural shape) and `:=` follows (giving the concrete
 value), optionally followed by an `is` or specification relation.
 
 In binding positions (`Defines:`, `Realizes:`, `specifies:`,
-`expresses:`, `let:`, `using:`, and inline prose declarations), `:=`
+`expresses:`, `let:`, `using:`, `when:`, `assuming:`, `given:`, `forAll:`,
+`exists:`, `existsUnique:`, and inline prose declarations), `:=`
 introduces the symbol on its left; every symbol on the right must already
 be in scope. Inside a named function call such as `f[|x_ := a|]`, `:=`
 binds a named argument rather than introducing a local variable."

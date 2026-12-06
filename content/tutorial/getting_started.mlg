@@ -33,12 +33,14 @@ Text: "A Mathlingua project is a **collection**: a directory containing an
        mlg check
        ```
 
-       By default, `mlg check` formats the file to the configured margin,
-       inserts a unique `Id:` section on each top-level construct that lacks
-       one, parses every structural construct and mathematical formulation, and
-       verifies
-       all semantic rules. To inspect the rendered document in a browser with
-       live reload, run:
+       By default, `mlg check` reflows quoted text to the configured margin
+       and normalizes top-level blank-line spacing, inserts a unique `Id:`
+       section on top-level constructs that lack one, parses every structural
+       construct, mathematical formulation, and embedded ```` ```mlg ````
+       code block, verifies all semantic rules, and validates rendered LaTeX
+       with KaTeX. To inspect the rendered document in a browser (with
+       automatic live reload on edits, staying running across initial
+       errors), run:
 
        ```text
        mlg view --watch

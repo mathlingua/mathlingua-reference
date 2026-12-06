@@ -16,13 +16,15 @@ Text: "- **Collection integrity**: Validates `mlg.json` (all five required
   fields, positive `margin`, safe relative `outputDir`, rejection of
   legacy `print_margin`), verifies `toc` completeness and syntax (`->
   Title`, `-> HIDDEN`, `_preface_.mlg` excluded), and requires unique
-  valid UUID v4 `Id:` values on top-level items.
+  valid 36-character hex UUID `Id:` values on top-level items (auto-generated
+  IDs are UUID v4).
 - **Structural and formulation syntax**: Checks indentation, section
   ordering, construct shapes, balanced delimiters, operator precedence, and
   standalone `mlg` code fences inside prose.
-- **Global uniqueness and scoping**: Rejects duplicate command signatures across
-the collection, undefined command or symbol references, and duplicate or
-shadowed local bindings within an inherited scope.
+- **Global uniqueness and scoping**: Rejects duplicate command signatures,
+  multiple top-level `Writing:` items, and duplicate `Specify:` domains
+  across the collection, as well as undefined command or symbol references
+  and duplicate or shadowed local bindings within an inherited scope.
 - **Types, requirements, and capabilities**: Verifies every command argument
 against `when:` and `using:` constraints, solves implicit holes with strict
 conflict detection, validates `extends:` and `Refines:` base-type / component

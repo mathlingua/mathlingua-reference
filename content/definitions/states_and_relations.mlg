@@ -41,8 +41,8 @@ Appendix:
 . written: \"a? \mid b?\"
 ```
 
-The `Appendix:` of a `States:` construct must include `. called:` or
-`. written:`."
+The `States:` label is a zero-argument marker (it rejects inline content),
+and its `Appendix:` must include `. called:` or `. written:`."
 Id: "5205fc28-6a55-4135-8721-5796ea0771f4"
 
 
@@ -75,9 +75,12 @@ Appendix:
 . called: \"addition\"
 ```
 
-A `Disambiguates:` construct requires an operator or function-form heading
-and contains zero or more ordered `when:` and `to:` branch pairs followed by an
-optional `else:` fallback (at least one branch or `else:` is required).
+A `Disambiguates:` construct is a zero-argument marker requiring an
+operator or function-form heading (colon-directed operators and
+declaration aliases such as `f ::= g(x_)` are rejected; at most one
+`Disambiguates:` per key is allowed) and contains zero or more ordered
+`when:` and `to:` branch pairs followed by an optional `else:` fallback
+(at least one branch or `else:` is required).
 
 For a plain binary operator such as `x + y`, resolution checks:
 
@@ -109,14 +112,17 @@ from: <relation-subject>
 to: <relation-subject>
 when?: <clause>+
 assuming?: <clause>+
-specifies?: <text>
+specifies?: <clause-or-text>
 Appendix?: <appendix-entry>+
 Id?: <uuid>
 ```
 
-For an undirected relationship, replace `from:` and `to:` with `between:` and
-`and:`. Subjects may be typed usages (such as `G ::= (X, *, e) is \group`) or
-quoted command/topic references (`\"\group\"`, `\"#algebra\"`):
+`Relation:` rejects headings. For an undirected relationship, replace
+`from:` and `to:` with `between:` and `and:` (mixing `from:`/`to:` with
+`between:`/`and:` is an error). `specifies:` accepts either an unquoted
+logical clause or quoted prose text. Subjects may be typed usages (such
+as `G ::= (X, *, e) is \group`) or quoted command/topic references
+(`\"\group\"`, `\"#algebra\"`):
 
 ```mlg
 Relation:
@@ -159,8 +165,13 @@ Appendix:
 . called: \"identity element in a commutative magma $M?$\"
 ```
 
-In `Equivalent:`, `Appendix:` accepts standard documented entries plus
-`justification:` and `references:` only."
+`Equivalent:` is a zero-argument marker. Each `to:` entry must be a
+`\command` passing heading parameters directly as bare names (without
+compound expressions or `using:` symbols), and all `to:` members must
+share definition kind, target shape, extended/defined/base type, and
+capabilities with their `when:` requirements implied by `Equivalent:`'s
+`when:`. In `Equivalent:`, `Appendix:` accepts standard documented entries
+plus `justification:` and `references:` only."
 Id: "7da4d561-66c6-4b57-bb15-79ce66286892"
 
 
@@ -174,8 +185,10 @@ Text: "`Topic:` introduces a named subject category headed by `#`, referenced by
 ```mlg-fragment
 [#<topic-name>]
 Topic: <text>*
-within?: <text>
-Related?: <topic-related-entry>+
+within?: \"#<parent-topic>\"
+Related?:
+. to: <text>+
+  specifies: <text>
 Appendix?:
 . called: <text>+
 Id?: <uuid>
@@ -188,5 +201,10 @@ Appendix:
 . called: \"Group Theory\"
 ```
 
-`Topic:` accepts only `. called:` inside `Appendix:`."
+Each `Related:` entry pairs one or more quoted `\"#topic\"` or
+`\"\signature\"` targets in `to:` with a `specifies:` text explanation
+(`Topic:` references are descriptive and unchecked). If `. called:` is
+omitted, the heading name is title-cased automatically (for example
+`#real.analysis` renders as *Real Analysis*). `Topic:` accepts only
+`. called:` inside `Appendix:`."
 Id: "30122ef9-616b-49ee-9014-e0030f817408"

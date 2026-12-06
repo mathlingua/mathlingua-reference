@@ -17,25 +17,35 @@ mlg view [--port PORT] [--watch] [--read-only]
 ```
 
 Starts a local HTTP server (listening on `0.0.0.0`, default port `3000`)
-serving an interactive rendered view of the collection.
+serving an interactive rendered view of the collection. The server watches
+source files and connected browser tabs live-reload automatically on edits
+even without `--watch`.
 
 - **`--port PORT`** chooses a different port.
-- **`--watch`** starts immediately even if initial files contain errors,
-  watches `.mlg`, `toc`, and `mlg.json` files, rebuilds on every change,
-  and triggers connected browser tabs to reload automatically. If an edit
-  introduces an error, the last valid view stays displayed while
-  diagnostics print to the terminal.
+- **`--watch`** starts immediately even if no files exist yet or initial
+  files contain errors, clears the terminal on edits, and prints live
+  rebuild status and diagnostics. If an edit introduces an error, the last
+  valid view stays displayed while diagnostics print to the terminal.
 - **`--read-only`** loads and watches the collection without inserting
   missing `Id:` sections on disk.
+- **`--focus-file PATH`** (hidden) restricts incremental rebuilds to a
+  single file.
 
-Appending `?embedded` to the viewer URL hides the top navigation bar and
-breadcrumbs for embedding inside an editor. The viewer toolbar provides
-font selection (`Default` and `Euler`), font-size controls, spacing tiers
-(`Compact`, `Comfortable`, `Spacious`), an **Expression types** toggle
-showing inferred per-line types, clickable definition drawers, source
-toggles, and ten color themes (`Atomic`, `Classic`, `Field Guide`, `Flat
-Gray`, `Journal`, `LCD`, `Manuscript`, `Mono`, `Retro`, `Sepia`) in
-`light`, `dark`, and `auto` modes."
+The server exposes JSON endpoints `/api/collection.json`, `/api/version`
+(`version`, `building`, `blocked`), `POST /api/focus?path=...`, and
+`POST /api/refresh`.
+
+Appending `?embedded` or `?embed` to the viewer URL hides the top
+navigation bar, outline sidebar, breadcrumbs, and previous/next page
+buttons for embedding inside an editor. The viewer toolbar provides font
+selection (`Default` and `Euler`), font-size scaling (`80%`–`140%`),
+spacing tiers (`Compact`, `Comfortable` default, `Spacious`), an
+**Expression types** toggle showing inferred per-line types, a
+supporting-sections toggle for collapsed `Appendix:`/`Id:` details,
+clickable definition drawers, card source toggles, and ten color themes
+(`Atomic`, `Classic`, `Field Guide`, `Flat Gray`, `Journal` default,
+`LCD`, `Manuscript`, `Mono`, `Retro`, `Sepia`) in `light`, `dark`, and
+`auto` (default) modes."
 Id: "bc67f1ee-0e75-4b25-abd5-7e267afdc20f"
 
 
@@ -63,8 +73,11 @@ default, alongside `content/` and `metadata/`).
   bare domain name and suppresses automatic GitHub Pages `--base-path`
   inference so the site serves at `/`.
 
-Every export includes `.nojekyll` and per-route JSON data files. Export
-stops without writing if the collection has no files or fails checking."
+Every export auto-inserts any missing `Id:` sections on disk (there is no
+`--read-only` flag) and writes `index.html`, per-route `<route>/index.html`
+pages, `404.html`, `.nojekyll`, an optional `CNAME`, and sharded JSON
+under `data/` (`manifest.json`, `pages/`, and `items/`). Export stops
+without writing if the collection has no files or fails checking."
 Id: "5fc3948d-9457-4b17-a6ad-b534cdec0785"
 
 
@@ -85,11 +98,15 @@ Records an immutable version snapshot of the collection:
   previous release.
 
 Before writing anything, `mlg release` requires a Git repository with a
-clean working tree and a clean `mlg check` pass. It hashes every
-top-level item, versions changed items, and transitively re-versions
-definitions whose dependencies changed. It appends history entries to
-`metadata/collection.json` and `metadata/items/<id>.json`, increments
-`version` in `mlg.json`, and—on a non-dry-run release—automatically runs
-`mlg clean` and `mlg export --force` (with default `--base-path` and
-`--cname`) so `outputDir` matches the release."
+clean working tree, a non-negative integer `version` in `mlg.json`, and a
+clean `mlg check` pass. It hashes every top-level item in source files
+(excluding `_preface_.mlg`), versions changed items, and—when a definition
+(`Defines`, `Realizes`, `Declares`, `States`, `Refines`, `Disambiguates`,
+or `Equivalent`) changes—transitively re-versions the definitions it uses
+(its dependencies); non-definitions version only on their own changes and
+never propagate. It appends history entries to `metadata/collection.json`
+and `metadata/items/<id>.json`, increments `version` in `mlg.json`,
+and—on a non-dry-run release—automatically runs `mlg clean` and
+`mlg export --force` (with default `--base-path` and `--cname`) so
+`outputDir` matches the release."
 Id: "57f71f32-7c5d-447b-9b65-bd73f6627452"

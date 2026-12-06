@@ -19,15 +19,16 @@ Specify:
   is: \integer
 ```
 
-`Specify:` takes one or more of four nested entries, each containing a
-single `is:` section naming a type expression:
+`Specify:` takes no heading and contains one or more of four nested
+entries, each with a single `is:` section naming a nominal or builtin
+type:
 
-| Entry | Literals Matched |
+| Entry | Literals and Indices Matched |
 | :--- | :--- |
-| `decimal:` | Decimal literals with a fractional point (such as `0.5` or `3.14`). |
-| `zeroOrPositiveInt:` | Non-negative integer literals (`0`, `1`, `2`, ...). |
-| `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...). |
-| `int:` | Signed integer literals (including negative integers such as `-1`). |"
+| `decimal:` | Decimal literals with a fractional point, including negative decimals (such as `0.5` or `-3.14`). |
+| `zeroOrPositiveInt:` | The literal `0`, and 0-based variadic index ranges (`x[i_ := 0...n]`). |
+| `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...), and 1-based variadic index ranges (`x[i_ := 1...n]`, `x...`, `x...n`). |
+| `int:` | Negative integer literals (`-1`, `-2`, ...). |"
 Id: "d6fc35da-a14b-4bdf-a64d-6385fe2bac46"
 
 

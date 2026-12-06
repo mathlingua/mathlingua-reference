@@ -17,9 +17,10 @@ mlg search [--json] <QUERY>
 ```
 
 Loads the collection (auto-inserting any missing top-level `Id:` sections
-on disk) and performs a case-insensitive search across each item's
-definition keys, heading, construct kind, UUID `id`, and—if none of those
-matched—raw source text. With `--json`, it outputs:
+on disk) and performs a case-insensitive search across source files
+(excluding `_preface_.mlg`) by definition keys, heading, construct kind,
+UUID `id`, and—if none of those matched—raw source text. (`mlg search` is
+hidden from `mlg --help`.) With `--json`, it outputs:
 
 ```text
 {
@@ -51,9 +52,10 @@ mlg structure [--json]
 
 Loads the collection (auto-inserting any missing top-level `Id:` sections
 on disk) and prints the collection title, directory tree (noting which
-directories have a `_preface_.mlg`), each file's title and defined
+directories have a `_preface_.mlg`), each source file's title and defined
 commands, and each item's UUID, kind, heading, and decoded command
-signatures. With `--json`, it emits:
+signatures. (`mlg structure` is hidden from `mlg --help`.) With `--json`,
+it emits:
 
 ```text
 {
@@ -91,9 +93,13 @@ mlg lsp [--read-only]
 ```
 
 Runs a Language Server Protocol (LSP) server over standard input and
-output for editor integration, providing live diagnostics, formatting,
-hover information, and navigation. Pass `--read-only` to prevent `mlg
-lsp` from inserting missing `Id:` sections on disk."
+output for editor integration, providing diagnostics on document open and
+save, `\`-triggered command completion with snippets, go-to-definition,
+workspace rename of command headings and uses, and live hover previews
+(rendering the hovered item from the in-memory buffer alongside per-line
+inferred expression types from the last check, noting staleness after
+edits). Pass `--read-only` to disable both pre-check formatting
+(`formatOnCheck`) and inserting missing `Id:` sections on disk."
 Id: "6f472e05-9142-487b-8262-8b99f2ea3963"
 
 
@@ -101,8 +107,8 @@ SectionTitle: "Hidden and Diagnostic Commands"
 Id: "4e25cb93-f3d5-494e-ac23-13e64da8b5ae"
 
 
-Text: "Five subcommands are intentionally omitted from `mlg --help` (`mlg lsp`
-plus the four below):
+Text: "Seven subcommands are intentionally omitted from `mlg --help`
+(`mlg search`, `mlg structure`, `mlg lsp`, plus the four below):
 
 ```text
 mlg debug

@@ -30,9 +30,11 @@ Id: "b296123d-4143-4935-a70a-e4d1e5585970"
 
 
 Text: "Unlike top-level sections, entries inside `Appendix:` may appear in **any
-order**. An `Appendix:` section must be non-empty. Each of the five lowercase
+order**. An `Appendix:` section must be non-empty. Documented entries
+accept an optional `[label]` heading, whereas the five lowercase
 container entries—`justification:`, `aliases:`, `writing:` (without `as:`),
-`references:`, and `metadata:`—may appear **at most once** per `Appendix:`."
+`references:`, and `metadata:`—reject headings and may appear **at most
+once** per `Appendix:`."
 Id: "9a50db3f-5103-43d0-9395-2759f0c3c631"
 
 
@@ -45,7 +47,7 @@ Text: "| Entry | Multiplicity | Role |
 | `. called:` | one or more | Human-readable prose name(s) (may include an optional nested `written:` pairing a notation with that name). Not allowed on `Refines:`. |
 | `. written:` | one or more | LaTeX math-mode rendering template(s). |
 | `. adjective:` | one or more | Adjective name(s) for `Refines:` items (required on `Refines:`, forbidden elsewhere). |
-| `. writing:` (with `as:`) | `<text>` + `as:` | Prose reading rule explaining how a construct is read aloud or written in running text. |
+| `. writing:` (with `as:`) | mapping form + `as: <text>+` | Math-mode LaTeX rendering template(s) for a mapping-shaped `Declares:` item (taking its placeholder form such as `x(i_)` or named invocation form such as `x(i)`). Semantically valid only on mapping-shaped `Declares:` items. |
 | `. overview:` | single text | Short summary of the item. |
 | `. description:` | single text | Extended exposition; rendered as prose above the item's card in `mlg view`. |
 | `. related:` | one or more | Links to related topics (`#topic`) or items. |
@@ -63,14 +65,16 @@ Text: "Each of the five lowercase containers may appear at most once inside
 ```mlg-fragment
 Appendix:
 . justification:
-  . for: (:label:)
-    have: <clause>
-    by?: <label-or-command>+
-    because?: <text>
+  . for?: (:label:)
+    have: <clause>+
+    asserting?: <clause>+
+    by?: <expression>+
+    because?: <clause-or-text>+
 . aliases:
-  . <expression-alias>+
+  . alias: <expression-or-spec-alias>
+    written?: <text>+
 . writing:
-  . <writing-alias>+
+  . \"<name> :~> <latex>\"+
 . references:
   . $resource
   . for: (:label:)
@@ -80,10 +84,13 @@ Appendix:
 ```
 
 - **`. justification:`** — justified `have:` entries referencing labels defined
-  elsewhere in the item.
-- **`. aliases:`** — item-local expression aliases (`:=>`).
-- **`. writing:`** — item-local writing aliases (`:~>`), overriding top-level
-  `Writing:` within this item and its `Proof:`.
+  elsewhere in the item (`for:` is optional when a `[label]` heading is
+  used on the entry).
+- **`. aliases:`** — item-local `. alias:` groups holding expression
+  aliases (`:=>`) or specification-operator aliases (`:->`, `:<->:`),
+  each with an optional `written:` template.
+- **`. writing:`** — item-local double-quoted writing aliases (`:~>`),
+  overriding top-level `Writing:` within this item and its `Proof:`.
 - **`. references:`** — bibliographic citations (`$resource` or
   `$resource:page{42}`), optionally scoped to a labeled clause or prose
   quotation.

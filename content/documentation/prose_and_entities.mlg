@@ -28,10 +28,15 @@ Text: \"A subgroup is a subset of a group that is itself a group under the
 inherited operation.\"
 ```
 
-Each accepts a single quoted Markdown string. `Title:` names the page;
-`SectionTitle:` and `SubsectionTitle:` divide it into headings; `Text:` renders
-explanatory prose (which may include checked embedded Mathlingua fragments and
-code blocks)."
+Each accepts a single quoted Markdown string (`\"...\"` or
+`\"\"\"...\"\"\"`). `Title:` names the page; `SectionTitle:` and
+`SubsectionTitle:` divide it into headings; `Text:` renders explanatory
+prose supporting headings, paragraphs, wrapped ordered and unordered
+lists, GitHub-style pipe tables with column alignment, inline and display
+LaTeX math, links, checked embedded Mathlingua fragments, and fenced code
+blocks (with Mathlingua syntax highlighting for `mlg`, `mlg-fragment`,
+and `mathlingua` fences, including optional `section?:` labels and
+`<metavariable>` placeholders)."
 Id: "1e90b4e4-7105-4de6-967c-1ca830a440b9"
 
 
@@ -50,8 +55,10 @@ Writing:
 ```
 
 Top-level `Writing:` rules apply across expressions, statements, and
-specifications throughout the collection. Individual items may override them
-locally using a `writing:` container inside `Appendix:`."
+specifications throughout the collection. At most **one** top-level
+`Writing:` construct is permitted per collection, and the left-hand side
+of `:~>` must be a plain identifier name. Individual items may override
+them locally using a `writing:` container inside `Appendix:`."
 Id: "1cf30dbd-f69f-4cc8-b8ba-3c2103ee3239"
 
 
@@ -107,7 +114,7 @@ more quoted author names:
 | `volume:` | single | Volume number or identifier. |
 | `month:` | single | Publication month. |
 | `year:` | single | Publication year. |
-| `offset:` | single | Page-numbering offset between printed pages and PDF pages. |
+| `offset:` | single | Physical PDF page number corresponding to logical page 1 (default `1`), so `:page{n}` links to physical page `n + offset - 1`. |
 | `url:` | single | Direct link to the resource. |
 | `homepage:` | single | Link to the work's or author's home page. |
 | `description:` | single | Short summary of the resource. |"

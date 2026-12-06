@@ -40,8 +40,8 @@ assumptions (`asserting:`), citations (`by:`), and prose explanation
 ```mlg-fragment
 . have: <clause>+
   asserting?: <clause>+
-  by?: <label-or-command>+
-  because?: <text>
+  by?: <expression>+
+  because?: <clause-or-text>+
 ```
 
 ```mlg-fragment
@@ -51,7 +51,7 @@ assumptions (`asserting:`), citations (`by:`), and prose explanation
     then:
     . C is? \set
   asserting: A \:subset?:/ \reals
-  by: (:hyp.1:)
+  by: \set.union.closure
   because: \"Because A is already contained in the real numbers.\"
 ```
 
@@ -59,9 +59,14 @@ assumptions (`asserting:`), citations (`by:`), and prose explanation
   or `x is? \positive.real`) that are assumed while checking the `have:`
   body—for example to resolve a unification conflict or supply a fact
   established by an earlier step.
-- **`by:`** cites labels (`(:label:)`) or theorem/axiom commands that
-  justify the step.
-- **`because:`** provides a quoted prose explanation."
+- **`by:`** lists one or more justification expressions (typically theorem
+  or axiom command references such as `\group.identity`; `(:label:)`
+  references are used in `for:` inside `Appendix:`, not in `by:`).
+- **`because:`** provides one or more quoted prose explanations or logical
+  clauses.
+
+Justified `have:` clauses are also permitted inside `specifies:` on
+`Declares:`, `Defines:`, and `Realizes:`."
 Id: "e2bac729-9697-43b5-9024-d77130b13f46"
 
 

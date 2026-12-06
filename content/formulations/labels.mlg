@@ -18,10 +18,14 @@ Text: "Labels are attached using four uniform syntactic forms depending on conte
 | :--- | :--- | :--- |
 | Clause construct | `[label]` before the clause keyword | `. [assoc]` above `forAll:` |
 | Nested statement or specification | `. [label]: <statement>` | `. [closure]: a * b \"in\"? X` |
-| Expression | `expr[:label:]` | `(a * b) * c = a * (b * c)[:assoc:]` |
+| Grouped expression or declaration | `(form)[:label:]` or `(. form .)[:label:]` | `((a * b) * c = a * (b * c))[:assoc:]` |
 | Prose quotation | `''quoted text''[:label:]` | `''every finite group of prime order is cyclic''[:lagrange:]` |
 
-Within a single top-level item, every label must be unique."
+Within a single top-level item, every label must be unique. Expression
+and declaration labels `[:label:]` attach only to grouped `( ... )` or
+`(. ... .)` forms (not bare ungrouped expressions), allow only
+identifier-like path segments, and cannot be combined into multi-labels
+(`[:a, b:]`) or chained (`[:a:][:b:]`)."
 Id: "e9c53918-9383-41bb-b3cd-3c551fb4f3c4"
 
 
@@ -32,10 +36,10 @@ Id: "0efc7658-d5c0-48ad-9d7b-34046d58ff8a"
 Text: "Once defined inside an item, a label is referenced with `(:label:)`, or several
 labels together with `(:label1, label2:)`:
 
-- **In `by:` justifications on `have:`**: cites earlier steps or axioms by
-  label alongside theorem commands.
 - **In a `justification:` container inside `Appendix:`**: connects a label in
-  the item to a restated `have:` entry and reason.
+  the item to a restated `have:` entry and reason via `for: (:label:)` (note
+  that `by:` on `have:` takes justification expressions such as theorem
+  commands, not `(:label:)`).
 - **In a `references:` container inside `Appendix:`**: binds a bibliographic
   citation to a specific labeled clause or prose quotation:
 

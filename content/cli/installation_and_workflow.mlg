@@ -2,8 +2,11 @@ Title: "Setup, Global Options, and Basic Commands"
 Id: "cb6168fc-4d48-4d58-b033-96d9a9231077"
 
 
-Text: "Every `mlg` command operates on the nearest enclosing collection found by
-searching upward from the current working directory for `mlg.json`."
+Text: "Most `mlg` commands operate on the nearest enclosing collection found by
+searching upward from the current working directory for `mlg.json` (`mlg
+init` always targets the current directory, `mlg check` also works on
+loose files outside a collection, and `mlg version` and `mlg debug`
+require no collection)."
 Id: "cede25b5-d2a6-4429-a325-ca8461935505"
 
 
@@ -27,13 +30,13 @@ SectionTitle: "Global Event Options"
 Id: "11a9130f-745f-4ce1-ae86-7cff8823a2ad"
 
 
-Text: "All subcommands accept three global options that filter and annotate
-diagnostic and log output:
+Text: "All subcommands accept three hidden global options (omitted from
+`mlg --help`) that filter and annotate diagnostic and log output:
 
 ```text
---event-audience <user|system>          (alias: --event-scope; comma-separated, default: user)
---event-level <log|warning|error|debug> (comma-separated, default: all)
---event-markers                         (prefix each event with machine-readable markers)
+--scope <user|system>               (comma-separated, default: user)
+--level <log|warning|error|debug>   (comma-separated, default: all)
+--show-markers                      (print marker begin/end lifecycle lines)
 ```"
 Id: "16de42ba-3db3-4583-b631-0b15e3302566"
 
@@ -51,8 +54,10 @@ mlg init
 Creates `content/` if absent and writes `mlg.json` with default values
 (`\"name\": \"\"`, `\"version\": \"0\"`, `\"margin\": 80`,
 `\"formatOnCheck\": true`, `\"outputDir\": \"docs\"`). If `mlg.json`
-already exists, `mlg init` fills in missing required fields while
-preserving existing values and any custom fields."
+already exists with missing required fields, `mlg init` prompts
+interactively (`[Y/n]`) before filling them in while preserving existing
+values and custom fields; in a non-interactive shell, it reports the
+missing fields and leaves `mlg.json` unchanged."
 Id: "a5220794-f809-4c25-9539-9bc273a9e793"
 
 

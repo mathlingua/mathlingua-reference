@@ -4,7 +4,7 @@
 # directory's `toc` (which controls sidebar order and titles).
 #
 # Usage: ./new.sh dir title1 [title2 ... titlen]
-#   dir     directory under content/ (e.g. formulation/expressions)
+#   dir     directory under content/ (e.g. formulations)
 #   titleN  snake_case page name; the file becomes content/dir/titleN.mlg
 
 set -euo pipefail
@@ -39,6 +39,6 @@ for title in "$@"; do
 
     echo "Creating $file"
 
-    printf 'Title: "%s"\n\nText: "TODO"\n' "$title_case" > "$file"
+    printf 'Title: "%s"\n\n\nText: "TODO"\n' "$title_case" > "$file"
     echo "$title.mlg -> $title_case" >> "$dir/toc"
 done

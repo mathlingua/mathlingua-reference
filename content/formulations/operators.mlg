@@ -28,7 +28,9 @@ x :*: y     -- resolve * from a common owner type of x and y
 ```
 
 Colon direction applies to `+`, `-`, `*`, `^`, special binary operators,
-and named operators (`:|op|`, `|op|:`, `:|op|:`)."
+and infix named operators (`:|op|`, `|op|:`, `:|op|:`). Division `/` has
+no multiplicative colon-directed form (`:/` closes an infix specification,
+while `/:` and `:/:` lex as special operators at equality precedence)."
 Id: "92df1d60-4bf4-439d-8b38-10598bf63432"
 
 
@@ -47,8 +49,10 @@ x |op             -- postfix operator, equivalent to op(x)
 ```
 
 Named operators bind tightly (above `^` and arithmetic; see **Precedence
-and Associativity**). Colon-qualified forms such as `a :|op| b` use
-capability lookup just like symbolic operators."
+and Associativity**). Prefix `op| x` requires whitespace after `|`
+(`op|x` lexes as `op` followed by postfix `|x`). Dotted member paths
+(`|M.*|`) and colon-qualified forms (`a :|op| b`) apply only to infix
+named operators, not prefix `op|` or postfix `|op`."
 Id: "256ad1eb-9cc3-41e2-a513-a6b9c101a5a4"
 
 
@@ -82,9 +86,10 @@ A \:(proper)::subset?:/ B     -- refined statement form
 Infix specification commands are declared with a `Declares:` heading such
 as `[A \:subset:/ B]` and may be refined with `Refines:` using `[A
 \:(proper)::subset:/ B]`. Just like `is` and `is?`, the non-predicate
-form `\:op:/` is rejected in pure statement positions (`then:`,
-`satisfies:`, `that:`, `if:`, `not:`, `allOf:`, etc.), where `\:op?:/`
-must be used instead. In assumption positions (`assuming:`, `where:`, and
-`suchThat:`), both forms are accepted and predicates are implicitly
-asserted as facts."
+form `\:op:/` is rejected in pure statement positions (`then:`, `that:`,
+`if:`, `elseIf:`, `else:`, `iff:`, `not:`, `allOf:`, `anyOf:`, `oneOf:`,
+`equivalently:`), where `\:op?:/` must be used instead (`satisfies:` on
+`Declares:` and `Refines:` permits both). In assumption positions
+(`assuming:`, `where:` on propositions and `forAll:`, and `suchThat:`),
+both forms are accepted and predicates are implicitly asserted as facts."
 Id: "afe8622d-46ab-4603-bd51-de229dd4951f"

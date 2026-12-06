@@ -4,8 +4,8 @@ Id: "b68db66d-0c6c-4652-b3d1-13e5f2037d0b"
 
 Text: "Four top-level constructs state mathematical claims and worked illustrations:
 `Axiom:`, `Theorem:`, `Conjecture:`, and `Example:`. All four accept an
-optional command heading so they can be cited from proofs and prose with
-`{: \name :}`."
+optional command heading; `Axiom:`, `Theorem:`, and `Conjecture:` can be
+cited from proofs and prose with `{: \name :}` (`Example:` cannot)."
 Id: "6446678f-6cb6-428e-9b63-dbb1a50a2cf2"
 
 
@@ -14,7 +14,9 @@ Id: "deacace5-fcda-4458-9311-92f28440f74a"
 
 
 Text: "The three proposition constructs share the same structural shape (`Theorem:`
-additionally accepts an optional `Proof:` section):
+additionally accepts an optional `Proof:` section). `Axiom:`, `Theorem:`,
+and `Conjecture:` are zero-argument marker sections that reject inline
+titles (titles belong in `Appendix:` `. called:`):
 
 ```mlg-fragment
 [<command-heading>]?
@@ -34,20 +36,22 @@ Id?: <uuid>
 - **`where:`** states hypotheses constraining those variables. Both
   binding forms and predicate forms (`is?`, `\:op?:/`, `\"in\"?`) are
   accepted; predicate forms in `where:` are implicitly asserted as facts
-  for checking `then:` and `Proof:`.
+  for checking `then:`, `iff:`, and `Proof:`.
 - **`then:`** states one or more conclusion clauses (statement positions:
   use `is?` and `\:op?:/`).
+- **`iff:`** optionally states clauses logically equivalent to `then:`
+  (also statement positions).
 
 ```mlg
 [\group.identity.unique]
 Theorem:
-given: G ::= (X, *, e) is \group
-then:
-. forAll: e' \"in\" X
-  where:
-  . forAll: g \"in\" X
-    then: e' * g = g
-  then: e' = e
+given:
+. G ::= (X, *, e) is \group
+. e' \"in\" X
+where:
+. forAll: g \"in\" X
+  then: e' * g = g
+then: e' = e
 Proof: \"Take {. g := e .} in the hypothesis for {. e' .}. Then
 {. e' * e = e .}, and because {. e .} is the identity of {. G .},
 {. e' * e = e' .}. Therefore {. e' = e .}.\"
@@ -101,7 +105,8 @@ Appendix:
 ```
 
 In `mlg view`, quoted items render as interleaved Markdown prose and
-formal items render as mathematics. `Example:` accepts an `Appendix:`
-containing `justification:`, `aliases:`, `writing:`, `references:`, and
-`metadata:` (no `called:` or `written:`)."
+formal items render as mathematics (`Example:` may also have an empty
+body). `Example:` accepts an `Appendix:` containing `justification:`,
+`aliases:`, `writing:`, `references:`, and `metadata:` (no `called:` or
+`written:`)."
 Id: "c9c074e7-f8c0-475a-b721-0a993aef1525"

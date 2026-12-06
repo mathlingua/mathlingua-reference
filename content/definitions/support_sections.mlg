@@ -34,10 +34,15 @@ provides) attach semantic capabilities to `Declares:`, `Defines:`,
 
 - **`Requires:`** accepts `. capability:` entries (binding a
   specification operator such as `x_ \"in\" X :-> x_ is \\anything`, an
-  operator rule, or an abstract capability `\\abstract`) and
-  `. definition:` entries (requiring a supporting definition or alias).
-- **`Enables:`** accepts `. capability:` entries plus two specialized
-  constructs for coercions and type adaptation:
+  operator or bracketed placeholder operator `x_ [*] y_`, a member access
+  `x.inv` or member call `x.f(a_) :=> ...` on the subject, or an abstract
+  capability `\\abstract`) and `. definition:` entries of the exact form
+  `\command is <spec>` (requiring a top-level `Defines:` item establishing
+  `<spec>`).
+- **`Enables:`** accepts `. capability:` entries (combined with
+  `Requires:` capabilities during type checking) plus two specialized
+  constructs for coercions and type adaptation; nested entries in both
+  `Requires:` and `Enables:` accept optional `[label]` headings:
 
 ```mlg-fragment
 Enables:
@@ -61,8 +66,10 @@ Enables:
 - **Views (`. view:`)**: A zero-argument marker with a required `as:
   <symbol> := <expression> is <type>` and an optional single-clause
   `signifies:`. The introduced symbol, expression, and type are in scope
-  inside `signifies:`. A view lets an instance of the owning construct
-  satisfy command requirements, infix specification operand types, and
+  inside `signifies:` (if `<expression>` is a bare name or tuple of names,
+  its type and literal facts flow through; otherwise only `<type>` is
+  exposed). A view lets an instance of the owning construct satisfy
+  command requirements, infix specification operand types, and
   `\type@value` coercions at the view's type—without affecting overloaded
   operator resolution or `Disambiguates:` selection."
 Id: "cdd0f62e-cac0-4ab3-ab2a-6d2fd2113af9"

@@ -13,23 +13,25 @@ Id: "abf14617-14d7-4f3b-b4e9-f4cfcbd9767f"
 
 
 Text: "An ordinary identifier begins with a letter or digit and continues with
-letters, digits, underscores, or trailing primes (`'`), such as `x`,
-`x_1`, `X'`, or `alpha`. Identifiers ending in digits (such as `x1`)
-render with numeric subscripts ($x_1$), and trailing primes render as
-mathematical primes ($X'$).
+letters, digits, underscores, or primes (`'`), such as `x`, `x_1`, `X'`,
+`x'_a'`, or `alpha` (names cannot end with `_`, which marks a
+placeholder). Identifiers of ASCII letters followed by digits (such as
+`x1`) render with numeric subscripts ($x_1$), underscore segments render
+as subscripts (`x_a` → $x_a$), and primes render as mathematical primes
+($X'$).
 
-Keywords such as `is`, `via`, `memberOf`, and `satisfies` are reserved
-and cannot be used as bare variable names. To use an operator symbol as a
-name—for example when accessing a structural component with `..` or
-naming an operation in a tuple—enclose it in backticks (**backtick
-stropping**):
+Keywords such as `is`, `is?`, `via`, `memberOf`, and `satisfies` are
+reserved and cannot be used as bare variable names. To use an operator
+symbol as a name—for example when accessing a structural component with
+`..` or naming an operation in a tuple—enclose it in backticks
+(**backtick stropping**):
 
 ```mlg-fragment
 `+`
 `*`
 `*_1`
 `*_free`
-`*'
+`*'`
 \integers..`+`
 ```
 
@@ -74,13 +76,20 @@ x_ * y_
 X ::= {x_ : ...}
 ```
 
-- **Tuple forms** `(a, b, c)` bind two or more positional components.
+- **Tuple forms** `(a, b, c)` bind two or more positional components (no
+  1-tuples) and may contain bare operators such as `(+, x)`.
 - **Function forms** `f(x_, y_)` declare a callable symbol and its
-  parameter list; adding `::= z_` names the output placeholder.
+  parameter list (also supporting ranged variadic parameters
+  `f(x_[i_:=1...n])` and `f(x__[i_:=1...n])`, without mixing ordinary and
+  magnetic placeholders in the same list); adding `::= z_` names the
+  output placeholder.
 - **Operator forms** declare prefix (`-x_`), postfix (`x_!`), or infix
-  (`x_ * y_`) operations.
-- **Collection forms** `{x_ : ...}` or `{x__ : ...}` declare a set-like
-  shape whose elements match the pattern before `:`."
+  (`x_ * y_`, or bracketed placeholder `x_ [*] y_`) operations. (In
+  expressions, symbolic postfix operators are not available—only named
+  postfix `x |op`—and prefix operators are limited to `+`, `-`, and named
+  `op| x`.)
+- **Collection forms** `{x_ : ...}`, `{x__ : ...}`, or `{x_}` declare a
+  set-like shape whose elements match the element pattern."
 Id: "18b7562e-b675-45c2-a679-74616932fb2d"
 
 

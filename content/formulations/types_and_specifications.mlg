@@ -22,25 +22,31 @@ f is \function:on{A}:to{B}
 f is \(injective, surjective)::function:on{A}:to{B}
 ```
 
-Multiple subjects may share a single `is` clause when separated by commas. The
-right-hand side of `is` must be a **type expression**, which takes one of six
-forms:
+Multiple subjects may share a single `is` clause when separated by commas
+(subjects may also be bare operators such as `+ is \operator` or
+placeholder forms such as `f_(x_) is ...`). The right-hand side of `is`
+must be a **type expression**, which takes one of seven forms:
 
 - **Command type**: `\set`, `\function:on{A}:to{B}`, `\group`
 - **Refined command type**: `\(abelian)::group`,
   `\(continuous:at{x_0})::function:on{\reals}:to{\reals}`
 - **Builtin type**: `\\type`, `\\statement`, `\\expression`,
   `\\specification`, `\\anything`
+- **Bare type parameter**: `T` (checked against `T is \\type`, in
+  expression-level `is` and spec literals)
 - **Structural function type**: `(_ \"in\" A, _ \"in\" B) -> (_ \"in\" C)`
 - **Structural tuple type**: `(_ is \set, _ is \binary.operation:on{X})`
-- **Structural set type**: `{_ is \real : ...}`
+- **Structural set type**: `{_ is \real : ...}` or `{(_ is \real, _ is \real) : ...}`
 
 Structural literal types use `_` specification literals (`_ is T` or
-`_ \"op\" Target`) at every leaf. Function types always use `->` (whereas
-function literals use `=>`), with one or more parenthesized input specs and
-exactly one parenthesized output spec.
+`_ \"op\" Target`, which are also standalone values of type
+`\\specification` alongside `x memberOf S` and `x satisfies spec`) at
+every leaf. Function types always use `->` (whereas function literals use
+`=>`), with one or more parenthesized input specs and exactly one
+parenthesized output spec.
 
-`is` is permitted in binding and declaration positions:
+`is` is permitted in binding, assumption, and specification positions
+(including `satisfies:` on `Declares:` and `Refines:`):
 
 ```mlg-fragment
 Declares: <target>
@@ -48,11 +54,14 @@ Defines: <target>
 Realizes: <subject> := <abstract-command>
 extends: <spec-or-via>+
 specifies: <spec-or-via>+
+satisfies: <clause>+
 using: <declaration>+
 when: <clause>+
 assuming: <clause>+
 given: <declaration>+
 where: <clause>+
+suchThat: <clause>+
+asserting: <clause>+
 forAll: <declaration>+
 exists: <declaration>+
 existsUnique: <declaration>+
@@ -63,9 +72,10 @@ It is rejected in pure statement positions:
 
 ```mlg-fragment
 then: <clause>+
-satisfies: <clause>+
 that: <clause>+
 if: <clause>+
+elseIf: <clause>+
+else: <clause>+
 iff: <clause>+
 allOf: <clause>+
 anyOf: <clause>+
@@ -86,7 +96,10 @@ a whole or elementwise:
 ```mlg-fragment
 a... is \real
 c[0...n] is \real
+c[1...i_...n] is \real
 A[..., ...] is \real
+A[i, ...] is \real
+A[..., j] is \real
 ```
 
 Elementwise variadic `is` constraints are instantiated once for each concrete
@@ -107,7 +120,9 @@ a + b is? \real
 ```
 
 Unlike `is`, `is?` accepts arbitrary expressions on its left-hand side and
-never introduces new bindings.
+never introduces new bindings. Its right-hand side must be a command type,
+refined command type, or builtin type (not a structural type or bare type
+parameter). There is no `is_not?` keyword; negate with `\\not{x is? T}`.
 
 In **assumption positions**—`assuming:`, `where:` (on propositions and
 `forAll:`), and `suchThat:` (on `exists:` and `existsUnique:`)—both binding
@@ -122,7 +137,8 @@ Id: "5ca912f4-7b36-4e54-a289-f4aed88cbdd8"
 
 
 Text: "When a type `extends:` a supertype or declares a subtype relationship through a
-specific projection of its components, `via` supplies the witness expression:
+specific projection of its components, `via` supplies the witness form or
+declaration:
 
 ```mlg-fragment
 G ::= (X, *, e) is \monoid via (X, *, e)

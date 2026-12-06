@@ -23,8 +23,12 @@ invocation parameters:
 ```
 
 Prefixing a colon tail with `?` (as in `:?on{A}:?to{B}`) marks that tail as
-optional at call sites. Omitted optional tails behave as implicit holes solved
-by unification."
+optional at call sites (`:?` is permitted only in bracketed command
+headings, never in command expressions or alias left-hand sides, and does
+not combine with placeholder-specialized mapping selectors). Omitted
+optional tails behave as implicit holes solved by unification. Callable
+`(...)` parameters (such as `[\sin(x_)]`) and infix operands may use
+placeholders to bind callable parameters directly without `when:`."
 Id: "175e9c21-f6d5-4e01-b310-1f7bd26249d7"
 
 
@@ -32,16 +36,21 @@ SectionTitle: "Infix, Spec-Infix, Refined, and Special-Operator Headings"
 Id: "e13de49b-04ac-48e3-ab64-267cbeca0fac"
 
 
-Text: "- **Infix expression heading**: `[A \.union./ B]` or
-  `[f \.compose:?on{X}./ g]`. Used by `Defines:`, `Realizes:`, and `States:`.
+Text: "- **Infix expression heading**: `[A \.union./ B]`,
+  `[f \.compose:?on{X}./ g]`, or operand-less `[\.union./]`. Valid on any
+  command-headed construct except `Refines:`.
 - **Infix specification heading**: `[A \:subset:/ B]` or
-  `[A \:congruent:mod{n}:/ B]`. Used by `Declares:` and `States:`. For
-  `Declares:`, the left operand `A` must match the `Declares:` subject.
+  `[A \:congruent:mod{n}:/ B]`. Valid only on `Declares:` (refined
+  spec-infix headings are valid only on `Refines:`). The left operand `A`
+  must match the `Declares:` subject and must not appear in `when:`.
 - **Refined heading**: `[\(abelian)::group]`,
   `[\(continuous:at{x_0})::function:?on{A}:?to{B}]`, or refined spec-infix
   `[A \:(proper)::subset:/ B]`. Valid only on `Refines:`.
-- **Special-operator heading**: `[x_ + y_]`, `[-x_]`, `[x_ <= y_]`. Used on
-  `Disambiguates:` to declare resolution rules for an overloaded operator."
+- **Operator or function-form heading**: `[x_ + y_]`, `[-x_]`, `[x_!]`,
+  `[x_ |op| y_]`, `[x_ <= y_]`, `[f(x_, y_)]`, `[f(x__)]`. Used on
+  `Disambiguates:` to declare resolution rules for an overloaded operator
+  or function (colon-directed operators and declaration aliases are
+  rejected)."
 Id: "deb2552d-39f9-4fa0-addb-c071e995ea1f"
 
 
@@ -133,7 +142,9 @@ Text: "Non-command top-level items use sigil-prefixed headings:
 - `[@person.name]` — `Person:` entries (for example `[@euclid]`,
   `[@emmy.noether]`).
 - `[$resource.name]` — `Resource:` bibliographic entries (for example
-  `[$rudin.principles]`).
+  `[$rudin.principles]`; cited with optional page suffix
+  `$rudin.principles:page{32}` where the page number is a positive
+  integer).
 - `[#topic.name]` — `Topic:` taxonomy entries (for example
   `[#algebra.groups]`)."
 Id: "e36c7365-1e23-4e95-8a31-4c8bbe94f403"

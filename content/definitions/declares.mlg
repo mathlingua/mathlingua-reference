@@ -20,7 +20,11 @@ Requires?: <requires-entry>+
 Enables?: <enables-entry>+
 Appendix?: <appendix-entry>+
 Id?: <uuid>
-```"
+```
+
+When `<target>` states an `is` relation inline, it may also include an
+optional `via <form-or-declaration>` witness (for example `Declares: G
+::= (X, *, e) is \monoid via (X, *)`)."
 Id: "0aede9de-b7f1-4b4e-b676-04a1843925c8"
 
 
@@ -53,7 +57,13 @@ Appendix:
 
 Every component introduced by a tuple expansion must be specified—either
 directly in `specifies:` or inherited from a supertype declared with
-`extends:` (or `is <supertype>` on the `Declares:` target)."
+`extends:` (or `is <supertype>` on the `Declares:` target). In addition
+to component declarations, `specifies:` accepts `have:` clauses, labeled
+entries, `:=` bindings, and multiple `is ... via ...` subtype views on the
+declared item (each `via` entry must list verbatim component symbols from
+the `Declares:` tuple without duplicates). A symbol already typed by
+`Declares:`, `extends:`, or `via` cannot be re-specified in `specifies:`
+unless additively refining that same base type."
 Id: "5170f67a-fd81-4616-9878-1e4a7fe1bb3e"
 
 
@@ -84,7 +94,8 @@ Appendix:
 extends `\monoid` and `\monoid` extends `\magma`, every `\group`
 satisfies requirements expecting a `\magma` and inherits its
 capabilities. Writing `Declares: A is \set` is shorthand for declaring
-`A` and extending `\set`."
+`A` and extending `\set`; combining an `is` relation on `Declares:` with
+an `extends:` section in the same construct is an error."
 Id: "c1aca8b2-7801-4a7e-b4e4-dfcae18cd083"
 
 
@@ -93,8 +104,9 @@ Id: "88c96ab1-5b6e-4d74-9553-4c1fb0e0fd30"
 
 
 Text: "A `Declares:` item may carry an infix specification heading such as `[A
-\:subset:/ B]`. The left operand of the heading (`A`) must match the
-`Declares:` target subject:
+\:subset:/ B]`. The left operand of the heading (`A`) is the described
+symbol: it must match the `Declares:` target subject and must not be
+re-declared in `when:`:
 
 ```mlg
 [A \:subset:/ B]

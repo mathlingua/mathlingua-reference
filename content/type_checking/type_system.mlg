@@ -7,9 +7,11 @@ facts (`G is \group`), refined type facts (`f is \(bijective)::function`),
 structural function types, quoted specification facts (`x \"in\" X`), infix
 specification facts (`A \:subset:/ B`), and collection membership
 (`x memberOf S`). Facts enter scope from headings, `using:`, `when:`,
-`assuming:`, `given:`, `where:`, `suchThat:`, `specifies:`, `let:`, structural
-expansions (`::=`), value assignments (`:=`), and `asserting:` clauses on
-`have:`."
+`assuming:`, `given:`, `where:`, `suchThat:`, `specifies:`, `let:`,
+`if:`, `elseIf:`, `iff:`, inline clause builtins (`\\forAll`, `\\exists`,
+`\\existsUnique`, `\\let`, `\\if`, `\\have`, `\\piecewise`, `\\and`,
+`\\allOf`), structural expansions (`::=`), value assignments (`:=`), and
+`asserting:` clauses on `have:`."
 Id: "17f55f9b-f032-44fc-8cfc-939364ee0779"
 
 
@@ -27,18 +29,23 @@ Text: "- **Transitive subtyping**: `Declares:` `extends:` rules chain recursivel
   of the base type. Component refinements on structured tuples (such as
   `X is \(finite)::set` on `\(finite)::group`) compose additively and propagate
   to subtypes as well.
-- **Definition type inheritance**: When a `Defines:` target assigns directly to
-  another `Defines:` or `Realizes:` command, it inherits that command's type.
+- **Definition type inheritance**: When a `Defines:` target omits an
+  explicit `is <type>` and assigns (`:=`) directly to another `Defines:`
+  or `Realizes:` command (ordinary or infix), it inherits that command's
+  type recursively (with cycle detection).
 - **Literal structural satisfaction**: Anonymous literals satisfy nominal
   requirements structurally—function literals by input/output shape, tuples by
   positional component types, and collections by element pattern and specs.
   Named variables still require ordinary facts in scope.
 - **Set-builder membership**: For an unconditioned set builder `{x_ : specs}`,
   `y memberOf S` is bidirectionally equivalent to `specs` with `x_ := y`. For a
-  conditioned set builder `{x_ : specs | cond}`, `y memberOf S` implies both
-  `specs` and `cond`, whereas establishing `y memberOf S` in the reverse
-  direction requires proving both `specs` and `cond` (reporting the missing
-  condition if `cond` cannot be established)."
+  conditioned set builder `{x_ : specs | cond}`, definition predicates
+  (`| y_ := expr`) are reversible; expression predicates are reversible
+  only when `cond` yields a type fact (such as `x_ is? \real` or
+  `x_ \"in\"? A`), in which case `y memberOf S` implies both `specs` and
+  `cond` and proving `y memberOf S` requires establishing both (non-fact
+  boolean filters such as `x_ > 0` cannot be proved automatically in the
+  reverse direction)."
 Id: "01d89d15-2c41-4884-9b5c-e469910d5add"
 
 
@@ -55,8 +62,9 @@ Text: "Three mechanisms introduce implicit parameters that behave uniformly as
    `x \"in\" U?`).
 
 At a call site, the checker matches every requirement mentioning an implicit
-parameter against known facts about the bound arguments (expanding through
-`extends:`, `Refines:`, `view:` entries in `Enables:`, and `Equivalent:`):
+parameter against known facts about the bound arguments—backtracking across
+multiple candidate witnesses when needed and expanding through `extends:`,
+`Refines:`, `view:` entries in `Enables:`, and `Equivalent:`:
 
 ```mlg-fragment
 [A \.union./ B]
@@ -86,10 +94,12 @@ Id: "33b4411b-7df5-420f-9db8-79be1657ddf9"
 
 
 Text: "Clauses appearing in `assuming:`, `where:` (on propositions and `forAll:`),
-and `suchThat:` (on `exists:` and `existsUnique:`) are validated and
-**implicitly asserted as true**, so predicate forms such as `A \:subset?:/ U`,
-`x \"in\"? X`, or `f is? \(injective)::function` establish their underlying
-facts for downstream type checks without repeating them in `have:` /
-`asserting:`. When an extra local fact is needed mid-body or to resolve a
-unification conflict, supply it with a `have:` clause carrying `asserting:`."
+and `suchThat:` (on `exists:` and `existsUnique:`)—recursing through
+conjunctions (`allOf:`, `equivalently:`, `\\and{...}`, `\\allOf{...}`)—are
+validated and **implicitly asserted as true**, so predicate forms such as
+`A \:subset?:/ U`, `x \"in\"? X`, or `f is? \(injective)::function`
+establish their underlying facts for downstream type checks without
+repeating them in `have:` / `asserting:`. When an extra local fact is
+needed mid-body or to resolve a unification conflict, supply it with a
+`have:` clause carrying `asserting:`."
 Id: "f5c35b3a-7c9d-4c61-995e-d1b4758b2f6d"

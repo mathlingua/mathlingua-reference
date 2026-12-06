@@ -16,26 +16,32 @@ mlg check [--json] [--diagnostic-schema] [--watch] [--read-only] [PATH...]
 ```
 
 Checks the entire collection for structural, formulation, scoping,
-typing, `toc`, `mlg.json`, and KaTeX LaTeX issues.
+typing, `toc`, `mlg.json`, embedded ```` ```mlg ```` fence syntax, and
+KaTeX LaTeX issues (fenced blocks tagged `mlg-fragment`, `mathlingua`, or
+other languages are not syntax-checked).
 
 - **`[PATH...]`** filters reported diagnostics to the specified files or
   directories while still parsing and checking the full collection so
   cross-file references remain valid.
 - **`--json`** prints a machine-readable JSON diagnostic report;
-  **`--diagnostic-schema`** prints the JSON Schema for that report.
+  **`--diagnostic-schema`** prints the JSON Schema for that report (and
+  takes precedence if both flags are passed).
 - **`--watch`** performs an initial check and rechecks whenever an `.mlg`
-  file, a `toc`, or `mlg.json` changes, staying alive across errors.
-  `--watch` conflicts with `--json` and `--diagnostic-schema`.
+  file, a `toc`, or `mlg.json` changes, clearing interactive terminals
+  between runs and staying alive across errors. `--watch` conflicts with
+  `--json` and `--diagnostic-schema`.
 - **`--read-only`** makes no modifications on disk: it skips pre-check
   formatting, skips auto-inserting missing `Id:` sections, and permits
   top-level items without `Id:` during validation.
 
 Unless `--read-only` is passed:
 
-1. If `mlg.json` sets `\"formatOnCheck\": true`, `mlg check` formats the
-   collection first so reported line numbers match the files on disk.
-2. Any top-level item missing an `Id:` section is assigned a fresh UUID
-   v4.
+1. If `mlg.json` sets `\"formatOnCheck\": true` (the default when running
+   inside a collection), `mlg check` formats the full collection first
+   (even when `[PATH...]` narrows diagnostics) so reported line numbers
+   match the files on disk. Outside a collection, pre-check formatting is
+   skipped.
+2. Top-level items missing an `Id:` section are assigned a fresh UUID v4.
 3. When checking succeeds with no blocking errors, rendered LaTeX
    formulas are validated through KaTeX, emitting warnings for malformed
    LaTeX."
@@ -50,11 +56,17 @@ Text: "```text
 mlg format [--ids]
 ```
 
-Formats every `.mlg` file in `content/` to canonical indentation,
-spacing, two blank lines between top-level items, and the line width
-configured by `margin` in `mlg.json`, while preserving comments and
-`{. ... .}` / `{: ... :}` prose fragments.
+Reflows quoted text values (`\"...\"` and `\"\"\"...\"\"\"`) in source `.mlg`
+files under `content/` (excluding `_preface_.mlg`) to the `margin`
+configured in `mlg.json` and normalizes blank-line gaps between top-level
+items to exactly two blank lines. Structural indentation, comments,
+formulation spacing, fenced code blocks, and Markdown list indentation
+are preserved. Inline math and prose delimiters (`$...$`, `$$...$$`,
+`\\(...\\)`, `\\[...\\]`, `{. ... .}`, `{{. ... .}}`, `{: ... :}`) are
+treated as indivisible units; if any unit contains a newline or exceeds
+the available width, that text value is left untouched. `mlg format`
+aborts if `mlg.json` still contains the legacy `print_margin` key.
 
-Pass `--ids` to also insert fresh UUID v4 `Id:` sections on any top-level
-items that lack one."
+Pass `--ids` to also insert fresh UUID v4 `Id:` sections on top-level
+items that lack one (across both source files and `_preface_.mlg`)."
 Id: "e3ce3cf4-000d-42c0-9cac-7e2501040909"

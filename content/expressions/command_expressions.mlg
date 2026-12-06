@@ -12,9 +12,12 @@ Id: "b37a49f6-f454-449d-a77f-8cb061b8aa63"
 
 
 Text: "A command consists of a dot-separated name chain, optional curly-brace
-arguments, optional colon-introduced named tails, optional parenthesized
-call arguments, and an optional `#using{...}` block that supplies
-explicit values for a command's `using:` parameters:
+arguments (including semicolon-separated 2D matrix rows such as
+`\matrix{1, 2; 3, 4}`), optional colon-introduced named tails, optional
+parenthesized call arguments, and optional `#using{...}` or `#given{...}`
+blocks that supply explicit values for a command's `using:` or `given:`
+parameters (semicolon-separated assignments, declarations, or expressions,
+or a single shorthand value when there is one parameter):
 
 ```mlg-fragment
 \empty.set
@@ -22,19 +25,24 @@ explicit values for a command's `using:` parameters:
 \function:on{A}:to{B}
 \polynomial:coefficients{1, 0, -2}(x)
 \subset#using{U := \reals}
+\group.identity.unique#given{G}
 ```
 
 When a command defines a structured object (via `Defines:` or
-`Realizes:`), its named components may be accessed directly with `..`:
+`Realizes:`), its named components may be accessed directly with `..`
+(including direct member calls `\cmd..f(a)`). Ordinary variables and
+grouped expressions use a single dot `.` (`G.X`, `G.f(a)`)—`..` is valid
+only on command expressions:
 
 ```mlg-fragment
 \integers..Z
 \integers..`+`
-G..X
+G.X
 ```
 
-Because `..` requires a name token on its right, symbolic component names
-such as `+` or `*` must be backtick-stropped (``\integers..`+` ``)."
+Because `..` and `.` require a name token on their right, symbolic
+component names such as `+` or `*` must be backtick-stropped
+(``\integers..`+` ``)."
 Id: "9a744bb3-0c9a-49b2-aaeb-0d9b40624162"
 
 
@@ -60,7 +68,10 @@ base command using `::`:
   dot, as in `\topology.(open, connected)::subset:of{X}`.
 
 The target after `::` is always a command chain (with its arguments and
-tails). Infix specification commands accept the same refinement syntax
+tails). Refined command expressions are type/specification forms rather
+than standalone value atoms (valid as `is`/`is?` targets, declarations,
+`specifies:`/`extends:`, spec-operator alias targets, and refined infix
+specs). Infix specification commands accept the same refinement syntax
 inside `\:(...)::...:/` and `\:(...)::...?:/`, as in `A
 \:(nonempty)::subset:/ B`."
 Id: "3732def7-399f-4567-b4b0-ce4c8cf4f771"
@@ -91,7 +102,9 @@ Id: "f2ce4c91-3c7e-4b89-8575-760afca362ce"
 Text: "Appending `?` to a name in a parameter slot asks the type checker to
 solve that parameter from surrounding facts via unification, rather than
 requiring the caller to bind it explicitly. Inferred parameters are
-supported in three positions:
+supported in command arguments (including refined commands and `when:`
+requirements), infix-specification targets and arguments, quoted-
+specification targets, structural types, and `:=` definitions:
 
 ```mlg-fragment
 f is \function:on{A?}:to{B?}    -- command arguments
