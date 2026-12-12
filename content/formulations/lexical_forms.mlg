@@ -41,7 +41,7 @@ subscripts."
 Id: "de74e8e3-59ab-4baa-b90e-b18d8f0fe7e5"
 
 
-SectionTitle: "Placeholders (`x_` and `x__`)"
+SectionTitle: "Placeholders (`x_`, `x__`, and Variadic Placeholders)"
 Id: "d1a5f319-c693-41e2-a80a-3bfa07141a18"
 
 
@@ -52,13 +52,20 @@ form, set builder, or capability rule:
   or bound variable: `f(x_)`, `f(x_, y_)`, `\set@{x_ : x_ \"in\" A | x_ >
   0}`.
 - A **magnetic placeholder** (`x__`) stands for one or more arguments
-  collected into a tuple: `f(x__)` matches both unary and multi-argument
-  calls such as `f(a)` and `f(a, b)`.
+  collected into a single tuple: `f(x__)` matches both unary and
+  multi-argument calls such as `f(a)` and `f(a, b)` as a tuple argument
+  (also supporting tuple-variadic `f(x__...)` and `f(x__[i := 1...n])`).
+- A **separate-argument variadic placeholder** (`x_...` or
+  `x_[i := 1...n]` / `x_[i := 0...n]`, also accepting `i_`) stands for
+  any number of arguments passed **separately** rather than packed into a
+  tuple: `f(x_...)` renders as $f(x_1, \ldots)$ and `f(x_[i := 1...n])`
+  renders as $f(x_1, \ldots, x_n)$.
 - The bare underscore `_` serves as an anonymous slot in structural
   literal types such as `(_ \"in\" A) -> (_ \"in\" B)`.
 
 When a placeholder parameter is rendered in LaTeX, its trailing `_` or
-`__` suffix is stripped."
+`__` suffix is stripped; variadic placeholders expand to indexed comma
+lists ($x_1, \ldots$ or $x_1, \ldots, x_n$)."
 Id: "c92b403d-aa54-48cd-bdef-626b21388ee8"
 
 
@@ -79,10 +86,15 @@ X ::= {x_ : ...}
 - **Tuple forms** `(a, b, c)` bind two or more positional components (no
   1-tuples) and may contain bare operators such as `(+, x)`.
 - **Function forms** `f(x_, y_)` declare a callable symbol and its
-  parameter list (also supporting ranged variadic parameters
-  `f(x_[i_:=1...n])` and `f(x__[i_:=1...n])`, without mixing ordinary and
-  magnetic placeholders in the same list); adding `::= z_` names the
-  output placeholder.
+  parameter list. In addition to fixed placeholders and single-tuple
+  magnetic parameters (`f(x__)`), function forms support separate-argument
+  variadic parameters (`f(x_...)`, `f(x_[i := 1...n])`,
+  `f(x_[i := 0...n])`, and tuple-variadic `f(x__...)`,
+  `f(x__[i := 1...n])`) as well as **mixed fixed and trailing variadic
+  parameters** (`f(x_, y_, z_[i := 1...n])`, `f(x_, y_, z_...)`, where the
+  variadic parameter must appear last and ordinary and magnetic
+  placeholders may not be mixed in the same list). Adding `::= z_` names
+  the output placeholder.
 - **Operator forms** declare prefix (`-x_`), postfix (`x_!`), or infix
   (`x_ * y_`, or bracketed placeholder `x_ [*] y_`) operations. (In
   expressions, symbolic postfix operators are not available—only named

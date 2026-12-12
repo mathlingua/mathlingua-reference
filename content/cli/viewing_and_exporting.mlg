@@ -88,7 +88,8 @@ Text: "```text
 mlg release --summary TEXT [--dry-run] [--diff]
 ```
 
-Records an immutable version snapshot of the collection:
+Records an immutable version snapshot of the collection (`mlg release` is
+hidden from `mlg --help`):
 
 - **`--summary TEXT`** (required) describes the release.
 - **`--dry-run`** previews the release report without modifying any

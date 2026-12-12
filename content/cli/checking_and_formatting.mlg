@@ -17,17 +17,17 @@ mlg check [--json] [--diagnostic-schema] [--watch] [PATH...]
 
 Checks the entire collection as it exists on disk without making any
 filesystem changes (it never reformats files and never inserts `Id:`
-sections). Reports structural, formulation, scoping, typing, `toc`,
-`mlg.json`, embedded ```` ```mlg ```` fence syntax, missing `Id:`, and
-KaTeX LaTeX issues (fenced blocks tagged `mlg-fragment`, `mathlingua`, or
-other languages are not syntax-checked).
+sections). Reports structural, formulation, scoping, typing, undefined
+`$resource` reference, `toc`, `mlg.json`, embedded ```` ```mlg ```` fence
+syntax, missing `Id:`, and KaTeX LaTeX issues (fenced blocks tagged
+`mlg-fragment`, `mathlingua`, or other languages are not syntax-checked).
 
 - **`[PATH...]`** filters reported diagnostics to the specified files or
   directories while still parsing and checking the full collection so
   cross-file references remain valid.
-- **`--json`** prints a machine-readable JSON diagnostic report;
-  **`--diagnostic-schema`** prints the JSON Schema for that report (and
-  takes precedence if both flags are passed).
+- **`--json`** (hidden) prints a machine-readable JSON diagnostic report;
+  **`--diagnostic-schema`** (hidden) prints the JSON Schema for that
+  report (and takes precedence if both flags are passed).
 - **`--watch`** performs an initial check and rechecks whenever an `.mlg`
   file, a `toc`, or `mlg.json` changes, clearing interactive terminals
   between runs and staying alive across errors. `--watch` conflicts with

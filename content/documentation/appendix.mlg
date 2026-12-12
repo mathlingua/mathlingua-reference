@@ -77,6 +77,7 @@ Appendix:
   . \"<name> :~> <latex>\"+
 . references:
   . $resource
+  . $resource:part{1}:chapter{2}:section{1.4}:page{42}
   . for: (:label:)
     entry: $resource
 . metadata:
@@ -91,9 +92,11 @@ Appendix:
   each with an optional `written:` template.
 - **`. writing:`** — item-local double-quoted writing aliases (`:~>`),
   overriding top-level `Writing:` within this item and its `Proof:`.
-- **`. references:`** — bibliographic citations (`$resource` or
-  `$resource:page{42}`), optionally scoped to a labeled clause or prose
-  quotation.
+- **`. references:`** — bibliographic citations (`$resource` with any
+  optional subset of `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and
+  `:offset{}` locator parameters), optionally scoped to a labeled clause
+  or prose quotation. Every cited `$resource` is verified by `mlg check`
+  against the collection's defined `Resource:` entries.
 - **`. metadata:`** — item metadata; supports `. version: <text>`."
 Id: "a67f3f98-f64c-485e-97fd-34af8c770ddc"
 

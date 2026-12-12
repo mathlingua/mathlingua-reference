@@ -117,5 +117,28 @@ more quoted author names:
 | `offset:` | single | Physical PDF page number corresponding to logical page 1 (default `1`), so `:page{n}` links to physical page `n + offset - 1`. |
 | `url:` | single | Direct link to the resource. |
 | `homepage:` | single | Link to the work's or author's home page. |
-| `description:` | single | Short summary of the resource. |"
+| `description:` | single | Short summary of the resource. |
+
+When citing a resource in `Appendix:` `. references:`, any subset of five
+optional locator parameters may follow the `$resource` name (each at most
+once):
+
+```mlg-fragment
+$some.book
+$some.book:part{1}
+$some.book:chapter{2}
+$some.article:section{1}
+$some.book:part{1}:chapter{2}:section{1.4}:page{17}:offset{3}
+```
+
+- `:part{...}`, `:chapter{...}`, and `:section{...}` take any non-empty
+  label and append `, Part ...`, `, Ch. ...`, and `, §...` to the rendered
+  citation text.
+- `:page{n}` takes a positive integer and appends `#page=<physical>` to
+  PDF URLs using `n + offset - 1`.
+- `:offset{k}` takes a positive integer overriding the `Resource:` item's
+  `offset:` field for that citation.
+
+`mlg check` verifies that every `$resource` cited in `Appendix:`
+`. references:` resolves to a defined `Resource:` entry in the collection."
 Id: "9efd0f6e-7d32-450c-afe0-b6461713b4b4"

@@ -23,9 +23,11 @@ f is \(injective, surjective)::function:on{A}:to{B}
 ```
 
 Multiple subjects may share a single `is` clause when separated by commas
-(subjects may also be bare operators such as `+ is \operator` or
-placeholder forms such as `f_(x_) is ...`). The right-hand side of `is`
-must be a **type expression**, which takes one of seven forms:
+(subjects may also be bare operators such as `+ is \operator`,
+placeholder forms such as `f_(x_) is ...`, or variadic placeholder
+subjects such as `x_[i := 1...n] is \set` and `x_... is \set`). The
+right-hand side of `is` must be a **type expression**, which takes one of
+seven forms:
 
 - **Command type**: `\set`, `\function:on{A}:to{B}`, `\group`
 - **Refined command type**: `\(abelian)::group`,
@@ -90,8 +92,8 @@ SectionTitle: "Variadic `is`"
 Id: "552024c8-66ad-4aa8-b0e1-ac970e03e6c8"
 
 
-Text: "Inside a command's `when:` section, a variadic parameter may be typed either as
-a whole or elementwise:
+Text: "Inside a command's `when:` section, a variadic command parameter may be
+typed either as a whole or elementwise:
 
 ```mlg-fragment
 a... is \real
@@ -102,8 +104,24 @@ A[i, ...] is \real
 A[..., j] is \real
 ```
 
-Elementwise variadic `is` constraints are instantiated once for each concrete
-argument supplied at a call site."
+Elementwise variadic `is` constraints are instantiated once for each
+concrete argument supplied at a call site.
+
+Similarly, inside `specifies:` (and other declaration positions such as
+`when:` and `given:`), a **variadic placeholder subject** types every
+separate argument bound to a variadic mapping parameter—with either `is`
+or a quoted specification operator:
+
+```mlg-fragment
+x_[i := 1...n] is \set
+x_... is \set
+x_[i := 1...n] \"in\" A
+x_... \"in\" A
+```
+
+Here `x_[i := 1...n]` (also accepting `0...n` or `i_`) renders as
+$x_1, \ldots, x_n$, `x_...` renders as $x_1, \ldots$, and the checker
+applies the constraint to each separate argument supplied for `x`."
 Id: "3d8878e1-f2d2-45ae-b542-fa7060ca8d84"
 
 

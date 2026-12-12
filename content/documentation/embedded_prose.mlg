@@ -62,8 +62,10 @@ It renders in italics followed by a bracketed citation linked to the resource
 URL when present. Standalone `(:label:)` and comma-separated
 `(:label1, label2:)` references in prose are checked to verify that each
 label is defined in the containing item. Inside a theorem's `Proof:`,
-direct `$resource` or `$resource:page{n}` mentions matching entries in
-`Appendix:` `. references:` are automatically formatted and linked."
+direct `$resource` mentions (including optional `:part{}`, `:chapter{}`,
+`:section{}`, `:page{}`, and `:offset{}` locator parameters) matching
+entries in `Appendix:` `. references:` are automatically formatted and
+linked."
 Id: "7fd50d64-78b9-4360-a382-e0007650cf5a"
 
 

@@ -80,9 +80,18 @@ a * b = b * a                        -- equality (and !=)
 -- Types, predicates, and witnesses
 x is \real                           -- type binding
 x is? \real                          -- type predicate (statement position)
+x_[i := 1...n] is \set               -- variadic placeholder specifies (also x_... is \set)
 G is \monoid via (X, *, e)           -- subtype witness
 f is \(injective, surjective)::function:on{A}:to{B}
 f is \function:on{A?}:to{B?}         -- inferred parameters (also A \:subset:/ U?, x \"in\" U?)
+
+-- Variadic mapping parameters
+f(x__)                               -- tuple-collected variadic parameter
+f(x_...)  /  f(x_[i := 1...n])       -- separate-argument variadic parameters
+f(x_, y_, z_[i := 1...n])            -- mixed fixed + trailing variadic parameters
+
+-- Resource citations (all locator parameters optional)
+$some.book:part{1}:chapter{2}:section{1.4}:page{17}:offset{3}
 
 -- Operators and specification operators
 x :* y  /  x *: y  /  x :*: y        -- colon-directed capability lookup
@@ -242,19 +251,20 @@ Id: "d9c7e847-a6ef-4baa-a149-708e96d93afb"
 
 Text: "```text
 mlg init
-mlg check [--json] [--diagnostic-schema] [--watch] [PATH...]
+mlg check [--watch] [PATH...]
 mlg format
 mlg id
 mlg view [--port PORT] [--watch]
 mlg export [--base-path PATH] [--cname DOMAIN] [--force]
-mlg release --summary TEXT [--dry-run] [--diff]
 mlg clean
 mlg version
 ```
 
-Hidden subcommands (`mlg search [--json] <QUERY>`, `mlg structure [--json]`,
-`mlg lsp`, `mlg debug`, `mlg extract ID`, `mlg report ID [ID...]`,
-`mlg whte_rbt.obj`), hidden `mlg view --focus-file PATH`, and hidden
+Hidden subcommands (`mlg release --summary TEXT [--dry-run] [--diff]`,
+`mlg search [--json] <QUERY>`, `mlg structure [--json]`, `mlg lsp`,
+`mlg debug`, `mlg extract ID`, `mlg report ID [ID...]`,
+`mlg whte_rbt.obj`), hidden flags (`mlg check --json`,
+`mlg check --diagnostic-schema`, `mlg view --focus-file PATH`), and hidden
 global event flags (`--scope`, `--level`, `--show-markers`) are omitted
 from `mlg --help`."
 Id: "7fceb444-eceb-4971-b29c-04789eb6158a"

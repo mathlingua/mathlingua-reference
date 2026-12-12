@@ -33,6 +33,18 @@ Text: "- **Transitive subtyping**: `Declares:` `extends:` rules chain recursivel
   explicit `is <type>` and assigns (`:=`) directly to another `Defines:`
   or `Realizes:` command (ordinary or infix), it inherits that command's
   type recursively (with cycle detection).
+- **Variadic mapping checking**: Separate-argument variadic mappings
+  (`varphi(x_...)`, `varphi(x_[i := 1...n])`) check each supplied call
+  argument individually against the variadic parameter's `specifies:`
+  constraint (`x_[i := 1...n] is T`, `x_... is T`, `x_[i := 1...n] \"in\"
+  A`, etc.), whereas magnetic parameters (`f(x__)`) treat all supplied
+  arguments as a single tuple. Mixed fixed-plus-variadic forms
+  (`f(x_, y_, z_[i := 1...n])`, `f(x_, y_, z_...)`) require at least as
+  many call arguments as fixed leading parameters, check fixed positions
+  first and remaining arguments against the trailing variadic parameter,
+  and satisfy variadic mapping types whose fixed prefix is at most as long
+  as the declaration's fixed prefix (propagating the declared input
+  constraints to `x`, `y`, and `z` alike).
 - **Literal structural satisfaction**: Anonymous literals satisfy nominal
   requirements structurally—function literals by input/output shape, tuples by
   positional component types, and collections by element pattern and specs.

@@ -32,10 +32,13 @@ conflict detection, validates `extends:` and `Refines:` base-type / component
 binding-position rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`), checks
 `Realizes:` completeness, and resolves all operators, coercions, and views.
 - **Embedded prose and references**: Parses and semantically checks `{. ... .}`
-and `{{. ... .}}` fragments in scope, verifies `{: \thm :}` targets only
-defined axioms/theorems/conjectures, checks balanced `<<scope>>` /
-`<</scope>>` markers, validates `(:label:)` references against labels in the
-containing item, and validates `$resource` / `@person` / `#topic` references.
+  and `{{. ... .}}` fragments in scope, verifies `{: \thm :}` targets only
+  defined axioms/theorems/conjectures, checks balanced `<<scope>>` /
+  `<</scope>>` markers, validates `(:label:)` references against labels in the
+  containing item, validates `$resource` citations in `Appendix:`
+  `. references:` against defined `Resource:` entries (including optional
+  `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and `:offset{}` locator
+  parameters), and validates `@person` / `#topic` references.
 - **Rendered LaTeX**: When a collection has no blocking errors, validates every
 rendered formula through KaTeX and reports malformed LaTeX as warnings."
 Id: "065cedd3-d1ce-450b-a9e6-0f869d4cbb64"

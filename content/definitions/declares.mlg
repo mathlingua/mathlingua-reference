@@ -33,8 +33,10 @@ Id: "7e2c4141-71ef-4626-b781-e5916079d85e"
 
 
 Text: "The `Declares:` target names the canonical instance of the type—an atomic
-symbol (`X`), a callable form (`f(x__) ::= y_`), an operator (`x_ * y_`),
-a collection (`X ::= {x_ : ...}`), or a tuple (`G ::= (X, *, e)`).
+symbol (`X`), a callable form (`f(x__) ::= y_`, `varphi(x_[i := 1...n])`,
+`varphi(x_...)`, or mixed fixed-plus-variadic `g(x_, y_, z_[i := 1...n])`),
+an operator (`x_ * y_`), a collection (`X ::= {x_ : ...}`), or a tuple
+(`G ::= (X, *, e)`).
 
 ```mlg
 [\monoid]
@@ -53,6 +55,18 @@ satisfies:
     . a * e = a
 Appendix:
 . called: \"monoid\"
+```
+
+For separate-argument variadic mappings, `specifies:` may constrain each
+argument with a variadic placeholder subject (`x_[i := 1...n]` or `x_...`),
+and downstream declarations may specialize the leading fixed parameters:
+
+```mlg
+[\set.theory.formula]
+Declares: varphi(x_[i := 1...n]) is \\statement
+specifies: x_[i := 1...n] is \set
+Appendix:
+. called: \"formula\"
 ```
 
 Every component introduced by a tuple expansion must be specified—either

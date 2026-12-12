@@ -94,10 +94,13 @@ mlg lsp
 Runs a Language Server Protocol (LSP) server over standard input and
 output for editor integration without modifying source files on disk,
 providing diagnostics on document open and save, `\`-triggered command
-completion with snippets, go-to-definition, workspace rename of command
-headings and uses, and live hover previews (rendering the hovered item
-from the in-memory buffer alongside per-line inferred expression types
-from the last check, noting staleness after edits)."
+completion with snippets, `$`-triggered resource reference completion
+(including optional `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and
+`:offset{}` locator parameters), go-to-definition (including infix
+commands with arguments), workspace rename of command headings and uses,
+and live hover previews (rendering the hovered item from the in-memory
+buffer alongside per-line inferred expression types from the last check,
+noting staleness after edits)."
 Id: "6f472e05-9142-487b-8262-8b99f2ea3963"
 
 
@@ -105,8 +108,9 @@ SectionTitle: "Hidden and Diagnostic Commands"
 Id: "4e25cb93-f3d5-494e-ac23-13e64da8b5ae"
 
 
-Text: "Seven subcommands are intentionally omitted from `mlg --help`
-(`mlg search`, `mlg structure`, `mlg lsp`, plus the four below):
+Text: "Eight subcommands are intentionally omitted from `mlg --help`
+(`mlg release`, `mlg search`, `mlg structure`, `mlg lsp`, plus the four
+below):
 
 ```text
 mlg debug
