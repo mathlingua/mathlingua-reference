@@ -26,11 +26,16 @@ Text: "- **Collection integrity**: Validates `mlg.json` (all five required
   across the collection, as well as undefined command or symbol references
   and duplicate or shadowed local bindings within an inherited scope.
 - **Types, requirements, and capabilities**: Verifies every command argument
-against `when:` and `using:` constraints, solves implicit holes with strict
-conflict detection, validates `extends:` and `Refines:` base-type / component
-/ `implicitly:` / `explicitly:` rules, enforces statement-position vs.
-binding-position rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`), checks
-`Realizes:` completeness, and resolves all operators, coercions, and views.
+  against `when:` and `using:` constraints (including mixed fixed+variadic
+  curly arities, shared symbolic lengths, variadic slice call arguments,
+  and variadic index types from `Specify:`), solves implicit holes with
+  strict conflict detection, validates `extends:` and `Refines:` base-type
+  / component / `implicitly:` / `explicitly:` rules, enforces
+  statement-position vs. binding-position rules (`is` vs. `is?`, `\:op:/`
+  vs. `\:op?:/`), checks `\\symbol:for` / `\\value:for` /
+  `\\symbolicForm:of` and `freshFor` operand types (`\\symbol` and
+  `\\symbolicForm`), checks `Realizes:` completeness, and resolves all
+  operators, coercions, and views.
 - **Embedded prose and references**: Parses and semantically checks `{. ... .}`
   and `{{. ... .}}` fragments in scope, verifies `{: \thm :}` targets only
   defined axioms/theorems/conjectures, checks balanced `<<scope>>` /

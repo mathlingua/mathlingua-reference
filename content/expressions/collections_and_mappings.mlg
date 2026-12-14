@@ -72,9 +72,11 @@ SectionTitle: "Calls, Named Calls, and Indexing"
 Id: "e83ffbbb-0239-413c-82b5-4dc02c50b34e"
 
 
-Text: "Ordinary function calls use parentheses: `f(x)` or `g(a, b)`. When a
-callable form declares named placeholders, arguments may also be supplied
-by name inside `[| ... |]`:
+Text: "Ordinary function calls use parentheses: `f(x)` or `g(a, b)`. When calling
+a variadic mapping, variadic slices may be passed directly (`f(x...)`,
+`f(x[1...n])`, `f(x[2...n])`, `f(a, x...)`). When a callable form declares
+named placeholders, arguments may also be supplied by name inside
+`[| ... |]`:
 
 ```mlg-fragment
 f[|x_ := a, y_ := b|]
@@ -82,11 +84,13 @@ f[|x_ := a, ... := 0|]
 ```
 
 Subscript indexing uses square brackets and supports nested subset calls
-and computed index expressions:
+and computed index expressions (including command expressions such as
+`x[\mul{i, i}]` inside any expression):
 
 ```mlg-fragment
 c[0]
 c[i + 1]
+c[\mul{i, i}]
 A[i, j]
 F[A[B]]
 ```"
@@ -97,15 +101,27 @@ SectionTitle: "Variadic Slices and Higher-Order Builtins"
 Id: "8cfda496-72ff-40f1-9851-33f98aff8111"
 
 
-Text: "When a command declares a one-dimensional variadic parameter such as
-`c[i_ := 1...n]`, slices start at `0` or `1` (`c...`, `c[0...k]`,
-`c[1...k]`, `c[1...i_...n]`); two-dimensional variadic parameters also
-support partial and bounded slices (`A[i, ...]`, `A[..., j]`,
-`A[..., ...]`, `A[a...i_...b, c...j_...d]`). Variadic slices support only
-`=` and `!=` as binary operators:
+Text: "For any one-dimensional variadic symbol in scope—whether bound by a
+command heading or introduced by a variadic declaration such as
+`forAll: p[i_ := 1...n] is \set`—slices may omit bounds (`p...`, `p...n`),
+specify any numeric or symbolic start index and optional index binder or
+end (`p[0...n]`, `p[1...n]`, `p[2...n]`, `p[k...n]`, `p[2...]`,
+`p[1...i_...n]`, `p[1...i...n]`, `p[i_ := 1...n]`, `p[i := 2...n]`).
+(Headers and variable introductions still restrict starting indices to `0`
+or `1`.) Two-dimensional variadics also support partial and bounded slices
+(`A[i, ...]`, `A[..., j]`, `A[..., ...]`, `A[a...i_...b, c...j_...d]`).
+
+Variadic slices may be passed as arguments to variadic curly commands
+(`\combine{a, p[1...n]}`) and variadic mappings (`varphi(x, p[1...n])`,
+`varphi(x, p[2...n])`, `varphi(x, p...)`), tested with `is?` or quoted
+specs (`p... is? \set`, `p[1...n] \"in\"? A`), and compared with `=` or
+`!=` (the only binary operators permitted on slices):
 
 ```mlg-fragment
-c[1...k]
+p...
+p[1...n]
+p[2...n]
+p[k...n]
 c[1...i_...n]
 A[i, ...]
 ```

@@ -26,8 +26,8 @@ type:
 | Entry | Literals and Indices Matched |
 | :--- | :--- |
 | `decimal:` | Decimal literals with a fractional point, including negative decimals (such as `0.5` or `-3.14`). |
-| `zeroOrPositiveInt:` | The literal `0`, and 0-based variadic index ranges (`x[i_ := 0...n]`). |
-| `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...), and 1-based variadic index ranges (`x[i_ := 1...n]`, `x...`, `x...n`). |
+| `zeroOrPositiveInt:` | The literal `0`, and 0-based variadic index and length variables in headers and variable introductions (`x[i_ := 0...n]`). |
+| `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...), and 1-based variadic index and length variables in headers and variable introductions (`x[i_ := 1...n]`, `x...`, `x...n`). |
 | `int:` | Negative integer literals (`-1`, `-2`, ...). |"
 Id: "d6fc35da-a14b-4bdf-a64d-6385fe2bac46"
 

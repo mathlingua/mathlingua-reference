@@ -80,15 +80,25 @@ a * b = b * a                        -- equality (and !=)
 -- Types, predicates, and witnesses
 x is \real                           -- type binding
 x is? \real                          -- type predicate (statement position)
+x[i_ := 1...n] is \set               -- variadic variable introduction (also x... is \set)
 x_[i := 1...n] is \set               -- variadic placeholder specifies (also x_... is \set)
 G is \monoid via (X, *, e)           -- subtype witness
 f is \(injective, surjective)::function:on{A}:to{B}
 f is \function:on{A?}:to{B?}         -- inferred parameters (also A \:subset:/ U?, x \"in\" U?)
 
--- Variadic mapping parameters
+-- Variadic curly headers, mapping parameters, and slice calls
+[\combine{a, x...}]                  -- mixed fixed + trailing variadic curly header (min arity 2)
+\combine{a, x[1...n]}                -- variadic slice in curly call (also x..., x[2...n])
 f(x__)                               -- tuple-collected variadic parameter
 f(x_...)  /  f(x_[i := 1...n])       -- separate-argument variadic parameters
 f(x_, y_, z_[i := 1...n])            -- mixed fixed + trailing variadic parameters
+varphi(x, p[1...n])                  -- variadic slice in mapping call (also p[2...n], p...)
+
+-- Symbols, symbolic forms, and freshness
+xs := \\symbol:for{x}                -- meta-level symbol (type \\symbol)
+\\value:for{xs}                      -- value denoted by symbol xs
+\\symbolicForm:of{f}                 -- symbolic form of expression or label (:abc:)
+xs freshFor \\symbolicForm:of{f}     -- semantic freshness (\\symbol freshFor \\symbolicForm)
 
 -- Resource citations (all locator parameters optional)
 $some.book:part{1}:chapter{2}:section{1.4}:page{17}:offset{3}
@@ -116,7 +126,7 @@ Id: "1ab9a972-6191-4fb1-a64b-bf2956ac2424"
 
 
 Text: "1. `=>` (right)
-2. `is`, `is?`, `\"op\"`, `\:...:/`, `memberOf`, `satisfies`, spec literals `_ is T` (non-assoc)
+2. `is`, `is?`, `\"op\"`, `\:...:/`, `memberOf`, `satisfies`, `freshFor`, spec literals `_ is T` (non-assoc)
 3. `\.cmd./` (left — wrap specs in parens: `(x \"in\"? A) \.or./ (x \"in\"? B)`)
 4. `=`, `!=`, `<`, `<=`, `>`, `>=`, special binary ops (left)
 5. `+`, `-` (left)
@@ -190,8 +200,15 @@ Builtins (arguments inside `{...}` are semicolon-separated `;`):
 \\statement
 \\expression
 \\specification
+\\symbol
+\\symbolicForm
 \\anything
 \\abstract
+
+-- Symbol and symbolic-form builtins
+\\symbol:for{<name>}
+\\value:for{<symbol-name-or-symbol-for>}
+\\symbolicForm:of{<expression-or-label>}
 
 -- Inline clause builtins
 \\not{<clause>}

@@ -34,8 +34,18 @@ Text: "`forAll:` binds one or more variables, optionally filters them with
 . forAll: a, b \"in\" X
   where: a != b
   then: f(a) != f(b)
+
+. forAll: x[i_ := 1...n] is \set
+  then:
+  . x[1...n] is? \set
 ```
 
+All four binding constructs (`forAll:`, `exists:`, `existsUnique:`, and
+`let:`, as well as `given:` and inline `\\forAll` / `\\exists` / `\\let`)
+also accept **variadic variable introductions** on the left-hand side of
+`is` or a quoted specification operator (`x[i_ := 1...n] is \set`,
+`x[i := 0...n] is \set`, `x[i_ := 1...] is \set`, `x... is \set`,
+`x...n is \set`, `a, x[i_ := 1...n] is \set`, `x[i_ := 1...n] \"in\" A`).
 `forAll:` accepts only `where:` (optional) and `then:` (required). It
 does not accept `suchThat:`. Predicate forms in `where:` (such as `a is?
 \positive.real` or `A \:subset?:/ B`) are implicitly asserted as facts

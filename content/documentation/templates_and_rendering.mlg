@@ -83,6 +83,11 @@ templates:
   `x?{...\text{ and }...}` renders three items as `x_1 \text{ and } x_2
   \text{ and } x_3`).
 
+In a mixed fixed-plus-variadic curly header (such as `[\combine{a, x...}]`
+with `written: \"a? ; x?{... + ...}\"`), `a?` receives the leading fixed
+argument while `x?{... + ...}` expands over only the trailing variadic
+arguments (`\combine{A, B, C}` → `A ; B + C`).
+
 Two-dimensional variadic parameters nest any 1D inner column form
 (`{...C}`, `{C...}`, or `{...C...}`) inside optional row prefix (`L...`)
 and suffix (`...R` or bare `R`) text:
@@ -108,15 +113,19 @@ Text: "- Identifiers of ASCII letters followed by digits render with numeric
   subscripts (`x_a` → $x_a$, `x_a_b` → $x_{a,b}$); prime marks render as
   LaTeX primes (`X'` → $X'$, `x'_a'` → $x'_{a'}$); backtick-stropped
   operators render without backticks.
-- Separate-argument variadic mapping forms and variadic placeholder
-  subjects expand to indexed comma lists: `f(x_...)` → $f(x_1, \ldots)$,
-  `f(x_[i := 1...n])` → $f(x_1, \ldots, x_n)$, `f(x_[i := 0...n])` →
-  $f(x_0, \ldots, x_n)$, `f(x_, y_, z_[i := 1...n])` →
-  $f(x, y, z_1, \ldots, z_n)$, `x_[i := 1...n]` → $x_1, \ldots, x_n$, and
-  `x_...` → $x_1, \ldots$.
+- Separate-argument variadic mapping forms, variadic variable subjects,
+  and variadic slices expand to indexed comma lists: `f(x_...)` →
+  $f(x_1, \ldots)$, `f(x_[i := 1...n])` → $f(x_1, \ldots, x_n)$,
+  `f(x_[i := 0...n])` → $f(x_0, \ldots, x_n)$, `f(x_, y_, z_[i := 1...n])`
+  → $f(x, y, z_1, \ldots, z_n)$, `x_[i := 1...n]` → $x_1, \ldots, x_n$,
+  `x_...` → $x_1, \ldots$, `p[2...n]` → $p_2, \ldots, p_n$, and `p[k...n]`
+  → $p_k, \ldots, p_n$.
 - Dot-grouped expressions `(. ... .)` group without visible parentheses.
 - Builtin types (`\\type`, `\\abstract`, `\\statement`, `\\expression`,
-  `\\specification`, `\\anything`) render as plain text names.
+  `\\specification`, `\\symbol`, `\\symbolicForm`, `\\anything`) render as
+  plain text names; `\\symbol:for{x}`, `\\value:for{xs}`,
+  `\\symbolicForm:of{...}`, and `s freshFor P` render as readable
+  `\textrm{...}` mathematical phrases.
 - Ordinary refined types render as `(<a>, <b>, and <c>) <type>`, whereas
   refined infix specifications render as `<X rel Y> (<a>, <b>, and <c>)`.
 - When both `called:` and `written:` are present, a card's title displays

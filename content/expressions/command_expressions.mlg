@@ -13,11 +13,13 @@ Id: "b37a49f6-f454-449d-a77f-8cb061b8aa63"
 
 Text: "A command consists of a dot-separated name chain, optional curly-brace
 arguments (including semicolon-separated 2D matrix rows such as
-`\matrix{1, 2; 3, 4}`), optional colon-introduced named tails, optional
-parenthesized call arguments, and optional `#using{...}` or `#given{...}`
-blocks that supply explicit values for a command's `using:` or `given:`
-parameters (semicolon-separated assignments, declarations, or expressions,
-or a single shorthand value when there is one parameter):
+`\matrix{1, 2; 3, 4}` and variadic slices such as `\combine{a, x...}`,
+`\combine{a, x[1...n]}`, `\combine{a, x[2...n]}`, or `\matrix{A[..., ...]}`
+when calling a variadic command), optional colon-introduced named tails,
+optional parenthesized call arguments, and optional `#using{...}` or
+`#given{...}` blocks that supply explicit values for a command's `using:`
+or `given:` parameters (semicolon-separated assignments, declarations, or
+expressions, or a single shorthand value when there is one parameter):
 
 ```mlg-fragment
 \empty.set

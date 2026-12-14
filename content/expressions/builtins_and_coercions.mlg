@@ -19,6 +19,8 @@ Text: "| Builtin | Meaning |
 | `\\statement` | Classifies logical statement formulations. |
 | `\\expression` | Universal value-expression type satisfied by any expression. |
 | `\\specification` | Classifies specification clauses and spec literals (`_ is T`, `_ \"op\" X`). |
+| `\\symbol` | Meta-level symbol representing a variable or identifier (produced by `\\symbol:for{x}`). |
+| `\\symbolicForm` | Symbolic form representing an expression or labeled block (produced by `\\symbolicForm:of{...}`). |
 | `\\anything` | Universal type satisfied by any expression; adds no concrete type fact. |
 
 In addition, `\\abstract` serves as the target of an abstract capability
@@ -61,6 +63,56 @@ Mathlingua also provides three variadic expression builtins—`\\map{slice, ...}
 `\\leftReduce{op}:on{slice}`, and `\\rightReduce{op}:on{slice}`—covered
 under **Collections, Mappings, and Indexing**."
 Id: "3d063a92-3805-4329-970b-7d7f23b4d16c"
+
+
+SectionTitle: "Symbols, Symbolic Forms, and Freshness"
+Id: "98bd271c-ede4-403f-8355-71a1b85c2ffe"
+
+
+Text: "Three meta-level builtins and the `freshFor` relation distinguish a
+variable's **symbol** (syntax/binder identity) from its **value**, and
+express semantic freshness in the style of nominal logic:
+
+- `\\symbol:for{x}` accepts a single variable or name `x` in scope and
+  yields a value of type `\\symbol` representing the symbol for `x` (for
+  example, `xs := \\symbol:for{x}` in any variable-introduction position).
+- `\\value:for{xs}` accepts a single name `xs` of type `\\symbol` (or
+  directly `\\symbol:for{x}`) and refers to the underlying value of that
+  symbol; `\\value:for{\\symbol:for{x}}` denotes `x` itself and inherits
+  its type facts.
+- `\\symbolicForm:of{target}` wraps any expression `expr` or in-item label
+  reference `(:label:)` (referencing a labeled clause, expression, or
+  entire block) as a value of type `\\symbolicForm`.
+- `s freshFor P` states that the symbol `s` is fresh for the symbolic form
+  `P` (freshness is semantic—accounting for the definitions and
+  dependencies of referenced items, not merely literal occurrence). The
+  left-hand side must have type `\\symbol` and the right-hand side must
+  have type `\\symbolicForm` (either a `\\symbolicForm`-typed variable or
+  an explicit `\\symbolicForm:of{...}` wrapper).
+
+```mlg-fragment
+xs := \\symbol:for{x}
+\\value:for{xs}
+\\symbol:for{x} freshFor \\symbolicForm:of{f}
+\\symbol:for{x} freshFor \\symbolicForm:of{(:abc:)}
+```
+
+Because both operands of `freshFor` carry first-class builtin types,
+reusable freshness predicates can be defined with `States:`:
+
+```mlg
+[x \.free.in./ P]
+States:
+when:
+. x is \\symbol
+. P is \\symbolicForm
+that:
+. not:
+  . x freshFor P
+Appendix:
+. called: \"$x?$ is free in $P?$\"
+```"
+Id: "b1a0586c-18ce-430b-922c-191774a5c643"
 
 
 SectionTitle: "Coercions (`\type@value`)"

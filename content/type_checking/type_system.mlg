@@ -33,18 +33,37 @@ Text: "- **Transitive subtyping**: `Declares:` `extends:` rules chain recursivel
   explicit `is <type>` and assigns (`:=`) directly to another `Defines:`
   or `Realizes:` command (ordinary or infix), it inherits that command's
   type recursively (with cycle detection).
-- **Variadic mapping checking**: Separate-argument variadic mappings
-  (`varphi(x_...)`, `varphi(x_[i := 1...n])`) check each supplied call
-  argument individually against the variadic parameter's `specifies:`
-  constraint (`x_[i := 1...n] is T`, `x_... is T`, `x_[i := 1...n] \"in\"
-  A`, etc.), whereas magnetic parameters (`f(x__)`) treat all supplied
-  arguments as a single tuple. Mixed fixed-plus-variadic forms
-  (`f(x_, y_, z_[i := 1...n])`, `f(x_, y_, z_...)`) require at least as
-  many call arguments as fixed leading parameters, check fixed positions
-  first and remaining arguments against the trailing variadic parameter,
-  and satisfy variadic mapping types whose fixed prefix is at most as long
-  as the declaration's fixed prefix (propagating the declared input
-  constraints to `x`, `y`, and `z` alike).
+- **Variadic curly headers, introductions, and mapping calls**: Mixed
+  fixed-plus-variadic curly headers (`[\cmd{a, x...}]`,
+  `[\cmd{a, b, x[i_ := 1...n]}]`) require at least `fixed + 1` arguments
+  at call sites, enforce shared symbolic lengths across groups, and accept
+  variadic slice arguments (`\cmd{a, x[1...n]}`, `\cmd{a, x[2...n]}`,
+  `\cmd{a, x...}`) while rejecting variadic slices passed to fixed-arity
+  commands. Variadic variable introductions (`x[i_ := 1...n] is \set`,
+  `x... is \set`, `x[i_ := 1...n] \"in\" A`) assign `Specify:` numeric
+  types to fresh index and length variables (checking reused lengths
+  against `Specify:`), reject duplicate primary symbols, and propagate
+  declared facts to indexed elements (`x[i]`, `x[1]`, `x[n]`,
+  `x[\mul{i, i}]`) and slices (`x...`, `x[1...n]`, `x[2...n]`).
+  Separate-argument variadic mappings (`varphi(x_...)`,
+  `varphi(x_[i := 1...n])`) check each supplied call argument—including
+  variadic slices—individually against the variadic parameter's
+  `specifies:` constraint (`x_[i := 1...n] is T`, `x_... is T`,
+  `x_[i := 1...n] \"in\" A`, etc.), whereas magnetic parameters (`f(x__)`)
+  treat all supplied arguments as a single tuple. Mixed
+  fixed-plus-variadic mapping forms (`f(x_, y_, z_[i := 1...n])`,
+  `f(x_, y_, z_...)`) require fixed leading arguments before any variadic
+  slice, check fixed positions first and remaining arguments against the
+  trailing variadic parameter, and satisfy variadic mapping types whose
+  fixed prefix is at most as long as the declaration's fixed prefix.
+- **Symbols, symbolic forms, and freshness**: `\\symbol:for{x}` requires a
+  single in-scope name `x` and produces a value of type `\\symbol`.
+  `\\value:for{xs}` requires a single argument of type `\\symbol` (or
+  `\\symbol:for{x}`, recovering `x`'s type facts). `\\symbolicForm:of{...}`
+  accepts any expression or in-item label `(:label:)` and produces a value
+  of type `\\symbolicForm`. In `s freshFor P`, the left-hand side must
+  have type `\\symbol` and the right-hand side must have type
+  `\\symbolicForm`.
 - **Literal structural satisfaction**: Anonymous literals satisfy nominal
   requirements structurally—function literals by input/output shape, tuples by
   positional component types, and collections by element pattern and specs.

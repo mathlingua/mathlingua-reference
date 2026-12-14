@@ -8,7 +8,7 @@ Text: "Formulation expressions bind from loosest (level 1) to tightest (level
 | Level | Operators / Forms | Associativity |
 | :--- | :--- | :--- |
 | 1 | Function literal `=>` | Right |
-| 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies`, and spec literals (`_ is T`, `_ \"op\" X`) | Non-associative |
+| 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies`, `freshFor`, and spec literals (`_ is T`, `_ \"op\" X`) | Non-associative |
 | 3 | Infix command expressions `\.cmd./` | Left |
 | 4 | Equality `=`, inequality `!=`, special binary operators (`<`, `<=`, `>`, `>=`, etc., including colon-directed variants) | Left |
 | 5 | Additive `+`, `-` (and colon-directed variants `:+`, `+:`, `:+:`, `:-`, `-:`, `:-:`) | Left |

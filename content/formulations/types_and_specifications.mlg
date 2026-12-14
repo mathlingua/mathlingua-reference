@@ -24,16 +24,17 @@ f is \(injective, surjective)::function:on{A}:to{B}
 
 Multiple subjects may share a single `is` clause when separated by commas
 (subjects may also be bare operators such as `+ is \operator`,
-placeholder forms such as `f_(x_) is ...`, or variadic placeholder
-subjects such as `x_[i := 1...n] is \set` and `x_... is \set`). The
-right-hand side of `is` must be a **type expression**, which takes one of
-seven forms:
+placeholder forms such as `f_(x_) is ...`, variadic placeholder subjects
+such as `x_[i := 1...n] is \set`, or variadic variable subjects such as
+`x[i_ := 1...n] is \set`, `x... is \set`, and `a, x[i_ := 1...n] is
+\set`). The right-hand side of `is` must be a **type expression**, which
+takes one of seven forms:
 
 - **Command type**: `\set`, `\function:on{A}:to{B}`, `\group`
 - **Refined command type**: `\(abelian)::group`,
   `\(continuous:at{x_0})::function:on{\reals}:to{\reals}`
 - **Builtin type**: `\\type`, `\\statement`, `\\expression`,
-  `\\specification`, `\\anything`
+  `\\specification`, `\\symbol`, `\\symbolicForm`, `\\anything`
 - **Bare type parameter**: `T` (checked against `T is \\type`, in
   expression-level `is` and spec literals)
 - **Structural function type**: `(_ \"in\" A, _ \"in\" B) -> (_ \"in\" C)`
@@ -92,25 +93,39 @@ SectionTitle: "Variadic `is`"
 Id: "552024c8-66ad-4aa8-b0e1-ac970e03e6c8"
 
 
-Text: "Inside a command's `when:` section, a variadic command parameter may be
-typed either as a whole or elementwise:
+Text: "Variadic subjects may appear on the left-hand side of `is` or a quoted
+specification operator in any variable-introduction or declaration
+position—`when:`, `given:`, `forAll:`, `exists:`, `existsUnique:`, `let:`,
+`specifies:`, and inline `\\forAll{...}`, `\\exists{...}`, `\\let{...}`:
 
 ```mlg-fragment
-a... is \real
-c[0...n] is \real
-c[1...i_...n] is \real
-A[..., ...] is \real
-A[i, ...] is \real
-A[..., j] is \real
+x[i_ := 1...n] is \set      -- 1-based ranged introduction (also i := 1...n)
+x[i_ := 0...n] is \set      -- 0-based ranged introduction (also i := 0...n)
+x[i_ := 1...] is \set       -- 1-based open-ended introduction
+x[1...n] is \set            -- ranged introduction without explicit index
+x... is \set                -- unnamed-length variadic introduction
+x...n is \set               -- length-bound variadic introduction
+a, x[i_ := 1...n] is \set   -- mixed scalar and variadic subjects
+x[i_ := 1...n] \"in\" A       -- quoted specification on a variadic subject
+A[..., ...] is \real        -- 2D elementwise constraint in when:
+A[i, ...] is \real          -- 2D row slice constraint in when:
+A[..., j] is \real          -- 2D column slice constraint in when:
 ```
 
-Elementwise variadic `is` constraints are instantiated once for each
-concrete argument supplied at a call site.
+Introducing a variadic subject binds its primary name (which cannot
+shadow an existing symbol), introduces any fresh index (`i`) and length
+(`n`) variables with the configured `Specify:` `positiveInt` (1-based) or
+`zeroOrPositiveInt` (0-based) type, and checks any already-in-scope length
+variable against that numeric type so multiple variadic introductions can
+share a common length `n`. The declared type propagates automatically to
+every indexed element (`x[i]`, `x[1]`, `x[n]`, `x[\mul{i, i}]`) and every
+slice (`x...`, `x[1...n]`, `x[2...n]`). Inside `when:`, elementwise
+variadic constraints are instantiated once for each concrete argument (or
+checked directly against a variadic slice argument) at call sites.
 
-Similarly, inside `specifies:` (and other declaration positions such as
-`when:` and `given:`), a **variadic placeholder subject** types every
-separate argument bound to a variadic mapping parameter—with either `is`
-or a quoted specification operator:
+Similarly, inside `specifies:` (and `when:` / `given:`), a **variadic
+placeholder subject** types every separate argument bound to a variadic
+mapping parameter:
 
 ```mlg-fragment
 x_[i := 1...n] is \set
@@ -135,10 +150,13 @@ variable—use `is?`:
 ```mlg-fragment
 f is? \(continuous)::function:on{\reals}:to{\reals}
 a + b is? \real
+x[1...n] is? \set
+s[1...n] is? \\symbol
 ```
 
-Unlike `is`, `is?` accepts arbitrary expressions on its left-hand side and
-never introduces new bindings. Its right-hand side must be a command type,
+Unlike `is`, `is?` accepts arbitrary expressions—including variadic slices
+(`x...`, `x[1...n]`, `x[2...n]`)—on its left-hand side and never
+introduces new bindings. Its right-hand side must be a command type,
 refined command type, or builtin type (not a structural type or bare type
 parameter). There is no `is_not?` keyword; negate with `\\not{x is? T}`.
 

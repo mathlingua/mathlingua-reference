@@ -50,6 +50,11 @@ Appendix:
     entry: $dummit.foote:page{90}
 ```
 
+- **In `\\symbolicForm:of{(:label:)}`**: turns a labeled clause, expression,
+  or entire block in the containing item into a `\\symbolicForm` value (for
+  example on the right-hand side of `freshFor`, as in
+  `\\symbol:for{x} freshFor \\symbolicForm:of{(:abc:)}`), checked against
+  the item's labels.
 - **In prose (`Text:`, `Proof:`, and `description:`)**: standalone `(:label:)`
   references are checked by `mlg check` to ensure the label exists in the
   containing item."
