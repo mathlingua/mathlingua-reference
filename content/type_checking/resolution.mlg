@@ -15,9 +15,14 @@ Text: "The spelling of a binary operator selects its resolution path.
 
 For a **plain symbolic operator** such as `x * y`:
 
-1. **Local binding**: If `*` is bound in the current lexical scope, `x *
-   y` resolves as `*(x, y)`.
-2. **`Disambiguates:`**: Otherwise, if a `Disambiguates:` construct exists
+1. **Item-local binding**: If `*` is bound in the current lexical scope,
+   `x * y` resolves as `*(x, y)`. (An item-local binding cannot coexist
+   with an `Appendix: . aliases:` entry for the same operator.)
+2. **Item-local alias**: Otherwise, if the enclosing top-level item
+   defines an `Appendix: . aliases:` entry for `*` (such as
+   `alias: A - B :=> A \.set.minus./ B`), that alias **overrides** global
+   `Disambiguates:` rules and type capabilities within the item.
+3. **`Disambiguates:`**: Otherwise, if a `Disambiguates:` construct exists
    for `*`, its `when:` branches are tried in source order, falling back
    to `else:` if present (active disambiguation keys are tracked to guard
    against infinite recursion when `else:` or `to:` reuses the operator).
@@ -27,14 +32,16 @@ For a **plain symbolic operator** such as `x * y`:
    (`Disambiguates:` likewise resolves unary prefix/postfix operators and
    function calls `f(x, y)`, sharing keys between operators and their
    backtick-stropped function forms such as `+` and `` `+`(_, _) ``.)
-3. **Common-owner capability**: Only when no `Disambiguates:` entry
-   exists does the checker look for a capability whose owner type both
-   operands satisfy, first materializing available specification and
-   membership reductions as type facts.
+4. **Common-owner capability**: Only when no item-local binding,
+   item-local alias, or `Disambiguates:` entry applies does the checker
+   look for a capability whose owner type both operands satisfy, first
+   materializing available specification and membership reductions as type
+   facts.
 
-For a **colon-qualified operator**, lookup bypasses `Disambiguates:` and
-goes directly to registered capabilities without pre-materializing
-specification or membership reductions:
+For a **colon-qualified operator**, after checking for a matching
+item-local alias, lookup bypasses `Disambiguates:` and goes directly to
+registered capabilities without pre-materializing specification or
+membership reductions:
 
 ```mlg-fragment
 x :* y      -- owner type satisfied by x

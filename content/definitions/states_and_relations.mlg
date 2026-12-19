@@ -84,14 +84,19 @@ declaration aliases such as `f ::= g(x_)` are rejected; at most one
 
 For a plain binary operator such as `x + y`, resolution checks:
 
-1. whether `+` is bound in local scope (applying it as `+(x, y)`);
-2. otherwise, if a `Disambiguates:` entry exists for `+`, its branches
+1. whether `+` is bound in the item's local scope (applying it as
+   `+(x, y)`);
+2. otherwise, whether the enclosing top-level item declares an
+   `Appendix: . aliases:` entry for `+` (which overrides global
+   `Disambiguates:` rules and capabilities, and conflicts if `+` is also
+   defined inside the item);
+3. otherwise, if a `Disambiguates:` entry exists for `+`, its branches
    are tried in source order (falling back to `else:` if present). **Once
    a `Disambiguates:` entry exists for an operator, it owns plain
    resolution completely**: if no branch matches and there is no `else:`,
    resolution fails without falling back to capabilities;
-3. only when no `Disambiguates:` entry exists does the checker look up a
-   common-owner capability.
+4. only when no item-local binding, item-local alias, or `Disambiguates:`
+   entry exists does the checker look up a common-owner capability.
 
 Views declared in `Enables:` are not used to select `Disambiguates:`
 branches."

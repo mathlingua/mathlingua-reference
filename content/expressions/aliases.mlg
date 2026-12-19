@@ -12,25 +12,81 @@ SectionTitle: "Expression Aliases (`:=>`)"
 Id: "be362e39-cdc0-4f30-b30c-f3970d07cc93"
 
 
-Text: "An expression alias introduces a local shorthand for a command, member,
-or expression inside an `. alias:` entry of `Appendix:`'s `. aliases:`
-container (with an optional `written:` template) or inside `Requires:` /
-`Enables:`:
+Text: "An expression alias introduces a local shorthand for a plain name,
+function, unary or binary operator, prefix command, infix command, or
+member inside an `. alias:` entry of `Appendix:`'s `. aliases:` container
+(with an optional `written:` template) or inside `Requires:` / `Enables:`:
 
-```mlg-fragment
+```mlg
+[\de.morgans.laws]
+Theorem:
+given: A, B, C is \set
+then:
+. A - (B \.cup./ C) = (A - B) \.cap./ (A - C)
+. A - (B \.cap./ C) = (A - B) \.cup./ (A - C)
 Appendix:
 . aliases:
-  . alias: \f{x_} :=> \function.value{f, x_}
-  . alias: e :=> G.e
+  . alias: A - B :=> A \.set.minus./ B
+  . alias: A \.cup./ B :=> A \.set.union./ B
+  . alias: A \.cap./ B :=> A \.set.intersect./ B
 ```
 
+Supported left-hand side forms for `:=>` aliases include:
+
+- **Plain names**: `e :=> G.e`
+- **Functions** (plain or placeholder parameters): `f(x) :=> \comp{x}`, `f(x_) :=> \function.value{f, x_}`
+- **Infix operators** (symbolic, named, colon-directed, or bracketed): `A - B :=> A \.set.minus./ B`, `x_ - y_ :=> x_ \.set.minus./ y_`, `x |op| y :=> \combine{x, y}`
+- **Unary prefix and postfix operators**: `-x :=> \neg{x}`, `neg| x :=> \neg{x}`, `x |inv :=> \inv{x}`
+- **Prefix commands**: `\foo{x} :=> \bar{x, x}`, `\f{x_} :=> \function.value{f, x_}`
+- **Infix commands**: `A \.cup./ B :=> A \.set.union./ B`, `A \.op{C}./ B :=> \combine{A, B, C}`
+- **Members** (in `Requires:` / `Enables:` capabilities): `x.inv :=> ...`, `x.f(a_) :=> ...`
+
 Statement-like form aliases may use `:->` instead of `:=>` (for example
-`R(a_, b_) :-> (a_, b_) \"in\" R`), and capabilities may bind member
-access or calls on the owning subject (`x.inv :=> ...`,
-`x.f(a_) :=> ...`). Expression aliases apply within their enclosing scope
-(or to instances of the owning type when placed in `Requires:` or
-`Enables:`). Spec-infix headers, refined command headers, and optional
-`:?` tails are not valid on the left-hand side of an alias."
+`R(a_, b_) :-> (a_, b_) \"in\" R`). Spec-infix headers, refined command
+headers, and optional `:?` tails are not valid on the left-hand side of an
+alias.
+
+### Scoping, Global Overrides, and Conflict Rules
+
+When placed in `Appendix: . aliases:`, expression aliases apply throughout
+the enclosing top-level item (including its `Proof:` and `description:`
+prose) and obey three strict resolution rules:
+
+1. **Conflict with item-local definitions**: It is an error for an alias
+   to define a name, function, operator, prefix command, or infix command
+   that is also defined anywhere inside the same top-level item (its
+   `[...]` heading, `Declares:`/`Defines:`/`Realizes:`/`Refines:` target,
+   `given:`, `using:`, `when:`, `where:`, `assuming:`, `specifies:`,
+   `extends:`, nested `forAll:`/`exists:`/`existsUnique:`/`let:` clauses,
+   set or mapping binders, or `Proof:` prose). Duplicate aliases in the
+   same `aliases:` container and repeated parameter names on the left-hand
+   side of a single alias (such as `A - A :=> ...`) are likewise rejected.
+2. **Global overrides**: Item-local aliases **override** definitions in
+   the global scope—including global commands, global infix commands,
+   `Disambiguates:` rules, and type capabilities—for the duration of that
+   top-level item. Thus, if `-` has a global `Disambiguates:` rule or
+   `\.cap./` is defined globally, local `. alias:` entries for `-` and
+   `\.cap./` take precedence inside that item. An alias's own right-hand
+   side resolves against other local aliases and the global scope (never
+   recursing into itself).
+3. **Three-tier lookup order**: Because an aliased symbol, operator, or
+   command cannot also be defined inside the top-level item, lookup is
+   always unambiguous: first definitions inside the top-level item, then
+   the item's `Appendix: . aliases:`, and finally the global scope.
+
+Formal parameter names on the left-hand side of a function, operator, or
+command alias (such as `A` and `B` in `alias: A - B :=> A \.set.minus./ B`)
+are local to that alias entry and do **not** conflict with variables
+declared in the enclosing item (such as `given: A, B, C is \set`).
+
+For rendering, every item-local expression alias renders using the
+rendering of its right-hand side (unless an explicit `written:` template
+is provided on the `. alias:` entry). For example, with
+`alias: A - B :=> A \.set.minus./ B`, `A - B` renders using
+`\.set.minus./`'s `written:` template (and links to its definition),
+overriding any global rendering for `-`. Expression aliases placed in
+`Requires:` or `Enables:` instead apply as capabilities to instances of
+the owning type."
 Id: "88a1e613-9c6b-4ce4-ae50-1d9196592c94"
 
 

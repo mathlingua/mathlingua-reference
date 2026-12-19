@@ -23,8 +23,11 @@ Text: "- **Collection integrity**: Validates `mlg.json` (all five required
   standalone `mlg` code fences inside prose.
 - **Global uniqueness and scoping**: Rejects duplicate command signatures,
   multiple top-level `Writing:` items, and duplicate `Specify:` domains
-  across the collection, as well as undefined command or symbol references
-  and duplicate or shadowed local bindings within an inherited scope.
+  across the collection, as well as undefined command or symbol references,
+  duplicate or shadowed local bindings within an inherited scope, and
+  item-local `Appendix: . aliases:` entries that duplicate another alias
+  or conflict with a name, operator, or command defined inside the same
+  top-level item.
 - **Types, requirements, and capabilities**: Verifies every command argument
   against `when:` and `using:` constraints (including mixed fixed+variadic
   curly arities, shared symbolic lengths, variadic slice call arguments,

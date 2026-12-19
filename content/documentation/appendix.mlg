@@ -88,8 +88,12 @@ Appendix:
   elsewhere in the item (`for:` is optional when a `[label]` heading is
   used on the entry).
 - **`. aliases:`** — item-local `. alias:` groups holding expression
-  aliases (`:=>`) or specification-operator aliases (`:->`, `:<->:`),
-  each with an optional `written:` template.
+  aliases (`:=>` for plain names, functions, unary/binary operators,
+  prefix commands, or infix commands) or specification-operator aliases
+  (`:->`, `:<->:`), each with an optional `written:` template. Item-local
+  aliases override global commands, `Disambiguates:` rules, and
+  capabilities within the item, and conflict if the same name, operator,
+  or command is also defined inside the item.
 - **`. writing:`** — item-local double-quoted writing aliases (`:~>`),
   overriding top-level `Writing:` within this item and its `Proof:`.
 - **`. references:`** — bibliographic citations (`$resource` with any
