@@ -138,12 +138,33 @@ SectionTitle: "Subtype Refinement Markers (`implicitly:` and `explicitly:`)"
 Id: "06443db0-2532-4a30-841b-1858788de3b0"
 
 
-Text: "A refinement of a base type is automatically available on its subtypes: if
-`\(finite)::magma` refines `\magma` and `\group` extends `\magma`, then
-`\(finite)::group` is already valid without redeclaration. When an author
-chooses to write out the subtype refinement anyway—either for documentation or
-to add stronger properties—one of two mutually exclusive zero-argument markers
-immediately after `Refines:` states the intent:
+Text: "A refinement of a base type is automatically inherited directly and
+transitively by all of its subtypes (whether declared via `extends:` or
+inline `Declares: X is \supertype`): if `\(finite)::magma` refines
+`\magma` and `\group` extends `\magma`, then `\(finite)::group` is
+already valid without redeclaration. Inherited supertype refinements work
+with composite refinements (`\(nonempty, finite)::set.of.sets`),
+parameterized refinements (`\(bounded:by{M})::set.of.sets`, whose `when:`
+requirements are checked against the inherited ancestor `Refines:`
+definition), subtype-to-supertype satisfaction (`\(nonempty)::set.of.sets`
+satisfies requirements expecting `\(nonempty)::set`), combining separate
+base and supertype-refinement facts (`H is \set.of.sets` with
+`H is? \(nonempty)::set` satisfies `\(nonempty)::set.of.sets`), and tuple
+component refinement propagation on destructured refined subtypes.
+
+In `mlg view`, an inherited refinement renders using the ancestor
+refinement's `adjective:` template (including parameterized adjectives)
+and generates combined clickable links to both the subtype base
+definition and the inherited ancestor `Refines:` definition. In `mlg lsp`,
+go-to-definition on the base type after `::` jumps to the subtype or base
+definition, while go-to-definition on an adjective before `::` jumps to
+the ancestor `Refines:` definition (for both `\(adj)::type` and
+`\:(adj)::op:/`).
+
+When an author chooses to write out the subtype refinement anyway—either
+for documentation or to add stronger properties—one of two mutually
+exclusive zero-argument markers immediately after `Refines:` states the
+intent:
 
 - **`implicitly:`** declares that the construct merely restates the inherited
   refinement. Its `specifies:` clause must literally name the direct parent

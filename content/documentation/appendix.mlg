@@ -51,7 +51,14 @@ Text: "| Entry | Multiplicity | Role |
 | `. overview:` | single text | Short summary of the item. |
 | `. description:` | single text | Extended exposition; rendered as prose above the item's card in `mlg view`. |
 | `. related:` | one or more | Links to related topics (`#topic`) or items. |
-| `. discoverer:` | zero or more | Historical attribution (such as `@euclid` or a quoted name). |"
+| `. discoverer:` | zero or more | Historical attribution (such as `@euclid` or a quoted name). |
+
+When multiple `. called:`, `. written:`, `. adjective:`, or `. writing:
+... as:` entries are listed, **only the first entry** is used in card
+titles, inline names, topic titles, and rendered expressions (with the
+first `written:` in document order winning across standalone `. written:`
+and nested `called:` / `written:`); subsequent entries remain documented
+alternatives in expanded `Appendix:` details."
 Id: "9c321e45-62a2-478c-ada6-68dd5c40aa40"
 
 

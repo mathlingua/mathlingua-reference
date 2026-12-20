@@ -22,17 +22,30 @@ Id: "452d4ddb-d246-4515-8341-d3b311b61ccf"
 Text: "- **Transitive subtyping**: `Declares:` `extends:` rules chain recursively—if
   `\group` extends `\monoid` and `\monoid` extends `\magma`, knowing
   `G is \group` establishes `G is \monoid` and `G is \magma`.
-- **Refinement propagation**: A refined type implies its base type and, for a
-  composite refinement `\(a, b)::T`, each component refinement `\(a)::T` and
-  `\(b)::T`. Implied refinements declared in `Refines:` `specifies:` (using the
-  exact base type from after `::` in the heading) adapt dynamically to subtypes
-  of the base type. Component refinements on structured tuples (such as
-  `X is \(finite)::set` on `\(finite)::group`) compose additively and propagate
-  to subtypes as well.
-- **Definition type inheritance**: When a `Defines:` target omits an
-  explicit `is <type>` and assigns (`:=`) directly to another `Defines:`
-  or `Realizes:` command (ordinary or infix), it inherits that command's
-  type recursively (with cycle detection).
+- **Refinement propagation and inheritance**: A refined type implies its
+  base type and, for a composite refinement `\(a, b)::T`, each component
+  refinement `\(a)::T` and `\(b)::T`. Any refinement defined on a
+  supertype is inherited directly and transitively by its subtypes
+  without redeclaration—covering composite refinements, parameterized
+  refinements (checking `when:` requirements against the ancestor
+  `Refines:` definition), subtype-to-supertype satisfaction, and
+  combining separate base-type and supertype-refinement facts. Implied
+  refinements declared in `Refines:` `specifies:` (using the exact base
+  type from after `::` in the heading) adapt dynamically to subtypes of
+  the base type, and component refinements on structured tuples (such as
+  `X is \(finite)::set` on `\(finite)::group`) compose additively and
+  propagate to subtypes as well.
+- **Definition type inheritance and `Equivalent:`**: When a `Defines:`
+  target omits an explicit `is <type>` and assigns (`:=`) directly to
+  another `Defines:` or `Realizes:` command (ordinary or infix), it
+  inherits that command's type recursively (with cycle detection).
+  `Equivalent:` works over both prefix and infix commands (covering
+  `Defines:`, `Declares:`, `States:`, and infix specifications): all `to:`
+  members must agree on definition kind, target shape, capabilities, and
+  explicit or inferred type; call sites over `Defines:` inherit output
+  type, capabilities, set-builder membership facts, tuple destructuring,
+  and `..` component access, and translate facts bidirectionally with
+  every `to:` member.
 - **Variadic curly headers, introductions, and mapping calls**: Mixed
   fixed-plus-variadic curly headers (`[\cmd{a, x...}]`,
   `[\cmd{a, b, x[i_ := 1...n]}]`) require at least `fixed + 1` arguments

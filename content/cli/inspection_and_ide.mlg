@@ -96,11 +96,17 @@ output for editor integration without modifying source files on disk,
 providing diagnostics on document open and save, `\`-triggered command
 completion with snippets, `$`-triggered resource reference completion
 (including optional `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and
-`:offset{}` locator parameters), go-to-definition (including infix
-commands with arguments), workspace rename of command headings and uses,
-and live hover previews (rendering the hovered item from the in-memory
-buffer alongside per-line inferred expression types from the last check,
-noting staleness after edits)."
+`:offset{}` locator parameters), go-to-definition (covering ordinary
+commands, infix commands with arguments, inherited supertype
+refinements—jumping to the subtype/base definition after `::` or to the
+ancestor `Refines:` definition on an adjective before `::`, for both
+`\(adj)::type` and `\:(adj)::op:/`—and item-local command/infix-command
+aliases in `Appendix: . aliases:`, which override global definitions
+inside the item while resolving alias right-hand sides externally),
+workspace rename of command headings and uses, and live hover previews
+(rendering the hovered item from the in-memory buffer alongside per-line
+inferred expression types from the last check, noting staleness after
+edits)."
 Id: "6f472e05-9142-487b-8262-8b99f2ea3963"
 
 

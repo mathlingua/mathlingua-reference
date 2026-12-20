@@ -155,9 +155,9 @@ Text: "Non-command top-level items use sigil-prefixed headings:
 - `[@person.name]` — `Person:` entries (for example `[@euclid]`,
   `[@emmy.noether]`).
 - `[$resource.name]` — `Resource:` bibliographic entries (for example
-  `[$rudin.principles]`; cited with optional page suffix
-  `$rudin.principles:page{32}` where the page number is a positive
-  integer).
+  `[$rudin.principles]`; cited with any optional subset of `:part{}`,
+  `:chapter{}`, `:section{}`, `:page{}`, and `:offset{}` locator
+  parameters, such as `$rudin.principles:chapter{2}:page{32}`).
 - `[#topic.name]` — `Topic:` taxonomy entries (for example
   `[#algebra.groups]`)."
 Id: "e36c7365-1e23-4e95-8a31-4c8bbe94f403"

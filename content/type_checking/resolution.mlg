@@ -72,7 +72,11 @@ Text: "- **Capabilities and member resolution**: Capabilities from `Requires:`
   instance; capabilities on a `Defines:` or `Realizes:` item apply to
   that defined value with its parameters substituted. Assignment-backed
   `specifies:` facts normalize so capabilities follow the assigned
-  command value. Member access (`G.X`, `a |G.*| b`), member capabilities
+  command value. During type signature and capability checks,
+  specification-operator (`\"in\"`, etc.) and member capabilities from
+  `Requires:` and `Enables:` are resolved transitively (with cycle
+  detection so cyclic specification facts terminate cleanly instead of
+  looping). Member access (`G.X`, `a |G.*| b`), member capabilities
   (`x.inv :=> ...`, `x.f(a_) :=> ...`), and direct `Defines:`/`Realizes:`
   component access (`\integers..Z`) resolve through the owner's declared
   structure and capabilities. Capabilities declared under `from:` apply

@@ -110,9 +110,12 @@ x \"in\" X  /  x \"in\"? X           -- quoted specification operator
 A \:subset:/ B  /  A \:subset?:/ B   -- infix specification (binding / predicate)
 A \:(proper)::subset:/ B             -- refined infix specification
 
--- Collections, functions, coercions, member access
+-- Collections, functions, indexing, aliases, coercions, member access
 \set@{y_ : y_ \"in\" X | d(x, y_) < r}
 (x_, y_) => x_ + y_
+X[j]  /  X[i, j]  /  X[j + 1]        -- indexed expressions (render as subscripts)
+alias: A - B :=> A \.set.minus./ B   -- item-local operator/command alias (overrides global)
+alias: A \.cup./ B :=> A \.set.union./ B
 \integers..`+`                       -- backtick-stropped member access
 f[|x_ := a|]                         -- named function call
 \rational@n                          -- coercion
@@ -244,7 +247,11 @@ Text: "- Subject refinement (without `implicitly:`/`explicitly:`): repeat the ex
   dynamically to subtypes.
 - Tuple component refinement: refine the component's inherited base type
   additively (e.g. `specifies: X is \(finite)::set` under `[\(finite)::group]`).
-  Propagates to subtypes."
+  Propagates to subtypes.
+- Inherited supertype refinements: any refinement on a supertype (including
+  composite and parameterized refinements) is inherited transitively by all
+  subtypes without redeclaration, rendering with the ancestor `adjective:`
+  and linking to both subtype and ancestor refinement."
 Id: "ffddd0e5-b969-44f1-8f8a-e3c07b0509d7"
 
 
@@ -255,6 +262,11 @@ Id: "6eed5c8c-dbbe-4fbd-a121-d0913b5edfd3"
 Text: "- Placeholders: `A?` (verbatim), `A+?` (wrap once unless atom), `A-?` (strip
   outer parens); conditionals `@[U]{...}:{...}`; variadics `x?{...A}`,
   `x?{B...}`, `x?{...C...}`, 2D `x?{L...{...C...}...R}` / `x?{{...C...}R}`.
+- First entry wins: when multiple `called:`, `written:`, `adjective:`, or
+  `writing: ... as:` entries appear, only the first is used in titles and
+  expressions (`Equivalent:` inherits `called:`/`written:` from its first
+  documented `to:` member when omitted). Indexed expressions render as
+  LaTeX subscripts (`X[j]` → $X_j$, `X[i, j]` → $X_{i, j}$).
 - Prose math: inline `{. ... .}`, display `{{. ... .}}`, wording modifier
   `{. x is \natural .}[is=\"be a\"]`, theorem citation `{: \thm :}`,
   quotation `''text''[:label:]`, label ref `(:label:)` / `(:l1, l2:)`,
