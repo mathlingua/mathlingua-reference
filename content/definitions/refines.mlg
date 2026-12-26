@@ -13,7 +13,7 @@ implicitly?:
 explicitly?:
 using?: <declaration>+
 when?: <clause>+
-assuming?: <clause>+
+where?: <clause>+
 specifies?: <declaration>
 satisfies?: <clause>+
 Requires?: <requires-entry>+
@@ -170,7 +170,7 @@ intent:
   refinement. Its `specifies:` clause must literally name the direct parent
   type's refinement (such as `specifies: G is \(finite)::magma`), and the construct
   may not add properties (`satisfies:`, `Requires:`, `Enables:`, or
-  `justification:`), though scaffolding `using:`, `when:`, and `assuming:`
+  `justification:`), though scaffolding `using:`, `when:`, and `where:`
   sections remain allowed.
 - **`explicitly:`** declares that the subtype refinement strengthens or adds
   properties beyond the inherited refinement, and requires at least one new

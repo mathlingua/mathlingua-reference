@@ -4,7 +4,7 @@ Id: "8998eba8-5268-4426-bbcb-0398c6372b5c"
 
 Text: "Compound logical propositions and conditional expressions are built from
 structural clause constructs that nest arbitrarily inside `satisfies:`,
-`that:`, `then:`, `where:`, `assuming:`, and `suchThat:`. Every clause
+`that:`, `then:`, `where:`, and `suchThat:`. Every clause
 construct also accepts an optional `[label]` heading."
 Id: "356a4bf4-13cb-4215-b639-b2dbc8c1b8ef"
 
@@ -120,12 +120,10 @@ let: <declaration>+
 
 **Assumption positions** accept both binding forms and predicate forms;
 predicates (`is?`, `\:op?:/`, `\"in\"?`) are implicitly asserted as type facts
-for the remainder of the scope (note that `where:` on `let:` assumes
-clauses without implicitly asserting `?` predicates):
+for the remainder of the scope:
 
 ```mlg-fragment
-assuming: <clause>+
-where: <clause>+      -- on propositions, forAll:, and let:
+where: <clause>+      -- on definitions, relations, propositions, forAll:, and let:
 suchThat: <clause>+   -- on exists: and existsUnique:
 ```
 

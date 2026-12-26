@@ -41,7 +41,7 @@ Mathlingua provides twenty-one top-level construct kinds:
 | **Bibliographic Entities** | `Person:`, `Resource:` |
 
 Within a top-level construct, sections must appear in the canonical order defined
-for that construct (for example, `when:` before `assuming:` before `satisfies:`
+for that construct (for example, `when:` before `where:` before `satisfies:`
 before `Appendix:` before `Id:`). Inside `Appendix:`, however, entries may
 appear in any order."
 Id: "dd9a6665-16f7-462a-b83f-188d7346cfac"

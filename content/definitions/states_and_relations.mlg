@@ -21,7 +21,7 @@ command heading:
 States:
 using?: <declaration>+
 when?: <clause>+
-assuming?: <clause>+
+where?: <clause>+
 that: <clause>+
 Requires?: <requires-entry>+
 Enables?: <enables-entry>+
@@ -116,7 +116,7 @@ using?: <declaration>+
 from: <relation-subject>
 to: <relation-subject>
 when?: <clause>+
-assuming?: <clause>+
+where?: <clause>+
 specifies?: <clause-or-text>
 Appendix?: <appendix-entry>+
 Id?: <uuid>
@@ -153,7 +153,7 @@ during subtyping and unification:
 Equivalent:
 using?: <declaration>+
 when?: <clause>+
-assuming?: <clause>+
+where?: <clause>+
 to: <expression>+
 Appendix?: <appendix-entry>+
 Id?: <uuid>

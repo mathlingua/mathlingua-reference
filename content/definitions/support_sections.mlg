@@ -16,7 +16,7 @@ Text: "| Section | Role |
 | :--- | :--- |
 | `using:` | Introduces ambient context parameters (such as an ambient set `U is \set`). Omitted at call sites unless passed via `#using{...}`; otherwise solved as an implicit hole by unification. |
 | `when:` | Declares the types and input requirements of heading parameters. |
-| `assuming:` | States additional preconditions after `when:`. Predicate forms (`is?`, `\:op?:/`, `\"in\"?`) appearing here are validated and implicitly asserted as facts for downstream checking. |
+| `where:` | States additional preconditions after `when:` (and hypotheses on propositions, `forAll:`, and `let:`). Predicate forms (`is?`, `\:op?:/`, `\"in\"?`) appearing here are validated and implicitly asserted as facts for downstream checking. |
 | `specifies:` | Types structural components (`Declares:`, `Defines:`, `Realizes:`) or states implied/component refinements (`Refines:`). |
 | `expresses:` | Gives the defining expression or body of a `Defines:` or `Realizes:` item. |
 | `satisfies:` | States invariant mathematical properties satisfied by the declared type or refinement (`Declares:`, `Refines:`). |"

@@ -7,7 +7,7 @@ facts (`G is \group`), refined type facts (`f is \(bijective)::function`),
 structural function types, quoted specification facts (`x \"in\" X`), infix
 specification facts (`A \:subset:/ B`), and collection membership
 (`x memberOf S`). Facts enter scope from headings, `using:`, `when:`,
-`assuming:`, `given:`, `where:`, `suchThat:`, `specifies:`, `let:`,
+`given:`, `where:`, `suchThat:`, `specifies:`, `let:`,
 `if:`, `elseIf:`, `iff:`, inline clause builtins (`\\forAll`, `\\exists`,
 `\\existsUnique`, `\\let`, `\\if`, `\\have`, `\\piecewise`, `\\and`,
 `\\allOf`), structural expansions (`::=`), value assignments (`:=`), and
@@ -137,9 +137,9 @@ SectionTitle: "Implicit Assertions"
 Id: "33b4411b-7df5-420f-9db8-79be1657ddf9"
 
 
-Text: "Clauses appearing in `assuming:`, `where:` (on propositions and `forAll:`),
-and `suchThat:` (on `exists:` and `existsUnique:`)—recursing through
-conjunctions (`allOf:`, `equivalently:`, `\\and{...}`, `\\allOf{...}`)—are
+Text: "Clauses appearing in `where:` (on definitions, relations, propositions,
+`forAll:`, and `let:`) and `suchThat:` (on `exists:` and `existsUnique:`)—recursing
+through conjunctions (`allOf:`, `equivalently:`, `\\and{...}`, `\\allOf{...}`)—are
 validated and **implicitly asserted as true**, so predicate forms such as
 `A \:subset?:/ U`, `x \"in\"? X`, or `f is? \(injective)::function`
 establish their underlying facts for downstream type checks without

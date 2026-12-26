@@ -90,6 +90,7 @@ form `\:op:/` is rejected in pure statement positions (`then:`, `that:`,
 `if:`, `elseIf:`, `else:`, `iff:`, `not:`, `allOf:`, `anyOf:`, `oneOf:`,
 `equivalently:`), where `\:op?:/` must be used instead (`satisfies:` on
 `Declares:` and `Refines:` permits both). In assumption positions
-(`assuming:`, `where:` on propositions and `forAll:`, and `suchThat:`),
+(`where:` on definitions, relations, propositions, `forAll:`, and `let:`,
+and `suchThat:` on `exists:` and `existsUnique:`),
 both forms are accepted and predicates are implicitly asserted as facts."
 Id: "afe8622d-46ab-4603-bd51-de229dd4951f"

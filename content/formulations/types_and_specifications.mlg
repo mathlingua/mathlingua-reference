@@ -60,7 +60,6 @@ specifies: <spec-or-via>+
 satisfies: <clause>+
 using: <declaration>+
 when: <clause>+
-assuming: <clause>+
 given: <declaration>+
 where: <clause>+
 suchThat: <clause>+
@@ -160,8 +159,9 @@ introduces new bindings. Its right-hand side must be a command type,
 refined command type, or builtin type (not a structural type or bare type
 parameter). There is no `is_not?` keyword; negate with `\\not{x is? T}`.
 
-In **assumption positions**—`assuming:`, `where:` (on propositions and
-`forAll:`), and `suchThat:` (on `exists:` and `existsUnique:`)—both binding
+In **assumption positions**—`where:` (on definitions, relations,
+propositions, `forAll:`, and `let:`) and `suchThat:` (on `exists:` and
+`existsUnique:`)—both binding
 forms (`is`, `\:op:/`) and predicate forms (`is?`, `\:op?:/`) are accepted.
 Predicate forms appearing in these positions are implicitly asserted as true so
 that their underlying type facts become available to downstream type checks."

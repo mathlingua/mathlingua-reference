@@ -56,7 +56,7 @@ prose) and obey three strict resolution rules:
    to define a name, function, operator, prefix command, or infix command
    that is also defined anywhere inside the same top-level item (its
    `[...]` heading, `Declares:`/`Defines:`/`Realizes:`/`Refines:` target,
-   `given:`, `using:`, `when:`, `where:`, `assuming:`, `specifies:`,
+   `given:`, `using:`, `when:`, `where:`, `specifies:`,
    `extends:`, nested `forAll:`/`exists:`/`existsUnique:`/`let:` clauses,
    set or mapping binders, or `Proof:` prose). Duplicate aliases in the
    same `aliases:` container and repeated parameter names on the left-hand

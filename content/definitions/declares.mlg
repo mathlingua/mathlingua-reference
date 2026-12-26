@@ -12,7 +12,7 @@ coercions `\type@value`.
 Declares: <target>
 using?: <declaration>+
 when?: <clause>+
-assuming?: <clause>+
+where?: <clause>+
 extends?: <spec-or-via>+
 specifies?: <spec-or-via>+
 satisfies?: <clause>+

@@ -50,7 +50,7 @@ first (giving the structural shape) and `:=` follows (giving the concrete
 value), optionally followed by an `is` or specification relation.
 
 In binding positions (`Defines:`, `Realizes:`, `specifies:`,
-`expresses:`, `let:`, `using:`, `when:`, `assuming:`, `given:`, `forAll:`,
+`expresses:`, `let:`, `using:`, `when:`, `where:`, `given:`, `forAll:`,
 `exists:`, `existsUnique:`, and inline prose declarations), `:=`
 introduces the symbol on its left; every symbol on the right must already
 be in scope. Inside a named function call such as `f[|x_ := a|]`, `:=`

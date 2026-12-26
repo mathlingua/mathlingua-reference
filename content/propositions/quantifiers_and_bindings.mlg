@@ -98,9 +98,10 @@ its body in `then:`:
 ```
 
 Like `forAll:`, `let:` accepts optional `where:` and required `then:`
-(and does not accept `suchThat:`). Unlike `forAll:`'s `where:`, `let:`'s
-`where:` assumes clauses normally without implicitly asserting `?`
-predicates as type facts. Bindings are processed in order and cannot
-shadow a name already bound in an enclosing scope. All four constructs
-accept optional `[label]` headings and `. [label]:` line labels."
+(and does not accept `suchThat:`). Just like `forAll:`'s `where:`,
+predicate forms in `let:`'s `where:` (such as `a is? \positive.real` or
+`A \:subset?:/ B`) are implicitly asserted as facts while checking
+`then:`. Bindings are processed in order and cannot shadow a name
+already bound in an enclosing scope. All four constructs accept optional
+`[label]` headings and `. [label]:` line labels."
 Id: "28109db1-e3c3-4147-8c28-4398ac50613c"
