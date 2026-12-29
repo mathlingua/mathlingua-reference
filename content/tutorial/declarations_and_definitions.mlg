@@ -32,7 +32,7 @@ Text: "Mathematical concepts enter a collection through two complementary
        ```mlg
        [\binary.operation:on{X}]
        Declares: x_ * y_
-       when: X is \set
+       when: X is? \set
        satisfies:
        . forAll: a, b \"in\" X
          then: a * b \"in\"? X
@@ -81,18 +81,19 @@ Text: "Mathematical concepts enter a collection through two complementary
        an element:
 
        ```mlg
-       [\group.square:in{G}{a}]
+       [\group.square:in{G ::= (X, *, e)}{a}]
        Defines: b := a * a \"in\" X
        when:
-       . G ::= (X, *, e) is \group
-       . a \"in\" X
+       . G is? \group
+       . a \"in\"? X
        Appendix:
        . called: \"square of $a?$ in $G?$\"
        . written: \"a?^2\"
        ```
 
-       Here `when:` destructures `G` into `(X, *, e)` so the operation `*` and
-       identity `e` are directly in scope throughout the definition. The checker
+       Here the heading destructures `G` into `(X, *, e)` so the operation `*`
+       and identity `e` are directly in scope throughout the definition, while
+       `when:` states the predicate requirements on `G` and `a`. The checker
        verifies that `a * a` is well-typed using the `\binary.operation:on{X}`
        declaration on `*`, and `written:` tells the renderer to typeset
        `\group.square:in{G}{a}` as $a^2$."

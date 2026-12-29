@@ -104,14 +104,16 @@ Id: "f2ce4c91-3c7e-4b89-8575-760afca362ce"
 Text: "Appending `?` to a name in a parameter slot asks the type checker to
 solve that parameter from surrounding facts via unification, rather than
 requiring the caller to bind it explicitly. Inferred parameters are
-supported in command arguments (including refined commands and `when:`
-requirements), infix-specification targets and arguments, quoted-
-specification targets, structural types, and `:=` definitions:
+supported strictly in `when:` predicates and declaration bindings (such as
+`given:`), covering command arguments (including refined commands),
+infix-specification targets and arguments, quoted-specification targets,
+structural types, and `:=` definitions—and are rejected in `where:`,
+`then:`, `that:`, `suchThat:`, `if:`, and other non-`when:` predicates:
 
 ```mlg-fragment
-f is \function:on{A?}:to{B?}    -- command arguments
-A \:subset:/ U?                  -- infix-specification targets
-x \"in\" U?                        -- quoted-specification targets
+f is? \function:on{A?}:to{B?}    -- command arguments in when:
+A \:subset?:/ U?                 -- infix-specification targets in when:
+x \"in\"? U?                       -- quoted-specification targets in when:
 ```
 
 Inferred parameters follow the same strict unification rules as `using:`

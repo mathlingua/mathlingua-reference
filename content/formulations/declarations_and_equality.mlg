@@ -25,9 +25,9 @@ In `G ::= (X, *, e)`, the name `G` denotes the whole tuple while `X`,
 z_`, the right-hand side must be a single output placeholder (`z_`).
 Chained expansions such as `X ::= x(i_) ::= y_` split on the last `::=`
 to bind an alias, mapping, input, and output placeholder together.
-Structural expansion appears in `Declares:`, `Defines:`, `Refines:`,
-`when:`, `given:`, and quantifier bindings to destructure compound objects
-cleanly."
+Structural expansion appears in headings, `Declares:`, `Defines:`, `Refines:`,
+`given:`, and quantifier bindings (`forAll:`, `forArbitrary:`, `exists:`,
+`existsUnique:`, `let:`) to destructure compound objects cleanly."
 Id: "3efd0c6c-c42b-4b3b-9801-7defdd05e4ce"
 
 
@@ -50,11 +50,12 @@ first (giving the structural shape) and `:=` follows (giving the concrete
 value), optionally followed by an `is` or specification relation.
 
 In binding positions (`Defines:`, `Realizes:`, `specifies:`,
-`expresses:`, `let:`, `using:`, `when:`, `where:`, `given:`, `forAll:`,
-`exists:`, `existsUnique:`, and inline prose declarations), `:=`
-introduces the symbol on its left; every symbol on the right must already
-be in scope. Inside a named function call such as `f[|x_ := a|]`, `:=`
-binds a named argument rather than introducing a local variable."
+`expresses:`, `let:`, `using:`, `where:`, `given:`, `forAll:`,
+`forArbitrary:`, `exists:`, `existsUnique:`, and inline prose
+declarations), `:=` introduces the symbol on its left; every symbol on the
+right must already be in scope (`when:` rejects `:=` and `::=`). Inside a
+named function call such as `f[|x_ := a|]`, `:=` binds a named argument
+rather than introducing a local variable."
 Id: "43c5ac99-2b4b-4420-95da-c30036b86f24"
 
 

@@ -100,22 +100,36 @@ SectionTitle: "Statement Positions vs. Binding Positions"
 Id: "626f0ade-cd74-4a46-ace4-04e362d45bb9"
 
 
-Text: "Every clause position is classified as a **binding position**, an
-**assumption position**, or a **statement position**:
+Text: "Every clause position is classified as a **binding position**, a **predicate
+precondition position**, an **assumption position**, or a **statement
+position**:
 
-**Binding positions** introduce or constrain symbols using `is`, `\:op:/`,
+**Binding positions** introduce or declare symbols using `is`, `\:op:/`,
 `\"in\"`, `::=`, and `:=`:
 
 ```mlg-fragment
 given: <declaration>+
-when: <clause>+
 using: <declaration>+
 specifies: <spec-or-via>+
 extends: <spec-or-via>+
 forAll: <declaration>+
+forArbitrary: <declaration>+
 exists: <declaration>+
 existsUnique: <declaration>+
 let: <declaration>+
+```
+
+**Predicate precondition position (`when:`)** states requirements on
+already-introduced heading (and `using:` or `?`-inferred) parameters on
+definitions, relations, and `Disambiguates:` branches. It accepts **only**
+predicate forms (`is?`, `\:op?:/`, `\"op\"?`) alongside general
+statements (such as `b != 0` or `allOf:`)—rejecting bare `is`, `\:op:/`,
+`\"op\"`, `:=`, and `::=`—and is the predicate position where
+`?`-inferred holes (`\function:on{A?}:to{B?}`, `A \:subset?:/ U?`,
+`x \"in\"? U?`) are permitted:
+
+```mlg-fragment
+when: <clause>+
 ```
 
 **Assumption positions** accept both binding forms and predicate forms;
@@ -123,7 +137,7 @@ predicates (`is?`, `\:op?:/`, `\"in\"?`) are implicitly asserted as type facts
 for the remainder of the scope:
 
 ```mlg-fragment
-where: <clause>+      -- on definitions, relations, propositions, forAll:, and let:
+where: <clause>+      -- on propositions, forAll:, forArbitrary:, and let:
 suchThat: <clause>+   -- on exists: and existsUnique:
 ```
 
@@ -131,7 +145,9 @@ suchThat: <clause>+   -- on exists: and existsUnique:
 `\:op:/` are rejected here—use `is?` and `\:op?:/` instead. Quoted
 specification operators such as `x \"in\" X` are permitted in both binding and
 statement positions (and `x \"in\"? X` is also accepted; `satisfies:` on
-`Declares:` and `Refines:` also permits `is` and `\:op:/`):
+`Declares:` and `Refines:` also permits `is` and `\:op:/`). Note that
+`forArbitrary:` is only allowed directly inside `expresses:`, `satisfies:`,
+`that:`, and top-level proposition `then:`:
 
 ```mlg-fragment
 then: <clause>+

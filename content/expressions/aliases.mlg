@@ -57,7 +57,7 @@ prose) and obey three strict resolution rules:
    that is also defined anywhere inside the same top-level item (its
    `[...]` heading, `Declares:`/`Defines:`/`Realizes:`/`Refines:` target,
    `given:`, `using:`, `when:`, `where:`, `specifies:`,
-   `extends:`, nested `forAll:`/`exists:`/`existsUnique:`/`let:` clauses,
+   `extends:`, nested `forAll:`/`forArbitrary:`/`exists:`/`existsUnique:`/`let:` clauses,
    set or mapping binders, or `Proof:` prose). Duplicate aliases in the
    same `aliases:` container and repeated parameter names on the left-hand
    side of a single alias (such as `A - A :=> ...`) are likewise rejected.

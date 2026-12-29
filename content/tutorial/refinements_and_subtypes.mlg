@@ -92,7 +92,7 @@ base type from after `::` in the heading (omitting `?` optionality markers):
 ```mlg
 [\(bijective)::function:?on{A}:?to{B}]
 Refines: f
-when: A, B is \set
+when: A, B is? \set
 specifies: f is \(injective, surjective)::function:on{A}:to{B}
 Appendix:
 . adjective: \"bijective\"

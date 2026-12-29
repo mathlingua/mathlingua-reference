@@ -11,7 +11,7 @@ Text: "Theorems, axioms, and conjectures are written with `Theorem:`, `Axiom:`,
        ```mlg
        [A \:subset:/ B]
        Declares: A is \set
-       when: B is \set
+       when: B is? \set
        satisfies:
        . forAll: x \"in\" A
          then: x \"in\"? B

@@ -12,7 +12,6 @@ Defines: <target>
 abstractly?:
 using?: <declaration>+
 when?: <clause>+
-where?: <clause>+
 specifies?: <spec-or-via>+
 expresses?: <clause>+
 Requires?: <requires-entry>+
@@ -36,7 +35,7 @@ or in `specifies:`—and supplies its value with `:=` or `expresses:`
 ```mlg
 [A \.intersection./ B]
 Defines: I := \set@{x_ : x_ \"in\" A | x_ \"in\"? B}
-when: A, B is \set
+when: A, B is? \set
 Appendix:
 . called: \"intersection of $A?$ and $B?$\"
 . written: \"A? \cap B?\"
@@ -80,7 +79,6 @@ component left open by an abstract `Defines:` item:
 Realizes: <subject> := <abstract-command>
 using?: <declaration>+
 when?: <clause>+
-where?: <clause>+
 specifies?: <spec-or-via>+
 expresses?: <clause>+
 Requires?: <requires-entry>+

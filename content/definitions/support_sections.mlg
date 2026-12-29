@@ -14,12 +14,12 @@ Id: "5cf313da-0d46-421d-bc5d-ddeffd1e8a17"
 
 Text: "| Section | Role |
 | :--- | :--- |
-| `using:` | Introduces ambient context parameters (such as an ambient set `U is \set`). Omitted at call sites unless passed via `#using{...}`; otherwise solved as an implicit hole by unification. |
-| `when:` | Declares the types and input requirements of heading parameters. |
-| `where:` | States additional preconditions after `when:` (and hypotheses on propositions, `forAll:`, and `let:`). Predicate forms (`is?`, `\:op?:/`, `\"in\"?`) appearing here are validated and implicitly asserted as facts for downstream checking. |
+| `using:` | Introduces caller-level ambient context parameters (such as an ambient space `U is \set`). Omitted at call sites unless passed via `#using{...}`; otherwise solved as an implicit hole by unification. For choice-independent body-local witnesses that do not belong in the caller contract, use `forArbitrary:` inside `expresses:`, `satisfies:`, or `that:`. |
+| `when:` | States the predicate requirements and mathematical preconditions on heading parameters (and `using:` or `?`-inferred parameters). Must use predicate forms (`is?`, `\"op\"?`, `\:op?:/`) rather than bare declaration forms (`is`, `\"op\"`, `\:op:/`, `:=`, `::=`), and also accepts general statements (such as `b != 0`, `x > 0`, `allOf:`) and `?`-inferred parameter holes (`\function:on{A?}:to{B?}`, `A \:subset?:/ U?`, `x \"in\"? U?`). |
+| `where:` | States additional hypotheses on propositions (`Axiom:`, `Theorem:`, `Conjecture:`) and local binding clauses (`forAll:`, `forArbitrary:`, `let:`). Not permitted on definitions or relations, which place all preconditions in `when:`. Predicate forms (`is?`, `\:op?:/`, `\"in\"?`) appearing here are validated and implicitly asserted as facts for downstream checking. |
 | `specifies:` | Types structural components (`Declares:`, `Defines:`, `Realizes:`) or states implied/component refinements (`Refines:`). |
-| `expresses:` | Gives the defining expression or body of a `Defines:` or `Realizes:` item. |
-| `satisfies:` | States invariant mathematical properties satisfied by the declared type or refinement (`Declares:`, `Refines:`). |"
+| `expresses:` | Gives the defining expression or body of a `Defines:` or `Realizes:` item. Accepts `forArbitrary:` as a direct child. |
+| `satisfies:` | States invariant mathematical properties satisfied by the declared type or refinement (`Declares:`, `Refines:`). Accepts `forArbitrary:` as a direct child. |"
 Id: "ba7ed090-af3e-4625-8d81-230b126daa10"
 
 

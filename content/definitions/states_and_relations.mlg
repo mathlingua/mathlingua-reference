@@ -21,7 +21,6 @@ command heading:
 States:
 using?: <declaration>+
 when?: <clause>+
-where?: <clause>+
 that: <clause>+
 Requires?: <requires-entry>+
 Enables?: <enables-entry>+
@@ -32,7 +31,7 @@ Id?: <uuid>
 ```mlg
 [\divides{a, b}]
 States:
-when: a, b is \integer
+when: a, b is? \integer
 that:
 . exists: k is \integer
   suchThat: b = a * k
@@ -66,9 +65,9 @@ Id?: <uuid>
 ```mlg
 [x_ + y_]
 Disambiguates:
-when: x_, y_ is \integer
+when: x_, y_ is? \integer
 to: x_ \.integer.addition./ y_
-when: x_, y_ is \real
+when: x_, y_ is? \real
 to: x_ \.real.addition./ y_
 else: x_ \.generic.addition./ y_
 Appendix:
@@ -116,7 +115,6 @@ using?: <declaration>+
 from: <relation-subject>
 to: <relation-subject>
 when?: <clause>+
-where?: <clause>+
 specifies?: <clause-or-text>
 Appendix?: <appendix-entry>+
 Id?: <uuid>
@@ -153,7 +151,6 @@ during subtyping and unification:
 Equivalent:
 using?: <declaration>+
 when?: <clause>+
-where?: <clause>+
 to: <expression>+
 Appendix?: <appendix-entry>+
 Id?: <uuid>
@@ -165,7 +162,7 @@ Both ordinary prefix commands and infix commands are supported, covering
 ```mlg
 [\identity:in{M}]
 Equivalent:
-when: M is \(commutative)::magma
+when: M is? \(commutative)::magma
 to:
 . \left.identity:in{M}
 . \right.identity:in{M}
@@ -176,7 +173,7 @@ Appendix:
 ```mlg
 [A \.cap./ B]
 Equivalent:
-when: A, B is \set
+when: A, B is? \set
 to:
 . A \.set.intersect./ B
 . A \.set.intersect.by.family./ B

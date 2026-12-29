@@ -4,8 +4,9 @@ Id: "ae481773-fd21-4f5b-8699-41da990f9662"
 
 Text: "Types and specifications state what kind of mathematical object a symbol
 is and what relationships it satisfies. Mathlingua separates **introducing or
-constraining** a type (`is`, `\:op:/`) from **asserting** it as a proposition
-(`is?`, `\:op?:/`)."
+declaring** a new symbol (`is`, `\:op:/`, `\"op\"`) from **requiring or
+asserting** a fact about an already-declared symbol (`is?`, `\:op?:/`,
+`\"op\"?`)."
 Id: "28baaefe-8c09-4be3-916d-a248b063253f"
 
 
@@ -59,18 +60,19 @@ extends: <spec-or-via>+
 specifies: <spec-or-via>+
 satisfies: <clause>+
 using: <declaration>+
-when: <clause>+
 given: <declaration>+
 where: <clause>+
 suchThat: <clause>+
 asserting: <clause>+
 forAll: <declaration>+
+forArbitrary: <declaration>+
 exists: <declaration>+
 existsUnique: <declaration>+
 let: <declaration>+
 ```
 
-It is rejected in pure statement positions:
+It is rejected in `when:` (which requires `is?`, `\"op\"?`, or `\:op?:/`)
+and in pure statement positions:
 
 ```mlg-fragment
 then: <clause>+
@@ -94,8 +96,10 @@ Id: "552024c8-66ad-4aa8-b0e1-ac970e03e6c8"
 
 Text: "Variadic subjects may appear on the left-hand side of `is` or a quoted
 specification operator in any variable-introduction or declaration
-position—`when:`, `given:`, `forAll:`, `exists:`, `existsUnique:`, `let:`,
-`specifies:`, and inline `\\forAll{...}`, `\\exists{...}`, `\\let{...}`:
+position—`given:`, `forAll:`, `forArbitrary:`, `exists:`, `existsUnique:`,
+`let:`, `specifies:`, and inline `\\forAll{...}`, `\\exists{...}`,
+`\\let{...}`—and on the left-hand side of `is?`, `\"op\"?`, or `\:op?:/`
+in `when:` and statement positions:
 
 ```mlg-fragment
 x[i_ := 1...n] is \set      -- 1-based ranged introduction (also i := 1...n)
@@ -106,9 +110,9 @@ x... is \set                -- unnamed-length variadic introduction
 x...n is \set               -- length-bound variadic introduction
 a, x[i_ := 1...n] is \set   -- mixed scalar and variadic subjects
 x[i_ := 1...n] \"in\" A       -- quoted specification on a variadic subject
-A[..., ...] is \real        -- 2D elementwise constraint in when:
-A[i, ...] is \real          -- 2D row slice constraint in when:
-A[..., j] is \real          -- 2D column slice constraint in when:
+A[..., ...] is? \real       -- 2D elementwise constraint in when:
+A[i, ...] is? \real         -- 2D row slice constraint in when:
+A[..., j] is? \real         -- 2D column slice constraint in when:
 ```
 
 Introducing a variadic subject binds its primary name (which cannot
@@ -119,12 +123,13 @@ variable against that numeric type so multiple variadic introductions can
 share a common length `n`. The declared type propagates automatically to
 every indexed element (`x[i]`, `x[1]`, `x[n]`, `x[\mul{i, i}]`) and every
 slice (`x...`, `x[1...n]`, `x[2...n]`). Inside `when:`, elementwise
-variadic constraints are instantiated once for each concrete argument (or
-checked directly against a variadic slice argument) at call sites.
+variadic constraints (`x[1...n] is? \set`, `x... is? \set`, `A[..., ...]
+is? \real`) are instantiated once for each concrete argument (or checked
+directly against a variadic slice argument) at call sites.
 
-Similarly, inside `specifies:` (and `when:` / `given:`), a **variadic
-placeholder subject** types every separate argument bound to a variadic
-mapping parameter:
+Similarly, inside `specifies:` (and `given:`, or with `is?` / `\"op\"?` in
+`when:`), a **variadic placeholder subject** types every separate argument
+bound to a variadic mapping parameter:
 
 ```mlg-fragment
 x_[i := 1...n] is \set
@@ -143,28 +148,48 @@ SectionTitle: "Type Predicates with `is?`"
 Id: "8f11b0f4-bdce-49d9-9c50-b6bfe4bd6797"
 
 
-Text: "In statement positions—where a formula is being claimed rather than declaring a
-variable—use `is?`:
+Text: "In `when:` sections and statement positions—where a formula requires or
+claims a fact about already-declared symbols rather than introducing a new
+binding—use predicate forms (`is?`, `\"op\"?`, and `\:op?:/`):
 
 ```mlg-fragment
+A, B is? \set
 f is? \(continuous)::function:on{\reals}:to{\reals}
+f is? (_ \"in\" A) -> (_ \"in\" B)
+x is? T
 a + b is? \real
 x[1...n] is? \set
 s[1...n] is? \\symbol
+a, b \"in\"? X
+A, B \:subset?:/ U
 ```
 
-Unlike `is`, `is?` accepts arbitrary expressions—including variadic slices
-(`x...`, `x[1...n]`, `x[2...n]`)—on its left-hand side and never
-introduces new bindings. Its right-hand side must be a command type,
-refined command type, or builtin type (not a structural type or bare type
-parameter). There is no `is_not?` keyword; negate with `\\not{x is? T}`.
+Predicate forms support **comma-separated multi-subjects** (`A, B is?
+\set`, `a, b \"in\"? X`, `A, B \:subset?:/ U`), **arbitrary expressions,
+operators, variadic slices, and variadic placeholders** on the left-hand
+side (`x[1...n] is? \set`, `A[..., ...] is? \real`, `x_[i := 1...n] is?
+\set`, `* is? \binary.operation:on{X}`), and **every type expression form**
+on the right-hand side of `is?`—command types, refined command types,
+builtin types, structural literal types (`(_ \"in\" A) -> (_ \"in\" B)`,
+`(_ is \set, _ is \set)`, `{_ is \real : ...}`), and bare type parameters
+(`x is? T` when `T is \\type`). There is no `is_not?` keyword; negate with
+`\\not{x is? T}`.
 
-In **assumption positions**—`where:` (on definitions, relations,
-propositions, `forAll:`, and `let:`) and `suchThat:` (on `exists:` and
-`existsUnique:`)—both binding
-forms (`is`, `\:op:/`) and predicate forms (`is?`, `\:op?:/`) are accepted.
-Predicate forms appearing in these positions are implicitly asserted as true so
-that their underlying type facts become available to downstream type checks."
+**Inferred `?` holes** inside predicates (`f is? \function:on{A?}:to{B?}`,
+`A \:subset?:/ U?`, `x \"in\"? U?`) are permitted **strictly in `when:`**
+(and in declaration-binding positions such as `given:`); they are rejected
+in `where:`, `then:`, `that:`, `suchThat:`, `if:`, and other statement or
+assumption contexts.
+
+In **`when:`** (on definitions, relations, and `Disambiguates:` branches),
+only predicate forms (`is?`, `\"op\"?`, `\:op?:/`) and general statements
+(such as `b != 0`, `x > 0`, `allOf:`) are accepted—bare `is`, `\"op\"`,
+`\:op:/`, `:=`, and `::=` are rejected. In **assumption positions**—`where:`
+(on propositions, `forAll:`, `forArbitrary:`, and `let:`) and `suchThat:`
+(on `exists:` and `existsUnique:`)—both binding forms (`is`, `\:op:/`) and
+predicate forms (`is?`, `\:op?:/`, `\"op\"?`) are accepted, and predicate
+forms are implicitly asserted as true so that their underlying type facts
+become available to downstream type checks."
 Id: "7a950c21-5544-4bef-a2f7-2b24f6258fa8"
 
 

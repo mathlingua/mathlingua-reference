@@ -12,7 +12,6 @@ coercions `\type@value`.
 Declares: <target>
 using?: <declaration>+
 when?: <clause>+
-where?: <clause>+
 extends?: <spec-or-via>+
 specifies?: <spec-or-via>+
 satisfies?: <clause>+
@@ -125,7 +124,7 @@ re-declared in `when:`:
 ```mlg
 [A \:subset:/ B]
 Declares: A is \set
-when: B is \set
+when: B is? \set
 satisfies:
 . forAll: x \"in\" A
   then: x \"in\"? B

@@ -102,8 +102,10 @@ Text: "Three mechanisms introduce implicit parameters that behave uniformly as
 
 1. `using:` parameters not passed explicitly through `#using{...}`;
 2. omitted optional tails (`:?on{A}`);
-3. `?`-suffixed inferred parameters (`\function:on{A?}:to{B?}`, `A \:subset:/ U?`,
-   `x \"in\" U?`).
+3. `?`-suffixed inferred parameters (`\function:on{A?}:to{B?}`,
+   `A \:subset?:/ U?`, `x \"in\"? U?`), permitted strictly in `when:` (and
+   binding declarations such as `given:`), and rejected in `where:`,
+   `then:`, `suchThat:`, `if:`, and other non-`when:` predicates.
 
 At a call site, the checker matches every requirement mentioning an implicit
 parameter against known facts about the bound arguments—backtracking across
@@ -115,8 +117,8 @@ multiple candidate witnesses when needed and expanding through `extends:`,
 Defines: C \:subset:/ U
 using: U is \set
 when:
-. A \:subset:/ U
-. B \:subset:/ U
+. A \:subset?:/ U
+. B \:subset?:/ U
 ```
 
 - **Consistent unification**: Given `A \:subset:/ \reals` and
@@ -137,13 +139,17 @@ SectionTitle: "Implicit Assertions"
 Id: "33b4411b-7df5-420f-9db8-79be1657ddf9"
 
 
-Text: "Clauses appearing in `where:` (on definitions, relations, propositions,
-`forAll:`, and `let:`) and `suchThat:` (on `exists:` and `existsUnique:`)—recursing
-through conjunctions (`allOf:`, `equivalently:`, `\\and{...}`, `\\allOf{...}`)—are
-validated and **implicitly asserted as true**, so predicate forms such as
-`A \:subset?:/ U`, `x \"in\"? X`, or `f is? \(injective)::function`
-establish their underlying facts for downstream type checks without
-repeating them in `have:` / `asserting:`. When an extra local fact is
-needed mid-body or to resolve a unification conflict, supply it with a
-`have:` clause carrying `asserting:`."
+Text: "Clauses appearing in `when:` (on definitions, relations, and
+`Disambiguates:`), `where:` (on propositions, `forAll:`, `forArbitrary:`,
+and `let:`), and `suchThat:` (on `exists:` and `existsUnique:`)—recursing
+through conjunctions (`allOf:`, `equivalently:`, `\\and{...}`,
+`\\allOf{...}`)—are validated and **implicitly asserted as true**, so
+predicate forms such as `A \:subset?:/ U`, `x \"in\"? X`, or
+`f is? \(injective)::function` establish their underlying facts for
+downstream type checks without repeating them in `have:` / `asserting:`.
+General mathematical preconditions in `when:` (such as `b != 0` or
+`x > 0`) are scope- and type-checked inside the item alongside predicate
+type requirements. When an extra local fact is needed mid-body or to
+resolve a unification conflict, supply it with a `have:` clause carrying
+`asserting:`."
 Id: "f5c35b3a-7c9d-4c61-995e-d1b4758b2f6d"

@@ -2,11 +2,15 @@ Title: "Quantifiers and Local Bindings"
 Id: "e8c5f196-ba4d-4e2e-84d7-24365a7d1b68"
 
 
-Text: "Four clause constructs introduce bound variables inside `satisfies:`,
-`that:`, `then:`, and nested clauses:
+Text: "Five clause constructs introduce bound variables inside `expresses:`,
+`satisfies:`, `that:`, `then:`, and nested clauses:
 
 ```mlg-fragment
 . forAll: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+
+. forArbitrary: <declaration>+
   where?: <clause>+
   then: <clause>+
 
@@ -23,7 +27,7 @@ Text: "Four clause constructs introduce bound variables inside `satisfies:`,
 Id: "1816fe62-9246-4259-b089-ca22ca67017c"
 
 
-SectionTitle: "Universal Quantification (`forAll:`)"
+SectionTitle: "Universal Quantification (`forAll:`) and Arbitrary Witnesses (`forArbitrary:`)"
 Id: "39080375-2cc7-43f1-bbc8-472d25ac7eb8"
 
 
@@ -40,16 +44,46 @@ Text: "`forAll:` binds one or more variables, optionally filters them with
   . x[1...n] is? \set
 ```
 
-All four binding constructs (`forAll:`, `exists:`, `existsUnique:`, and
-`let:`, as well as `given:` and inline `\\forAll` / `\\exists` / `\\let`)
-also accept **variadic variable introductions** on the left-hand side of
-`is` or a quoted specification operator (`x[i_ := 1...n] is \set`,
-`x[i := 0...n] is \set`, `x[i_ := 1...] is \set`, `x... is \set`,
-`x...n is \set`, `a, x[i_ := 1...n] is \set`, `x[i_ := 1...n] \"in\" A`).
-`forAll:` accepts only `where:` (optional) and `then:` (required). It
-does not accept `suchThat:`. Predicate forms in `where:` (such as `a is?
-\positive.real` or `A \:subset?:/ B`) are implicitly asserted as facts
-while checking `then:`."
+All five binding constructs (`forAll:`, `forArbitrary:`, `exists:`,
+`existsUnique:`, and `let:`, as well as `given:` and inline `\\forAll` /
+`\\exists` / `\\let`) also accept **variadic variable introductions** on
+the left-hand side of `is` or a quoted specification operator
+(`x[i_ := 1...n] is \set`, `x[i := 0...n] is \set`, `x[i_ := 1...] is \set`,
+`x... is \set`, `x...n is \set`, `a, x[i_ := 1...n] is \set`,
+`x[i_ := 1...n] \"in\" A`). `forAll:` accepts only `where:` (optional)
+and `then:` (required). It does not accept `suchThat:`. Predicate forms
+in `where:` (such as `a is? \positive.real` or `A \:subset?:/ B`) are
+implicitly asserted as facts while checking `then:`.
+
+**`forArbitrary:`** has the same syntax (`forArbitrary:` / optional
+`where:` / required `then:`) and the same type-checking scope rules as
+`forAll:`, but expresses a **choice-independent ambient witness**—stating
+mathematically that a witness satisfying `where:` exists *and* that
+`then:` holds for every such choice ($(\exists x.\, P(x)) \land (\forall
+x.\, P(x) \implies Q(x))$):
+
+```mlg
+[A \.set.union./ B]
+Defines: C is \set
+when: A, B is? \set
+expresses:
+. forArbitrary: U is \set
+  where:
+  . A \:subset?:/ U
+  . B \:subset?:/ U
+  then: C = \set@{c_ : c_ \"in\" U | (.c_ \"in\"? A.) \.or./ (.c_ \"in\"? B.)}
+Appendix:
+. called: \"union of $A?$ and $B?$\"
+. written: \"A? \cup B?\"
+```
+
+Because `forArbitrary:` asserts both existence and invariance under
+choice, it is **only allowed as a direct child of top-level body and
+assertion sections**: `expresses:`, `satisfies:`, `that:`, and top-level
+proposition `then:` (on `Axiom:`, `Theorem:`, and `Conjecture:`). Placing
+`forArbitrary:` inside `if:`, `then:` of `if:`/`forAll:`/`let:`, `iff:`,
+`not:`, `allOf:`, `anyOf:`, `oneOf:`, `where:`, `when:`, or `suchThat:` is
+rejected."
 Id: "0ac0cc04-79bc-4d0f-a94b-51173d7e9024"
 
 
@@ -102,6 +136,6 @@ Like `forAll:`, `let:` accepts optional `where:` and required `then:`
 predicate forms in `let:`'s `where:` (such as `a is? \positive.real` or
 `A \:subset?:/ B`) are implicitly asserted as facts while checking
 `then:`. Bindings are processed in order and cannot shadow a name
-already bound in an enclosing scope. All four constructs accept optional
+already bound in an enclosing scope. All five constructs accept optional
 `[label]` headings and `. [label]:` line labels."
 Id: "28109db1-e3c3-4147-8c28-4398ac50613c"

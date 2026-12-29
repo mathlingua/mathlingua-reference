@@ -9,10 +9,10 @@ more **sections** introduced by a label ending in `:`, and an optional final
 `Id:` section.
 
 ```mlg
-[\identity.element:of{G}]
-Defines: e \"in\" X
-when: G ::= (X, *, e) is \group
-expresses: e := e
+[\identity.element:of{G ::= (X, *, e)}]
+Defines: e' \"in\" X
+when: G is? \group
+expresses: e' = e
 Appendix:
 . called: \"identity element of $G?$\"
 Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
@@ -41,7 +41,7 @@ Mathlingua provides twenty-one top-level construct kinds:
 | **Bibliographic Entities** | `Person:`, `Resource:` |
 
 Within a top-level construct, sections must appear in the canonical order defined
-for that construct (for example, `when:` before `where:` before `satisfies:`
+for that construct (for example, `using:` before `when:` before `satisfies:`
 before `Appendix:` before `Id:`). Inside `Appendix:`, however, entries may
 appear in any order."
 Id: "dd9a6665-16f7-462a-b83f-188d7346cfac"
@@ -85,11 +85,11 @@ Text: "A section takes either an inline argument on the same line as its label o
 or more indented bullet items introduced by `. ` (a period followed by a space):
 
 ```mlg-fragment
-when: A, B is \set
+when: A, B is? \set
 
 when:
-. A is \set
-. B is \set
+. A is? \set
+. B is? \set
 ```
 
 Nested constructs (such as clauses inside `satisfies:` or entries inside

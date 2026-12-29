@@ -78,13 +78,14 @@ I := A \.intersection./ B            -- value definition
 a * b = b * a                        -- equality (and !=)
 
 -- Types, predicates, and witnesses
-x is \real                           -- type binding
-x is? \real                          -- type predicate (statement position)
+x is \real                           -- type binding (given:, forAll:, forArbitrary:, ...)
+A, B is? \set                        -- type predicate (when: and statement positions)
+f is? (_ \"in\" A) -> (_ \"in\" B)       -- structural type predicate (also x is? T)
 x[i_ := 1...n] is \set               -- variadic variable introduction (also x... is \set)
 x_[i := 1...n] is \set               -- variadic placeholder specifies (also x_... is \set)
 G is \monoid via (X, *, e)           -- subtype witness
 f is \(injective, surjective)::function:on{A}:to{B}
-f is \function:on{A?}:to{B?}         -- inferred parameters (also A \:subset:/ U?, x \"in\" U?)
+f is? \function:on{A?}:to{B?}        -- inferred parameters in when: (also A \:subset?:/ U?, x \"in\"? U?)
 
 -- Variadic curly headers, mapping parameters, and slice calls
 [\combine{a, x...}]                  -- mixed fixed + trailing variadic curly header (min arity 2)
@@ -150,6 +151,10 @@ Text: "Quantifiers and local bindings:
 
 ```mlg-fragment
 . forAll: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+
+. forArbitrary: <declaration>+       -- direct child of expresses:, satisfies:, that:, top-level then:
   where?: <clause>+
   then: <clause>+
 

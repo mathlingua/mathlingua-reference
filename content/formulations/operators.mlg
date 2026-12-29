@@ -66,31 +66,35 @@ two forms:
 
 1. **Quoted specification operators** wrap an operator name in double
    quotes, such as `x \"in\" X`. They are introduced by `Requires:` or
-   `Enables:` capabilities on a type or definition. An explicit predicate
-   form appends `?`: `x \"in\"? X`. Quoted specification operators such
-   as `x \"in\" X` may appear in both binding positions and statement
-   positions; `x \"in\"? X` is available whenever an explicit predicate
-   form is preferred.
+   `Enables:` capabilities on a type or definition. The predicate form
+   appends `?`: `x \"in\"? X` (supporting multi-subjects `a, b \"in\"? X`,
+   variadic slices `x[1...n] \"in\"? X`, arbitrary expression targets, and
+   `?`-inferred targets `x \"in\"? U?` inside `when:`). Inside `when:`,
+   only the predicate form `\"op\"?` is accepted (bare `\"op\"` is
+   rejected); in binding and statement positions, `x \"in\" X` is
+   permitted and `x \"in\"? X` is accepted wherever a predicate form is
+   used.
 
 2. **Infix specification commands** are enclosed in `\:` and `:/` for
-   binding positions, and `\:` and `?:/` for statement (predicate)
-   positions:
+   binding positions, and `\:` and `?:/` for `when:` and statement
+   (predicate) positions (also supporting multi-subjects `A, B \:subset?:/
+   U` and variadic slices):
 
 ```mlg-fragment
 A \:subset:/ B                -- binding / declaration form
-A \:subset?:/ B               -- statement / predicate form
+A \:subset?:/ B               -- when: / statement predicate form
 A \:(proper)::subset:/ B      -- refined binding form
-A \:(proper)::subset?:/ B     -- refined statement form
+A \:(proper)::subset?:/ B     -- refined predicate form
 ```
 
 Infix specification commands are declared with a `Declares:` heading such
 as `[A \:subset:/ B]` and may be refined with `Refines:` using `[A
 \:(proper)::subset:/ B]`. Just like `is` and `is?`, the non-predicate
-form `\:op:/` is rejected in pure statement positions (`then:`, `that:`,
-`if:`, `elseIf:`, `else:`, `iff:`, `not:`, `allOf:`, `anyOf:`, `oneOf:`,
-`equivalently:`), where `\:op?:/` must be used instead (`satisfies:` on
-`Declares:` and `Refines:` permits both). In assumption positions
-(`where:` on definitions, relations, propositions, `forAll:`, and `let:`,
-and `suchThat:` on `exists:` and `existsUnique:`),
-both forms are accepted and predicates are implicitly asserted as facts."
+form `\:op:/` is rejected in `when:` and in pure statement positions
+(`then:`, `that:`, `if:`, `elseIf:`, `else:`, `iff:`, `not:`, `allOf:`,
+`anyOf:`, `oneOf:`, `equivalently:`), where `\:op?:/` must be used instead
+(`satisfies:` on `Declares:` and `Refines:` permits both). In assumption
+positions (`where:` on propositions, `forAll:`, `forArbitrary:`, and
+`let:`, and `suchThat:` on `exists:` and `existsUnique:`), both forms are
+accepted and predicates are implicitly asserted as facts."
 Id: "afe8622d-46ab-4603-bd51-de229dd4951f"

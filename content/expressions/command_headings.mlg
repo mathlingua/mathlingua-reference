@@ -89,8 +89,8 @@ fixed-plus-variadic) constrains their variadic segments to equal length:
 [\linear.combination:coefficients{a...n}:vectors{v...n}]
 Defines: w is \vector:over{\reals}
 when:
-. a... is \real
-. v... is \vector:over{\reals}
+. a... is? \real
+. v... is? \vector:over{\reals}
 Appendix:
 . called: \"linear combination\"
 . written: \"a?{...+...}\"
@@ -109,7 +109,7 @@ A[(i_, j_) := (0, 0)...]
 
 At call sites, rows are separated by `;` and columns by `,` (or passed as
 a 2D slice `A[..., ...]`); every row must have the same nonzero length.
-Individual entries are addressed as `A[i, j]`, and `A[..., ...] is T` in
+Individual entries are addressed as `A[i, j]`, and `A[..., ...] is? T` in
 `when:` constrains every cell."
 Id: "9805ffcb-9782-450b-bf73-ca751b604caf"
 
@@ -131,7 +131,7 @@ another curly block:
 ```mlg
 [\partial.derivative{f(x_, y_)}:withRespectTo{f.x_}]
 Defines: g is \function:on{\reals \.cartesian.product./ \reals}:to{\reals}
-when: f is \(differentiable)::function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+when: f is? \(differentiable)::function:on{\reals \.cartesian.product./ \reals}:to{\reals}
 Appendix:
 . called: \"partial derivative with respect to the first variable\"
 . written: \"\frac{\partial}{\partial x_?} f?\"

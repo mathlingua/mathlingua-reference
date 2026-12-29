@@ -7,12 +7,12 @@ local aliases, writing overrides, bibliographic references, and metadata inside
 an optional `Appendix:` section placed immediately before `Id:`.
 
 ```mlg
-[\open.ball:around{x}:of.radius{r}:?in{M}]
+[\open.ball:around{x}:of.radius{r}:?in{M ::= (X, d)}]
 Defines: B := \set@{y_ : y_ \"in\" X | d(x, y_) < r}
 when:
-. M ::= (X, d) is \metric.space
-. x \"in\" X
-. r is \(positive)::real
+. M is? \metric.space
+. x \"in\"? X
+. r is? \(positive)::real
 Appendix:
 . called: \"open ball around $x?$ of radius $r?$@[M]{ in $M?$}\"
 . written: \"B_{r?}(x?)@[M]{^{M?}}\"

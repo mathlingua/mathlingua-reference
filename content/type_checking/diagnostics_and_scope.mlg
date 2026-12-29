@@ -36,8 +36,12 @@ Text: "- **Collection integrity**: Validates `mlg.json` (all five required
   / component / `implicitly:` / `explicitly:` rules and inherited
   supertype refinement `when:` requirements, checks `Equivalent:` member
   kind / shape / capability / explicit-or-inferred-type agreement (over
-  both prefix and infix commands), enforces statement-position vs.
-  binding-position rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`), checks
+  both prefix and infix commands), enforces `when:` predicate-only rules
+  (`is?`, `\"op\"?`, `\:op?:/`, rejecting bare declarations and restricting
+  `?`-inferred holes to `when:` / bindings), enforces `forArbitrary:`
+  placement restrictions (`expresses:`, `satisfies:`, `that:`, and
+  top-level `then:` only), enforces statement-position vs. binding-position
+  rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`), checks
   `\\symbol:for` / `\\value:for` / `\\symbolicForm:of` and `freshFor`
   operand types (`\\symbol` and `\\symbolicForm`), checks `Realizes:`
   completeness, resolves specification-operator and member capabilities
