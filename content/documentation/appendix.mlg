@@ -74,11 +74,19 @@ Text: "Each of the five lowercase containers may appear at most once inside
 ```mlg-fragment
 Appendix:
 . justification:
-  . for?: (:label:)
-    have: <clause>+
-    asserting?: <clause>+
-    by?: <expression>+
-    because?: <clause-or-text>+
+  . have: <clause>
+    for?: (:label:)
+    by: <theorem-or-label>
+  . have: <clause>
+    for?: (:label:)
+    because:
+    . notice: <clause>
+      by: <theorem-or-label>
+      thus: <clause>
+      by: <theorem-or-label>
+  . have: <clause>
+    because:
+    . unverified: \"optional note\"
 . aliases:
   . alias: <expression-or-spec-alias>
     written?: <text>+
@@ -93,9 +101,11 @@ Appendix:
   . version: <text>
 ```
 
-- **`. justification:`** — justified `have:` entries referencing labels defined
-  elsewhere in the item (`for:` is optional when a `[label]` heading is
-  used on the entry).
+- **`. justification:`** — verified `have:` entries (`have:` first, with
+  optional `for: (:label:)` targeting nested scopes, proved via `by:`
+  theorem/axiom/label citations, `because:` backward `. have:` sub-goals
+  or `. notice:`/`thus:` forward chains, or `. unverified:` with a
+  warning).
 - **`. aliases:`** — item-local `. alias:` groups holding expression
   aliases (`:=>` for plain names, functions, unary/binary operators,
   prefix commands, or infix commands) or specification-operator aliases

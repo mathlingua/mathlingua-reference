@@ -15,7 +15,7 @@ alpha-normalized quantifiers). Facts enter scope from headings, `using:`,
 builtins (`\\forAll`, `\\exists`, `\\existsUnique`, `\\let`, `\\if`,
 `\\have`, `\\piecewise`, `\\and`, `\\allOf`, `\\or`, `\\anyOf`),
 structural expansions (`::=`), value assignments (`:=`), `=` hypotheses,
-and `asserting:` clauses on `have:`."
+and verified `Appendix: . justification:` entries."
 Id: "17f55f9b-f032-44fc-8cfc-939364ee0779"
 
 
@@ -150,12 +150,13 @@ through conjunctions (`allOf:`, `equivalently:`, `\\and{...}`,
 `\\allOf{...}`)—are validated and **implicitly asserted as true**, so
 predicate forms such as `A \:subset?:/ U`, `x \"in\"? X`, or
 `f is? \(injective)::function` establish their underlying facts for
-downstream type checks without repeating them in `have:` / `asserting:`.
-General mathematical preconditions in `when:` (such as `b != 0` or
-`x > 0`) are scope- and type-checked inside the item alongside predicate
-type requirements. When an extra local fact is needed mid-body or to
-resolve a unification conflict, supply it with a `have:` clause carrying
-`asserting:`."
+downstream type checks automatically. General mathematical preconditions
+in `when:` (such as `b != 0` or `x > 0`) are scope- and type-checked
+inside the item alongside predicate type requirements. When an extra
+derived fact is needed (for example to bridge a multi-step deduction or
+resolve a unification conflict), add a verified `have:` entry inside
+`Appendix: . justification:` (or synthesize it automatically with
+`mlg justify`)."
 Id: "f5c35b3a-7c9d-4c61-995e-d1b4758b2f6d"
 
 
@@ -167,7 +168,8 @@ Text: "The checker maintains a local propositional fact store paired with an
 **Equality with Uninterpreted Functions (EUF)** congruence-closure engine:
 
 - **Equality congruence (`=` and `:=`)**: Equalities assumed in `when:`,
-  `where:`, `if:`, `suchThat:`, `allOf:`, `asserting:`, and `:=` bindings
+  `where:`, `if:`, `suchThat:`, `allOf:`, verified `Appendix:`
+  `. justification:` entries, and `:=` bindings
   merge their operands into EUF equivalence classes. Congruence closure
   derives equalities across function calls (`a = b` implies `f(a) = f(b)`,
   and `f = g` implies `f(x) = g(x)`), commands, operators, member access,
@@ -205,3 +207,32 @@ Text: "The checker maintains a local propositional fact store paired with an
   set builders, and mapping literals are alpha-normalized so renamed
   binders match cleanly."
 Id: "fa52b414-8eba-43d2-9e95-64e7c19d7006"
+
+
+SectionTitle: "Verified Justifications and Offline `mlg justify`"
+Id: "7c49c8ca-747f-4bdf-8a2a-c7393bcc6e16"
+
+
+Text: "Because `mlg check` never performs global theorem search during live
+checking, multi-step mathematical deductions are supplied explicitly in
+`Appendix: . justification:` and verified locally:
+
+- Each `have:` entry (`for?: (:label:)` for nested scopes) is verified via
+  `by: \thm` (bare, parameterized, or explicitly instantiated with
+  `#given{...}`), `by: (:label:)` (citing an in-scope labeled fact),
+  `because:` sub-proofs (backward `. have:` branches and contiguous
+  `. notice:`/`thus:` forward chains), or `because: . unverified:` (which
+  accepts the fact with a warning and displays an **Unverified** card
+  badge in `mlg view`).
+- `by: \thm` unifies the cited `Axiom:` or `Theorem:` conclusion under
+  EUF, locally solves premise-only variables from facts in scope, and
+  checks every instantiated premise with the local propositional/EUF
+  prover. `Conjecture:` citations, self-justification, and cyclic
+  justification graphs across theorems are rejected.
+- The offline `mlg justify` subcommand collects unsatisfied requirement
+  obligations, performs iterative-deepening Horn-rule search (default
+  `--max-depth 3`) across the collection's `Axiom:` and `Theorem:` items,
+  auto-generates unique labels (`[:auto.1:]`, etc.) for unlabeled nested
+  scopes, and writes minimal verified `justification:` entries back to
+  source."
+Id: "f07f421e-5abd-4b60-8ea6-946c7fec0f78"

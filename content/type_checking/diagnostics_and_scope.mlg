@@ -55,6 +55,12 @@ Text: "- **Collection integrity**: Validates `mlg.json` (all five required
   `. references:` against defined `Resource:` entries (including optional
   `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and `:offset{}` locator
   parameters), and validates `@person` / `#topic` references.
+- **Verified justifications**: Checks every `Appendix: . justification:`
+  entry (`have:` first, optional `for: (:label:)`, `by:` theorem/axiom or
+  local label citations, `because:` backward `. have:` sub-goals and
+  `. notice:`/`thus:` forward chains), rejects `Conjecture:` citations,
+  self-justification, cyclic justification graphs, and dangling `for:`
+  labels, and emits warnings for `. unverified:` drafting steps.
 - **Rendered LaTeX**: When a collection has no blocking errors, validates every
 rendered formula through KaTeX and reports malformed LaTeX as warnings."
 Id: "065cedd3-d1ce-450b-a9e6-0f869d4cbb64"

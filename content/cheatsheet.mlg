@@ -51,7 +51,10 @@ Appendix:
 . related: <text>+
 . discoverer: <text>*
 . justification:
-  . <have-entry>+
+  . have: <clause>
+    for?: (:label:)
+    by?: <theorem-or-label>
+    because?: <sub-proof-or-unverified>
 . aliases:
   . alias: <expression-or-spec-alias>
     written?: <text>+
@@ -198,11 +201,6 @@ Logical connectives, conditionals, and assertions:
 
 . have: <clause>+
   iff: <clause>+
-
-. have: <clause>+
-  asserting?: <clause>+
-  by?: <expression>+
-  because?: <clause-or-text>+
 ```
 
 Builtins (arguments inside `{...}` are semicolon-separated `;`):
@@ -291,6 +289,7 @@ Id: "d9c7e847-a6ef-4baa-a149-708e96d93afb"
 Text: "```text
 mlg init
 mlg check [--watch] [PATH...]
+mlg justify [--max-depth N] [--dry-run] [--diff] [PATH...]
 mlg format
 mlg id
 mlg view [--port PORT] [--watch]

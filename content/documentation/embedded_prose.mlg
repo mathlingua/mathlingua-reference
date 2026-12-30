@@ -4,7 +4,7 @@ Id: "6e705217-71bf-4d2a-a627-437d108914b6"
 
 Text: "Quoted text across Mathlingua items (including `Text:`, `Proof:`,
 `Title:`, `SectionTitle:`, `SubsectionTitle:`, `description:`, `overview:`,
-`biography:`, `because:`, `Example:`, and `_preface_.mlg`) supports
+`biography:`, `Example:`, and `_preface_.mlg`) supports
 checked embedded Mathlingua fragments, theorem references, labeled
 quotations, and lexical scope markers alongside standard Markdown."
 Id: "14d96273-d0c2-4fe3-a5a9-74eb67302b93"

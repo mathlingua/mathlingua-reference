@@ -77,3 +77,36 @@ that lack one across both source `.mlg` files and `_preface_.mlg` files in
 the collection. `mlg id` is the only command that appends missing `Id:`
 sections, and it does not reformat surrounding prose or blank lines."
 Id: "17773428-61b5-4117-a755-1b1d5a5295ea"
+
+
+SectionTitle: "`mlg justify`"
+Id: "43fd174e-95ea-452e-a726-fa2b78df0264"
+
+
+Text: "```text
+mlg justify [--max-depth N] [--dry-run] [--diff] [PATH...]
+```
+
+Offline obligation-driven justification synthesizer. Runs a semantic pass
+to collect unsatisfied requirement obligations, searches the collection's
+`Axiom:` and `Theorem:` items via iterative-deepening backward chaining
+over Horn-shaped rules (skipping `Conjecture:`, cycles, and existential /
+disjunctive conclusions), and inserts minimal verified entries into each
+item's `Appendix: . justification:` section.
+
+- **`--max-depth N`** sets the maximum backward-chaining proof depth
+  (default `3`).
+- **`--dry-run`** previews the synthesized changes without modifying any
+  source files.
+- **`--diff`** prints a unified diff of every proposed edit.
+- **`[PATH...]`** restricts synthesis to the specified files while still
+  indexing `Axiom:` and `Theorem:` items from the entire collection.
+
+Solutions are ranked deterministically by shortest depth, fewest total
+steps, `Axiom:` over `Theorem:`, `toc`-earlier order (preferred, not
+required, so later acyclic theorems can still be cited), and alphabetical
+signature. When an obligation references variables bound inside an
+unlabeled nested scope (`forAll:`, `let:`, `exists:`, etc.), `mlg justify`
+automatically inserts a unique label (such as `[:auto.1:]`) and targets it
+with `for: (:auto.1:)` so the file checks immediately."
+Id: "35eb64f5-01f9-4e18-8a90-b029161e3a5b"

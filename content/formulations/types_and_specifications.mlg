@@ -63,7 +63,6 @@ using: <declaration>+
 given: <declaration>+
 where: <clause>+
 suchThat: <clause>+
-asserting: <clause>+
 forAll: <declaration>+
 forArbitrary: <declaration>+
 exists: <declaration>+
