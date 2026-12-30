@@ -115,28 +115,42 @@ Appendix:
 Id: "b1a0586c-18ce-430b-922c-191774a5c643"
 
 
-SectionTitle: "Coercions (`\type@value`)"
+SectionTitle: "Literal Typing (`\type@<literal>`) and Views (`as` / `through`)"
 Id: "67279915-ac12-41b7-8120-dc28e88ff5d1"
 
 
-Text: "A **coercion** constructs or views a value at a target nominal type using
-`@`:
+Text: "Mathlingua separates **typing a literal** (`\type@<literal>`) from
+**viewing an already-typed expression at another type** (`as` / `through`):
+
+- **Literal typing (`\type@<literal>`)** is permitted **only** when the
+  right-hand side is a literal: a set `{...}`, mapping `(x_) => ...` or
+  sugar `[x_]{...}`, tuple `(a, b)`, or numeric literal (`12`, `-12`,
+  `3.14`). Writing `x := \foo@(a, b)` gives `x` the same type as
+  `x := (a, b) is \foo`. Applying `\type@...` to a variable or general
+  non-literal expression (such as `\rational@n`) is an error:
 
 ```mlg-fragment
 \set@{x_ : x_ \"in\" A | x_ > 0}
-\rational@n
+\pair@(a, b)
+\integer@12
 \function@((x_, y_) => x_ + y_)
 \function@[x_, y_]{x_ + y_}
 ```
 
-Coercions also support mapping-literal sugar (`\cmd@[lhs]{rhs}` desugars
-to `\cmd@((lhs) => rhs)`). A coercion `\type@value` succeeds when:
+- **View coercions (`x as \type`, `x through \view`, `x as \bar through \view`)**
+  operate **only** on already-typed expressions (never raw untyped set,
+  mapping, or tuple literals):
+  - `x as \foo` applies a canonical `Views:` path from `x`'s type to `\foo`
+    (emitting a warning if two or more distinct canonical paths exist).
+  - `x through \view:given{B}` applies an explicit named `Views:` construct
+    (optionally supplying `#using{...}` bindings).
+  - `x as \bar through \view:given{B}` pins the target type explicitly to
+    disambiguate bidirectional self-views or constrain target `using:`
+    parameters.
 
-1. `value` is a collection literal `{...}` (which is accepted directly as
-   a coerced collection) or a tuple/function literal that structurally
-   satisfies `\type` or matches a `from:` rule in `Enables:`;
-2. `value` already has type `\type` or reaches `\type` along `extends:`
-   chains; or
-3. `value`'s type exposes an applicable `view:` entry inside `Enables:` targeting
-   `\type`."
+```mlg-fragment
+n as \rational
+v through \vector.coords:given{B}
+w as \vector.space:over{K} through \vector.coords:given{B}
+```"
 Id: "9f05f85a-4978-432d-bf33-f63dc124fd42"

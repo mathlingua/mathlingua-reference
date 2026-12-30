@@ -29,14 +29,14 @@ enclosed in `[` and `]` (for example `[\group]`, `[$rudin.principles]`, or
 `[@euclid]`). The **first section label** always determines the kind of construct,
 never the heading.
 
-Mathlingua provides twenty-one top-level construct kinds:
+Mathlingua provides twenty-two top-level construct kinds:
 
 | Category | Top-Level Constructs |
 | :--- | :--- |
 | **Prose** | `Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:` |
 | **Definitions & Types** | `Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`, `Disambiguates:` |
 | **Propositions & Examples** | `Axiom:`, `Theorem:`, `Conjecture:`, `Example:` |
-| **Relationships & Taxonomy** | `Relation:`, `Equivalent:`, `Topic:` |
+| **Relationships & Taxonomy** | `Relation:`, `Equivalent:`, `Views:`, `Topic:` |
 | **Notation & Literals** | `Writing:`, `Specify:` |
 | **Bibliographic Entities** | `Person:`, `Resource:` |
 
@@ -71,7 +71,7 @@ or more).
 | `<text>` | A double-quoted (`\"...\"`) or triple-quoted (`\"\"\"...\"\"\"`) prose or Markdown string. |
 | `<uuid>` | A double-quoted 36-character hex UUID string (`\"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"`). |
 | `<requires-entry>` | A `. capability:` or `. definition:` entry inside `Requires:`. |
-| `<enables-entry>` | A `. capability:`, `. from:`, or `. view:` entry inside `Enables:`. |
+| `<enables-entry>` | A `. capability:` or `. from:` entry inside `Enables:`. |
 | `<appendix-entry>` | A documented entry (`. called:`, `. written:`, `. description:`, etc.) or container (`. references:`, `. aliases:`, `. writing:`, `. justification:`, `. metadata:`). |
 | `<refines-appendix-entry>` | An `Appendix:` entry for `Refines:` (using `. adjective:` in place of `. called:`). |"
 Id: "762e4e63-ff62-4b15-bb26-17ab276e8cae"

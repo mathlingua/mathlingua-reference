@@ -81,18 +81,27 @@ Text: "- **Capabilities and member resolution**: Capabilities from `Requires:`
   component access (`\integers..Z`) resolve through the owner's declared
   structure and capabilities. Capabilities declared under `from:` apply
   only to collection literals, not opaque variables.
-- **Coercions (`\type@value`)**: Succeed when `value` is a collection
-  literal, matches a `from:` rule in `Enables:`, structurally satisfies
-  `\type`, already reaches `\type` via `extends:`, or exposes an
-  applicable `view:` entry inside `Enables:`.
-- **Views (`view:` inside `Enables:`)**: Allow an instance to satisfy command
-  requirements, `\type@value` coercions, and infix specification operand
-  types at the view's target type (a direct `view:` on a `Defines:` or
-  `Realizes:` value is also considered directly without recursive view
-  chaining). If the view expression is a name or tuple of names, facts
-  follow through those concrete components; otherwise only the advertised
-  type is known. Views **never** select overloaded operators or
-  `Disambiguates:` branches."
+- **Literal typing (`\type@<literal>`)**: Permitted only when the
+  right-hand side is a literal (set `{...}`, mapping `(x_) => ...` or
+  `[x_]{...}`, tuple `(a, b)`, or numeric literal `12`, `-12`, `3.14`),
+  assigning `\type` to that literal value. Non-literal operands such as
+  variables are rejected (use `as` or `through` instead).
+- **Views (top-level `Views:`)**:
+  - `canonically:` views fire **both** implicitly at command and
+    infix-specification call sites and explicitly via `x as \foo`. They
+    chain transitively with cycle detection across directed and
+    bidirectional canonical views; if two or more distinct canonical paths
+    establish the same target, checking succeeds with a **warning** naming
+    the competing paths.
+  - Non-canonical views never fire implicitly; they are applied explicitly
+    via `x through \view:given{B}` or `x as \bar through \view:given{B}`
+    (optionally supplying `#using{...}` bindings to pin target `using:`
+    parameters).
+  - Direct views on concrete `Defines:` / `Realizes:` values (`from: R := \reals`
+    or destructuring `from: Nb ::= (N, Z) := \naturals`) propagate
+    component facts through simple `through:` expressions.
+  - Views **never** select overloaded operators or `Disambiguates:`
+    branches."
 Id: "a63652fa-305f-4ce3-9777-16955501330e"
 
 

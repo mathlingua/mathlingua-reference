@@ -110,7 +110,7 @@ Text: "Three mechanisms introduce implicit parameters that behave uniformly as
 At a call site, the checker matches every requirement mentioning an implicit
 parameter against known facts about the bound arguments—backtracking across
 multiple candidate witnesses when needed and expanding through `extends:`,
-`Refines:`, `view:` entries in `Enables:`, and `Equivalent:`:
+`Refines:`, canonical `Views:`, and `Equivalent:`:
 
 ```mlg-fragment
 [A \.union./ B]
@@ -130,7 +130,7 @@ when:
 - **Unassigned parameters**: If no fact pins a `using:` or optional-tail
   parameter to a concrete value, leaving it unsolved is allowed provided all
   accumulated type constraints on it are mutually compatible under `extends:`,
-  `Refines:`, `view:`, and `Equivalent:`. Incompatible constraints (such as
+  `Refines:`, canonical `Views:`, and `Equivalent:`. Incompatible constraints (such as
   `\set` and `\number` with no connecting relationship) produce a type error."
 Id: "949ffbfd-eeeb-4b51-9c02-0d6c7494f76f"
 

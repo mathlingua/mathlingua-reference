@@ -45,7 +45,9 @@ Id: "20b02f79-b1db-4c8f-b257-e6633f40b83a"
 Text: "| Entry | Multiplicity | Role |
 | :--- | :--- | :--- |
 | `. called:` | one or more | Human-readable prose name(s) (may include an optional nested `written:` pairing a notation with that name). Not allowed on `Refines:`. |
-| `. written:` | one or more | LaTeX math-mode rendering template(s). |
+| `. written:` | one or more | LaTeX math-mode rendering template(s) (not allowed on bidirectional `Views:`). |
+| `. forwardWritten:` | one or more | LaTeX math-mode rendering template(s) for the forward (`between:` → `and:`) direction of a bidirectional `Views:` item. |
+| `. reverseWritten:` | one or more | LaTeX math-mode rendering template(s) for the reverse (`and:` → `between:`) direction of a bidirectional `Views:` item. |
 | `. adjective:` | one or more | Adjective name(s) for `Refines:` items (required on `Refines:`, forbidden elsewhere). |
 | `. writing:` (with `as:`) | mapping form + `as: <text>+` | Math-mode LaTeX rendering template(s) for a mapping-shaped `Declares:` item (taking its placeholder form such as `x(i_)` or named invocation form such as `x(i)`). Semantically valid only on mapping-shaped `Declares:` items. |
 | `. overview:` | single text | Short summary of the item. |
@@ -122,5 +124,7 @@ Text: "| Construct Kind | Documented Entries | Containers Allowed |
 | `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | All five containers |
 | `Example:` | None | All five containers |
 | `Equivalent:` | Standard | `justification:` and `references:` only |
+| `Views:` (directed) | Standard (with `called:` and `written:` optional; rejects `forwardWritten:`/`reverseWritten:`) | All five containers |
+| `Views:` (bidirectional) | Standard with `forwardWritten:` and `reverseWritten:` in place of `written:` (all optional) | All five containers |
 | `Topic:` | `called:` only | None |"
 Id: "bc57ae48-5dbd-4311-873d-771a31e6e4f1"

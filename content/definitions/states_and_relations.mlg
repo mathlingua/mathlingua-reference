@@ -1,11 +1,11 @@
-Title: "States, Disambiguates, Relations, and Topics"
+Title: "States, Disambiguates, Relations, Views, and Topics"
 Id: "12c18d4c-e70f-4e34-8de6-cb506e25b2f7"
 
 
 Text: "Beyond nominal types (`Declares:`), objects (`Defines:` / `Realizes:`),
-and adjectives (`Refines:`), five top-level constructs capture reusable
-predicates, operator overloading, conceptual links, equivalences, and
-taxonomy."
+and adjectives (`Refines:`), six top-level constructs capture reusable
+predicates, operator overloading, conceptual links, equivalences,
+type views, and taxonomy."
 Id: "68c1ed1f-9cd7-45c4-9c84-4400785847d5"
 
 
@@ -97,8 +97,7 @@ For a plain binary operator such as `x + y`, resolution checks:
 4. only when no item-local binding, item-local alias, or `Disambiguates:`
    entry exists does the checker look up a common-owner capability.
 
-Views declared in `Enables:` are not used to select `Disambiguates:`
-branches."
+Canonical `Views:` are not used to select `Disambiguates:` branches."
 Id: "ecc3ced3-728b-43ba-82fa-763f51495779"
 
 
@@ -201,6 +200,118 @@ linking references to the `Equivalent:` item itself; an explicit
 `Appendix:` is present on `Equivalent:`, it accepts standard documented
 entries plus `justification:` and `references:` only."
 Id: "7da4d561-66c6-4b57-bb15-79ce66286892"
+
+
+SectionTitle: "`Views:`"
+Id: "78ae4d14-b863-4f4c-a6de-2ca9f8e526a8"
+
+
+Text: "`Views:` declares a first-class relationship stating that one mathematical
+object or type can be viewed as another—either **directed** (`from:` / `to:`)
+or **bidirectional** (`between:` / `and:`):
+
+```mlg-fragment
+-- Directed form
+[<command-heading>]
+Views:
+canonically?:
+using?: <declaration>+
+when?: <clause>+
+from: <view-endpoint>
+where?: <clause>+
+to: <view-endpoint>
+through?: <to-subj> := <expression>
+means?: <clause>+
+Appendix?: <views-directed-appendix-entry>+
+Id?: <uuid>
+
+-- Bidirectional form
+[<command-heading>]
+Views:
+canonically?:
+using?: <declaration>+
+when?: <clause>+
+between: <view-endpoint>
+where?: <clause>+
+and: <view-endpoint>
+where?: <clause>+
+through?:
+. <and-subj> := <expression>
+. <between-subj> := <expression>
+means?: <clause>+
+Appendix?: <views-bidirectional-appendix-entry>+
+Id?: <uuid>
+```
+
+```mlg
+[\integer.to.rational]
+Views:
+canonically:
+from: n is \integer
+to: r is \rational
+through: r := \as.rational{n}
+means: n \.embedded.to./ r
+Appendix:
+. called: \"integer as rational\"
+. written: \"\iota(n?)\"
+
+[\vector.coords:given{B}]
+Views:
+using:
+. K is \field
+. V is \vector.space:over{K}
+when:
+. B is? \basis:of{V}
+between: v is \vector.space:over{K}
+and: w is \coord.space:over{K}
+through:
+. w := \coords:using{B}{v}
+. v := \from.coords:using{B}{w}
+Appendix:
+. forwardWritten: \"[v?]_{B?}\"
+. reverseWritten: \"\Phi_{B?}^{-1}(w?)\"
+```
+
+Key rules for `Views:`:
+
+- **Endpoints (`from:` / `to:` or `between:` / `and:`)**: Each endpoint must
+  declare a single subject symbol (distinct across the two endpoints) and may
+  state a type or refined type (`n is \integer`), a tuple destructuring
+  (`M ::= (X, d) is \metric.space`), a specification declaration
+  (`H \:subgroup:/ G`, `v \"in\" V`), or a concrete defined value binding directly
+  to a `Defines:` or `Realizes:` command (`R := \reals`, `P := \pair:on{a}:and{b}`,
+  with plain parameter arguments only—compound expressions such as
+  `R := \reals + \one` are rejected).
+- **Endpoint conditions (`where:`)**: In directed `Views:`, `where:` is
+  permitted **only** after `from:` (not after `to:`; place guaranteed
+  properties of the result in `means:`). In bidirectional `Views:`, each of
+  `between:` and `and:` accepts its own optional `where:`.
+- **`canonically:`**: Marks a view as canonical so it fires both implicitly
+  at command and infix-specification call sites and explicitly via `x as \foo`.
+  A `canonically:` view cannot declare heading parameters (though it may still
+  have `using:` parameters inferred from its endpoints). Canonical views chain
+  transitively with cycle detection; if two or more distinct canonical paths
+  establish the same view, `mlg check` succeeds and emits a **warning** naming
+  the competing paths so the author can disambiguate explicitly with `through`.
+- **`through:` and `means:`**: Both are optional. When `through:` is present,
+  directed `Views:` supply one equation (`<to-subj> := <expr>`) and
+  bidirectional `Views:` supply both (`<and-subj> := <expr>` and
+  `<between-subj> := <expr>`), each type-checked against its target endpoint.
+- **`Appendix:` and rendering**: Directed `Views:` accept optional `written:`
+  (whose template placeholders may reference only heading parameters and the
+  `from:` subject) and reject `forwardWritten:` / `reverseWritten:`.
+  Bidirectional `Views:` accept optional `forwardWritten:` (heading parameters
+  and `between:` subject) and `reverseWritten:` (heading parameters and `and:`
+  subject) and reject `written:`. Both `called:` and written templates are
+  optional; an omitted written template defaults to identity (`\"x?\"`), and
+  omitting `called:` displays only the written form in the card title.
+- **Explicit use (`as` and `through`)**: Apply a canonical view explicitly with
+  `x as \foo`, apply any named view with `x through \view:given{B}`, or pin a
+  target type (and disambiguate bidirectional self-views or unconstrained target
+  `using:` parameters) with `x as \bar through \view:given{B}` (or
+  `#using{...}`). `as` and `through` operate only on already-typed expressions
+  (never raw set, mapping, or tuple literals)."
+Id: "6f9bd1f6-179b-4ce5-859a-73d5d5f08ba8"
 
 
 SectionTitle: "`Topic:`"

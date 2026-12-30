@@ -29,6 +29,7 @@ Text: "| Construct | Heading | Purpose |
 | `Example:` | `<command-heading>?` | Interleaved Markdown prose and checked clauses |
 | `Relation:` | none | Directed or undirected conceptual link |
 | `Equivalent:` | `<command-heading>` | Interchangeable command expressions |
+| `Views:` | `<command-heading>` | Directed (`from:`/`to:`) or bidirectional (`between:`/`and:`) type/value view |
 | `Topic:` | `[#topic]` | Taxonomy category |
 | `Writing:` | none | Collection-wide writing aliases |
 | `Specify:` | none | Numeric literal type bindings |
@@ -62,8 +63,9 @@ Appendix:
   . version: <text>
 ```
 
-(`Refines:` uses `. adjective: <text>+` in place of `. called:`, and `Topic:`
-accepts only `. called:`.)"
+(`Refines:` uses `. adjective: <text>+` in place of `. called:`;
+bidirectional `Views:` uses `. forwardWritten:` / `. reverseWritten:` in
+place of `. written:`; and `Topic:` accepts only `. called:`.)"
 Id: "ca2ae53c-81f4-4ce7-9e14-5fde2ece9135"
 
 
@@ -119,7 +121,9 @@ alias: A - B :=> A \.set.minus./ B   -- item-local operator/command alias (overr
 alias: A \.cup./ B :=> A \.set.union./ B
 \integers..`+`                       -- backtick-stropped member access
 f[|x_ := a|]                         -- named function call
-\rational@n                          -- coercion
+\integer@12  /  \pair@(a, b)         -- literal typing (`@` is literal-only)
+n as \rational                       -- canonical view coercion
+v through \vector.coords:given{B}    -- explicit view coercion (`as \bar through \view` to pin target)
 (. a + b .) / c                      -- invisible grouping
 ```"
 Id: "a4e4a118-79b0-476c-a0e9-89c5fe92c2a1"
@@ -138,8 +142,9 @@ Text: "1. `=>` (right)
 7. `^` (right)
 8. `|op|` named infix ops (left)
 9. Unary prefix `+`, `-`, `op|` (right)
-10. Postfix `x |op` (non-assoc)
-11. Atoms: names, literals, calls, indexing, slices, member access, coercions, builtins, tuples, sets, grouping"
+10. View coercions `x as \foo`, `x through \view`, `x as \bar through \view` (non-assoc)
+11. Postfix `x |op` (non-assoc)
+12. Atoms: names, literals, calls, indexing, slices, member access, literal typing `\type@<literal>`, builtins, tuples, sets, grouping"
 Id: "2d544272-4bc8-4a5f-80ae-b91e924d2760"
 
 
