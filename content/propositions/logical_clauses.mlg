@@ -92,7 +92,12 @@ section at the same indentation level:
   elseIf: x = 0
   then: y = 0
   else: y = -1
-```"
+```
+
+Each `elseIf:` and `else:` branch automatically assumes the negations of all
+preceding `if:`/`elseIf:` guards (so the `else:` branch above knows both
+`not: x > 0` and `x != 0`), and clauses in `allOf:` / `anyOf:` short-circuit
+left-to-right."
 Id: "e38c58f1-658a-473f-86b0-fa50c14dfdf0"
 
 
