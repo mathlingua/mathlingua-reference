@@ -1,0 +1,194 @@
+Title: "Quantifiers and Local Bindings"
+Id: "ec4584c8-961f-4ccd-ac23-44fd1b46c12d"
+
+
+Text: "Logical connectives combine claims about symbols that are already in
+scope, but nearly every interesting mathematical statement introduces local
+variables of its own—\"for every pair of distinct elements\", \"there exists a
+unique identity\", \"for an arbitrary ambient superset\", or \"let $m$ be the
+midpoint\". Five structural clause constructs introduce bound variables inside
+`expresses:`, `satisfies:`, `that:`, `then:`, and nested clauses:
+
+```mlg-fragment
+. forAll: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+
+. forArbitrary: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+
+. exists: <declaration>+
+  suchThat?: <clause>+
+
+. existsUnique: <declaration>+
+  suchThat?: <clause>+
+
+. let: <declaration>+
+  where?: <clause>+
+  then: <clause>+
+```
+
+Notice the clean pairing of auxiliary sections across the five constructs:
+`forAll:`, `forArbitrary:`, and `let:` take an optional `where:` and a required
+`then:` (never `suchThat:`), whereas `exists:` and `existsUnique:` take an
+optional `suchThat:` (never `then:`)."
+Id: "0454105d-4968-4274-a7a7-a2f905dc63b7"
+
+
+SectionTitle: "Universal Quantification (`forAll:`)"
+Id: "70e64847-9ccf-4774-8c3a-26d5a5c2fdd7"
+
+
+Text: "`forAll:` binds one or more variables, optionally filters them with
+`where:`, and asserts one or more clauses in `then:`. For example, stating that
+a function sends distinct inputs to distinct outputs—or quantifying over an
+indexed family of sets—looks like this:
+
+```mlg-fragment
+. forAll: a, b \"in\" X
+  where: a != b
+  then: f(a) != f(b)
+
+. forAll: x[i_ := 1...n] is \set
+  then:
+  . x[1...n] is? \set
+```
+
+`forAll:` accepts only `where:` (optional) and `then:` (required); it rejects
+`suchThat:`. Any predicate forms in `where:` (such as `a is? \positive.real` or
+`A \:subset?:/ B`) are implicitly asserted as facts while checking `then:`.
+
+The second example above illustrates **variadic variable introductions**. All
+five binding constructs (`forAll:`, `forArbitrary:`, `exists:`, `existsUnique:`,
+and `let:`, as well as `given:` and inline `\\forAll` / `\\exists` / `\\let`)
+accept variadic introductions on the left-hand side of `is` or a quoted
+specification operator—including `x[i_ := 1...n] is \set`,
+`x[i := 0...n] is \set`, `x[i_ := 1...] is \set`, `x... is \set`,
+`x...n is \set`, `a, x[i_ := 1...n] is \set`, and `x[i_ := 1...n] \"in\" A`
+(see **Numeric Literals and Variadic Indices** for full indexing and typing
+rules)."
+Id: "b0af89d8-8794-4699-a244-f3586ebc00f3"
+
+
+SectionTitle: "Choice-Independent Witnesses (`forArbitrary:`)"
+Id: "c2929f1a-b38e-4d13-aa5e-edf6df56bee0"
+
+
+Text: "Sometimes a mathematical definition or assertion needs an auxiliary object
+that must *exist*, yet the resulting claim must not depend on *which* valid
+object was chosen. Consider defining the union $A \cup B$ by comprehension
+inside an ambient superset $U$ containing both $A$ and $B$: you want to state
+both that such a superset $U$ exists *and* that the resulting set $C$ is the
+same for every valid choice of $U$.
+
+That is precisely the role of `forArbitrary:`:
+
+```mlg
+[A \.set.union./ B]
+Defines: C is \set
+when: A, B is? \set
+expresses:
+. forArbitrary: U is \set
+  where:
+  . A \:subset?:/ U
+  . B \:subset?:/ U
+  then: C = \set@{c_ : c_ \"in\" U | (.c_ \"in\"? A.) \.or./ (.c_ \"in\"? B.)}
+Appendix:
+. called: \"union of $A?$ and $B?$\"
+. written: \"A? \cup B?\"
+```
+
+`forArbitrary:` shares the exact same syntax (`forArbitrary:` / optional
+`where:` / required `then:`) and the same type-checking scope rules as
+`forAll:`, while expressing mathematically that a witness satisfying `where:`
+exists and that `then:` holds for every such choice:
+$(\exists x.\, P(x)) \land (\forall x.\, P(x) \implies Q(x))$.
+
+Because `forArbitrary:` asserts both existence and invariance under choice, its
+placement is strictly restricted: it is **only allowed as a direct child of
+top-level body and assertion sections**:
+
+- `expresses:`
+- `satisfies:`
+- `that:`
+- top-level proposition `then:` (on `Axiom:`, `Theorem:`, and `Conjecture:`)
+
+Placing `forArbitrary:` inside `if:`, the `then:` of `if:`/`forAll:`/`let:`,
+`iff:`, `not:`, `allOf:`, `anyOf:`, `oneOf:`, `where:`, `when:`, or `suchThat:`
+is rejected."
+Id: "8bbcd0d0-8582-467c-9877-2e0cd72e235a"
+
+
+SectionTitle: "Existential Quantification (`exists:` and `existsUnique:`)"
+Id: "9da73db5-fa3b-455a-96cb-9504a3b13b18"
+
+
+Text: "`exists:` and `existsUnique:` assert the existence—or unique
+existence—of one or more witnesses, optionally constrained by `suchThat:`. For
+instance, asserting a right inverse and a unique two-sided identity in a group
+reads:
+
+```mlg-fragment
+. exists: y \"in\" X
+  suchThat: x * y = e
+
+. existsUnique: e \"in\" X
+  suchThat:
+  . forAll: g \"in\" X
+    then:
+    . allOf:
+      . e * g = g
+      . g * e = g
+```
+
+`exists:` and `existsUnique:` accept only an optional `suchThat:` section (they
+do not take `then:`). As with `where:`, predicate forms in `suchThat:` are
+implicitly asserted as facts for downstream checks within `suchThat:`."
+Id: "9dea8f7c-edae-4cce-88aa-63286013cb4a"
+
+
+SectionTitle: "Local Bindings (`let:`)"
+Id: "cb47aac3-73f1-4661-9c28-246c35489155"
+
+
+Text: "When an expression appears repeatedly inside a proposition—or deserves a
+clear name of its own—`let:` introduces one or more local bindings (`:=`, `::=`,
+`is`, or specification operators), optionally filters them with `where:`, and
+evaluates its body in `then:`:
+
+```mlg-fragment
+. let:
+  . m := (a + b) / 2
+  . d := b - a
+  where: d > 0
+  then:
+  . a < m
+  . m < b
+```
+
+Like `forAll:`, `let:` accepts an optional `where:` and a required `then:` (and
+does not accept `suchThat:`). Just as in `forAll:`, predicate forms in `let:`'s
+`where:` (such as `a is? \positive.real` or `A \:subset?:/ B`) are implicitly
+asserted as facts while checking `then:`."
+Id: "4799a2e4-e632-471e-b245-6e109623ee23"
+
+
+SectionTitle: "Scoping, Shadowing, and Labeling"
+Id: "aa14508c-005a-4bbd-b284-3068b8d373e0"
+
+
+Text: "All five binding constructs follow two consistent hygiene rules across
+the language:
+
+- **Ordered bindings without shadowing:** Within any `forAll:`, `forArbitrary:`,
+  `exists:`, `existsUnique:`, or `let:` section, bindings are processed in
+  source order—so later bindings can refer to earlier ones—and a bound variable
+  **cannot shadow** a name already bound in an enclosing scope.
+- **Labeling support:** All five constructs accept optional `[label]` headings
+  and `. [label]:` line labels, allowing proofs, citations, and justifications
+  to refer directly to a specific quantified clause or nested scope.
+
+The next section explains Mathlingua's uniform label and local reference
+mechanism in full."
+Id: "ec1ac376-8ee6-480f-89b0-f175acdfa52a"

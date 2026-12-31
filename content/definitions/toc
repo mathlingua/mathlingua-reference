@@ -1,6 +1,3 @@
-declares.mlg -> Declares
-defines.mlg -> Defines and Realizes
-refines.mlg -> Refines
-states_and_relations.mlg -> States, Disambiguates, Relations, Views, and Topics
-support_sections.mlg -> Support Sections, Requires, and Enables
-specify_and_literals.mlg -> Specify and Numeric Literals
+declares.mlg -> Declaring Structures
+defines_and_realizes.mlg -> Concrete and Abstract Definitions
+refines.mlg -> Refinements and Adjectives

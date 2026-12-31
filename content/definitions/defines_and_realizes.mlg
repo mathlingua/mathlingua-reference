@@ -1,0 +1,145 @@
+Title: "Concrete and Abstract Definitions"
+Id: "470b0eb6-53d7-4d05-8cc1-779920eb690c"
+
+
+Text: "Whereas `Declares:` introduces a *kind* of mathematical object—such as the type
+`\group` of all groups—mathematical development also requires naming *specific*
+objects, operations, functions, and canonical structures, such as the
+intersection $A \cap B$ or the natural numbers $\mathbb{N}$. That is the role
+of `Defines:`, together with its companion construct `Realizes:` for
+instantiating abstract definitions.
+
+Unlike `Declares:`, a `Defines:` command denotes a specific mathematical
+**value, operation, function, or named structure** rather than a nominal type:
+
+```mlg-fragment
+[<command-heading>]
+Defines: <target>
+abstractly?:
+using?: <declaration>+
+when?: <clause>+
+specifies?: <spec-or-via>+
+expresses?: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```"
+Id: "3bb112d3-a74e-4176-aa15-c34f6166a8a9"
+
+
+SectionTitle: "Concrete Definitions"
+Id: "3390bf20-28e7-4803-b10b-dc62efac34ca"
+
+
+Text: "A concrete `Defines:` item must establish both the **type** and the **value**
+of its target.
+
+You may state the target's **type** in any of four ways:
+
+1. inline with `is` or a specification relation,
+2. via a top-level literal typing `\<type>@<literal>`,
+3. by assigning another `Defines:` or `Realizes:` command, or
+4. in `specifies:`.
+
+You supply its **value** either inline with `:=` or in an `expresses:` section
+(which also accepts `forArbitrary:` as a direct child when a body introduces
+choice-independent local witnesses; see **Shared Context Sections** in
+**Document Structure and Foundations**). Stating only a type in `specifies:`
+without marking the definition `abstractly:` is an error.
+
+Here is a concrete infix definition of set intersection that combines literal
+typing and `:=` in one line:
+
+```mlg
+[A \.intersection./ B]
+Defines: I := \set@{x_ : x_ \"in\" A | x_ \"in\"? B}
+when: A, B is? \set
+Appendix:
+. called: \"intersection of $A?$ and $B?$\"
+. written: \"A? \cap B?\"
+```
+
+When a `Defines:` target is assigned directly to another `Defines:` or
+`Realizes:` command (`Defines: x := \other.command{...}`), it inherits the
+assigned command's type automatically.
+
+Once a structured object has been defined with `Defines:`, its named components
+can be accessed directly using `..`—for example `\integers..Z` or
+``\integers..`+` ``—as introduced in **Command, Member, and Refined
+Expressions**."
+Id: "1dc16919-0dd8-45b3-829b-afeccfd89585"
+
+
+SectionTitle: "Abstract Definitions (`abstractly:`) and `Realizes:`"
+Id: "abae7fb2-1d2e-4475-9d16-2134d833d370"
+
+
+Text: "In modern mathematics, foundational structures like the natural numbers
+$\mathbb{N}$ or the real numbers $\mathbb{R}$ are often specified
+*axiomatically*—uniquely up to isomorphism—without tying downstream theorems to
+a single set-theoretic encoding such as von Neumann ordinals or Dedekind cuts.
+
+In Mathlingua, adding the zero-argument section `abstractly:` to a `Defines:`
+item specifies a unique mathematical object by its type and component
+specifications while leaving its concrete representation open:
+
+```mlg
+[\naturals]
+Defines: N ::= (X, 0, succ) is \peano.system
+abstractly:
+specifies:
+. X is \set
+. 0 \"in\" X
+. succ is \function:on{X}:to{X}
+Appendix:
+. called: \"natural numbers\"
+. written: \"\mathbb{N}\"
+```
+
+Later—either in the same document or in a separate model-construction
+section—a `Realizes:` construct supplies concrete implementations for every
+component left open by an abstract `Defines:` item:
+
+```mlg-fragment
+[<command-heading>]
+Realizes: <subject> := <abstract-command>
+using?: <declaration>+
+when?: <clause>+
+specifies?: <spec-or-via>+
+expresses?: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+For example, we can realize `\naturals` using the von Neumann construction:
+
+```mlg
+[\von.neumann.naturals]
+Realizes: Nb := \naturals
+specifies:
+. X := \von.neumann.omega
+. 0 := \empty.set
+. succ(n_) := n_ \.union./ (\set@{x_ : x_ = n_})
+Appendix:
+. called: \"von Neumann natural number system\"
+```
+
+Four rules govern `Realizes:` constructs:
+
+- **Abstract target required**: The `Realizes:` target has the form
+  `<subject> := <abstract-command>`, where the right-hand side must resolve to
+  an `abstractly:` `Defines:` item—never a `Declares:` type.
+- **Inherited contract**: The realization inherits all component types and
+  capabilities from the abstract definition.
+- **Completeness**: Every component left open by the abstract definition must
+  be supplied with a concrete definition.
+- **Bodies and member access**: Like `Defines:`, `Realizes:` supports
+  `expresses:` for callable bodies as well as `..` member access on its
+  components.
+
+Finally, both `Defines:` and `Realizes:` require `Appendix:` to provide at
+least `. called:` or `. written:`."
+Id: "731588a2-dd61-418f-a81e-298688cde5a7"

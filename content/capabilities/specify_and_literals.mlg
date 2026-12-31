@@ -1,0 +1,105 @@
+Title: "Numeric Literals and Variadic Indices"
+Id: "b11cbdb1-c743-4fb0-b1cd-252e00299004"
+
+
+Text: "Everything we have built so far—structures, operations, views,
+capabilities, and overloaded operators—is defined in user `.mlg` files rather
+than baked into the compiler. Numbers are no exception: Mathlingua has **no
+hard-coded number system**. Every collection is free to define its own natural
+numbers, positive integers, integers, and real numbers using whatever
+foundations it chooses.
+
+Still, you want to write `0`, `1`, `-2`, `3.14`, and variadic index expressions
+such as `x[i_ := 1...n]` naturally in formulas without prefixing every constant
+with a command name. The top-level **`Specify:`** construct bridges that gap
+by telling the type checker which user-defined types correspond to numeric
+literals and variadic indices across your collection."
+Id: "3cd829b6-f326-4a0c-acfa-06e0c8c2eab5"
+
+
+SectionTitle: "Configuring Numeric Domains with `Specify:`"
+Id: "ec361d76-9a02-4cfc-937e-5ff2963e562d"
+
+
+Text: "A collection registers its numeric literal types with a top-level
+`Specify:` item:
+
+```mlg
+Specify:
+. decimal:
+  is: \real
+. zeroOrPositiveInt:
+  is: \natural
+. positiveInt:
+  is: \positive.integer
+. int:
+  is: \integer
+```
+
+In general, `Specify:` takes **no heading** and contains one or more of four
+nested entries, each carrying a single `is:` section naming a nominal or
+builtin type:
+
+```mlg-fragment
+Specify:
+. decimal?:
+  is: <type>
+. zeroOrPositiveInt?:
+  is: <type>
+. positiveInt?:
+  is: <type>
+. int?:
+  is: <type>
+Id?: <uuid>
+```
+
+Each of the four categories matches a distinct set of literals and variadic
+indices:
+
+| Entry | Literals and Indices Matched |
+| :--- | :--- |
+| `decimal:` | Decimal literals with a fractional point, including negative decimals (such as `0.5` or `-3.14`). |
+| `zeroOrPositiveInt:` | The literal `0`, and 0-based variadic index and length variables in headers and variable introductions (`x[i_ := 0...n]`). |
+| `positiveInt:` | Strictly positive integer literals (`1`, `2`, `3`, ...), and 1-based variadic index and length variables in headers and variable introductions (`x[i_ := 1...n]`, `x...`, `x...n`). |
+| `int:` | Negative integer literals (`-1`, `-2`, ...). |
+
+Splitting integer literals into `positiveInt:`, `zeroOrPositiveInt:`, and
+`int:` lets your collection assign the tightest mathematically valid type to
+every literal—for instance, typing `1` as `\positive.integer`, `0` as
+`\natural`, `-1` as `\integer`, and `-3.14` as `\real`—and then relying on
+`extends:` subtyping or canonical `Views:` whenever a broader numeric type is
+needed. And whenever a specific literal needs a different type at a particular
+call site, you can still use literal typing such as `\integer@12` (see **Types,
+Specifications, and Builtin Types**).
+
+Each `Specify:` category may be configured **at most once per collection**:
+registering duplicate entries for the same literal category (whether inside one
+`Specify:` block or across multiple files) is reported as an error."
+Id: "f48f12bc-6475-406e-97e6-58fdce9f8f53"
+
+
+SectionTitle: "Resolution Order for Numeric Literals and Variadic Indices"
+Id: "5e6cbcdb-362c-4544-a690-cbdf2b0adb67"
+
+
+Text: "What happens if a theorem or definition introduces an algebraic
+structure whose identity element happens to be written `0`—for example, an
+additive group `(X, +, 0)` or a ring `(R, +, *, 0, 1)`? In that setting, `0`
+stands for the group's identity element, *not* the natural number zero.
+
+Mathlingua handles this cleanly with a two-step resolution order whenever it
+checks a numeric literal or an arithmetic expression on variadic indices (such
+as `x[i * j]`):
+
+1. **Lexical scope first**: The checker first consults the current lexical
+   scope. A local symbol such as `0` bound in a group `(X, +, 0)` resolves to
+   that local binding, completely shadowing the global `Specify:` type.
+2. **`Specify:` fallback**: Only when no lexical binding exists does the
+   checker fall back to the types registered by `Specify:`.
+
+With views, capabilities, operator disambiguation, and numeric literals in
+place, we have now covered the entire formal mathematical core of Mathlingua.
+In the next chapter, **Prose, Rendering, and Collections**, we turn to how
+formal mathematics is woven with narrative prose, citations, LaTeX rendering
+templates, and multi-file collections."
+Id: "201de905-c245-49bb-b131-f1a5dae8f78c"

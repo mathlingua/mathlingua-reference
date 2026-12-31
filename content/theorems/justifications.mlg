@@ -1,0 +1,239 @@
+Title: "Verified Justifications"
+Id: "c5f36d69-6aa2-451e-a096-e67bef7b3187"
+
+
+Text: "When `mlg check` validates a collection, it resolves most requirements
+automatically through subtyping, refinement inheritance, canonical views,
+implicit assertions, and equality congruence (covered in **Type Checking and
+Semantic Resolution**). Deliberately, however, `mlg check` never performs
+unbounded global library search during live checking—that keeps checking fast,
+local, and predictable.
+
+Whenever a formal obligation requires a theorem-backed bridge that local type
+checking cannot bridge on its own—such as chaining transitivity of set
+inclusion—you supply a structured deduction inside the item's `Appendix:`
+`. justification:` container. Putting justifications in `Appendix:` keeps
+mathematical definitions and theorem statements free of typechecker
+scaffolding (recall from **Logical Connectives, Conditionals, and
+Biconditionals** that inline justified `have:` clauses using `asserting:`,
+`by:`, or `because:` inside clause bodies or `specifies:` are retired)."
+Id: "3ae867ad-a529-4082-a777-d755a1860d71"
+
+
+SectionTitle: "A First Verified Justification"
+Id: "9f2f22b5-c6ca-4456-9568-3ea8426adab1"
+
+
+Text: "Suppose `\inclusion:from{A}:to{C}` requires `A \:subset?:/ C`, while a
+definition only knows `A \:subset?:/ B` and `B \:subset?:/ C`. Rather than
+cluttering the formula in `expresses:`, you label the expression and justify
+the missing requirement in `Appendix: . justification:`:
+
+```mlg
+[\restricted.inclusion{A, B, C}]
+Defines: f is \function:on{A}:to{C}
+when:
+. A, B, C is? \set
+. A \:subset?:/ B
+. B \:subset?:/ C
+expresses:
+. f = (\inclusion:from{A}:to{C})[:inc.step:]
+Appendix:
+. called: \"composite inclusion from $A?$ to $C?$\"
+. justification:
+  . have: A \:subset?:/ C
+    for: (:inc.step:)
+    by: \subset.transitivity
+```
+
+Before checking the labeled expression `[:inc.step:]`, `mlg check` verifies
+`have: A \:subset?:/ C` using `\subset.transitivity` against the facts in
+scope, adds `A \:subset?:/ C` to that label's local scope, and then confirms
+that `\inclusion:from{A}:to{C}` satisfies all of its `when:` requirements."
+Id: "1a27c88e-e3f9-4c55-a9af-698a18bd6639"
+
+
+SectionTitle: "Syntax and Proof Patterns"
+Id: "32601de5-47f0-435d-b1c6-887e466e19e1"
+
+
+Text: "A top-level item's `Appendix:` may include at most one `. justification:`
+container holding one or more verified deduction entries. Every top-level entry
+starts with the stable leading keyword `have: <clause>`, followed by an
+optional `for: (:label:)` targeting a nested scope, and a proof body using
+`by:` and/or `because:`.
+
+Six patterns cover every way a justification step can be structured—from a
+single citation to forward chains, backward sub-goals, and temporary drafting
+placeholders:
+
+```mlg-fragment
+Appendix:
+. justification:
+  -- 1. Single-step top-level justification (no for: needed)
+  . have: A
+    by: \thm.a
+  -- 2. Single-step nested-scope justification (for: follows have:)
+  . have: A
+    for: (:step.1:)
+    by: \thm.a
+  -- 3. Forward chain (contiguous notice:/thus: block inside because:)
+  . have: A
+    for: (:step.1:)
+    because:
+    . notice: C
+      by: \thm.c
+      thus: B
+      by: \thm.b
+      thus: A
+      by: \thm.a
+  -- 4. Backward branching (parallel premises; forward chains plug straight in)
+  . have: A
+    for: (:step.1:)
+    by: \thm.a
+    because:
+    . notice: C1
+      by: \thm.c1
+      thus: B1
+      by: \thm.b1
+    . have: B2
+      by: \thm.2
+  -- 5. Backward side-premise inside a forward chain
+  . have: A
+    for: (:step.1:)
+    because:
+    . notice: C
+      by: \thm.c
+      thus: B1
+      by: \thm.b1
+      thus: A
+      by: \thm.a
+      because:
+      . have: B2
+        by: \thm.2
+  -- 6. Unverified drafting escape hatch (warning; optional reason string)
+  . have: x > 0
+    for: (:step.2:)
+    because:
+    . unverified: \"TODO: prove from monotonicity\"
+```
+
+Here is a complete standalone item combining a `notice:`/`thus:` forward chain,
+backward `. have:` sub-goals, and local label citations via `by: (:label:)`:
+
+```mlg
+[\chain.inclusion{A, B, C, D}]
+States:
+when:
+. A, B, C, D is? \set
+. [ab]: A \:subset?:/ B
+. [bc]: B \:subset?:/ C
+. [cd]: C \:subset?:/ D
+that:
+. [goal]: A \:subset?:/ D
+Appendix:
+. called: \"$A?$ is included in $D?$ through $B?$ and $C?$\"
+. justification:
+  . have: A \:subset?:/ D
+    for: (:goal:)
+    because:
+    . notice: A \:subset?:/ C
+      by: \subset.transitivity
+      because:
+      . have: A \:subset?:/ B
+        by: (:ab:)
+      . have: B \:subset?:/ C
+        by: (:bc:)
+      thus: A \:subset?:/ D
+      by: \subset.transitivity
+      because:
+      . have: C \:subset?:/ D
+        by: (:cd:)
+```
+
+Follow five structural rules when writing `. justification:` blocks:
+
+- **Stable leading keywords:** Every top-level justification entry and every
+  backward sub-goal begins with `have:` (with optional `for:` immediately after
+  `have:` on top-level entries only—never `for:` before `have:` and never
+  `for:` inside `because:`). Every forward chain begins with `notice:`,
+  includes at least one `thus:` step, and ends with `thus:`.
+- **`. ` bullets strictly mark parallel items:** Sibling bullets appear
+  between independent top-level `. have:` entries and between parallel
+  sub-proofs under `because:`, never between sequential steps of a
+  `notice:`/`thus:` forward chain.
+- **No blank lines inside `. justification:`:** Do not place blank lines
+  between entries inside a `. justification:` container.
+- **`by:` citations:** Accepts a single citation—either a bare `Axiom:` or
+  `Theorem:` reference (`by: \subset.transitive`), an explicitly instantiated
+  reference (`by: \thm#given{A := X; B := Y}` or heading arguments), or a
+  single local label reference (`by: (:label:)`) pointing to an in-scope
+  labeled fact.
+- **`. unverified:` drafting escape hatch:** Allowed solely as the single item
+  inside `because:` (without `by:`) on any `have:`, `notice:`, or `thus:` step,
+  with an optional quoted reason string (or bare `. unverified:`). It cannot be
+  combined with `by:` on the same step—if only one premise is unverified, wrap
+  that premise in its own `. have:` sub-goal with `because: . unverified:`. An
+  `. unverified:` step assumes the enclosing fact into scope so checking
+  continues, emits an `mlg check` warning, and displays an **Unverified** badge
+  on the item's card in `mlg view`."
+Id: "6fd72062-035c-4fe5-b9c0-d29a8b97c2c3"
+
+
+SectionTitle: "Verification, Scoping, and Soundness Rules"
+Id: "6ae30c7e-f9b8-40d0-ba71-401def4b2d36"
+
+
+Text: "During `mlg check`, every justification entry is verified locally and
+deterministically without global library search:
+
+- **Top-level vs. nested scoping:**
+  - Label-free entries (without `for:`) are verified in source order right
+    after the item's outer scope (`using:`, `given:`, `when:`, `where:`, and so
+    on) is established; each verified `have:` fact enters the outer scope for
+    subsequent justification entries and the item body.
+  - Entries with `for: (:label:)` are verified in source order in the local
+    scope of the item's `[:label:]` clause, specification, or expression right
+    before checking that labeled item.
+  - Sub-proofs inside `because:` remain private to their parent step and do not
+    leak intermediate facts to sibling entries or outer scopes.
+- **Theorem unification and premise checking (`by: \thm`):** The checker
+  unifies the cited `Axiom:` or `Theorem:` conclusion (`then:` or `iff:`,
+  peeling `allOf:`, `forAll:`, `forArbitrary:`, `if:`, `iff:`, and
+  `equivalently:`) against the step's statement under EUF equality, locally
+  resolves any premise-only variables from in-scope facts (or from explicit
+  `#given{...}` bindings or heading arguments), and checks all instantiated
+  `given:`/`when:`/`where:` premises using the local propositional and EUF
+  prover (see **Propositional Flow, Congruence, and Justifications**).
+- **`because:` without `by:`:** Verifies every sub-proof inside `because:` and
+  checks that the parent statement follows directly from their exported
+  conclusions. This is trivially satisfied when a single forward chain ends
+  with a `thus:` step matching the parent, and also supports local EUF and
+  propositional closure across sibling sub-proofs.
+- **Soundness guards:**
+  - `Conjecture:` items cannot be cited in `by:`.
+  - Items cannot justify themselves.
+  - Cyclic justification graphs across theorems are rejected.
+  - Bare `have:` entries without `by:` or `because:` are rejected.
+  - Every `for: (:label:)` entry must reference a label defined in the item."
+Id: "bdaad690-3776-4dae-b0d1-81ce74e7077b"
+
+
+SectionTitle: "Synthesizing Justifications Offline (`mlg justify`)"
+Id: "a4f7cf09-98f3-4973-a4f9-3d2607703f19"
+
+
+Text: "Although writing justifications by hand is straightforward—especially
+when a deduction is short or serves as documentation—you do not have to search
+your collection manually for routine multi-step chains. The offline
+`mlg justify` command runs a semantic pass to collect unsatisfied requirement
+obligations, searches the collection's `Axiom:` and `Theorem:` items (ignoring
+conjectures and cycles), automatically inserts unique labels (such as
+`[:auto.1:]`) for unlabeled nested scopes when needed, and writes minimal
+verified entries directly into `Appendix: . justification:`.
+
+See **Checking, Formatting, IDs, and Justifying** for `mlg justify` options
+(`--max-depth`, `--dry-run`, `--diff`, and path filters) and ranking rules, and
+**Propositional Flow, Congruence, and Justifications** for how equality
+congruence and propositional reasoning interact with verified justifications."
+Id: "6e94dc00-58f0-4106-8bdb-5ce993ec01d2"

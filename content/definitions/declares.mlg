@@ -1,11 +1,15 @@
-Title: "`Declares:`"
-Id: "5517761c-f9bd-437b-bb4d-2009c5f4d193"
+Title: "Declaring Structures"
+Id: "d87ecaa9-744c-47bb-9101-c5badf21e048"
 
 
-Text: "`Declares:` introduces a reusable **type, interface, or specification
-relation**. Any command declared with `Declares:` satisfies the builtin
-type `\\type` and may appear on the right-hand side of `is`, `is?`, and
-coercions `\type@value`.
+Text: "Before you can prove a theorem about monoids, groups, functions, or subsets,
+you need a way to say what it *means* to be one. In Mathlingua, `Declares:`
+introduces a reusable **type, interface, or specification relation**. Any
+command introduced by `Declares:` satisfies the builtin type `\\type` and may
+appear on the right-hand side of `is` and `is?`, as the target of literal
+typing (`\type@<literal>`), and as the target of a view (`x as \type`).
+
+A `Declares:` construct follows this general layout:
 
 ```mlg-fragment
 [<command-heading>]
@@ -21,21 +25,29 @@ Appendix?: <appendix-entry>+
 Id?: <uuid>
 ```
 
-When `<target>` states an `is` relation inline, it may also include an
-optional `via <form-or-declaration>` witness (for example `Declares: G
-::= (X, *, e) is \monoid via (X, *)`)."
-Id: "0aede9de-b7f1-4b4e-b676-04a1843925c8"
+When `<target>` states an `is` relation inline, it may also include an optional
+`via <form-or-declaration>` witness—for example,
+`Declares: G ::= (X, *, e) is \monoid via (X, *)`."
+Id: "9eccb9fb-3152-4815-8525-64849cee0f53"
 
 
 SectionTitle: "Target Shapes and Component Metadata"
-Id: "7e2c4141-71ef-4626-b781-e5916079d85e"
+Id: "8dd9ec60-aeaf-47dd-8d85-1b282c766ea0"
 
 
-Text: "The `Declares:` target names the canonical instance of the type—an atomic
-symbol (`X`), a callable form (`f(x__) ::= y_`, `varphi(x_[i := 1...n])`,
-`varphi(x_...)`, or mixed fixed-plus-variadic `g(x_, y_, z_[i := 1...n])`),
-an operator (`x_ * y_`), a collection (`X ::= {x_ : ...}`), or a tuple
-(`G ::= (X, *, e)`).
+Text: "The `Declares:` target introduces the canonical instance of the new type using
+any of the forms from **Names, Placeholders, and Forms**:
+
+- an atomic symbol (`X`),
+- a callable form (`f(x__) ::= y_`, `varphi(x_[i := 1...n])`, `varphi(x_...)`,
+  or mixed fixed-plus-variadic `g(x_, y_, z_[i := 1...n])`),
+- an operator (`x_ * y_`),
+- a collection (`X ::= {x_ : ...}`), or
+- a tuple (`G ::= (X, *, e)`).
+
+Here is a complete declaration of a monoid as a 3-tuple whose components are
+typed in `specifies:` and constrained by associativity and identity axioms in
+`satisfies:`:
 
 ```mlg
 [\monoid]
@@ -56,9 +68,9 @@ Appendix:
 . called: \"monoid\"
 ```
 
-For separate-argument variadic mappings, `specifies:` may constrain each
-argument with a variadic placeholder subject (`x_[i := 1...n]` or `x_...`),
-and downstream declarations may specialize the leading fixed parameters:
+For separate-argument variadic mappings, `specifies:` may constrain every
+argument with a variadic placeholder subject (`x_[i := 1...n]` or `x_...`), and
+downstream declarations may specialize the leading fixed parameters:
 
 ```mlg
 [\set.theory.formula]
@@ -68,24 +80,40 @@ Appendix:
 . called: \"formula\"
 ```
 
-Every component introduced by a tuple expansion must be specified—either
-directly in `specifies:` or inherited from a supertype declared with
-`extends:` (or `is <supertype>` on the `Declares:` target). In addition
-to component declarations, `specifies:` accepts `have:` clauses, labeled
-entries, `:=` bindings, and multiple `is ... via ...` subtype views on the
-declared item (each `via` entry must list verbatim component symbols from
-the `Declares:` tuple without duplicates). A symbol already typed by
-`Declares:`, `extends:`, or `via` cannot be re-specified in `specifies:`
-unless additively refining that same base type."
-Id: "5170f67a-fd81-4616-9878-1e4a7fe1bb3e"
+Several rules govern `specifies:` inside `Declares:`:
+
+- **Complete component typing**: Every component introduced by a tuple
+  expansion must be specified—either directly in `specifies:` or inherited from
+  a supertype declared with `extends:` (or inline `is <supertype>` on the
+  `Declares:` target).
+- **Permitted entries**: In addition to component declarations, `specifies:`
+  accepts labeled entries (`[:label:]`), `:=` bindings, and multiple
+  `is ... via ...` subtype views on the declared item (each `via` entry must
+  list verbatim component symbols from the `Declares:` tuple without
+  duplicates). Inline `have:` justifications are not permitted inside
+  `specifies:`; any theorem-backed justifications belong in
+  `Appendix: . justification:` (see **Verified Justifications** in **Theorems,
+  Proofs, and Justifications**).
+- **No conflicting re-specification**: A symbol already typed by `Declares:`,
+  `extends:`, or `via` cannot be re-specified in `specifies:` unless additively
+  refining that same base type.
+
+The optional `satisfies:` section states invariant mathematical properties that
+hold for every instance of the type (and accepts `forArbitrary:` as a direct
+child; see **Shared Context Sections** in **Document Structure and
+Foundations**)."
+Id: "4b50f4c8-0153-4350-b23b-48682a5dc047"
 
 
 SectionTitle: "Subtyping with `extends:`"
-Id: "a241afa0-f289-463e-add4-591b2f1acb41"
+Id: "61e9c744-d87a-40a4-a472-72d48f82d5f2"
 
 
-Text: "`extends:` states that every instance of the declared type is also an
-instance of one or more supertypes, optionally through a `via` witness:
+Text: "Mathematical structures naturally form hierarchies—every group is a monoid,
+every monoid is a magma—and we want theorems and capabilities defined for a
+supertype to apply automatically to all of its subtypes. The `extends:` section
+states that every instance of the declared type is also an instance of one or
+more supertypes, optionally through a `via` witness:
 
 ```mlg
 [\group]
@@ -103,23 +131,32 @@ Appendix:
 . called: \"group\"
 ```
 
-`extends:` is unique to `Declares:`. Subtyping is transitive: if `\group`
-extends `\monoid` and `\monoid` extends `\magma`, every `\group`
-satisfies requirements expecting a `\magma` and inherits its
-capabilities. Writing `Declares: A is \set` is shorthand for declaring
-`A` and extending `\set`; combining an `is` relation on `Declares:` with
-an `extends:` section in the same construct is an error."
-Id: "c1aca8b2-7801-4a7e-b4e4-dfcae18cd083"
+Notice three important properties of `extends:`:
+
+- **Unique to `Declares:`**: Only `Declares:` constructs may carry an
+  `extends:` section.
+- **Transitivity**: Subtyping is transitive. If `\group` extends `\monoid` and
+  `\monoid` extends `\magma`, then every `\group` automatically satisfies
+  requirements expecting a `\magma` and inherits its capabilities.
+- **Inline shorthand and exclusivity**: Writing `Declares: A is \set` is
+  shorthand for declaring `A` and extending `\set`. You must choose one style
+  or the other: combining an `is` relation on `Declares:` with an `extends:`
+  section in the same construct is an error."
+Id: "1309fd76-d550-4f0a-998f-aed1a7a35f1a"
 
 
 SectionTitle: "Infix Specification Declarations"
-Id: "88c96ab1-5b6e-4d74-9553-4c1fb0e0fd30"
+Id: "7db5a8bb-d0d3-4290-9f3a-a8e6a034869d"
 
 
-Text: "A `Declares:` item may carry an infix specification heading such as `[A
-\:subset:/ B]`. The left operand of the heading (`A`) is the described
-symbol: it must match the `Declares:` target subject and must not be
-re-declared in `when:`:
+Text: "Some mathematical classifications are inherently relational: saying that $A$ is
+a subset of $B$ both classifies $A$ as a set and expresses how $A$ relates to
+$B$. To express relations like this directly in type positions, a `Declares:`
+item may carry an **infix specification heading** such as `[A \:subset:/ B]`.
+
+The left operand of the heading (`A`) is the described symbol: it **must**
+match the `Declares:` target subject and **must not** be re-declared in
+`when:`:
 
 ```mlg
 [A \:subset:/ B]
@@ -135,6 +172,11 @@ Appendix:
 . called: \"$A?$ is a subset of $B?$\"
 ```
 
-Every `Declares:` item requires a non-empty `Appendix:` containing at
-least `. called:` or `. written:`."
-Id: "9a6dc42c-f743-4bf8-aece-236b34afdfc0"
+Notice the `Requires:` block above, which propagates element membership from $A$
+to $B$; we explore `Requires:` and `Enables:` capability contracts in detail in
+**Capabilities and Contracts** in **Views, Capabilities, and Literals**.
+
+Finally, every `Declares:` item requires a non-empty `Appendix:` containing at
+least `. called:` or `. written:` (see **Appendix and Item Metadata** in
+**Prose, Rendering, and Collections**)."
+Id: "225f8504-d2f5-4659-9ac0-4bd1b79a30d4"

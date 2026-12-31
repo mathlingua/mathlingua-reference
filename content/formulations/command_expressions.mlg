@@ -1,0 +1,153 @@
+Title: "Command, Member, and Refined Expressions"
+Id: "efb96591-2c86-46ea-8d10-bd7a41c54602"
+
+
+Text: "In the previous section, we already used commands such as `\set`,
+`\function:on{A}:to{B}`, and `\(continuous:at{x_0})::function:on{\reals}:to{\reals}`
+in type positions. More generally, every defined mathematical concept in a
+collection—types, values, operations, refinements, and propositions—is invoked
+through a **command expression** starting with a backslash `\`. This section
+covers ordinary command calls, structural member access, refined commands,
+infix commands, and inferred parameters."
+Id: "1acf58c1-95f8-4f72-84e1-5080f7680afb"
+
+
+SectionTitle: "Ordinary Commands and Member Access"
+Id: "515738ba-bfa4-4510-81c5-31878b8757a6"
+
+
+Text: "An ordinary command expression is built from a dot-separated name chain
+followed by optional arguments, tails, call parentheses, and context blocks:
+
+- **Curly-brace arguments** (`{...}`): pass positional arguments to the command.
+  When invoking a variadic command, curly-brace blocks also accept
+  semicolon-separated 2D matrix rows (such as `\matrix{1, 2; 3, 4}`) and
+  variadic slices (`\combine{a, x...}`, `\combine{a, x[1...n]}`,
+  `\combine{a, x[2...n]}`, or `\matrix{A[..., ...]}`).
+- **Colon-introduced named tails** (`:on{A}:to{B}`): pass named parameter
+  blocks defined in the command's heading.
+- **Parenthesized call arguments** (`(x)`): invoke a callable command or apply
+  the resulting function directly.
+- **Explicit context blocks (`#using{...}` and `#given{...}`)**: supply
+  explicit values for a command's `using:` or `given:` parameters. Inside the
+  braces, write semicolon-separated assignments, declarations, or expressions—or
+  a single shorthand value when there is only one parameter.
+
+```mlg-fragment
+\empty.set
+\cos{theta}
+\function:on{A}:to{B}
+\polynomial:coefficients{1, 0, -2}(x)
+\subset#using{U := \reals}
+\group.identity.unique#given{G}
+```
+
+When a command defines a structured object (via `Defines:` or `Realizes:`),
+you can access its named components directly with a **double dot `..`**
+(including direct member calls such as `\cmd..f(a)`). Because single dots inside
+a command name already separate namespace segments like `\empty.set`, `..`
+marks cleanly where the command name ends and component lookup begins.
+
+Ordinary variables and grouped expressions, by contrast, use a **single dot
+`.`** (`G.X`, `G.f(a)`)—the double dot `..` is valid **only** on command
+expressions:
+
+```mlg-fragment
+\integers..Z
+\integers..`+`
+G.X
+```
+
+Because both `..` and `.` require a name token on their right, symbolic
+component names such as `+` or `*` must be backtick-stropped, as in
+``\integers..`+` ``."
+Id: "5b0f204f-27f3-4349-982a-72241f330312"
+
+
+SectionTitle: "Refined Command Expressions"
+Id: "351dd283-af3e-4e3a-a40c-f2497d29b08b"
+
+
+Text: "Mathematical writing constantly qualifies a base concept with adjectives: an
+*injective* function, a *continuous* function *at* $x_0$, an *open, connected*
+subset of $X$. Refined command expressions attach one or more adjective
+refinements to a base command using `::`:
+
+```mlg-fragment
+\(injective)::function
+\(injective, surjective)::function:on{A}:to{B}
+\(continuous:at{x_0})::function:on{\reals}:to{\reals}
+\topology.(open, connected)::subset:of{X}
+```
+
+Three syntactic features make refined commands expressive without clutter:
+
+- **Multiple refinements** are comma-separated inside `(...)` and compose on
+  the same base type.
+- **Parameterized refinements** carry colon-introduced tails inside the
+  parentheses, such as `continuous:at{x_0}` or `bounded:by{M}`.
+- **Prefix namespaces** precede the parenthesized list with a trailing dot, as
+  in `\topology.(open, connected)::subset:of{X}`.
+
+The target after `::` is always a command chain together with its arguments and
+tails. Keep in mind that refined command expressions are **type and
+specification forms**, not standalone value atoms: they are valid as `is` and
+`is?` targets, declarations, `specifies:` and `extends:` entries, spec-operator
+alias targets, and refined infix specifications.
+
+Infix specification commands accept the exact same refinement syntax inside
+`\:(...)::...:/` and `\:(...)::...?:/`, as in `A \:(nonempty)::subset:/ B`. We
+will see how to define new refinements with `Refines:` in **Refinements and
+Adjectives** in **Defining Types, Operations, and Refinements**."
+Id: "c7b8c4a3-c437-4089-b26a-e5dd38654384"
+
+
+SectionTitle: "Infix Command Expressions"
+Id: "edcf20b4-024c-4ab2-89db-ae59c4285ada"
+
+
+Text: "Binary operations such as set union, intersection, and function composition
+often read more naturally between their two operands than in prefix form. An
+**infix command expression** wraps a command chain and any of its tails or
+arguments between `\.` and `./`:
+
+```mlg-fragment
+A \.union./ B
+A \.intersection./ B
+f \.compose:on{X}./ g
+```
+
+Infix commands associate to the left at precedence level 3—looser than equality
+and arithmetic, and tighter than specification operators. We examine the
+consequences of this placement in **Operators and Precedence**."
+Id: "538e0aab-18aa-4d9f-9d89-48456f95e407"
+
+
+SectionTitle: "Inferred Parameters (`X?`)"
+Id: "93949e3b-25b8-4826-bac1-5baff21f91a7"
+
+
+Text: "Sometimes a precondition needs to constrain an argument's shape without forcing
+the author or caller to name every auxiliary parameter upfront—for example,
+saying that `f` is a function on *some* domain and codomain, or that `A` is a
+subset of *some* ambient set. Appending `?` to a name in a parameter slot asks
+the type checker to solve that parameter from surrounding facts via unification,
+rather than requiring the caller to bind it explicitly:
+
+```mlg-fragment
+f is? \function:on{A?}:to{B?}    -- command arguments in when:
+A \:subset?:/ U?                 -- infix-specification targets in when:
+x \"in\"? U?                       -- quoted-specification targets in when:
+```
+
+Inferred parameters are supported **strictly in `when:` predicates and
+declaration bindings (such as `given:`)**, where they may appear in command
+arguments (including refined commands), infix-specification targets and
+arguments, quoted-specification targets, structural types, and `:=`
+definitions. They are **rejected** in `where:`, `then:`, `that:`, `suchThat:`,
+`if:`, and other non-`when:` predicates.
+
+Under the hood, inferred parameters follow the same strict unification rules as
+`using:` symbols and omitted optional tails (see **Type System, Subtyping, and
+Unification** in **Type Checking and Semantic Resolution**)."
+Id: "aed8e354-4568-44a5-9c54-9a8025827821"

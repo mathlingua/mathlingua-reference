@@ -1,0 +1,325 @@
+Title: "Types, Specifications, and Builtin Types"
+Id: "9016e185-4c68-41d0-8e74-bf2a033ac071"
+
+
+Text: "With names, structural shapes, and value bindings in hand, the next question
+every mathematical statement must answer is: *what kind of object is this?*
+Types and specifications state what kind of mathematical entity a symbol
+represents and what relationships it satisfies.
+
+One design rule runs through the entire language: Mathlingua separates
+**introducing or declaring** a symbol (`is`, `\:op:/`, `\"op\"`) from
+**requiring or asserting** a fact about an already-declared symbol (`is?`,
+`\:op?:/`, `\"op\"?`). Keeping those two roles syntactically distinct lets the
+checker tell at a glance whether a line is bringing a new variable into scope or
+imposing a mathematical condition on one that already exists."
+Id: "5c26449e-2a7e-4bf9-90cb-111c670a1283"
+
+
+SectionTitle: "Type Assertions with `is`"
+Id: "b50cabcb-dcb1-4b11-ab78-fe387bd6dcd3"
+
+
+Text: "The keyword `is` attaches a type expression to one or more subjects:
+
+```mlg-fragment
+X is \set
+a, b, c is \real
+f is \function:on{A}:to{B}
+f is \(injective, surjective)::function:on{A}:to{B}
+```
+
+Multiple subjects may share a single `is` clause when separated by commas. On
+the left-hand side of `is`, Mathlingua accepts ordinary variable names, bare
+operators (`+ is \operator`), placeholder forms (`f_(x_) is ...`), variadic
+placeholder subjects (`x_[i := 1...n] is \set`), and variadic variable subjects
+(`x[i_ := 1...n] is \set`, `x... is \set`, and mixed lists like
+`a, x[i_ := 1...n] is \set`).
+
+On the right-hand side of `is`, you must write a **type expression**, which
+takes one of seven forms:
+
+1. **Command type**: `\set`, `\function:on{A}:to{B}`, `\group`
+2. **Refined command type**: `\(abelian)::group`,
+   `\(continuous:at{x_0})::function:on{\reals}:to{\reals}`
+3. **Builtin type**: `\\type`, `\\statement`, `\\expression`,
+   `\\specification`, `\\symbol`, `\\symbolicForm`, `\\anything`
+4. **Bare type parameter**: `T` (checked against `T is \\type`, in
+   expression-level `is` and spec literals)
+5. **Structural function type**: `(_ \"in\" A, _ \"in\" B) -> (_ \"in\" C)`
+6. **Structural tuple type**: `(_ is \set, _ is \binary.operation:on{X})`
+7. **Structural set type**: `{_ is \real : ...}` or
+   `{(_ is \real, _ is \real) : ...}`
+
+Notice how the three structural literal types work: every leaf is an anonymous
+`_` specification literal (`_ is T` or `_ \"op\" Target`), which is itself a
+standalone value of type `\\specification` alongside `x memberOf S` and
+`x satisfies spec`. Structural function types always use the thin arrow `->`
+with one or more parenthesized input specs and exactly one parenthesized output
+spec (reserving the fat arrow `=>` for anonymous function literals).
+
+Because `is` introduces or specifies types, it is permitted in binding,
+assumption, and specification positions—including `satisfies:` on `Declares:`
+and `Refines:`:
+
+```mlg-fragment
+Declares: <target>
+Defines: <target>
+Realizes: <subject> := <abstract-command>
+extends: <spec-or-via>+
+specifies: <spec-or-via>+
+satisfies: <clause>+
+using: <declaration>+
+given: <declaration>+
+where: <clause>+
+suchThat: <clause>+
+forAll: <declaration>+
+forArbitrary: <declaration>+
+exists: <declaration>+
+existsUnique: <declaration>+
+let: <declaration>+
+```
+
+Conversely, `is` is rejected in `when:` (which requires predicate forms `is?`,
+`\"op\"?`, or `\:op?:/`) and in pure statement positions:
+
+```mlg-fragment
+then: <clause>+
+that: <clause>+
+if: <clause>+
+elseIf: <clause>+
+else: <clause>+
+iff: <clause>+
+allOf: <clause>+
+anyOf: <clause>+
+oneOf: <clause>+
+equivalently: <clause>+
+not: <clause>
+```"
+Id: "e17f0c00-7549-4522-8bd0-73cff671806d"
+
+
+SectionTitle: "Variadic `is` and Variadic Placeholders"
+Id: "924aa6df-7e3e-4fb3-98c2-8496faa6e777"
+
+
+Text: "When a proof or definition works with an arbitrary finite sequence of objects
+$x_1, \ldots, x_n$, you can introduce and type the whole family at once.
+Variadic subjects may appear on the left-hand side of `is` or a quoted
+specification operator in any variable-introduction or declaration
+position—`given:`, `forAll:`, `forArbitrary:`, `exists:`, `existsUnique:`,
+`let:`, `specifies:`, and inline `\\forAll{...}`, `\\exists{...}`,
+`\\let{...}`—as well as on the left-hand side of `is?`, `\"op\"?`, or `\:op?:/`
+in `when:` and statement positions:
+
+```mlg-fragment
+x[i_ := 1...n] is \set      -- 1-based ranged introduction (also i := 1...n)
+x[i_ := 0...n] is \set      -- 0-based ranged introduction (also i := 0...n)
+x[i_ := 1...] is \set       -- 1-based open-ended introduction
+x[1...n] is \set            -- ranged introduction without explicit index
+x... is \set                -- unnamed-length variadic introduction
+x...n is \set               -- length-bound variadic introduction
+a, x[i_ := 1...n] is \set   -- mixed scalar and variadic subjects
+x[i_ := 1...n] \"in\" A       -- quoted specification on a variadic subject
+A[..., ...] is? \real       -- 2D elementwise constraint in when:
+A[i, ...] is? \real         -- 2D row slice constraint in when:
+A[..., j] is? \real         -- 2D column slice constraint in when:
+```
+
+Introducing a variadic subject does three things automatically:
+
+1. It binds the primary name (which cannot shadow an existing symbol in scope).
+2. It introduces any fresh index (`i`) and length (`n`) variables with the
+   collection's configured `Specify:` `positiveInt` (1-based) or
+   `zeroOrPositiveInt` (0-based) type (see **Numeric Literals and Variadic
+   Indices** in **Views, Capabilities, and Literals**). If a length variable
+   such as `n` is already in scope, it is checked against that numeric type so
+   multiple variadic introductions can share a common length.
+3. It propagates the declared type automatically to every indexed element
+   (`x[i]`, `x[1]`, `x[n]`, `x[\mul{i, i}]`) and every slice (`x...`,
+   `x[1...n]`, `x[2...n]`).
+
+Inside `when:`, elementwise variadic constraints (`x[1...n] is? \set`,
+`x... is? \set`, `A[..., ...] is? \real`) are instantiated once for each
+concrete argument—or checked directly against a variadic slice argument—at
+every call site.
+
+Similarly, inside `specifies:` (and `given:`, or with `is?` / `\"op\"?` in
+`when:`), a **variadic placeholder subject** types every separate argument
+bound to a variadic mapping parameter:
+
+```mlg-fragment
+x_[i := 1...n] is \set
+x_... is \set
+x_[i := 1...n] \"in\" A
+x_... \"in\" A
+```
+
+Here `x_[i := 1...n]` (which also accepts `0...n` or `i_`) renders as
+$x_1, \ldots, x_n$, `x_...` renders as $x_1, \ldots$, and the checker applies
+the constraint to each separate argument supplied for `x`."
+Id: "35cb8428-6bd9-4413-88ec-1419d0a2e861"
+
+
+SectionTitle: "Type Predicates with `is?`"
+Id: "eaf5df91-7fb0-4874-8052-02fe36359e48"
+
+
+Text: "In `when:` sections and statement positions, the symbols you mention are
+already declared; you are not introducing them, you are **requiring** or
+**claiming** that they satisfy a type or specification. For that role,
+Mathlingua uses predicate forms (`is?`, `\"op\"?`, and `\:op?:/`):
+
+```mlg-fragment
+A, B is? \set
+f is? \(continuous)::function:on{\reals}:to{\reals}
+f is? (_ \"in\" A) -> (_ \"in\" B)
+x is? T
+a + b is? \real
+x[1...n] is? \set
+s[1...n] is? \\symbol
+a, b \"in\"? X
+A, B \:subset?:/ U
+```
+
+Predicate forms are highly flexible:
+
+- They accept **comma-separated multi-subjects** (`A, B is? \set`,
+  `a, b \"in\"? X`, `A, B \:subset?:/ U`).
+- Their left-hand side may be **any expression, operator, variadic slice, or
+  variadic placeholder** (`a + b is? \real`, `x[1...n] is? \set`,
+  `A[..., ...] is? \real`, `x_[i := 1...n] is? \set`,
+  `* is? \binary.operation:on{X}`).
+- The right-hand side of `is?` accepts **every type expression form**: command
+  types, refined command types, builtin types, structural literal types
+  (`(_ \"in\" A) -> (_ \"in\" B)`, `(_ is \set, _ is \set)`,
+  `{_ is \real : ...}`), and bare type parameters (`x is? T` when
+  `T is \\type`).
+- There is no `is_not?` keyword; negate a type predicate with
+  `\\not{x is? T}`.
+
+**Inferred `?` holes** inside predicates (`f is? \function:on{A?}:to{B?}`,
+`A \:subset?:/ U?`, `x \"in\"? U?`) are permitted **strictly in `when:`** (and
+in declaration-binding positions such as `given:`); they are rejected in
+`where:`, `then:`, `that:`, `suchThat:`, `if:`, and other statement or
+assumption contexts.
+
+Keep the exact context distinction in mind:
+
+- In **`when:`** (on definitions, relations, and `Disambiguates:` branches),
+  only predicate forms (`is?`, `\"op\"?`, `\:op?:/`) and general statements
+  (such as `b != 0`, `x > 0`, `allOf:`) are accepted; bare `is`, `\"op\"`,
+  `\:op:/`, `:=`, and `::=` are rejected.
+- In **assumption positions**—`where:` (on propositions, `forAll:`,
+  `forArbitrary:`, and `let:`) and `suchThat:` (on `exists:` and
+  `existsUnique:`)—both binding forms (`is`, `\:op:/`) and predicate forms
+  (`is?`, `\:op?:/`, `\"op\"?`) are accepted, and predicate forms are
+  implicitly asserted as true so that their underlying type facts become
+  available to downstream type checks."
+Id: "9f42e625-f702-4371-b215-a72cca98079a"
+
+
+SectionTitle: "Witnessing Subtypes with `via`"
+Id: "066d4fce-facb-48ee-8997-52d60582d5ee"
+
+
+Text: "Many mathematical structures contain a simpler structure inside them. A ring
+$(X, +, *, 0, 1)$, for example, is an additive group not as a 5-tuple, but by
+forgetting multiplication and $1$ to keep the 3-tuple $(X, +, 0)$. When a type
+`extends:` a supertype or declares a subtype relationship through a specific
+projection of its components, `via` supplies that witness form or declaration:
+
+```mlg-fragment
+G ::= (X, *, e) is \monoid via (X, *, e)
+R ::= (X, +, *, 0, 1) is \group via (X, +, 0)
+```
+
+Here `via (X, +, 0)` tells the checker that the additive reduct `(X, +, 0)` of
+the ring `R` witnesses `R` as a `\group`, making the additive group's
+operations and facts available through that witness. We will see `extends:` and
+`via` in full action in **Declaring Structures** in **Defining Types,
+Operations, and Refinements**."
+Id: "ead7dee5-b813-4d02-8d4e-41aead84ca88"
+
+
+SectionTitle: "Builtin Types"
+Id: "8bc64ff7-7736-41a5-bd0d-2640460db8d0"
+
+
+Text: "Commands beginning with a double backslash (`\\...`) name constructs built into
+the Mathlingua language itself. Only the fixed set of documented builtins carries
+built-in semantics; arbitrary `\\...` names do not acquire special meaning.
+
+Seven double-backslash builtins serve as **builtin types** in type expressions:
+
+| Builtin | Meaning |
+| :--- | :--- |
+| `\\type` | Satisfied by command references (ordinary or infix) whose top-level definition is `Declares:`. |
+| `\\statement` | Classifies logical statement formulations. |
+| `\\expression` | Universal value-expression type satisfied by any expression. |
+| `\\specification` | Classifies specification clauses and spec literals (`_ is T`, `_ \"op\" X`). |
+| `\\symbol` | Meta-level symbol representing a variable or identifier (produced by `\\symbol:for{x}`). |
+| `\\symbolicForm` | Symbolic form representing an expression or labeled block (produced by `\\symbolicForm:of{...}`). |
+| `\\anything` | Universal type satisfied by any expression; adds no concrete type fact. |
+
+One additional double-backslash keyword, `\\abstract`, serves as the target of
+an abstract capability declaration inside `Requires:` or `Enables:`—it is
+**not** a type expression (see **Capabilities and Contracts** in **Views,
+Capabilities, and Literals**).
+
+Mathlingua's other double-backslash builtins appear where they are used:
+variadic sequence builtins (`\\map`, `\\leftReduce`, `\\rightReduce`) are
+covered in **Collections, Mappings, and Indexing** later in this chapter, while
+inline logical clause builtins (`\\not`, `\\forAll`, `\\exists`, and friends)
+and the meta-level symbol and freshness builtins (`\\symbol:for`,
+`\\value:for`, `\\symbolicForm:of`) are covered in **Predicates, Logic, and
+Quantifiers**."
+Id: "bf57c075-4b58-437a-bbce-4b18d76d723b"
+
+
+SectionTitle: "Literal Typing (`\type@<literal>`)"
+Id: "5427b29b-e146-414b-bfdd-51d9830b3850"
+
+
+Text: "Raw literals—a set builder `{x_ : ...}`, a tuple `(a, b)`, a mapping
+`(x_) => ...`, or a numeral `12`—do not automatically carry a collection-defined
+nominal type on their own. To attach a nominal type directly to a literal,
+prefix it with `\type@`:
+
+```mlg-fragment
+\set@{x_ : x_ \"in\" A | x_ > 0}
+\pair@(a, b)
+\integer@12
+\function@((x_, y_) => x_ + y_)
+\function@[x_, y_]{x_ + y_}
+```
+
+**Literal typing (`\type@<literal>`)** is permitted **only** when the right-hand
+side is a literal:
+
+- a set `{...}`,
+- a mapping `(x_) => ...` or mapping-literal sugar `[x_]{...}`,
+- a tuple `(a, b)`, or
+- a numeric literal (`12`, `-12`, `3.14`).
+
+Writing `x := \foo@(a, b)` gives `x` the same type as `x := (a, b) is \foo`.
+Applying `\type@...` to a variable or general non-literal expression—such as
+`\rational@n`—is an **error**.
+
+This restriction reflects an intentional boundary in Mathlingua between
+**typing a raw literal** and **viewing an already-typed expression at another
+type**:
+
+- Use **literal typing (`\type@<literal>`)** to give a brand-new untyped literal
+  its nominal type (backed by `Enables: . from:` rules where a type accepts
+  structured literals).
+- Use a **view (`x as \type`, `x through \view`, or
+  `x as \bar through \view`)** to convert or re-interpret an already-typed
+  expression such as a variable `n` or vector `v`—for example `n as \rational`
+  or `v through \vector.coords:given{B}`. Conversely, views operate **only** on
+  already-typed expressions and never on raw untyped set, mapping, or tuple
+  literals.
+
+Views, literal coercion rules (`Enables: . from:`), and automatic typing of
+numeric literals are covered in full in **Views, Capabilities, and Literals**."
+Id: "b3025879-2a56-4141-8f76-4038ce54bd6d"

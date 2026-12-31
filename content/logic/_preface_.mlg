@@ -1,0 +1,9 @@
+Text: "In **Defining Types, Operations, and Refinements**, we built the vocabulary
+of mathematical objects: structures with `Declares:`, concrete and abstract
+constructions with `Defines:` and `Realizes:`, and adjectives with `Refines:`.
+Now we turn to the language of *logic*—how to define reusable predicates and
+equivalences, combine propositions with connectives and conditionals, bind
+quantified variables and local abbreviations, and label individual clauses or
+expressions so proofs, citations, and justifications can point right back to
+them."
+Id: "d6e51fe7-4c5d-4b97-b317-fbdf970c31bb"

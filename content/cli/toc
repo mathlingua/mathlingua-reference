@@ -1,4 +1,4 @@
-installation_and_workflow.mlg -> Setup, Global Options, and Basic Commands
-checking_and_formatting.mlg -> Checking and Formatting
+installation_and_workflow.mlg -> Setup, Project Creation, and Global Options
+checking_and_formatting.mlg -> Checking, Formatting, IDs, and Justifying
 viewing_and_exporting.mlg -> Viewing, Exporting, and Releasing
-inspection_and_ide.mlg -> Search, Structure, LSP, and Advanced Commands
+inspection_and_ide.mlg -> Search, Structure, LSP, and Diagnostic Commands

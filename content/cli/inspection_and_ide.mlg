@@ -1,26 +1,22 @@
-Title: "Search, Structure, LSP, and Advanced Commands"
-Id: "8095b1c5-dc8a-40e9-8810-c192fc8c79f1"
+Title: "Search, Structure, LSP, and Diagnostic Commands"
+Id: "1c83c1d6-2761-4df5-a9b5-2abfb3dfcae6"
 
 
-Text: "In addition to authoring and publishing workflows, `mlg` provides
-commands for inspecting collections, integrating with editors, and
-isolating reproducible bug reports."
-Id: "a02faf8d-ca17-4c29-8d5b-c7b0d117d0c7"
+Text: "In addition to the core authoring and publishing commands, `mlg` provides a suite of read-only inspection commands, a Language Server Protocol (LSP) server for editor integration, and diagnostic utilities for isolating reproducible bug reports."
+Id: "72e9176b-cebd-42c8-bc63-8aa5e8df520a"
 
 
 SectionTitle: "`mlg search`"
-Id: "77fc3291-7c0f-4b2a-8ee6-f1742dbd3202"
+Id: "da9ccc78-5c54-44fe-9fc6-a63c37d8e277"
 
 
 Text: "```text
 mlg search [--json] <QUERY>
 ```
 
-Loads the collection without modifying source files and performs a
-case-insensitive search across source files (excluding `_preface_.mlg`) by
-definition keys, heading, construct kind, UUID `id`, and—if none of those
-matched—raw source text. (`mlg search` is hidden from `mlg --help`.) With
-`--json`, it outputs:
+`mlg search` loads the collection without modifying source files and performs a case-insensitive search across source files (excluding `_preface_.mlg`) by definition keys, heading, construct kind, and UUID `id`—falling back to raw source text if none of those matched. (`mlg search` is hidden from `mlg --help`.)
+
+Passing `--json` emits a structured report suitable for scripts and external tools:
 
 ```text
 {
@@ -39,22 +35,20 @@ matched—raw source text. (`mlg search` is hidden from `mlg --help`.) With
   ]
 }
 ```"
-Id: "ad2cef30-234a-41eb-b02b-01512ddaa84d"
+Id: "cdaa0e80-3ba7-4bc5-bee8-40b9edf3b565"
 
 
 SectionTitle: "`mlg structure`"
-Id: "1e429f50-f9da-42c9-b8f5-e80723a49e03"
+Id: "5fe301e6-c357-492f-8854-3ac4842a0500"
 
 
 Text: "```text
 mlg structure [--json]
 ```
 
-Loads the collection without modifying source files and prints the
-collection title, directory tree (noting which directories have a
-`_preface_.mlg`), each source file's title and defined commands, and each
-item's UUID, kind, heading, and decoded command signatures. (`mlg
-structure` is hidden from `mlg --help`.) With `--json`, it emits:
+`mlg structure` loads the collection without modifying source files and prints an overview of the entire project: the collection title, the directory tree (noting which directories have a `_preface_.mlg`), each source file's title and defined commands, and each item's UUID, kind, heading, and decoded command signatures. (`mlg structure` is hidden from `mlg --help`.)
+
+With `--json`, it outputs:
 
 ```text
 {
@@ -80,43 +74,36 @@ structure` is hidden from `mlg --help`.) With `--json`, it emits:
   ]
 }
 ```"
-Id: "cd106ab9-e845-45ba-93c5-8bc561672cf9"
+Id: "4e549dc0-ae97-48fa-a6c6-8d05b123b725"
 
 
 SectionTitle: "Language Server (`mlg lsp`)"
-Id: "13360eb9-1e84-4254-8411-67dc7973a70f"
+Id: "97993736-1acb-4b77-9ba0-87d15f9cb9a3"
 
 
 Text: "```text
 mlg lsp
 ```
 
-Runs a Language Server Protocol (LSP) server over standard input and
-output for editor integration without modifying source files on disk,
-providing diagnostics on document open and save, `\`-triggered command
-completion with snippets, `$`-triggered resource reference completion
-(including optional `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and
-`:offset{}` locator parameters), go-to-definition (covering ordinary
-commands, infix commands with arguments, inherited supertype
-refinements—jumping to the subtype/base definition after `::` or to the
-ancestor `Refines:` definition on an adjective before `::`, for both
-`\(adj)::type` and `\:(adj)::op:/`—and item-local command/infix-command
-aliases in `Appendix: . aliases:`, which override global definitions
-inside the item while resolving alias right-hand sides externally),
-workspace rename of command headings and uses, and live hover previews
-(rendering the hovered item from the in-memory buffer alongside per-line
-inferred expression types from the last check, noting staleness after
-edits)."
-Id: "6f472e05-9142-487b-8262-8b99f2ea3963"
+`mlg lsp` runs a Language Server Protocol (LSP) server over standard input and output for editor integration without modifying source files on disk (`mlg lsp` is hidden from `mlg --help`). It brings the full semantic engine directly into your editor:
+
+- **Diagnostics** on document open and save.
+- **`\`-triggered command completion** with argument snippets.
+- **`$`-triggered resource reference completion**, including optional `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and `:offset{}` locator parameters.
+- **Go-to-definition**, covering:
+  - ordinary commands and infix commands with arguments;
+  - inherited supertype refinements—jumping to the subtype or base definition when invoked after `::`, or to the ancestor `Refines:` definition when invoked on an adjective before `::` (for both `\(adj)::type` and `\:(adj)::op:/`);
+  - item-local command and infix-command aliases in `Appendix: . aliases:`, which override global definitions inside the item while resolving alias right-hand sides externally.
+- **Workspace rename** of command headings and all their uses across the collection.
+- **Live hover previews**, rendering the hovered item from the in-memory buffer alongside per-line inferred expression types from the last check (noting staleness after unsaved edits)."
+Id: "7b601c59-fdba-4987-9635-06825edb9dd2"
 
 
 SectionTitle: "Hidden and Diagnostic Commands"
-Id: "4e25cb93-f3d5-494e-ac23-13e64da8b5ae"
+Id: "5a2ce76a-62e8-4c02-a355-290d8da50282"
 
 
-Text: "Eight subcommands are intentionally omitted from `mlg --help`
-(`mlg release`, `mlg search`, `mlg structure`, `mlg lsp`, plus the four
-below):
+Text: "Eight subcommands are intentionally omitted from `mlg --help`: `mlg release`, `mlg search`, `mlg structure`, and `mlg lsp` (documented above), plus four specialized diagnostic and utility commands:
 
 ```text
 mlg debug
@@ -125,15 +112,10 @@ mlg report ID [ID...]
 mlg whte_rbt.obj
 ```
 
-- **`mlg debug`** opens an interactive terminal UI for testing
-  formulation, structural, and command-header parsing directly.
-- **`mlg extract ID`** loads and checks the collection, locates the
-  top-level item with that `Id:`, and prints a self-contained Mathlingua
-  slice containing the item and all of its transitive dependencies in
-  dependency-first order (followed by any check diagnostics).
-- **`mlg report ID [ID...]`** extracts one or more items into a Markdown
-  bug report template, opens an editor in an interactive terminal,
-  and—upon confirmation—submits via `gh` or opens a prefilled GitHub
-  issue URL.
-- **`mlg whte_rbt.obj`** prints an animated terminal easter egg."
-Id: "241e3f98-add3-44e2-ba92-30ddb1a02051"
+- **`mlg debug`** opens an interactive terminal UI for testing formulation, structural, and command-header parsing directly (requires no collection).
+- **`mlg extract ID`** loads and checks the collection, locates the top-level item with that `Id:`, and prints a self-contained Mathlingua slice containing the item and all of its transitive dependencies in dependency-first order (followed by any check diagnostics).
+- **`mlg report ID [ID...]`** extracts one or more items into a Markdown bug report template, opens an editor in an interactive terminal, and—upon confirmation—submits via `gh` or opens a prefilled GitHub issue URL.
+- **`mlg whte_rbt.obj`** prints an animated terminal easter egg.
+
+This completes our tour of both the Mathlingua language and the `mlg` command-line tool. For a dense, single-page lookup table of every construct, expression form, operator precedence level, clause, builtin, rendering rule, and CLI command, turn to the **Reference Summary**."
+Id: "47526683-5426-4248-8cfc-4ee445a76403"

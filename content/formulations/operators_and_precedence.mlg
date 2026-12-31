@@ -1,0 +1,192 @@
+Title: "Operators and Precedence"
+Id: "6ca90622-dad8-4bc4-8adc-131933894a48"
+
+
+Text: "We have now seen every atomic and compound expression form in Mathlingua. To
+combine expressions cleanly without drowning in parentheses, Mathlingua organizes
+its operators into four families—**standard**, **special**, **named**, and
+**specification** operators—governed by a single twelve-level precedence
+hierarchy."
+Id: "b1f8ac2f-ca79-454b-a662-141519b4e393"
+
+
+SectionTitle: "Standard, Special, and Colon-Directed Operators"
+Id: "a21f20f2-ee44-40a9-b3ea-4b20d8a15d1e"
+
+
+Text: "The **standard** binary and unary operators are `+`, `-`, `*`, `/`, `^`, `=`,
+and `!=`. **Special operators** cover common mathematical relations and
+symbols such as `<`, `<=`, `>`, `>=`, `~`, as well as custom symbolic sequences
+declared through special-operator headings.
+
+Because mathematical symbols like `+` and `*` are heavily overloaded across
+types (integer addition, vector addition, matrix multiplication, scalar
+multiplication), Mathlingua normally resolves them via capability lookup and
+`Disambiguates:` rules (see **Operator, Capability, View, and Literal
+Resolution** in **Type Checking and Semantic Resolution**). When you want to
+select directly which operand owns an overloaded binary operator—bypassing
+`Disambiguates:` and going straight to capability lookup—attach a colon `:`
+toward the owning operand(s):
+
+```mlg-fragment
+x :* y      -- resolve * from the type of x
+x *: y      -- resolve * from the type of y
+x :*: y     -- resolve * from a common owner type of x and y
+```
+
+Colon direction applies to `+`, `-`, `*`, `^`, special binary operators, and
+infix named operators (`:|op|`, `|op|:`, `:|op|:`). Division `/` is the one
+exception: it has **no** multiplicative colon-directed form, because `:/` closes
+an infix specification while `/:` and `:/:` lex as special operators at equality
+precedence."
+Id: "d0cddb8d-cfbf-42c2-947f-c447304757ec"
+
+
+SectionTitle: "Named Operators (`|op|`)"
+Id: "d37b1309-d734-448d-9807-d2d8d5eef399"
+
+
+Text: "Any identifier or dotted member path enclosed in vertical bars acts as a
+**named operator** in infix, prefix, or postfix position:
+
+```mlg-fragment
+a |op| b          -- equivalent to op(a, b)
+a |M.*| b         -- member-path infix operator
+op| x             -- prefix operator, equivalent to op(x)
+x |op             -- postfix operator, equivalent to op(x)
+```
+
+Named operators bind tightly—above exponentiation and arithmetic (see
+**Precedence and Associativity** below). Two lexical rules are worth noting:
+
+- **Prefix whitespace**: Prefix `op| x` requires whitespace after `|`; writing
+  `op|x` without a space lexes as `op` followed by the postfix operator `|x`.
+- **Infix-only features**: Dotted member paths (`|M.*|`) and colon-qualified
+  forms (`a :|op| b`) apply **only** to infix named operators, never to prefix
+  `op|` or postfix `|op`."
+Id: "2ce3dce7-53bd-40e9-8d9f-353c303f4a46"
+
+
+SectionTitle: "Specification Operators (`\"op\"` and `\:op:/`)"
+Id: "636a9407-29cf-43b7-8eca-4e00f41792dc"
+
+
+Text: "**Specification operators** express typing relations between a subject and a
+target, such as set membership or subset inclusion. They come in two forms, each
+with a declaration form and a `?`-marked predicate form:
+
+1. **Quoted specification operators (`\"op\"` and `\"op\"?`)**: wrap an operator
+   name in double quotes, such as `x \"in\" X`. They are introduced by
+   `Requires:` or `Enables:` capabilities on a type or definition (see
+   **Capabilities and Contracts** in **Views, Capabilities, and Literals**). The
+   predicate form appends `?`—`x \"in\"? X`—and supports comma-separated
+   multi-subjects (`a, b \"in\"? X`), variadic slices (`x[1...n] \"in\"? X`),
+   arbitrary expression targets, and `?`-inferred targets (`x \"in\"? U?`)
+   inside `when:`. Inside `when:`, only the predicate form `\"op\"?` is accepted
+   (bare `\"op\"` is rejected); in binding and statement positions, `x \"in\" X`
+   is permitted and `x \"in\"? X` is accepted wherever a predicate form is used.
+
+2. **Infix specification commands (`\:op:/` and `\:op?:/`)**: enclose a command
+   name between `\:` and `:/` in binding positions, and between `\:` and `?:/`
+   in `when:` and statement (predicate) positions. They likewise support
+   multi-subjects (`A, B \:subset?:/ U`), variadic slices, and refinement
+   prefixes:
+
+```mlg-fragment
+A \:subset:/ B                -- binding / declaration form
+A \:subset?:/ B               -- when: / statement predicate form
+A \:(proper)::subset:/ B      -- refined binding form
+A \:(proper)::subset?:/ B     -- refined predicate form
+```
+
+Infix specification commands are declared with a `Declares:` heading such as
+`[A \:subset:/ B]` and refined with `Refines:` using `[A \:(proper)::subset:/ B]`
+(see **Defining Types, Operations, and Refinements**). Just like `is` and `is?`,
+the non-predicate form `\:op:/` is rejected in `when:` and in pure statement
+positions (`then:`, `that:`, `if:`, `elseIf:`, `else:`, `iff:`, `not:`,
+`allOf:`, `anyOf:`, `oneOf:`, `equivalently:`), where `\:op?:/` must be used
+instead (`satisfies:` on `Declares:` and `Refines:` permits both). In assumption
+positions—`where:` (on propositions, `forAll:`, `forArbitrary:`, and `let:`)
+and `suchThat:` (on `exists:` and `existsUnique:`)—both forms are accepted and
+predicates are implicitly asserted as facts."
+Id: "6cb9e8b4-0d10-431a-b2bb-70b9934f9e36"
+
+
+SectionTitle: "Precedence and Associativity"
+Id: "2a2869bf-af87-46a0-9bcd-eb0aff70d977"
+
+
+Text: "Formulation expressions bind across twelve levels, from loosest (level 1) to
+tightest (level 12):
+
+| Level | Operators / Forms | Associativity |
+| :--- | :--- | :--- |
+| 1 | Function literal `=>` | Right |
+| 2 | Specification and predicate forms: `is`, `is?`, quoted `\"op\"` / `\"op\"?`, infix specs `\:...:/` / `\:...?:/`, `memberOf`, `satisfies`, `freshFor`, and spec literals (`_ is T`, `_ \"op\" X`) | Non-associative |
+| 3 | Infix command expressions `\.cmd./` | Left |
+| 4 | Equality `=`, inequality `!=`, special binary operators (`<`, `<=`, `>`, `>=`, etc., including colon-directed variants) | Left |
+| 5 | Additive `+`, `-` (and colon-directed variants `:+`, `+:`, `:+:`, `:-`, `-:`, `:-:`) | Left |
+| 6 | Multiplicative `*`, `/` (and colon-directed `*` variants `:*`, `*:`, `:*:`) | Left |
+| 7 | Exponentiation `^` (and colon-directed variants `:^`, `^:`, `:^:`) | Right |
+| 8 | Named infix operators `|op|`, member paths `|M.*|`, and colon-directed variants | Left |
+| 9 | Unary prefix (`+`, `-`, prefix named operators `op|`) | Right |
+| 10 | View coercions (`x as \foo`, `x through \view`, `x as \bar through \view`) | Non-associative |
+| 11 | Postfix named operators (`x |op`; chaining requires parens `(x |f) |g`) | Non-associative |
+| 12 | Atoms: names, literals, calls, named calls `f[|...|]`, indexing `x[i]`, variadic slices `x...`, member access `x.y` / `\cmd..y`, literal typing `\type@<literal>`, builtins `\\...`, inferred names `X?`, tuples, sets, grouping | — |"
+Id: "99b4cf95-4e4c-4bf6-9318-9ed7aad9bc56"
+
+
+SectionTitle: "Key Precedence Consequences"
+Id: "197a9acb-ab86-47bd-8289-9e14894cd24c"
+
+
+Text: "Three boundaries in the table above account for nearly every grouping surprise
+in practice:
+
+- **Infix commands (level 3) bind looser than equality and arithmetic
+  (levels 4–7), but tighter than specifications (level 2).** That makes
+  combinations of equations read naturally without extra parentheses:
+
+```mlg-fragment
+a * x^2 + b * x + c = 0 \.and./ a != 0
+```
+
+  This parses as `(((a * (x^2)) + (b * x)) + c = 0) \.and./ (a != 0)`. By
+  contrast, combining two membership or `is?` predicates with an infix command
+  **requires parentheses** around each specification operand:
+
+```mlg-fragment
+(x \"in\"? A) \.or./ (x \"in\"? B)
+```
+
+- **Named infix operators (level 8) bind tighter than exponentiation and
+  arithmetic (levels 5–7)**, whereas infix commands (level 3) bind looser. Thus
+  `a |f| b |g| c` parses left-to-right as `(a |f| b) |g| c`, while `a^b^c`
+  parses right-to-left as `a^(b^c)`.
+
+- **View coercions (`as` / `through`, level 10) bind tighter than binary and
+  unary operators, and looser than member access and atoms.** Consequently,
+  `a + b as \foo` parses as `a + (b as \foo)`, `M.x as \real + y` parses as
+  `(M.x as \real) + y`, and accessing a member of a viewed value requires
+  parentheses: `(M as \topological.space).X`."
+Id: "8baaa278-f192-403f-b86a-3f8d9ac62a9e"
+
+
+SectionTitle: "Invisible Grouping (`(. ... .)`)"
+Id: "8ac864aa-75f4-4053-b542-605b1ff5acc5"
+
+
+Text: "Standard parentheses `( ... )` serve a dual purpose: they control parsing
+order and they render visible parentheses in LaTeX output. Sometimes, however,
+you need grouping solely to guide the parser—for example, in the numerator of a
+fraction that already renders with a horizontal bar—without forcing extra
+parentheses onto the printed page. For that, use dot-grouped **invisible
+delimiters** `(. ... .)`:
+
+```mlg-fragment
+(. a + b .) / c
+```
+
+This parses identically to `(a + b) / c` while letting the renderer display the
+fraction cleanly without redundant parentheses around the numerator."
+Id: "2a71c3d9-685d-4149-9a76-4ef13e5da6ce"

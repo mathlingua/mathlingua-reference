@@ -1,0 +1,4 @@
+predicates_and_relations.mlg -> Predicates, Relations, and Equivalences
+logical_clauses.mlg -> Logical Connectives, Conditionals, and Biconditionals
+quantifiers_and_bindings.mlg -> Quantifiers and Local Bindings
+labels.mlg -> Labels and Local References

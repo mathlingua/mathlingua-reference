@@ -1,0 +1,8 @@
+Text: "Now that the **Tutorial Introduction** has given you a feel for writing
+and checking a small collection, we turn to the syntactic backbone shared by
+every Mathlingua file. This chapter describes how documents are laid out into
+top-level constructs, sections, indented lists, comments, quoted text, and
+stable UUIDs; how commands and entities are named in bracketed headings; and
+how shared context sections thread parameters, preconditions, and hypotheses
+consistently across definitions, refinements, and propositions."
+Id: "239e1bf5-5d9b-4580-ae3a-608649f80c0f"

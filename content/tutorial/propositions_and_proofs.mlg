@@ -1,56 +1,124 @@
-Title: "Propositions and Proofs"
-Id: "b00e4cc7-e731-4f9b-b122-f27fc33c8901"
+Title: "Propositions, Proofs, and Justifications"
+Id: "d179c4e9-3f43-4b06-a1cf-de2ad780df64"
 
 
-Text: "Theorems, axioms, and conjectures are written with `Theorem:`, `Axiom:`,
-       and `Conjecture:`. A proposition introduces its hypotheses in `given:`,
-       optional assumptions in `where:`, and its conclusion in `then:`. Inside
-       statement positions such as `then:`, predicates use the question-mark
-       forms `is?` and `\:...?:/` to distinguish assertions from declarations:
-
-       ```mlg
-       [A \:subset:/ B]
-       Declares: A is \set
-       when: B is? \set
-       satisfies:
-       . forAll: x \"in\" A
-         then: x \"in\"? B
-       Requires:
-       . capability: x_ \"in\" A :-> x_ \"in\" B
-       Appendix:
-       . written: \"A? \subseteq B?\"
-       . called: \"$A?$ is a subset of $B?$\"
+Text: "Now that we know how to declare types, define operations, and refine
+structures, let us state a theorem about them and write a proof. In Mathlingua,
+propositions are recorded with `Theorem:`, `Axiom:`, and `Conjecture:`, while
+proofs live in human-readable `Proof:` prose—augmented, whenever you want
+theorem-backed checking of specific steps, by verified justifications in
+`Appendix:`."
+Id: "062ffd0e-7a1a-48ab-ab21-11a711e018cd"
 
 
-       [\subset.transitivity]
-       Theorem:
-       given:
-       . A, B, C is \set
-       where:
-       . A \:subset:/ B
-       . B \:subset:/ C
-       then:
-       . A \:subset?:/ C
-       Proof: \"Let {. x \"in\" A .}. Since {. A \:subset?:/ B .}, we have
-       {. x \"in\"? B .}, and since {. B \:subset?:/ C .}, it follows that
-       {. x \"in\"? C .}.\"
-       Appendix:
-       . called: \"transitivity of set inclusion\"
-       ```
+SectionTitle: "Stating Propositions and Writing Checked Proofs"
+Id: "536728f2-c361-4170-9260-3391c5c1bed6"
 
-       Notice how `Proof:` weaves natural prose with checked mathematics:
 
-       - Inline fragments `{. ... .}` and display fragments `{{. ... .}}` are
-         parsed, type-checked in the theorem's scope (including `given:`,
-         `where:`, and `Appendix:` aliases and writing rules), and rendered as
-         LaTeX.
-       - Declarations inside prose—such as `{. x \"in\" A .}`—introduce `x` for
-         the remainder of that proof text.
-       - Another theorem or axiom can be cited by name inside prose using
-         `{: \subset.transitivity :}`.
+Text: "A proposition introduces its universally quantified inputs in `given:`,
+optional hypotheses in `where:`, and its conclusion in `then:`. Inside
+statement positions such as `then:`, predicates use the question-mark forms
+`is?`, `\"in\"?`, and `\:...?:/` to distinguish assertions about existing
+symbols from new declarations.
 
-       This completes the tour of Mathlingua's core workflow: collections,
-       types, definitions, refinements, propositions, and checked prose proofs.
-       The chapters that follow define each part of the language in full
-       precision."
-Id: "e9e032b1-fc6d-4c79-9756-42783d1e0f7f"
+Below, we first declare the infix subset relation `A \:subset:/ B` and then
+state and prove that set inclusion is transitive:
+
+```mlg
+[A \:subset:/ B]
+Declares: A is \set
+when: B is? \set
+satisfies:
+. forAll: x \"in\" A
+  then: x \"in\"? B
+Requires:
+. capability: x_ \"in\" A :-> x_ \"in\" B
+Appendix:
+. written: \"A? \subseteq B?\"
+. called: \"$A?$ is a subset of $B?$\"
+
+
+[\subset.transitivity]
+Theorem:
+given:
+. A, B, C is \set
+where:
+. A \:subset:/ B
+. B \:subset:/ C
+then:
+. A \:subset?:/ C
+Proof: \"Let {. x \"in\" A .}. Since {. A \:subset?:/ B .}, we have
+{. x \"in\"? B .}, and since {. B \:subset?:/ C .}, it follows that
+{. x \"in\"? C .}.\"
+Appendix:
+. called: \"transitivity of set inclusion\"
+```
+
+Notice how `Proof:` weaves natural mathematical prose with machine-checked
+mathematics:
+
+- Inline fragments `{. ... .}` and display fragments `{{. ... .}}` are parsed,
+  type-checked in the theorem's scope (including `given:`, `where:`, and
+  `Appendix:` aliases and writing rules), and rendered as LaTeX.
+- Declarations inside prose—such as `{. x \"in\" A .}`—introduce `x` into scope
+  for the remainder of that proof text.
+- Another theorem, axiom, or conjecture can be cited by name inside prose using
+  `{: \subset.transitivity :}`."
+Id: "3786e15d-22c1-43d5-b65c-ae7f5200eea5"
+
+
+SectionTitle: "Verified Justifications in `Appendix:`"
+Id: "585270e7-93ed-44f9-b309-e967d843a53c"
+
+
+Text: "While `Proof:` captures the human exposition, mathematical definitions
+and theorems sometimes depend on intermediate facts (such as transitivity or an
+earlier lemma) that you want `mlg check` to verify mechanically—without
+cluttering the statement itself with checker scaffolding. Mathlingua supports
+this through an optional `. justification:` container inside `Appendix:`.
+
+Each entry begins with `have:` stating a fact to establish and cites an in-scope
+`Axiom:`, `Theorem:`, or local label with `by:`:
+
+```mlg
+[\subset.transitivity.four]
+Theorem:
+given:
+. A, B, C, D is \set
+where:
+. A \:subset:/ B
+. B \:subset:/ C
+. C \:subset:/ D
+then:
+. A \:subset?:/ D
+Appendix:
+. called: \"transitivity of inclusion across four sets\"
+. justification:
+  . have: A \:subset?:/ C
+    by: \subset.transitivity
+  . have: A \:subset?:/ D
+    by: \subset.transitivity
+```
+
+During `mlg check`, the checker verifies each entry locally and
+deterministically: first it matches `A \:subset?:/ C` against
+`\subset.transitivity` using `A \:subset:/ B` and `B \:subset:/ C`, brings
+`A \:subset?:/ C` into scope, and then verifies `A \:subset?:/ D` from
+`A \:subset?:/ C` and `C \:subset:/ D`. Larger justifications can also build
+multi-step chains or branching sub-proofs with `because:`, target nested scopes
+with `for: (:label:)`, or temporarily mark unfinished steps with
+`. unverified:`.
+
+Even better, you do not always need to write justification entries by hand:
+running `mlg justify` searches the collection's axioms and theorems offline for
+unsatisfied obligations and automatically inserts minimal verified entries into
+`Appendix: . justification:`. See **Verified Justifications** in **Theorems,
+Proofs, and Justifications** for the complete syntax and soundness rules, and
+**Checking, Formatting, IDs, and Justifying** in **The mlg Command-Line Tool**
+for CLI options.
+
+This completes our tour of Mathlingua's core workflow: collections, types,
+definitions, refinements, propositions, checked prose proofs, and verified
+justifications. Starting in the next chapter, **Document Structure and
+Foundations**, we examine every part of the language in full precision."
+Id: "e15b0867-e8ae-4504-92b1-74ba99d033d7"

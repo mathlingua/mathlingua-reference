@@ -1,0 +1,306 @@
+Title: "Predicates, Relations, and Equivalences"
+Id: "9d400a15-e1d4-4111-9672-7281695daaea"
+
+
+Text: "Having learned to declare types, construct objects, and attach adjectives
+in **Defining Types, Operations, and Refinements**, we still need ways to name
+reusable *assertions*—such as \"$a$ divides $b$\"—to record conceptual links
+between mathematical ideas, and to tell the checker when two distinct
+constructions represent the very same notion. This section introduces three
+top-level constructs (`States:`, `Relation:`, and `Equivalent:`), followed by
+the inline builtin clause commands and meta-level freshness predicates that
+round out Mathlingua's predicate vocabulary."
+Id: "524452d6-f749-45a9-8536-a56d200b0ede"
+
+
+SectionTitle: "Reusable Predicates with `States:`"
+Id: "ac02b970-e72e-4a85-a511-6a9c7095e5d6"
+
+
+Text: "Suppose you want to talk about integer divisibility across dozens of
+theorems. Writing out \"there exists an integer $k$ such that $b = a k$\"
+every time would bury the mathematics in repetition. `States:` solves this by
+defining a named, reusable mathematical proposition backed by a command heading
+(either a prefix command or an infix command):
+
+```mlg
+[\divides{a, b}]
+States:
+when: a, b is? \integer
+that:
+. exists: k is \integer
+  suchThat: b = a * k
+Appendix:
+. called: \"$a?$ divides $b?$\"
+. written: \"a? \mid b?\"
+```
+
+Once declared, `\divides{a, b}` can be invoked anywhere a logical statement is
+expected, and the checker verifies that its arguments satisfy `when:`.
+
+In general, a `States:` item has the following structure:
+
+```mlg-fragment
+[<command-heading>]
+States:
+using?: <declaration>+
+when?: <clause>+
+that: <clause>+
+Requires?: <requires-entry>+
+Enables?: <enables-entry>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+Keep three key rules in mind when writing `States:` items:
+
+- The `States:` label is a zero-argument marker; it rejects inline content on
+  the `States:` line itself.
+- Its `Appendix:` must include `. called:` or `. written:` (and supports all
+  standard documented entries and lowercase containers; see **Appendix and Item
+  Metadata**).
+- Optional `Requires:` and `Enables:` sections follow the capability contract
+  model covered in **Capabilities and Contracts**. In addition, for infix
+  `States:` statement operators (`x \.op./ y`), the checker derives
+  short-circuit flow and propositional lowering directly from the item's `that:`
+  block (detailed in **Propositional Flow, Congruence, and Justifications**)."
+Id: "0f1857f0-4c86-4595-8e85-7e06fd4395b4"
+
+
+SectionTitle: "Conceptual Links with `Relation:`"
+Id: "08c39aca-c0eb-4a10-a57b-a1e0b87a615a"
+
+
+Text: "Not every mathematical connection is a formal subtype or a single predicate
+symbol. Often an author wants to record a high-level conceptual relationship
+between two items—for example, noting that groups generalize monoids, or
+linking two topics across a collection. `Relation:` captures such links without
+introducing a new command name:
+
+```mlg
+Relation:
+from: \"\group\"
+to: \"\monoid\"
+specifies: \"Every group is a monoid in which every element has an inverse.\"
+Appendix:
+. called: \"groups generalize monoids\"
+```
+
+A `Relation:` item can be **directed** (`from:` and `to:`) or **undirected**
+(`between:` and `and:`):
+
+```mlg-fragment
+Relation: <text>*
+using?: <declaration>+
+from: <relation-subject>
+to: <relation-subject>
+when?: <clause>+
+specifies?: <clause-or-text>
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+Several syntactic rules govern `Relation:`:
+
+- `Relation:` rejects `[...]` headings; optional inline text may follow
+  `Relation:` directly.
+- For an undirected relationship, replace `from:` and `to:` with `between:` and
+  `and:`. Mixing `from:`/`to:` with `between:`/`and:` in the same item is an
+  error.
+- Each subject (`from:`, `to:`, `between:`, `and:`) may be either a typed usage
+  (such as `G ::= (X, *, e) is \group`) or a quoted command or topic reference
+  (`\"\group\"`, `\"#algebra\"`; topics themselves are defined with `Topic:`,
+  covered in **Document Prose, Entities, and Topics**).
+- `specifies:` is optional and accepts either an unquoted logical clause or
+  quoted prose text."
+Id: "f2cfbdcc-ed08-4812-a666-1267f155e402"
+
+
+SectionTitle: "Interchangeable Expressions with `Equivalent:`"
+Id: "6dae3836-4d37-44b3-a959-9d02556d1b6f"
+
+
+Text: "Mathematics frequently arrives at the same concept by two different
+routes. In a commutative magma, a left identity and a right identity are the
+same element; in set theory, a binary intersection defined directly and one
+defined via family intersection denote the same set. Rather than duplicating
+theorems for each version, `Equivalent:` declares interchangeable expressions
+under a single shared command name, allowing the type checker to translate facts
+bidirectionally between them during subtyping, unification, and equality
+reasoning.
+
+Both ordinary prefix commands and infix commands are supported, covering
+`Defines:`, `Declares:`, `States:`, and infix specification declarations:
+
+```mlg
+[\identity:in{M}]
+Equivalent:
+when: M is? \(commutative)::magma
+to:
+. \left.identity:in{M}
+. \right.identity:in{M}
+Appendix:
+. called: \"identity element in a commutative magma $M?$\"
+```
+
+```mlg
+[A \.cap./ B]
+Equivalent:
+when: A, B is? \set
+to:
+. A \.set.intersect./ B
+. A \.set.intersect.by.family./ B
+```
+
+The general form of `Equivalent:` is:
+
+```mlg-fragment
+[<command-heading>]
+Equivalent:
+using?: <declaration>+
+when?: <clause>+
+to: <expression>+
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+Because `Equivalent:` authorizes the checker to interchange its target commands
+automatically, it enforces strict compatibility rules:
+
+- **Zero-argument marker and direct `to:` entries:** `Equivalent:` rejects
+  inline text. Each `to:` entry must be a prefix command (`\command`) or infix
+  command (`A \.cmd./ B`) passing heading parameters directly as bare names—no
+  compound expressions and no `using:` symbols are allowed as arguments in
+  `to:`.
+- **Uniform member signatures:** All `to:` members must agree on definition
+  kind, target shape, extended/defined/inferred/base type, and capabilities.
+- **Implied preconditions:** Each `to:` member's `when:` requirements must be
+  implied by `Equivalent:`'s own `when:`, and `Equivalent:`'s `when:`
+  requirements are checked at every call site.
+- **Inherited semantics and bidirectional translation:** Call sites invoking an
+  `Equivalent:` over `Defines:` inherit the members' output type, capabilities,
+  set-builder membership facts, tuple destructuring, and direct `..` component
+  access. The checker translates facts bidirectionally between the `Equivalent:`
+  command and every `to:` member (and equates them in its equality engine; see
+  **Propositional Flow, Congruence, and Justifications**).
+- **Template inheritance and `Appendix:` limits:** If an `Equivalent:` item
+  omits `called:` or `written:` (or omits `Appendix:` altogether), it
+  automatically inherits those templates from the first `to:` member that
+  supplies them—renaming parameter placeholders to match the `Equivalent:`
+  heading—while still linking references to the `Equivalent:` item itself. An
+  explicit `called:` or `written:` overrides the inherited template. When
+  `Appendix:` is present on `Equivalent:`, it accepts standard documented
+  entries plus `justification:` and `references:` only.
+
+When two mathematical objects are related by a structured *mapping* or
+*coercion* rather than interchangeable commands—or when an operator symbol is
+overloaded across unrelated types—use `Views:` or `Disambiguates:` instead (see
+**Views and Coercions** and **Operator, Capability, View, and Literal
+Resolution**)."
+Id: "1be7dc61-d388-4c60-ae2f-cb18a2c17a1d"
+
+
+SectionTitle: "Inline Builtin Clause Commands"
+Id: "eb204d5e-1407-4067-9fdd-b751c655f60b"
+
+
+Text: "The next two sections introduce Mathlingua's multi-line structural
+clauses (`allOf:`, `if:`/`then:`, `forAll:`, `exists:`, `let:`, and friends).
+Sometimes, however, a proposition must appear *inline* inside an expression—for
+instance, inside a set-builder condition or a compact formula. For those
+positions, Mathlingua provides an expression-level double-backslash (`\\...`)
+counterpart for every structural logical clause.
+
+Only the fixed set of builtins documented in this reference has built-in
+semantics; arbitrary `\\...` names do not acquire special meaning. Multiple
+arguments inside a builtin's `{...}` block are separated by **semicolons `;`**
+(never commas, so individual clauses may themselves contain comma-separated
+declarations). In the summary table below, optional tails are shown in square
+brackets `[...]` (literal `:?` optional-tail syntax is rejected on builtin
+commands):
+
+| Builtin | Accepted Tails / Form |
+| :--- | :--- |
+| `\\not{P}` | Negation of a single statement `P`. |
+| `\\and{P; Q}` / `\\allOf{P; Q; ...}` | Conjunction (one or more clauses). |
+| `\\or{P; Q}` / `\\anyOf{P; Q; ...}` | Disjunction (one or more clauses). |
+| `\\oneOf{P; Q; ...}` | Exclusive disjunction (exactly one holds). |
+| `\\if{P}:then{Q}` | Implication. |
+| `\\forAll{bindings}[:where{cond}]:then{body}` | Universal quantification (`:where` optional, `:then` required; no `:suchThat`). |
+| `\\exists{bindings}[:suchThat{cond}]` | Existential quantification (`:suchThat` optional; no `:then`). |
+| `\\existsUnique{bindings}[:suchThat{cond}]` | Unique existential quantification (`:suchThat` optional; no `:then`). |
+| `\\let{bindings}[:where{cond}]:then{body}` | Local binding (`:where` optional, `:then` required). |
+| `\\have{P}:iff{Q}` | Inline equivalence assertion. |
+| `\\piecewise:if{P}:then{Q}[:else{R}]` | Inline conditional (`:if` and `:then` required, `:else` optional; no `:elseIf`). |
+
+Here are two compact inline quantified statements:
+
+```mlg-fragment
+\\forAll{n is \natural}:where{n > 1}:then{\\exists{p is \prime}:suchThat{\divides{p, n}}}
+\\exists{x is \real}:suchThat{x^2 = 2}
+```
+
+Mathlingua also provides builtin types (`\\type`, `\\statement`, `\\expression`,
+`\\specification`, `\\symbol`, `\\symbolicForm`, `\\anything`, covered in
+**Types, Specifications, and Builtin Types**) and three variadic expression
+builtins (`\\map{slice, ...}:to{expr}`, `\\leftReduce{op}:on{slice}`, and
+`\\rightReduce{op}:on{slice}`, covered in **Collections, Mappings, and
+Indexing**)."
+Id: "a00a05e3-bc3b-4ed0-b49c-1aacb8375753"
+
+
+SectionTitle: "Symbols, Symbolic Forms, and Freshness"
+Id: "cdc05818-c22c-4ab1-b706-c7d43f010a8e"
+
+
+Text: "In logic, algebra, and metamathematics, it is occasionally necessary to
+distinguish a variable's *symbol* (its identity as a binder or name) from the
+*value* it denotes, and to assert that a symbol is fresh for an expression or
+formula in the style of nominal logic. Mathlingua supports this with three
+meta-level builtins and the `freshFor` relation:
+
+- **`\\symbol:for{x}`** accepts a single variable or name `x` in scope and
+  yields a value of type `\\symbol` representing the symbol for `x` (for
+  example, `xs := \\symbol:for{x}` in any variable-introduction position).
+- **`\\value:for{xs}`** accepts a single name `xs` of type `\\symbol` (or
+  directly `\\symbol:for{x}`) and refers to the underlying value of that symbol;
+  `\\value:for{\\symbol:for{x}}` denotes `x` itself and inherits its type facts.
+- **`\\symbolicForm:of{target}`** wraps any expression `expr` or in-item label
+  reference `(:label:)`—referencing a labeled clause, expression, or entire
+  block (see **Labels and Local References**)—as a value of type
+  `\\symbolicForm`.
+- **`s freshFor P`** states that the symbol `s` is fresh for the symbolic form
+  `P`. Freshness is **semantic**: it accounts for the definitions and
+  dependencies of referenced items, not merely literal syntactic occurrence. The
+  left-hand side must have type `\\symbol`, and the right-hand side must have
+  type `\\symbolicForm` (either a `\\symbolicForm`-typed variable or an explicit
+  `\\symbolicForm:of{...}` wrapper).
+
+```mlg-fragment
+xs := \\symbol:for{x}
+\\value:for{xs}
+\\symbol:for{x} freshFor \\symbolicForm:of{f}
+\\symbol:for{x} freshFor \\symbolicForm:of{(:abc:)}
+```
+
+Because both operands of `freshFor` carry first-class builtin types, you can
+package freshness conditions into reusable `States:` predicates just like any
+other mathematical relation:
+
+```mlg
+[x \.free.in./ P]
+States:
+when:
+. x is? \\symbol
+. P is? \\symbolicForm
+that:
+. not:
+  . x freshFor P
+Appendix:
+. called: \"$x?$ is free in $P?$\"
+```
+
+With reusable predicates, equivalences, and inline builtins in hand, we are
+ready to build compound propositions using Mathlingua's structural logical
+connectives, conditionals, and biconditionals."
+Id: "dbd05316-438b-425d-8b3f-8132f12290b4"

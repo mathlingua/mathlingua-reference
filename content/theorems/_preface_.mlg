@@ -1,0 +1,9 @@
+Text: "With predicates, connectives, quantifiers, and local labels in place from
+**Predicates, Logic, and Quantifiers**, we are ready to write top-level
+mathematical claims and worked illustrations. This chapter covers the four
+proposition and example constructs (`Theorem:`, `Axiom:`, `Conjecture:`, and
+`Example:`), explains how `Proof:` weaves readable mathematical arguments with
+scope-checked embedded formulas and citations, and specifies how verified
+deductions inside `Appendix: . justification:` discharge formal semantic
+obligations deterministically."
+Id: "f70c6bae-7c4e-4c84-a140-df18965d0f2e"

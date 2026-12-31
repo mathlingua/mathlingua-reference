@@ -1,5 +1,11 @@
-Text: "Mathlingua checks that every symbol is bound, every command invocation
-satisfies its preconditions, and every operator resolves unambiguously—without
-attempting to prove mathematical theorems. This chapter specifies the type
-system, unification rules, resolution algorithms, and diagnostic boundaries."
-Id: "beaa2c02-9450-48b4-b4fe-21318151527f"
+Text: "Up to this point in the book, you have seen every construct Mathlingua offers—from formulations, types, definitions, and refinements to logical clauses, justifications, views, capabilities, and collection layout. This chapter opens the hood of the semantic checker to explain how all of those pieces fit together when you run `mlg check`.
+
+Mathlingua is designed to verify that every symbol is bound, every command invocation satisfies its preconditions, and every operator, capability, view, and literal resolves deterministically—without asking you to encode complete mathematical proofs in a theorem prover. Understanding the checker's rules makes diagnostics immediately transparent and lets you design definitions that feel effortless to use across an entire collection.
+
+We build the semantic model in four steps:
+
+- **Type System, Subtyping, and Unification** explains how the checker tracks facts in scope, propagates subtypes, refinements, `Equivalent:` definitions, and variadic types, solves implicit parameters by unification, and treats precondition predicates as implicit assertions.
+- **Operator, Capability, View, and Literal Resolution** specifies the exact, deterministic lookup order for symbolic and named operators, capabilities and member access, literal typing and `Views:`, numeric literals and variadic indices via `Specify:`, and command overloads.
+- **Propositional Flow, Congruence, and Justifications** walks through equality congruence closure (EUF), branch-sensitive and short-circuiting flow, local propositional closure, verified `Appendix: . justification:` entries, and offline synthesis with `mlg justify`.
+- **What Is Checked and What Is Not** draws the exact boundary between everything `mlg check` guarantees and the aspects of mathematical truth that remain in the author's hands."
+Id: "402ad512-8d63-4f55-8785-4f968be7acf2"

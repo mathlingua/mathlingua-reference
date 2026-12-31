@@ -1,112 +1,105 @@
-Title: "Checking and Formatting"
-Id: "e0df8ea7-83cd-4f69-a55d-864735a74d19"
+Title: "Checking, Formatting, IDs, and Justifying"
+Id: "58b2af20-0729-4ad1-9f16-3397b22a1016"
 
 
-Text: "Checking and formatting are the core edit-compile loop for authoring
-Mathlingua collections."
-Id: "041902fc-bf19-40ee-91d9-49829fa49917"
+Text: "Day-to-day authoring in Mathlingua revolves around four focused commands that intentionally separate reading from writing:
+
+- `mlg check` validates the collection **strictly read-only**—it never modifies source files.
+- `mlg id` generates missing UUID v4 `Id:` sections on new top-level items.
+- `mlg format` reflows quoted prose and normalizes spacing between top-level items.
+- `mlg justify` synthesizes missing theorem-backed entries into `Appendix: . justification:` offline.
+
+Because each command has one clear job, your edits are never silently rewritten behind your back when you ask the checker to validate a draft."
+Id: "97460777-7a0d-4301-b78e-76761e36f039"
 
 
 SectionTitle: "`mlg check`"
-Id: "4c927034-3ffb-4eae-a2ff-d6c63df3b8ea"
+Id: "2547112a-1d06-4de5-a0b8-bfa5c47c9082"
 
 
 Text: "```text
 mlg check [--json] [--diagnostic-schema] [--watch] [PATH...]
 ```
 
-Checks the entire collection as it exists on disk without making any
-filesystem changes (it never reformats files and never inserts `Id:`
-sections). Reports structural, formulation, scoping, typing, undefined
-`$resource` reference, `toc`, `mlg.json`, embedded ```` ```mlg ```` fence
-syntax, missing `Id:`, and KaTeX LaTeX issues (fenced blocks tagged
-`mlg-fragment`, `mathlingua`, or other languages are not syntax-checked).
+`mlg check` checks the entire collection as it exists on disk without making any filesystem changes (it never reformats files and never inserts `Id:` sections). It reports structural, formulation, scoping, typing, undefined `$resource` reference, `toc`, `mlg.json`, embedded ```` ```mlg ```` fence syntax, missing `Id:`, and KaTeX LaTeX issues. Note that fenced code blocks tagged `mlg-fragment`, `mathlingua`, or any other language are **not** syntax-checked—only blocks tagged ```` ```mlg ```` are parsed as standalone documents.
 
-- **`[PATH...]`** filters reported diagnostics to the specified files or
-  directories while still parsing and checking the full collection so
-  cross-file references remain valid.
-- **`--json`** (hidden) prints a machine-readable JSON diagnostic report;
-  **`--diagnostic-schema`** (hidden) prints the JSON Schema for that
-  report (and takes precedence if both flags are passed).
-- **`--watch`** performs an initial check and rechecks whenever an `.mlg`
-  file, a `toc`, or `mlg.json` changes, clearing interactive terminals
-  between runs and staying alive across errors. `--watch` conflicts with
-  `--json` and `--diagnostic-schema`.
+The command accepts four options and positional filters:
 
-If any top-level item is missing an `Id:` section, `mlg check` reports an
-error directing you to run `mlg id` before checking again. When checking
-succeeds with no blocking errors, rendered LaTeX formulas are validated
-through KaTeX, emitting warnings for malformed LaTeX."
-Id: "c508f7c2-84dd-475e-a3f5-a55e17ea4eb0"
+- **`[PATH...]`** filters reported diagnostics to the specified files or directories while still parsing and checking the full collection so cross-file references remain valid.
+- **`--json`** (hidden) prints a machine-readable JSON diagnostic report.
+- **`--diagnostic-schema`** (hidden) prints the JSON Schema describing that diagnostic report (and takes precedence if both `--json` and `--diagnostic-schema` are passed).
+- **`--watch`** performs an initial check and automatically rechecks whenever an `.mlg` file, a `toc`, or `mlg.json` changes, clearing interactive terminals between runs and staying alive across errors. `--watch` conflicts with `--json` and `--diagnostic-schema`.
+
+If any top-level item is missing an `Id:` section, `mlg check` reports an error directing you to run `mlg id` before checking again. When checking succeeds with no blocking errors, `mlg check` runs a final pass validating every rendered LaTeX formula through KaTeX and emits warnings for any malformed LaTeX."
+Id: "09f8c4aa-8a60-4270-8f24-573d1ebf1570"
 
 
 SectionTitle: "`mlg format`"
-Id: "7157924d-8b3e-4f12-9d19-63b80189ed5d"
+Id: "674a8e8b-86aa-41c6-bb0f-88ff88feb689"
 
 
 Text: "```text
 mlg format
 ```
 
-Reflows quoted text values (`\"...\"` and `\"\"\"...\"\"\"`) in source `.mlg`
-files under `content/` (excluding `_preface_.mlg`) to the `margin`
-configured in `mlg.json` and normalizes blank-line gaps between top-level
-items to exactly two blank lines. Structural indentation, comments,
-formulation spacing, fenced code blocks, and Markdown list indentation
-are preserved. Inline math and prose delimiters (`$...$`, `$$...$$`,
-`\\(...\\)`, `\\[...\\]`, `{. ... .}`, `{{. ... .}}`, `{: ... :}`) are
-treated as indivisible units; if any unit contains a newline or exceeds
-the available width, that text value is left untouched. `mlg format`
-aborts if `mlg.json` still contains the legacy `print_margin` key.
+`mlg format` keeps source files tidy and consistent across a collection:
 
-`mlg format` only performs formatting and never inserts `Id:` sections;
-use `mlg id` to generate missing IDs."
-Id: "e3ce3cf4-000d-42c0-9cac-7e2501040909"
+- It reflows quoted text values (`\"...\"` and `\"\"\"...\"\"\"`) in source `.mlg` files under `content/` (excluding `_preface_.mlg`) to the `margin` configured in `mlg.json`.
+- It normalizes blank-line gaps between top-level items to **exactly two blank lines**.
+- It preserves structural indentation, comments, formulation spacing, fenced code blocks, and Markdown list indentation.
+
+Inline math and embedded prose delimiters (`$...$`, `$$...$$`, `\\(...\\)`, `\\[...\\]`, `{. ... .}`, `{{. ... .}}`, and `{: ... :}`) are treated as **indivisible units**; if any single unit contains a newline or exceeds the available line width, that text value is left untouched rather than broken mid-formula. `mlg format` aborts if `mlg.json` still contains the legacy `print_margin` key.
+
+Like `mlg check`, `mlg format` respects separation of concerns: it only performs formatting and never inserts `Id:` sections. Run `mlg id` whenever you add new top-level items."
+Id: "201a06a6-30b7-48b7-bc1c-edf2dd49c243"
 
 
 SectionTitle: "`mlg id`"
-Id: "6a69340c-1297-4502-8cc4-a9a38ec4b1c3"
+Id: "81cf1390-2114-4297-8377-69b0371b5baa"
 
 
 Text: "```text
 mlg id
 ```
 
-Generates and inserts fresh UUID v4 `Id:` sections on any top-level items
-that lack one across both source `.mlg` files and `_preface_.mlg` files in
-the collection. `mlg id` is the only command that appends missing `Id:`
-sections, and it does not reformat surrounding prose or blank lines."
-Id: "17773428-61b5-4117-a755-1b1d5a5295ea"
+`mlg id` scans every source `.mlg` file and every `_preface_.mlg` file in the collection, generating and appending fresh UUID v4 `Id:` sections to any top-level items that lack one.
+
+`mlg id` is the **only** command that appends missing `Id:` sections, and it leaves surrounding prose and blank lines completely untouched. A clean authoring habit after adding new items is therefore:
+
+```text
+mlg id && mlg format && mlg check
+```"
+Id: "4874d010-45be-468e-a9a9-244c5f9c23c0"
 
 
 SectionTitle: "`mlg justify`"
-Id: "43fd174e-95ea-452e-a726-fa2b78df0264"
+Id: "f5c8f92e-b24a-49e3-9f9d-4d58ff5437d1"
 
 
 Text: "```text
 mlg justify [--max-depth N] [--dry-run] [--diff] [PATH...]
 ```
 
-Offline obligation-driven justification synthesizer. Runs a semantic pass
-to collect unsatisfied requirement obligations, searches the collection's
-`Axiom:` and `Theorem:` items via iterative-deepening backward chaining
-over Horn-shaped rules (skipping `Conjecture:`, cycles, and existential /
-disjunctive conclusions), and inserts minimal verified entries into each
-item's `Appendix: . justification:` section.
+As explained in **Propositional Flow, Congruence, and Justifications** (in **Type Checking and Semantic Resolution**), live `mlg check` intentionally avoids global theorem search. When an item requires multi-step deductions from axioms or theorems elsewhere in the collection, `mlg justify` synthesizes them offline on demand.
 
-- **`--max-depth N`** sets the maximum backward-chaining proof depth
-  (default `3`).
-- **`--dry-run`** previews the synthesized changes without modifying any
-  source files.
+`mlg justify` runs a semantic pass to collect unsatisfied requirement obligations, searches the collection's `Axiom:` and `Theorem:` items via iterative-deepening backward chaining over Horn-shaped rules (skipping `Conjecture:` items, cycles, and existential or disjunctive conclusions), and inserts minimal verified entries into each item's `Appendix: . justification:` section.
+
+Its options let you bound search depth, inspect proposed edits safely, or focus on specific files:
+
+- **`--max-depth N`** sets the maximum backward-chaining proof depth (default `3`).
+- **`--dry-run`** previews the synthesized changes without modifying any source files.
 - **`--diff`** prints a unified diff of every proposed edit.
-- **`[PATH...]`** restricts synthesis to the specified files while still
-  indexing `Axiom:` and `Theorem:` items from the entire collection.
+- **`[PATH...]`** restricts synthesis to the specified files while still indexing `Axiom:` and `Theorem:` items from the entire collection.
 
-Solutions are ranked deterministically by shortest depth, fewest total
-steps, `Axiom:` over `Theorem:`, `toc`-earlier order (preferred, not
-required, so later acyclic theorems can still be cited), and alphabetical
-signature. When an obligation references variables bound inside an
-unlabeled nested scope (`forAll:`, `let:`, `exists:`, etc.), `mlg justify`
-automatically inserts a unique label (such as `[:auto.1:]`) and targets it
-with `for: (:auto.1:)` so the file checks immediately."
-Id: "35eb64f5-01f9-4e18-8a90-b029161e3a5b"
+When multiple valid proofs exist for an obligation, solutions are ranked **deterministically** in the following order:
+
+1. shortest depth,
+2. fewest total steps,
+3. `Axiom:` over `Theorem:`,
+4. `toc`-earlier order (preferred, not required, so later acyclic theorems can still be cited), and
+5. alphabetical signature.
+
+Whenever an obligation references variables bound inside an unlabeled nested scope (`forAll:`, `let:`, `exists:`, and so on), `mlg justify` automatically inserts a unique label (such as `[:auto.1:]`) and targets it with `for: (:auto.1:)` so the updated file passes `mlg check` immediately.
+
+Once your collection checks cleanly, you are ready to read it as typeset mathematics and publish it—the subject of **Viewing, Exporting, and Releasing**."
+Id: "241d1543-e288-48ba-b4d2-aaf177b39c97"

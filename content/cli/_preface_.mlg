@@ -1,5 +1,11 @@
-Text: "The `mlg` executable initializes, formats, checks, searches, serves,
-exports, and versions Mathlingua collections. It ships as a single
-self-contained binary with embedded viewer assets—requiring no external runtime
-or build tools to view or export a collection."
-Id: "57c42d52-cf09-4c33-9ba8-1d408d8b98b4"
+Text: "With the language grammar and the checker's semantic rules behind us, this chapter turns to the `mlg` command-line executable that drives every stage of working with a Mathlingua collection.
+
+The `mlg` executable initializes, formats, checks, justifies, searches, serves, exports, versions, and provides editor language-server support for Mathlingua collections. It ships as a single self-contained binary with all web viewer assets embedded directly—requiring no Node.js, external runtime, or separate build tools to preview or publish a collection.
+
+We cover the tool across four sections following a natural project lifecycle:
+
+- **Setup, Project Creation, and Global Options** explains how to build and install `mlg`, initialize a collection, clean generated outputs, and filter global diagnostic events.
+- **Checking, Formatting, IDs, and Justifying** documents the core authoring loop: `mlg check`, `mlg format`, `mlg id`, and `mlg justify`.
+- **Viewing, Exporting, and Releasing** covers live local previewing (`mlg view`), static website export (`mlg export`), and immutable collection releases (`mlg release`).
+- **Search, Structure, LSP, and Diagnostic Commands** introduces programmatic inspection (`mlg search`, `mlg structure`), editor integration (`mlg lsp`), and hidden diagnostic utilities (`mlg debug`, `mlg extract`, `mlg report`, and `mlg whte_rbt.obj`)."
+Id: "236963e4-f0e0-4025-aefe-936a482bf894"

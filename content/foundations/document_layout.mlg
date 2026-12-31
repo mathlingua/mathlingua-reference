@@ -1,0 +1,177 @@
+Title: "Document Layout, Sections, and Identifiers"
+Id: "9dd24bb5-b667-457f-9ce6-6552e8219e27"
+
+
+Text: "In the **Tutorial Introduction**, we wrote prose pages, type
+declarations, definitions, refinements, and theorems. Despite their different
+mathematical roles, every top-level construct in a `.mlg` file follows the exact
+same outer layout.
+
+A Mathlingua file is a sequence of **top-level constructs** separated by **two
+blank lines**. Every top-level construct is built from the same three syntactic
+elements: an optional **heading** in square brackets, one or more **sections**
+introduced by a label ending in `:`, and an optional final `Id:` section:
+
+```mlg
+[\identity.element:of{G ::= (X, *, e)}]
+Defines: e' \"in\" X
+when: G is? \group
+expresses: e' = e
+Appendix:
+. called: \"identity element of $G?$\"
+Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
+```
+
+Once you recognize this uniform shape, reading any unfamiliar Mathlingua
+construct becomes straightforward: the bracketed line names the item, the first
+section label identifies what kind of construct it is, and the remaining
+sections fill in its context, body, documentation, and stable identifier."
+Id: "1c5e9b6f-4751-4f00-84d0-015214d60312"
+
+
+SectionTitle: "Headings and Construct Kinds"
+Id: "f1e28e95-487f-44ed-9197-5beb3208e242"
+
+
+Text: "When a construct carries a heading, that heading sits on the line
+immediately preceding the construct's first section, enclosed in `[` and `]`
+(for example `[\group]`, `[$rudin.principles]`, or `[@euclid]`). The **first
+section label** always determines the kind of construct—never the heading.
+
+Mathlingua provides twenty-two top-level construct kinds, grouped into six
+families:
+
+| Category | Top-Level Constructs |
+| :--- | :--- |
+| **Prose** | `Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:` |
+| **Definitions & Types** | `Declares:`, `Defines:`, `Realizes:`, `Refines:`, `States:`, `Disambiguates:` |
+| **Propositions & Examples** | `Axiom:`, `Theorem:`, `Conjecture:`, `Example:` |
+| **Relationships & Taxonomy** | `Relation:`, `Equivalent:`, `Views:`, `Topic:` |
+| **Notation & Literals** | `Writing:`, `Specify:` |
+| **Bibliographic Entities** | `Person:`, `Resource:` |
+
+Within any top-level construct, sections must appear in the canonical order
+defined for that construct (for example, `using:` before `when:` before
+`satisfies:` before `Appendix:` before `Id:`). Inside `Appendix:`, however,
+entries may appear in any order."
+Id: "fb9038f8-b998-4d06-8e40-1bbbd505831f"
+
+
+SectionTitle: "Sections, Indentation, and Lists"
+Id: "4a15aaf9-6477-4585-98d0-ce9fc4d3cd03"
+
+
+Text: "A section takes either a single inline argument on the same line as its
+label, or one or more indented bullet items introduced by `. ` (a period
+followed by a space). Thus a single-item section can be written compactly on
+one line, while multi-item sections expand naturally into a bulleted list:
+
+```mlg-fragment
+when: A, B is? \set
+
+when:
+. A is? \set
+. B is? \set
+```
+
+Nested constructs—such as logical clauses inside `satisfies:` or documented
+entries inside `Appendix:`—are written as bullet items whose first section
+starts right after `. `, with subsequent sections of the same nested construct
+aligned vertically under that first label:
+
+```mlg-fragment
+satisfies:
+. forAll: x \"in\" X
+  where: x != 0
+  then:
+  . exists: y \"in\" X
+    suchThat: x * y = 1
+```
+
+Two spaces per nesting level is the standard convention. When you run
+`mlg format`, it preserves existing structural indentation and reflows only
+quoted text and the two-blank-line separators between top-level items.
+
+Single-line bullet entries may also carry an optional line label of the form
+`. [label]: <content>` so proofs, prose, or justifications can refer back to
+that specific entry (see **Labels and Local References** in **Predicates,
+Logic, and Quantifiers**)."
+Id: "c2f23db1-d302-47bb-a3d4-002995d7337c"
+
+
+SectionTitle: "Comments and Quoted Text"
+Id: "109425f4-5235-403c-8e30-a62d586b56dc"
+
+
+Text: "Mathlingua supports line comments and multi-line quoted text anywhere
+narrative or annotations are needed:
+
+- **Line comments** begin with `--` and extend to the end of the line.
+  Horizontal divider lines consisting of three or more hyphens (`---`) are
+  likewise ignored. Comments may appear between top-level constructs or inside
+  indented blocks, and `mlg format` preserves them.
+- **Quoted text** may be enclosed in double quotes `\"...\"` or triple quotes
+  `\"\"\"...\"\"\"` and may span multiple lines. Within `\"...\"`, `\\"`
+  produces a literal double quote while all other backslashes (such as `\set`,
+  `\\type`, or `\frac{1}{2}`) are preserved verbatim without double escaping.
+  Within `\"\"\"...\"\"\"`, single and double quotes appear verbatim with no
+  `\\"` unescaping."
+Id: "c68a4edc-81bf-4ec4-9e57-0ee114ba2f82"
+
+
+SectionTitle: "Stable Identifiers (`Id:`)"
+Id: "3a881dca-92cb-4d60-b02d-657c3b3bf413"
+
+
+Text: "Every top-level construct accepts an optional final `Id:` section
+containing a 36-character hex UUID string:
+
+```mlg-fragment
+Id: \"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"
+```
+
+`Id:` is valid **only** on top-level items, never on nested constructs. You do
+not write UUIDs manually: run `mlg id` to generate and insert fresh UUID v4
+`Id:` sections on any top-level items that lack one. Notably, `mlg id` is the
+only command that appends `Id:` sections—neither `mlg check` nor `mlg format`
+ever inserts IDs. During validation, `mlg check` accepts any well-formed
+36-character hex UUID (`8-4-4-4-12`), and reports missing, duplicate, or
+malformed UUIDs as errors."
+Id: "c79204f7-6e70-4dba-9cb4-872e24e4b277"
+
+
+SectionTitle: "Reading the Syntax Schemas"
+Id: "d2efab77-fffd-4ef3-89f0-48a26ebeb00d"
+
+
+Text: "Throughout the rest of this reference, `mlg-fragment` layout schemas use
+angle-bracket metavariables to show what kind of formulation or entry each
+section accepts, paired with three multiplicity suffixes: `?` (optional), `+`
+(one or more), and `*` (zero or more). Keep this table handy as a key to those
+schemas:
+
+| Metavariable | Meaning |
+| :--- | :--- |
+| `<command-heading>` | A command, infix, or spec-infix heading such as `\group`, `\function:?on{A}:?to{B}`, `A \.union./ B`, or `A \:subset:/ B`. |
+| `<refined-heading>` | A refined heading such as `\(abelian)::group` or `A \:(proper)::subset:/ B`. |
+| `<operator-heading>` | An operator or function-form heading such as `x_ + y_`, `-x_`, `x_!`, or `f(x_, y_)`. |
+| `<target>` | A declared or defined subject form, optionally expanded with `::=`, assigned with `:=`, or typed with `is`. |
+| `<subject>` | A bare or structured subject form (such as `f`, `f(x__)`, or `G ::= (X, *, e)`) without an `is` relation. |
+| `<declaration>` | A binding, type, or specification statement (`X is \set`, `x \"in\" X`, `G ::= (X, *, e) is \group`, `y := expr`). |
+| `<spec-or-via>` | A `<declaration>` with an optional `via <form-or-declaration>` subtype witness. |
+| `<clause>` | A formulation statement or nested clause construct (`forAll:`, `exists:`, `allOf:`, `if:`, `have:`, etc.). |
+| `<expression>` | A formulation expression (value, command invocation, operator expression, literal, or builtin). |
+| `<type>` | A type expression (`\set`, `\(abelian)::group`, `\\anything`, a bare type parameter `T`, or a structural literal type). |
+| `<text>` | A double-quoted (`\"...\"`) or triple-quoted (`\"\"\"...\"\"\"`) prose or Markdown string. |
+| `<uuid>` | A double-quoted 36-character hex UUID string (`\"8c437b9d-3e8a-4e2f-89aa-83a2d4627bd1\"`). |
+| `<requires-entry>` | A `. capability:` or `. definition:` entry inside `Requires:`. |
+| `<enables-entry>` | A `. capability:` or `. from:` entry inside `Enables:`. |
+| `<appendix-entry>` | A documented entry (`. called:`, `. written:`, `. description:`, etc.) or container (`. references:`, `. aliases:`, `. writing:`, `. justification:`, `. metadata:`). |
+| `<refines-appendix-entry>` | An `Appendix:` entry for `Refines:` (using `. adjective:` in place of `. called:`). |
+
+How multiple `.mlg` files, `toc` files, and `mlg.json` assemble into a single
+checked collection is covered in **Collections, mlg.json, and Cross-File
+Scope** in **Prose, Rendering, and Collections**. Next, we look closely at the
+first piece of a top-level construct: the bracketed heading that names a
+command or entity."
+Id: "71b40445-3162-4f61-a308-0e80e08b8562"

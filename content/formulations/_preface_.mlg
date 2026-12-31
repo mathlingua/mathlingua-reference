@@ -1,5 +1,33 @@
-Text: "Inside structural sections, mathematical notation is written in
-Mathlingua's **formulation** language. This chapter defines the lexical forms,
-declarations, type expressions, operators, precedence rules, and labels out of
-which statements and expressions are built."
-Id: "f27913d5-509c-4d8a-a995-6285ca733264"
+Text: "In **Document Structure and Foundations**, we saw how a Mathlingua file is
+organized into top-level constructs, bracketed headings, and shared context
+sections. Inside those structural sections lives Mathlingua's **formulation
+language**—the mathematical notation in which objects, types, operations, and
+statements are actually written.
+
+Unlike informal mathematical notation, where the same symbol often plays several
+different roles depending on context, Mathlingua's formulation language makes
+each role syntactically clear so that both human readers and the type checker
+interpret every expression the same way. This chapter builds the formulation
+language from the ground up across six sections:
+
+- **Names, Placeholders, and Forms** introduces identifiers, backtick stropping
+  for operator names, single and variadic placeholders, and the structured
+  patterns used in headings and declarations.
+- **Declarations, Bindings, and Equality** draws the sharp line between
+  structural expansion (`::=`), value definition (`:=`), and mathematical
+  equality (`=` and `!=`).
+- **Types, Specifications, and Builtin Types** explains how to introduce typed
+  symbols (`is`), test types in preconditions and statements (`is?`), witness
+  subtypes (`via`), work with builtin types (`\\type`, `\\statement`, and
+  friends), and type raw literals (`\type@<literal>`).
+- **Command, Member, and Refined Expressions** covers calling defined commands,
+  accessing structural components (`.` versus `..`), attaching adjective
+  refinements (`::`), writing infix commands (`\.cmd./`), and leaving parameters
+  for unification (`X?`).
+- **Collections, Mappings, and Indexing** presents tuples, set builders,
+  anonymous function literals and mapping sugar, positional and named calls,
+  indexing, variadic slices, and variadic sequence builtins.
+- **Operators and Precedence** brings the language together with standard,
+  special, colon-directed, named, and specification operators, the complete
+  twelve-level precedence table, and invisible grouping (`(. ... .)`)."
+Id: "6f33fab7-2e17-43a5-a514-b803fcfc022e"

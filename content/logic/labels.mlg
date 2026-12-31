@@ -1,0 +1,109 @@
+Title: "Labels and Local References"
+Id: "22be84f6-4d41-4b78-aeb9-b24056d9f3ba"
+
+
+Text: "As definitions and theorems grow richer—combining multiple hypotheses,
+nested quantifiers, sub-expressions, and prose quotations—you frequently need a
+clean way to refer back to one specific piece of the item. You might want a
+`Proof:` to cite a particular hypothesis, an `Appendix: . references:` entry to
+attach a page number to a quoted remark, a freshness predicate to talk about a
+specific block, or a verified `justification:` entry to supply a derived fact
+inside a nested quantifier scope.
+
+Mathlingua handles all of these through a single, item-local label mechanism. A
+**label path** is one or more dot-separated identifiers such as `assoc`,
+`step.1`, or `case.base`."
+Id: "1dfec856-28b5-4401-afd5-a8754855a761"
+
+
+SectionTitle: "Defining Labels"
+Id: "101a8c9b-4b74-4e22-b313-42079ab3fbce"
+
+
+Text: "Labels are attached using four uniform syntactic forms depending on what
+is being labeled:
+
+| Context | Syntax | Example |
+| :--- | :--- | :--- |
+| Clause construct | `[label]` before the clause keyword | `. [assoc]` above `forAll:` |
+| Nested statement or specification | `. [label]: <statement>` | `. [closure]: a * b \"in\"? X` |
+| Grouped expression or declaration | `(form)[:label:]` or `(. form .)[:label:]` | `((a * b) * c = a * (b * c))[:assoc:]` |
+| Prose quotation | `''quoted text''[:label:]` | `''every finite group of prime order is cyclic''[:lagrange:]` |
+
+Here is how clause-heading labels and line labels look inside a complete item:
+
+```mlg
+[\semigroup.reassoc]
+Theorem:
+given:
+. S ::= (X, *) is \semigroup
+. a, b, c, d \"in\" X
+where:
+. [step.assoc]: (a * b) * c = a * (b * c)
+then:
+. [step.goal]
+  allOf:
+  . ((a * b) * c) * d = a * (b * (c * d))
+Proof: \"Applying (:step.assoc:) twice reassociates the product to establish
+(:step.goal:).\"
+Appendix:
+. called: \"four-fold associativity\"
+```
+
+Within a single top-level item, every label must obey four rules:
+
+- **Uniqueness:** Every label path defined inside a top-level item must be
+  unique across that item.
+- **Grouped forms only for `[:label:]`:** Expression and declaration labels
+  `[:label:]` attach only to grouped `( ... )` or `(. ... .)` forms—never to
+  bare ungrouped expressions.
+- **Identifier-like segments:** Label paths allow only identifier-like path
+  segments (separated by `.`).
+- **Single label per target:** Labels cannot be combined into multi-labels
+  (`[:a, b:]`) or chained (`[:a:][:b:]`)."
+Id: "930894c8-62cf-47d9-8705-86636c9369c4"
+
+
+SectionTitle: "Referencing Labels (`(:label:)`)"
+Id: "c8fe1f6f-111f-42d9-9aa7-602a0a710bc3"
+
+
+Text: "Once defined inside an item, a label is referenced with `(:label:)`, or
+several labels together with `(:label1, label2:)` wherever multiple references
+are supported. Local label references connect four distinct parts of Mathlingua:
+
+- **In a `justification:` container inside `Appendix:`:** Labels serve two roles
+  in verified justifications (covered in detail in **Verified Justifications**):
+  - `for: (:label:)` connects a restated `have:` entry to a labeled nested
+    clause, specification, or expression in the item, verifying the entry inside
+    that label's local scope right before checking the labeled form.
+  - `by: (:label:)` (a single label reference) cites an in-scope labeled fact
+    directly as the justification for a `have:`, `notice:`, or `thus:` step,
+    alongside theorem and axiom citations such as `by: \thm`.
+- **In a `references:` container inside `Appendix:`:** Binds a bibliographic
+  citation to a specific labeled clause or prose quotation (see **Appendix and
+  Item Metadata** and **Mathlingua in Prose**):
+
+```mlg-fragment
+Appendix:
+. references:
+  . for: (:lagrange:)
+    entry: $dummit.foote:page{90}
+```
+
+- **In `\\symbolicForm:of{(:label:)}`:** Turns a labeled clause, expression, or
+  entire block in the containing item into a `\\symbolicForm` value—for example
+  on the right-hand side of `freshFor`, as in
+  `\\symbol:for{x} freshFor \\symbolicForm:of{(:abc:)}` (see **Predicates,
+  Relations, and Equivalences**). The label is checked against the labels
+  defined in the containing item.
+- **In prose (`Text:`, `Proof:`, and `description:`):** Standalone `(:label:)`
+  and comma-separated `(:label1, label2:)` references are verified by
+  `mlg check` to ensure every referenced label exists in the containing item.
+  In a theorem's `Proof:`, this lets your prose point cleanly to specific
+  hypotheses, equations, or sub-goals without losing mechanical checking.
+
+With predicates, logical connectives, quantifiers, and local labels in place,
+we now have every building block needed for **Theorems, Proofs, and
+Justifications**—the subject of the next chapter."
+Id: "c52f4af3-61fc-43f3-9ae8-c3c9a73a7963"

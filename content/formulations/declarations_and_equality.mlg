@@ -1,18 +1,33 @@
 Title: "Declarations, Bindings, and Equality"
-Id: "7fc4a367-912b-4d34-becf-a981a5e1b900"
+Id: "a3afbdc8-b457-46ba-88b5-d91403b5daec"
 
 
-Text: "Mathlingua distinguishes three operators that are often conflated in
-informal writing: **structural expansion** (`::=`), **value definition**
-(`:=`), and **mathematical equality** (`=`)."
-Id: "fbb0eb3c-3bb9-43be-99f3-c3ca8c6b47d0"
+Text: "In informal mathematical prose, the humble equals sign is asked to do three
+completely different jobs. We write \"let $G = (X, *, e)$ be a group\" to name a
+structure's components, \"let $f(x) = x^2 + 1$\" to define a new function, and
+\"$a * (b * c) = (a * b) * c$\" to assert that two already-defined expressions
+evaluate to the same value.
+
+Now that we have seen how names and structured forms are written, Mathlingua
+separates those three roles into three distinct operators: **structural
+expansion** (`::=`), **value definition** (`:=`), and **mathematical equality**
+(`=` and `!=`).
+
+| Operator | Role | Introduces new names? |
+| :--- | :--- | :--- |
+| `::=` | Binds a symbol together with its internal structural shape | Yes (whole symbol and its component/parameter names) |
+| `:=` | Defines a symbol or callable form to equal an expression | Yes (left-hand side in binding positions) |
+| `=` / `!=` | Asserts that two expressions have equal (or distinct) values | Never |"
+Id: "477af59d-7a15-4721-8cd7-5f29aa02748c"
 
 
 SectionTitle: "Structural Expansion (`::=`)"
-Id: "a6b677a1-eedf-4609-b11b-2a6dc0476ce0"
+Id: "c5c76ff9-e3e8-4cff-8d04-6b3dbd6136a9"
 
 
-Text: "The operator `::=` binds a symbol together with its internal structure:
+Text: "The structural expansion operator `::=` binds a symbol together with its
+internal shape so you can refer both to the compound object as a whole and to
+its individual parts:
 
 ```mlg-fragment
 G ::= (X, *, e)
@@ -20,22 +35,29 @@ f(x_, y_) ::= z_
 X ::= {x_ : ...}
 ```
 
-In `G ::= (X, *, e)`, the name `G` denotes the whole tuple while `X`,
-`*`, and `e` name its components in the same scope. In `f(x_, y_) ::=
-z_`, the right-hand side must be a single output placeholder (`z_`).
-Chained expansions such as `X ::= x(i_) ::= y_` split on the last `::=`
-to bind an alias, mapping, input, and output placeholder together.
+In `G ::= (X, *, e)`, the name `G` denotes the whole tuple while `X`, `*`, and
+`e` name its components in the same scope. In a callable expansion such as
+`f(x_, y_) ::= z_`, the right-hand side must be a single output placeholder
+(`z_`).
+
+Expansions may also be chained: writing `X ::= x(i_) ::= y_` splits on the last
+`::=` so that an alias (`X`), a mapping (`x`), an input placeholder (`i_`), and
+an output placeholder (`y_`) are all bound together.
+
 Structural expansion appears in headings, `Declares:`, `Defines:`, `Refines:`,
-`given:`, and quantifier bindings (`forAll:`, `forArbitrary:`, `exists:`,
-`existsUnique:`, `let:`) to destructure compound objects cleanly."
-Id: "3efd0c6c-c42b-4b3b-9801-7defdd05e4ce"
+`given:`, and quantifier or local bindings (`forAll:`, `forArbitrary:`,
+`exists:`, `existsUnique:`, `let:`), wherever destructuring a compound object
+makes subsequent clauses cleaner. Like `:=`, it is rejected inside `when:`,
+which only tests preconditions on already-introduced symbols."
+Id: "f770316e-37be-4001-ae06-54f362f3a5f6"
 
 
 SectionTitle: "Value Definition (`:=`)"
-Id: "b0e4b537-3a85-40fd-a5bd-842e3cf80892"
+Id: "4563beb3-d009-4cad-8ca2-0d10ffbb938f"
 
 
-Text: "The operator `:=` binds a name or callable form to a defining expression:
+Text: "The value definition operator `:=` binds a name or callable form to a defining
+expression:
 
 ```mlg-fragment
 I := A \.intersection./ B
@@ -45,34 +67,39 @@ x[1...n] := 0
 G ::= (X, *, e) := (A, +, 0) is \group
 ```
 
-When `::=` and `:=` appear together on the same subject, `::=` comes
-first (giving the structural shape) and `:=` follows (giving the concrete
-value), optionally followed by an `is` or specification relation.
+Notice the last example: when both `::=` and `:=` appear on the same subject,
+`::=` always comes first (giving the structural shape) and `:=` follows (giving
+the concrete value), optionally followed by an `is` or specification relation.
 
-In binding positions (`Defines:`, `Realizes:`, `specifies:`,
-`expresses:`, `let:`, `using:`, `where:`, `given:`, `forAll:`,
-`forArbitrary:`, `exists:`, `existsUnique:`, and inline prose
-declarations), `:=` introduces the symbol on its left; every symbol on the
-right must already be in scope (`when:` rejects `:=` and `::=`). Inside a
-named function call such as `f[|x_ := a|]`, `:=` binds a named argument
-rather than introducing a local variable."
-Id: "43c5ac99-2b4b-4420-95da-c30036b86f24"
+In binding positions—`Defines:`, `Realizes:`, `specifies:`, `expresses:`,
+`let:`, `using:`, `where:`, `given:`, `forAll:`, `forArbitrary:`, `exists:`,
+`existsUnique:`, and inline prose declarations—`:=` introduces the symbol on
+its left, and every symbol appearing on its right must already be in scope.
+By contrast, `when:` rejects both `:=` and `::=`.
+
+One special syntactic context deserves attention: inside a named function call
+such as `f[|x_ := a|]` (covered in **Collections, Mappings, and Indexing**),
+`:=` binds a named argument to a parameter placeholder rather than introducing a
+new local variable."
+Id: "4664f995-5d97-4a5f-bd5d-be95d38a8a2f"
 
 
 SectionTitle: "Mathematical Equality (`=` and `!=`)"
-Id: "538620e2-c203-4a8e-986b-ae934928167c"
+Id: "fe46482b-07b2-41a3-8d1f-e8f510cf3edb"
 
 
-Text: "The operators `=` and `!=` form mathematical statements asserting that
-two expressions denote the same value (or distinct values):
+Text: "The operators `=` and `!=` form mathematical statements asserting that two
+expressions denote the same value (or distinct values):
 
 ```mlg-fragment
 a * (b * c) = (a * b) * c
 x != 0
 ```
 
-Equality never introduces new names. Plain `=` and `!=` check for a
-common-owner capability when one exists and otherwise remain valid
-builtin statements for any declared symbols, so types do not need to
-declare a custom equality capability merely to compare values."
-Id: "99b78518-b1f2-49e7-a150-bc33acb6286d"
+Unlike `::=` and `:=`, equality never introduces new names—every symbol on both
+sides must already be in scope. When checking plain `=` and `!=`, Mathlingua
+looks for a common-owner capability if one has been declared and otherwise
+treats equality and inequality as valid builtin statements for any declared
+symbols. As a result, a type does not need to declare a custom equality
+capability merely so its values can be compared."
+Id: "a5bb6b7f-089c-42f5-8769-78561ee5f934"

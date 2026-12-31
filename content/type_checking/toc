@@ -1,3 +1,4 @@
-type_system.mlg -> Type System and Unification
-resolution.mlg -> Operator, Capability, and View Resolution
-diagnostics_and_scope.mlg -> What Is Checked and What Is Not
+type_system.mlg -> Type System, Subtyping, and Unification
+resolution.mlg -> Operator, Capability, View, and Literal Resolution
+flow_and_justifications.mlg -> Propositional Flow, Congruence, and Justifications
+boundaries_and_diagnostics.mlg -> What Is Checked and What Is Not

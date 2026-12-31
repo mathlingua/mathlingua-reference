@@ -1,0 +1,299 @@
+Title: "Views and Coercions"
+Id: "080c87be-3c2d-46c5-be15-a5e11e771c7d"
+
+
+Text: "In the previous chapters, we saw how `extends:` builds nominal subtyping
+hierarchies (every `\group` is a `\monoid`) and how `Refines:` adds adjectives
+to an existing type (an `\(abelian)::group` is still a `\group`). Subtyping,
+however, is not the only way two mathematical types relate.
+
+Every integer can be viewed as a rational number, even if `\integer` and
+`\rational` are constructed separately rather than via `extends:`. Likewise,
+given a basis $B$ of a finite-dimensional vector space $V$ over a field $K$,
+every vector corresponds to a coordinate tuple—and every coordinate tuple
+corresponds back to a vector—yet that correspondence depends on the choice of
+basis $B$ and should not happen silently behind the reader's back.
+
+Mathlingua models these relationships with the top-level **`Views:`** construct
+and lets you invoke them in expressions with **`as`** and **`through`**."
+Id: "d2f655de-dd58-4b85-b019-5a7dc549f64a"
+
+
+SectionTitle: "Two Motivating Examples"
+Id: "18bdead9-e55e-4dbe-96ef-0b26e836557a"
+
+
+Text: "Before examining the full grammar, compare two everyday mathematical
+views: a one-way **canonical** view from integers to rationals, and a two-way
+**parameterized** view between vectors and coordinate tuples.
+
+First, suppose your collection defines `\integer` and `\rational` as distinct
+types together with a canonical embedding `\as.rational{n}`:
+
+```mlg
+[\integer.to.rational]
+Views:
+canonically:
+from: n is \integer
+to: r is \rational
+through: r := \as.rational{n}
+means: n \.embedded.to./ r
+Appendix:
+. called: \"integer as rational\"
+. written: \"\iota(n?)\"
+```
+
+Because this view carries the `canonically:` marker, Mathlingua knows that an
+integer can be treated as a rational both implicitly (when passed to a command
+or infix specification expecting a `\rational`) and explicitly (by writing
+`n as \rational`).
+
+Now compare a correspondence that works in both directions and depends on an
+explicit parameter—a basis $B$:
+
+```mlg
+[\vector.coords:given{B}]
+Views:
+using:
+. K is \field
+. V is \vector.space:over{K}
+when:
+. B is? \basis:of{V}
+between: v is \vector.space:over{K}
+and: w is \coord.space:over{K}
+through:
+. w := \coords:using{B}{v}
+. v := \from.coords:using{B}{w}
+Appendix:
+. forwardWritten: \"[v?]_{B?}\"
+. reverseWritten: \"\Phi_{B?}^{-1}(w?)\"
+```
+
+This view is **bidirectional** (`between:` / `and:`) and **non-canonical**: it
+never fires implicitly, because the choice of basis $B$ must be named
+explicitly at the use site with `through`."
+Id: "49f30c0e-b8e4-4de7-b663-783d806710a2"
+
+
+SectionTitle: "Syntax of `Views:`"
+Id: "d6c6cd8b-f5a6-4b72-98b2-90e29ba75bc6"
+
+
+Text: "`Views:` is a zero-argument top-level construct headed by a command
+heading. It comes in two mutually exclusive forms—**directed** (`from:` /
+`to:`) and **bidirectional** (`between:` / `and:`):
+
+```mlg-fragment
+-- Directed form
+[<command-heading>]
+Views:
+canonically?:
+using?: <declaration>+
+when?: <clause>+
+from: <view-endpoint>
+where?: <clause>+
+to: <view-endpoint>
+through?: <to-subj> := <expression>
+means?: <clause>+
+Appendix?: <views-directed-appendix-entry>+
+Id?: <uuid>
+
+-- Bidirectional form
+[<command-heading>]
+Views:
+canonically?:
+using?: <declaration>+
+when?: <clause>+
+between: <view-endpoint>
+where?: <clause>+
+and: <view-endpoint>
+where?: <clause>+
+through?:
+. <and-subj> := <expression>
+. <between-subj> := <expression>
+means?: <clause>+
+Appendix?: <views-bidirectional-appendix-entry>+
+Id?: <uuid>
+```
+
+As with other definitional constructs, `using:` introduces ambient context
+parameters inferred from the endpoints (or supplied explicitly via
+`#using{...}`), and `when:` states preconditions on heading and `using:`
+parameters."
+Id: "ac0efff5-5b91-40e6-b494-28b57f64b061"
+
+
+SectionTitle: "Endpoints and `where:` Conditions"
+Id: "2f180b75-227a-4af0-9951-87ea536a6d2d"
+
+
+Text: "The two endpoints—`from:` and `to:` in a directed view, or `between:`
+and `and:` in a bidirectional view—specify what is being viewed and what it is
+viewed as.
+
+### Allowed Endpoint Forms
+
+Each endpoint must declare a **single subject symbol**, and the two endpoint
+subjects must be distinct from one another. An endpoint may take any of four
+forms:
+
+- **A type or refined type**: `n is \integer`, `x is \(positive)::real`
+- **A tuple destructuring**: `M ::= (X, d) is \metric.space`
+- **A specification declaration**: `H \:subgroup:/ G`, `v \"in\" V`
+- **A concrete defined value**: a direct binding to a `Defines:` or `Realizes:`
+  command—such as `R := \reals`, `P := \pair:on{a}:and{b}`, or a destructuring
+  binding `Nb ::= (N, Z) := \naturals`—passing **plain parameter arguments
+  only**. Compound expressions such as `R := \reals + \one` are rejected.
+  Direct views on concrete `Defines:` or `Realizes:` values propagate
+  component facts through simple `through:` expressions.
+
+### Placement of `where:`
+
+Sometimes a view applies only to objects satisfying an extra condition—for
+example, viewing a *nonzero* real number as an invertible unit:
+
+```mlg
+[\nonzero.real.as.unit]
+Views:
+from: x is \real
+where: x != 0
+to: u is \unit:of{\real}
+through: u := \as.unit{x}
+Appendix:
+. called: \"nonzero real as unit\"
+```
+
+The placement of `where:` differs deliberately between the two forms:
+
+- In **directed** `Views:`, `where:` is permitted **only** after `from:`, never
+  after `to:`. Any guaranteed property of the resulting `to:` object belongs in
+  `means:`, not in a `where:` clause after `to:`.
+- In **bidirectional** `Views:`, each of `between:` and `and:` accepts its own
+  optional `where:` section, because each endpoint serves as a source in one
+  direction of the view."
+Id: "9796d9c4-b1a1-4d14-8704-3365491e7e54"
+
+
+SectionTitle: "Canonical Views (`canonically:`)"
+Id: "85402a34-f298-47fb-8b48-c9cb48c9ae2a"
+
+
+Text: "Adding the `canonically:` section marks a view as **canonical**, meaning
+there is a single standard identification that the reader should not have to
+spell out every time.
+
+Canonical views obey five key rules:
+
+1. **Implicit and explicit activation**: A `canonically:` view fires **both**
+   implicitly at command and infix-specification call sites and explicitly when
+   written with `x as \foo`. By contrast, a non-canonical view **never** fires
+   implicitly and must always be invoked explicitly with `through`.
+2. **No heading parameters**: A `canonically:` view cannot declare heading
+   parameters (since implicit activation has nowhere to supply explicit
+   arguments). It may still declare `using:` parameters inferred from its
+   endpoints.
+3. **Transitive chaining with cycle detection**: Canonical views chain
+   transitively across both directed and bidirectional canonical views (for
+   example, `\natural` to `\integer` to `\rational` to `\real`), with built-in
+   cycle detection so circular canonical chains terminate cleanly.
+4. **Competing canonical paths**: If two or more distinct canonical paths
+   establish the same view target, `mlg check` still succeeds but emits a
+   **warning** naming the competing paths so you can disambiguate explicitly
+   with `through`.
+5. **No effect on operator overloading**: Canonical `Views:` are **never** used
+   to select overloaded operators or `Disambiguates:` branches. (See
+   **Capabilities and Contracts** and **Operator, Capability, View, and Literal
+   Resolution** for how operators resolve.)"
+Id: "d33f8e1a-64d7-4f56-b7ad-6874a5a1381f"
+
+
+SectionTitle: "Witnesses (`through:`), Semantics (`means:`), and Rendering"
+Id: "3af4a56a-a2cd-413b-8a73-84a475981932"
+
+
+Text: "Both `through:` and `means:` are optional sections:
+
+- **`through:`** gives the concrete formula realizing the view. In a directed
+  view, `through:` provides a single equation `<to-subj> := <expression>`. In a
+  bidirectional view, `through:` provides **both** equations—`<and-subj> :=
+  <expression>` and `<between-subj> := <expression>`. Each equation is
+  type-checked against its target endpoint.
+- **`means:`** states one or more logical clauses relating the two endpoint
+  subjects (including guaranteed properties of the `to:` subject in directed
+  views).
+
+Inside `Appendix:`, the allowed written templates depend on whether the view is
+directed or bidirectional:
+
+- **Directed `Views:`** accept optional `. written:` templates whose
+  placeholders may reference **only** heading parameters and the `from:`
+  subject. They **reject** `. forwardWritten:` and `. reverseWritten:`.
+- **Bidirectional `Views:`** accept optional `. forwardWritten:` templates
+  (referencing heading parameters and the `between:` subject) and optional
+  `. reverseWritten:` templates (referencing heading parameters and the `and:`
+  subject). They **reject** `. written:`.
+
+On both forms, `. called:` and the written templates are optional: an omitted
+written template defaults to the identity template (`\"x?\"`), and omitting
+`. called:` displays only the written form in the card title. Both directed and
+bidirectional `Views:` accept all five `Appendix:` containers (see **Appendix
+and Item Metadata**)."
+Id: "ce62160b-7aa5-4f97-b0c0-3ee2a57b79b1"
+
+
+SectionTitle: "Using Views (`as` and `through`) vs. Literal Typing (`\type@<literal>`)"
+Id: "f3495077-1c59-4464-84a9-f041b17ecf4d"
+
+
+Text: "Once views are declared, Mathlingua provides three expression forms for
+invoking them explicitly:
+
+- **`x as \foo`** applies a canonical `Views:` path from `x`'s type to `\foo`
+  (emitting a warning if two or more distinct canonical paths exist).
+- **`x through \view:given{B}`** applies an explicit named `Views:` construct
+  (canonical or non-canonical), optionally supplying `#using{...}` bindings.
+- **`x as \bar through \view:given{B}`** pins the target type explicitly while
+  applying `\view:given{B}` (again optionally supplying `#using{...}`). This
+  combined form disambiguates bidirectional self-views (where both endpoints
+  have the same type) and constrains target `using:` parameters.
+
+```mlg-fragment
+n as \rational
+v through \vector.coords:given{B}
+w as \vector.space:over{K} through \vector.coords:given{B}
+```
+
+### Keeping Views Distinct from Literal Typing
+
+In **Types, Specifications, and Builtin Types**, we introduced **literal
+typing** (`\type@<literal>`). It is worth keeping the boundary between these
+two mechanisms sharp, because the type checker enforces it strictly:
+
+| Mechanism | Syntax | Permitted Operand | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Literal typing** | `\type@<literal>` | Raw literals only: set `{...}`, mapping `(x_) => ...` or `[x_]{...}`, tuple `(a, b)`, or numeric literal (`12`, `-12`, `3.14`). | Assign a nominal type directly to a literal value (`x := \foo@(a, b)` gives `x` the same type as `x := (a, b) is \foo`). |
+| **View coercion** | `x as \type`, `x through \view`, `x as \bar through \view` | Already-typed expressions only (never raw untyped set, mapping, or tuple literals). | View an existing typed object at another type through a `Views:` declaration. |
+
+Applying `\type@...` to a variable or general non-literal expression—such as
+`\rational@n`—is an error; write `n as \rational` instead. Conversely, `as` and
+`through` cannot type a raw literal; write `\pair@(a, b)` or `\integer@12`
+first:
+
+```mlg-fragment
+-- Literal typing (raw literals only)
+\set@{x_ : x_ \"in\" A | x_ > 0}
+\pair@(a, b)
+\integer@12
+\function@((x_, y_) => x_ + y_)
+\function@[x_, y_]{x_ + y_}
+
+-- View coercions (already-typed expressions only)
+n as \rational
+v through \vector.coords:given{B}
+w as \vector.space:over{K} through \vector.coords:given{B}
+```
+
+With views in hand for moving between types, we next look at how types declare
+the operations, membership rules, and literal constructors they require and
+provide—and how overloaded operators are dispatched across unrelated types."
+Id: "8522ac2c-2b80-49aa-bf38-8653336c89be"

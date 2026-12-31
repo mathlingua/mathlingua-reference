@@ -1,0 +1,201 @@
+Title: "Propositional Flow, Congruence, and Justifications"
+Id: "f94eee39-d1f7-4d54-86de-db7d9b597055"
+
+
+Text: "Real mathematical writing depends constantly on local reasoning. If you know `a = b` and `f(a) != 0`, you expect to divide by `f(b)` without restating that `f(b) != 0`. If you open an `else:` branch after testing `if: x = 0`, you expect the checker to remember that `x != 0`. And when a type requirement genuinely needs a theorem from earlier in the collection—such as transitivity of set inclusion—you want a clean, checkable way to invoke that theorem without cluttering the statement itself.
+
+Mathlingua supports all of these patterns through three tightly integrated layers: an **Equality with Uninterpreted Functions (EUF)** congruence-closure engine, a **branch-sensitive local propositional prover**, and **verified justifications** in `Appendix: . justification:` (paired with the offline `mlg justify` synthesizer). Let us walk through each layer in turn."
+Id: "68baa3ad-3ee8-4779-b1f4-dd77b44c1680"
+
+
+SectionTitle: "Equality Congruence (EUF)"
+Id: "11c7c361-7cdd-40fb-b815-091eb0326264"
+
+
+Text: "Whenever two expressions are known to be equal, any fact true of one is true of the other, and applying the same function or operation to equal arguments produces equal results. The checker captures this systematically with an **Equality with Uninterpreted Functions (EUF)** congruence-closure engine paired with its local propositional fact store."
+Id: "d02b324d-c27b-4843-bfc7-c47a21cb1c00"
+
+
+SubsectionTitle: "Equality Congruence (`=` and `:=`)"
+Id: "da9ec0e6-2a86-485c-bc89-b14f51a6bfaa"
+
+
+Text: "Equalities enter the EUF store from `when:`, `where:`, `if:`, `suchThat:`, `allOf:`, verified `Appendix: . justification:` entries, and `:=` bindings. Each equality merges its left- and right-hand operands into a single EUF equivalence class.
+
+Once terms share an equivalence class, congruence closure runs automatically:
+
+- **Function and operation congruence**: `a = b` implies `f(a) = f(b)`, and `f = g` implies `f(x) = g(x)`. The same rule applies across commands, operators, member access, and indexing.
+- **Fact transport**: Types, refinements, specification facts, and general propositions automatically propagate across every member of an equivalence class.
+
+For a quick walkthrough, suppose `\reciprocal{y}` requires `when: y is? \real` and `y != 0`, and inside a theorem we have:
+
+```mlg-fragment
+given:
+. f is \function:on{\reals}:to{\reals}
+. a, b is \real
+where:
+. a = b
+. f(a) != 0
+then:
+. \reciprocal{f(b)} = \reciprocal{f(a)}
+```
+
+Checking `\reciprocal{f(b)}` succeeds immediately: `a = b` merges `a` and `b`, congruence closure derives `f(a) = f(b)`, and fact transport carries `f(a) != 0` across the equivalence class to satisfy `f(b) != 0`."
+Id: "1d38109d-04a6-4cde-b37f-f26be22526ba"
+
+
+SubsectionTitle: "`Views:` `through:` and `Equivalent:` in EUF"
+Id: "371b62ed-e3e4-42f7-95ff-786f97b86346"
+
+
+Text: "EUF congruence also bridges explicit views and equivalent commands so that mathematical properties never get stranded behind a wrapper:
+
+- **Explicit and uniquely chained canonical views**: An explicit view (`x through \view`) or a uniquely chained canonical view (`x as \foo`) whose step(s) define `through:` is automatically equated with its instantiated `through:` expression in EUF. As a result, properties and destructured components transfer seamlessly between the viewed expression and its underlying representation.
+- **Competing canonical diamond paths**: When a canonical view has two or more distinct canonical paths establishing the same target (which emits a warning, as explained in **Operator, Capability, View, and Literal Resolution**), automatic EUF equating is skipped until you disambiguate the path explicitly with `through`.
+- **`Equivalent:` commands**: Applications of `Equivalent:` commands are likewise equated in EUF with their instantiated `to:` members, allowing equalities and facts involving an `Equivalent:` shorthand and any of its underlying definitions to interchange freely."
+Id: "ed3e37b2-f4f1-4922-8b5b-7f5745b7e18f"
+
+
+SectionTitle: "Branch-Sensitive Flow and Short-Circuiting"
+Id: "c2278a0d-1f46-4df3-b98a-64c86d256156"
+
+
+Text: "Preconditions in mathematics are often guarded by the structure of the formula itself: we check a denominator is nonzero before dividing, or handle the `x = 0` case in one branch and divide by `x` in the `else:` branch. Mathlingua tracks flow through conditionals, connectives, and user-defined statement operators so these guards work naturally.
+
+- **Conditional implication (`if:` / `then:`)**: `if: P` / `then: Q` assumes `P` in the local fact store while checking `Q`.
+- **Piecewise branches (`piecewise:` and inline `\\piecewise`)**: Every subsequent `elseIf:` and `else:` branch assumes the **negations** of all prior `if:` and `elseIf:` guards. For example, in a piecewise definition that tests `x = 0` first, the `else:` branch automatically knows `x != 0`:
+
+```mlg-fragment
+. piecewise:
+  if: x = 0
+  then: f(x) = 0
+  else: f(x) = 1 / x
+```
+
+  Here `if: x = 0` guards the first branch; when checking `else:`, the checker injects `not: x = 0` (which normalizes to `x != 0`), satisfying the nonzero precondition on `1 / x`.
+- **Left-to-right conjunction and negated disjunction**: Clauses enter scope left-to-right across `when:`, `where:`, `allOf:`, `suchThat:`, `if:`/`elseIf:`, and inline `\\and`/`\\allOf`. In disjunctions (`anyOf:` and inline `\\or`/`\\anyOf`), earlier disjuncts enter **negated** while checking later disjuncts—so in `anyOf:` containing `x = 0` followed by `1 / x > 0`, checking the second disjunct knows `x != 0`.
+- **Data-driven `States:` statement operators**: Short-circuit flow is not restricted to built-in keywords. For any `States:` statement operator (`x \.op./ y`), short-circuit flow and propositional lowering are derived directly from the `States:` item's `that:` block with zero hardcoded operator names:
+  - if `that:` is `allOf:` or `if:`, checking `y` assumes `x`;
+  - if `that:` is `anyOf:`, checking `y` assumes `not: x`;
+  - if `that:` is `have:`/`iff:`, both sides are checked independently."
+Id: "89634e49-31a8-43d3-aa0a-c4f54399facf"
+
+
+SectionTitle: "Local Propositional Closure and Alpha-Equivalence"
+Id: "4eb53ae7-1013-45ee-9239-c8844d040195"
+
+
+Text: "Within each scope, direct structural rules and bounded unit propagation automatically close simple logical consequences without requiring manual citations:
+
+- **Conjunction splitting** (extracting each branch of `allOf:` or `\\and`),
+- **Double negation** (`not: not: P` simplifies to `P`),
+- **De Morgan laws** (pushing negation across conjunctions and disjunctions),
+- **Symmetry** of `=`, `!=`, and `iff`,
+- **Modus Ponens and Modus Tollens** on local `if:`/`then:` facts in scope,
+- **Biconditional propagation** across `have:`/`iff:` hypotheses, and
+- **Disjunctive elimination** on `anyOf:` and `oneOf:` (given `P` or `Q` alongside `not: P`, deriving `Q`).
+
+In addition, bound variables inside quantifiers (`forAll:`, `forArbitrary:`, `exists:`, `existsUnique:`), set builders, and mapping literals are **alpha-normalized**. Two quantified statements that differ only in the names of their bound variables—such as `forAll: x is \real` / `then: P(x)` and `forAll: y is \real` / `then: P(y)`—match cleanly as the same proposition."
+Id: "aea8d4bb-fb8c-4880-8491-fdd286996883"
+
+
+SectionTitle: "Verified Justifications in `Appendix:`"
+Id: "3c4dffe4-3616-4a46-958b-cb67ac763eff"
+
+
+Text: "Local propositional closure and EUF handle direct consequences quickly and deterministically, but `mlg check` **never** performs global theorem search during live checking. That keeps checking fast and ensures every non-trivial dependency on an axiom or theorem is recorded explicitly.
+
+When a requirement depends on a multi-step mathematical deduction—say, deducing `A \:subset:/ C` from `A \:subset:/ B` and `B \:subset:/ C` so you can pass `A` to a command expecting a subset of `C`—you supply the deduction in the item's `Appendix: . justification:` container (whose full syntax is covered in **Verified Justifications** in **Theorems, Proofs, and Justifications**)."
+Id: "62a541fa-8f52-4335-bcad-feffc397e292"
+
+
+SubsectionTitle: "How Each Justification Form Is Verified"
+Id: "e3297eef-01c5-4942-97d6-7c0018948d49"
+
+
+Text: "Every entry under `Appendix: . justification:` begins with `have: <clause>` (optionally followed by `for: (:label:)` when targeting a nested labeled scope) and is verified locally by one of four forms:
+
+- **`by: \thm`** (bare, parameterized, or explicitly instantiated with `#given{...}`): Unifies the cited `Axiom:` or `Theorem:` conclusion against the `have:` statement under EUF, locally solves any premise-only variables from facts in scope, and checks every instantiated premise with the local propositional and EUF prover.
+- **`by: (:label:)`**: Cites an in-scope labeled fact directly.
+- **`because:` sub-proofs**: Breaks the deduction into backward `. have:` branches (parallel sub-goals whose exported facts establish the parent) and/or contiguous `. notice:`/`thus:` forward chains.
+- **`because: . unverified:`**: Drafting escape hatch that accepts the fact into scope so checking can continue, emits a warning during `mlg check`, and displays an **Unverified** card badge in `mlg view`.
+
+To keep justifications sound, the checker enforces three strict guards: `Conjecture:` citations are rejected, an item cannot justify itself, and cyclic justification graphs across theorems are rejected."
+Id: "81b2c314-827b-4752-bb8b-5d280c379717"
+
+
+SubsectionTitle: "Worked Walkthrough: Top-Level and Nested Justifications"
+Id: "21e35fa9-83c3-4424-a639-88325e7982ca"
+
+
+Text: "Suppose your collection defines a theorem `\subset.transitive` (stating that `A \:subset:/ B` and `B \:subset:/ C` imply `A \:subset:/ C`) and a command `\complement:of{X}:in{U}` requiring `X \:subset?:/ U`. Now you write a theorem whose hypotheses give `A \:subset:/ B` and `B \:subset:/ C`, and whose conclusion mentions `\complement:of{A}:in{C}`.
+
+Without a justification, `mlg check` rejects `\complement:of{A}:in{C}` because `A \:subset:/ C` is not directly in the local fact store. Adding a single top-level justification entry resolves it cleanly while leaving the mathematical statement untouched:
+
+```mlg
+[\complement.chain]
+Theorem:
+given: A, B, C is \set
+where:
+. A \:subset:/ B
+. B \:subset:/ C
+then: \complement:of{A}:in{C} \:subset?:/ C
+Appendix:
+. called: \"complement across nested subsets\"
+. justification:
+  . have: A \:subset?:/ C
+    by: \subset.transitive
+```
+
+Trace what `mlg check` does here:
+
+1. It establishes the outer scope (`A, B, C is \set`, `A \:subset:/ B`, and `B \:subset:/ C`).
+2. It verifies `. have: A \:subset?:/ C` via `by: \subset.transitive`: unifying `\subset.transitive`'s conclusion binds the outer sets to `A` and `C`, local search over facts in scope solves the premise-only middle variable to `B`, and both instantiated premises (`A \:subset:/ B` and `B \:subset:/ C`) hold in the local fact store.
+3. Now `A \:subset:/ C` enters the outer scope, and checking `then:` succeeds immediately.
+
+What if the obligation involves a variable bound *inside* a nested clause, such as a `forAll:` quantifier, and requires two chained steps? Attach a label such as `[:step.1:]` to the grouped inner statement, point the justification entry at it with `for: (:step.1:)`, and write a contiguous `notice:`/`thus:` chain inside `because:`:
+
+```mlg
+[\nested.subset.chain]
+Theorem:
+given: B, C, D is \set
+where:
+. B \:subset:/ C
+. C \:subset:/ D
+then:
+. forAll: A \:subset:/ B
+  then:
+  . (. \complement:of{A}:in{D} \:subset?:/ D .)[:step.1:]
+Appendix:
+. called: \"complement across a quantified subset chain\"
+. justification:
+  . have: A \:subset?:/ D
+    for: (:step.1:)
+    because:
+    . notice: A \:subset?:/ C
+      by: \subset.transitive
+      thus: A \:subset?:/ D
+      by: \subset.transitive
+```
+
+When `mlg check` enters the `forAll:` scope (where `A \:subset:/ B` is bound alongside `B \:subset:/ C` and `C \:subset:/ D`) and reaches the labeled statement `[:step.1:]`, it runs the `for: (:step.1:)` justification entry first, verifies the intermediate step `A \:subset?:/ C` and then `A \:subset?:/ D`, injects `A \:subset:/ D` into the local scope right before checking the labeled statement, and succeeds. Notice that the intermediate `notice:` fact remains private to `because:` and does not leak outside the entry."
+Id: "c6136f04-f794-428b-ae4a-ed86812f9cec"
+
+
+SectionTitle: "Offline Justification Synthesis (`mlg justify`)"
+Id: "86eaa1e8-ea98-4830-a4be-1dede1c90ba2"
+
+
+Text: "Writing out routine justification chains by hand is rarely how you want to spend your time when the required lemmas already exist in your collection. That is what the offline `mlg justify` subcommand is for.
+
+Instead of slowing down live `mlg check` runs, `mlg justify` runs on demand:
+
+1. It performs a semantic pass to collect unsatisfied requirement obligations across your target files.
+2. It runs an iterative-deepening Horn-rule search (default `--max-depth 3`) over the collection's `Axiom:` and `Theorem:` items.
+3. Whenever an obligation depends on variables bound inside an unlabeled nested scope (such as a `forAll:`, `let:`, or `exists:`), it automatically generates and inserts a unique label (such as `[:auto.1:]`) on that scope and targets it with `for: (:auto.1:)`.
+4. It writes minimal verified `justification:` entries back into each item's `Appendix:` so that the subsequent `mlg check` pass succeeds deterministically.
+
+In day-to-day authoring, the workflow is effortless: write your definitions and theorems cleanly, preview any synthesized justifications with `mlg justify --dry-run --diff`, apply them with `mlg justify`, and confirm with `mlg check`. See **Checking, Formatting, IDs, and Justifying** in **The mlg Command-Line Tool** for all `mlg justify` options and deterministic solution ranking rules.
+
+Now that we have covered every layer of the semantic checker, the final section of this chapter (**What Is Checked and What Is Not**) summarizes the exact scope of what `mlg check` verifies and what it intentionally leaves outside its boundary."
+Id: "8643576e-0048-4cf5-b091-b83d1fee63b1"

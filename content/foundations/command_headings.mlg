@@ -1,0 +1,218 @@
+Title: "Command and Entity Headings"
+Id: "80a70fa0-e3d1-4ee8-a065-fc9f9a8fcfab"
+
+
+Text: "In the previous section, we saw that most non-prose top-level constructs
+begin with a **heading** enclosed in `[` and `]` on the line immediately above
+the first section label. Headings do more than give an item a name: they
+declare how callers invoke the concept, which parameters are required or
+optional, whether the construct acts as a prefix command, infix operator,
+refinement, or disambiguation rule, and how variable-length or higher-order
+arguments are structured."
+Id: "d5bed9a0-a51f-4b95-8005-a06df9316e6b"
+
+
+SectionTitle: "Ordinary, Optional, and Callable Command Headings"
+Id: "266131d0-f263-4a5d-88d0-a1e66f0ee51e"
+
+
+Text: "An ordinary command heading consists of a dot-separated command chain,
+optional curly-brace `{...}` parameter blocks (whose parameters may also
+destructure tuples, as in `[\group.square:in{G ::= (X, *, e)}{a}]`), optional
+colon-introduced named tails, and optional parenthesized `(...)` invocation
+parameters:
+
+```mlg-fragment
+[\group]
+[\function:?on{A}:?to{B}]
+[\polynomial:coefficients{c[i_ := 0...n]}(x_)]
+```
+
+Two heading features keep call sites ergonomic without sacrificing precision:
+
+- **Optional tails (`:?`)**: Prefixing a colon tail with `?`—as in
+  `:?on{A}:?to{B}`—marks that tail as optional at call sites, so authors can
+  write `\function`, `\function:on{A}`, or `\function:on{A}:to{B}`. An omitted
+  optional tail behaves as an implicit hole solved by unification. The `:?`
+  marker is permitted **only** in bracketed command headings—never in command
+  expressions or alias left-hand sides—and does not combine with
+  placeholder-specialized mapping selectors.
+- **Callable parameters (`(...)`)**: Parenthesized parameters (such as
+  `[\sin(x_)]`) and infix operands may use placeholders to bind callable
+  parameters directly without requiring a separate `when:` entry."
+Id: "6c47f8ad-9372-4969-89c9-cf45495c18b1"
+
+
+SectionTitle: "Infix, Spec-Infix, Refined, and Operator Headings"
+Id: "fcf5d738-7396-4b65-b573-db3c42c369be"
+
+
+Text: "Beyond ordinary prefix commands, Mathlingua supports four specialized
+heading forms, each tied to specific construct kinds:
+
+- **Infix expression heading**: `[A \.union./ B]`,
+  `[f \.compose:?on{X}./ g]`, or operand-less `[\.union./]`. Valid on any
+  command-headed construct except `Refines:`.
+- **Infix specification heading**: `[A \:subset:/ B]` or
+  `[A \:congruent:mod{n}:/ B]`. Valid **only** on `Declares:` (refined
+  spec-infix headings are valid only on `Refines:`). The left operand `A` is
+  the declared subject: it must match the `Declares:` subject and must **not**
+  appear in `when:`.
+- **Refined heading**: `[\(abelian)::group]`,
+  `[\(continuous:at{x_0})::function:?on{A}:?to{B}]`, or refined spec-infix
+  `[A \:(proper)::subset:/ B]`. Valid **only** on `Refines:`.
+- **Operator or function-form heading**: `[x_ + y_]`, `[-x_]`, `[x_!]`,
+  `[x_ |op| y_]`, `[x_ <= y_]`, `[f(x_, y_)]`, or `[f(x__)]`. Used on
+  `Disambiguates:` to declare resolution rules for an overloaded operator or
+  function (colon-directed operators and declaration aliases are rejected)."
+Id: "03596406-51ff-45cf-a793-2a168ad6a773"
+
+
+SectionTitle: "Variadic Command Parameters"
+Id: "26de180b-d4f1-48fd-beb0-2b4dce494dd2"
+
+
+Text: "Many mathematical constructions—such as linear combinations, tuples of
+generators, or rectangular matrices—take a variable number of arguments.
+Curly-brace `{...}` blocks support both one-dimensional and two-dimensional
+variadic parameters. (Parenthesized callable forms also support
+separate-argument and tuple-collected variadic mapping parameters; see
+**Names, Placeholders, and Forms** in **Formulations: Expressions, Types, and
+Operators**.)"
+Id: "e9ac36ec-814c-4591-abc5-e7f5684ff49e"
+
+
+SubsectionTitle: "One-Dimensional Variadics"
+Id: "e585e6f4-0007-4f0b-82ee-94f0dee91492"
+
+
+Text: "A one-dimensional variadic parameter may either occupy an entire `{...}`
+block or follow one or more leading fixed parameters. When combined with fixed
+parameters, the variadic parameter must appear last in the block, and call
+sites must supply at least one argument for the variadic slot (making the
+minimum arity `fixed + 1`).
+
+One-dimensional variadics accept one or more comma-separated arguments. Plain
+index names `i` are accepted alongside placeholder index names `i_`, and range
+starts in headings must be `0` or `1`:
+
+```mlg-fragment
+x...                -- unnamed length, no index
+x...n               -- binds length n
+x[1...n]            -- 1-based range binding length n (also x[0...n], x[1...])
+x[i_ := 0...]       -- 0-based index, unnamed length (also i := 0...)
+x[i_ := 1...]       -- 1-based index, unnamed length (also i := 1...)
+x[i_ := 0...n]      -- 0-based index and length n (also i := 0...n)
+x[i_ := 1...n]      -- 1-based index and length n (also i := 1...n)
+a, x...             -- 1 fixed parameter + trailing variadic (min arity 2)
+a, b, x[i_ := 1...n] -- 2 fixed parameters + trailing ranged variadic (min arity 3)
+```
+
+Reusing the same length name across two parameter blocks (whether bare or mixed
+fixed-plus-variadic) constrains their variadic segments to have equal length:
+
+```mlg
+[\linear.combination:coefficients{a...n}:vectors{v...n}]
+Defines: w is \vector:over{\reals}
+when:
+. a... is? \real
+. v... is? \vector:over{\reals}
+Appendix:
+. called: \"linear combination\"
+. written: \"a?{...+...}\"
+```"
+Id: "45fdac34-d20d-4874-a071-41b6f62d57eb"
+
+
+SubsectionTitle: "Two-Dimensional Variadics"
+Id: "7bcdbf34-a8d9-4c4f-92bc-393fc6936b9b"
+
+
+Text: "Two-dimensional variadic parameters model grid- or matrix-shaped inputs.
+Unlike 1D variadics, a 2D variadic must occupy its curly block alone, and its
+origin must be matching `0`-based or `1`-based coordinates (also accepting plain
+`(i, j)` in place of `(i_, j_)`):
+
+```mlg-fragment
+A[(i_, j_) := (1, 1)...(m, n)]
+A[(i_, j_) := (0, 0)...(m, n)]
+A[(i_, j_) := (1, 1)...]
+A[(i_, j_) := (0, 0)...]
+```
+
+At call sites, rows are separated by `;` and columns by `,` (or passed directly
+as a 2D slice `A[..., ...]`), and every row must have the same nonzero length.
+Individual entries are addressed as `A[i, j]`, and writing `A[..., ...] is? T`
+in `when:` constrains every cell to satisfy `T`. For full details on variadic
+index expressions and arithmetic, see **Numeric Literals and Variadic Indices**
+in **Views, Capabilities, and Literals**."
+Id: "9bce8ddb-a56a-4415-a2b6-e68f3bb8bcca"
+
+
+SectionTitle: "Mapping-Parameter Selectors"
+Id: "81a86ff6-0b0a-4d88-ad16-cae11a7444a2"
+
+
+Text: "Operators from calculus and analysis—such as partial derivatives or
+multiple integrals—frequently take a multivariable function together with a
+choice of *which* parameter of that function to act on. An ordinary command
+heading expresses this relationship by selecting parameters from a mapping
+declared in another curly block:
+
+- **Exact selector** (`f.x_`): matches the mapping's parameter at that exact
+  position (`#1`, `#2`, ...).
+- **Arbitrary selector** (`f.u?_`): matches any parameter of `f` without
+  duplicating a declared parameter name (`#?`).
+- **Variadic subset** (`f.x_[i_[j_ := 1...m]]`): matches a subset of a ranged
+  variadic mapping (`#*`).
+
+For example, the partial derivative of a two-variable function with respect to
+its first argument can be headed as:
+
+```mlg
+[\partial.derivative{f(x_, y_)}:withRespectTo{f.x_}]
+Defines: g is \function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+when: f is? \(differentiable)::function:on{\reals \.cartesian.product./ \reals}:to{\reals}
+Appendix:
+. called: \"partial derivative with respect to the first variable\"
+. written: \"\frac{\partial}{\partial x_?} f?\"
+```
+
+Mapping-parameter selectors follow four structural rules:
+
+1. All selectors must appear in a single curly block with the same owner, whose
+   mapping is declared with explicit parameters in **exactly one** other curly
+   block.
+2. Placeholder-specialized mapping selectors cannot be combined with `:?`
+   optional tails.
+3. Several definitions may share the same general signature (such as
+   `\integral:d`) provided their specialized signatures (`#1`, `#?`, `#*`) are
+   distinct.
+4. Overload resolution prefers fixed mapping arity over variadic arity, then
+   exact positions (`#1`, `#2`, ...) over `#?`, and finally `#?` over `#*`;
+   ties are reported as ambiguous."
+Id: "1b022b2e-b9fd-4d05-8758-e0002e275e67"
+
+
+SectionTitle: "Entity Headings"
+Id: "5ba8b4b6-6084-42e4-8b9d-e29d121c50ce"
+
+
+Text: "Non-command top-level items use sigil-prefixed headings so that people,
+bibliographic sources, and taxonomy topics remain visually and lexically
+distinct from mathematical commands:
+
+- `[@person.name]` — `Person:` entries (for example `[@euclid]` or
+  `[@emmy.noether]`).
+- `[$resource.name]` — `Resource:` bibliographic entries (for example
+  `[$rudin.principles]`). When cited in `Appendix: . references:`, a resource
+  name accepts any optional subset of `:part{}`, `:chapter{}`, `:section{}`,
+  `:page{}`, and `:offset{}` locator parameters, such as
+  `$rudin.principles:chapter{2}:page{32}`.
+- `[#topic.name]` — `Topic:` taxonomy entries (for example `[#algebra.groups]`).
+
+These constructs are covered in full in **Document Prose, Entities, and
+Topics** in **Prose, Rendering, and Collections**. Next, we look at the shared
+context and constraint sections that immediately follow a construct's heading
+and primary label."
+Id: "86c66ba0-90bf-4a1b-93a3-e88e26813786"

@@ -1,0 +1,241 @@
+Title: "Templates, Rendering, and Global Notation"
+Id: "6c4c0622-4a8c-4167-a1fa-3c7c385e1953"
+
+
+Text: "Every time you preview a collection with `mlg view` or publish HTML with
+`mlg export`, Mathlingua translates your formal `.mlg` items into clean
+Markdown and typeset LaTeX cards. Nothing about that rendering is magic: it is
+driven directly by collection-wide `Writing:` rules, item-level `Appendix:`
+templates, and a small set of predictable identifier-formatting rules."
+Id: "399461e5-2c08-446f-8e2c-e76d06e2f0eb"
+
+
+SectionTitle: "Global Notation (`Writing:`)"
+Id: "bdb63b69-72af-45fb-8d3f-e0e5e4a81078"
+
+
+Text: "Typing ASCII identifiers like `alpha`, `epsilon`, or `lambda` keeps
+`.mlg` source files easy to edit and search, while readers expect Greek letters
+in typeset formulas. A top-level **`Writing:`** construct bridges the two by
+registering collection-wide writing aliases as double-quoted strings mapping
+identifiers to LaTeX:
+
+```mlg
+Writing:
+. \"alpha :~> \alpha\"
+. \"epsilon :~> \varepsilon\"
+. \"lambda :~> \lambda\"
+```
+
+Top-level `Writing:` rules apply across expressions, statements, and
+specifications throughout the entire collection—and combine naturally with
+automatic subscript formatting, so `alpha123` renders as $\alpha_{123}$ when
+`\"alpha :~> \alpha\"` is registered.
+
+Three rules govern `Writing:`:
+
+- **At most one per collection**: Only **one** top-level `Writing:` construct
+  is permitted across all files in a collection.
+- **Plain identifier keys**: The left-hand side of `:~>` must be a plain
+  identifier name.
+- **Local overrides**: Individual items may override global `Writing:` entries
+  locally inside a `. writing:` container (without `as:`) in `Appendix:`,
+  applying within that item and its `Proof:`."
+Id: "6dc21daa-dcbc-48ef-bee9-292a9118b7df"
+
+
+SectionTitle: "`written:`, `called:`, and `adjective:` Templates"
+Id: "ad6d3368-9370-46be-aab8-48c5a1ed31f4"
+
+
+Text: "Individual items control their prose and mathematical presentation
+through templates in `Appendix:`:
+
+- **`written:`** renders in **math mode** and is used whenever a command
+  appears in an expression or on the right-hand side of an inline `is`
+  statement (falling back to `called:` only if no `written:` exists).
+- **`called:`** renders as **prose** (with inline `$...$` math) and is used for
+  card titles, labels, and verbal type names. If only one of `written:` or
+  `called:` is provided, the renderer derives the other from it.
+- **`adjective:`** names `Refines:` items.
+- **First entry wins**: When multiple `. called:`, `. written:`, `. adjective:`,
+  or `. writing: ... as:` entries are listed (whether as multiple quoted
+  arguments under one entry or as repeated entries), **only the first entry**
+  is used in card titles, inline names, topic titles, mapping/capability
+  renderings, and mathematical expressions; subsequent entries are preserved as
+  documented alternatives in the expanded `Appendix:` details. When both a
+  standalone `. written:` and a `. called:` with a nested `written:` appear,
+  the first `written:` in document order wins.
+- **Template inheritance on `Equivalent:`**: When an `Equivalent:` item omits
+  `called:` or `written:` (or omits `Appendix:` altogether), it automatically
+  inherits those templates from the first `to:` member that supplies them—
+  renaming parameter placeholders to match the `Equivalent:` heading—while
+  still linking references to the `Equivalent:` item itself. An explicit
+  `called:` or `written:` on `Equivalent:` overrides the inherited template."
+Id: "7723cffe-86e0-45f8-b1aa-81fe287ae8af"
+
+
+SectionTitle: "Placeholders and Parenthesis Modifiers"
+Id: "20dfbbba-79dd-47da-ab11-55745eab35a2"
+
+
+Text: "Inside a template string, parameter placeholders end in `?` (for example
+`x?`, `A?`). For a placeholder-style heading parameter `n_`, both `n_?` and
+`n?` substitute the same rendered value without exposing the trailing `_`.
+
+When a compound expression such as `1 + 2` is substituted into a template like
+`A?^2`, you often need parentheses around `1 + 2`—yet you do *not* want ugly
+double parentheses like `((1 + 2))^2` or unnecessary parentheses like `(a)^2`
+around a single variable. Putting `+` or `-` immediately before `?` solves this
+cleanly:
+
+| Placeholder | Effect | `1 + 2` | `(1 + 2)` | `(((1 + 2)))` | `a` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `A?` | Substitute as rendered | `1 + 2` | `(1 + 2)` | `(((1 + 2)))` | `a` |
+| `A+?` | Strip outer parens, then wrap once unless single atom | `(1 + 2)` | `(1 + 2)` | `(1 + 2)` | `a` |
+| `A-?` | Strip every pair of outer parentheses wrapping the whole value | `1 + 2` | `1 + 2` | `1 + 2` | `a` |
+
+Keep three precise details in mind:
+
+- A value counts as a **single atom** (left unwrapped by `A+?`) when it
+  contains no space or comma outside brackets—covering names (`a`, `x_1`),
+  single commands (`\emptyset`), and calls (`f(x)`), but not compound
+  expressions (`1 + 2`) or tuples (`X, Y`).
+- `A-?` strips only parentheses that enclose the *entire* value, so
+  `(1 + 2) + (3 + 4)` stays intact.
+- A modifier applies **only** directly before `?`, so `A?-B?` is still `A?`,
+  a literal `-`, and `B?`."
+Id: "e057dabf-d4b1-4eba-a60a-545eb1aaa5aa"
+
+
+SectionTitle: "Conditional Fragments (`@[...]{...}`)"
+Id: "e6eb93e0-5ddf-4db9-b73c-4bc5bef2b542"
+
+
+Text: "Commands with optional `:?` tails or ambient `using:` parameters need
+templates that adapt gracefully when those parameters are omitted. Templates
+support conditional fragments—which may be nested:
+
+```text
+@[U]{_{U?}}
+@[U]{_{U?}}:{_X}
+@[x, y]{x? + @[z]{z?}:{*}}
+```
+
+The first `{...}` body renders only when **every** listed variable has a value;
+the optional `:{...}` fallback body renders otherwise.
+
+There is one helpful edge case: when an entire `written:` template consists of
+a single `@[...]{...}` conditional with no `:{...}` branch and its listed
+variables are unbound, `written:` is treated as absent and rendering falls back
+to `called:`."
+Id: "e8a2f10a-f6b6-44fb-8a9e-bd038e5a45ef"
+
+
+SectionTitle: "Variadic Placeholders"
+Id: "93540f17-7e90-4e93-b1ed-5870ca051113"
+
+
+Text: "Commands accepting variadic arguments can expand those arguments with
+prefixes, suffixes, or separators directly in their rendering templates.
+
+### One-Dimensional Variadics
+
+One-dimensional variadic parameters accept three suffix forms:
+
+- **`x?{...A}`** — appends `A` to every element.
+- **`x?{B...}`** — prepends `B` to every element.
+- **`x?{...C...}`** — inserts `C` between adjacent elements (for example,
+  `x?{...\text{ and }...}` renders three items as `x_1 \text{ and } x_2
+  \text{ and } x_3`).
+
+In a mixed fixed-plus-variadic curly header (such as `[\combine{a, x...}]` with
+`written: \"a? ; x?{... + ...}\"`), `a?` receives the leading fixed argument
+while `x?{... + ...}` expands over only the trailing variadic arguments, so
+`\combine{A, B, C}` renders as `A ; B + C`.
+
+### Two-Dimensional Variadics
+
+Two-dimensional variadic parameters nest any 1D inner column form (`{...C}`,
+`{C...}`, or `{...C...}`) inside optional row prefix (`L...`) and suffix
+(`...R` or bare `R`) text:
+
+```text
+x?{L...{...C...}}
+x?{{...C...}...R}
+x?{{...C...}R}
+x?{L...{...C...}...R}
+```
+
+For example, `\begin{bmatrix} A?{{...&...}\\} \end{bmatrix}` joins columns with
+`&` and terminates each row with `\\`."
+Id: "4dc0714e-4017-4621-9d0c-83088d62c733"
+
+
+SectionTitle: "Automatic Identifier Formatting, Indexing, and Builtins"
+Id: "457241f6-0c09-4e0c-8336-b1ddb7102a25"
+
+
+Text: "Even without custom `Writing:` rules or templates, Mathlingua formats
+identifiers, indices, variadic lists, builtins, and refined types according to
+consistent conventions:
+
+- **Identifiers**: ASCII letters followed by digits render with numeric
+  subscripts (`x1` → $x_1$); underscore-separated segments render as subscripts
+  (`x_a` → $x_a$, `x_a_b` → $x_{a,b}$); prime marks render as LaTeX primes
+  (`X'` → $X'$, `x'_a'` → $x'_{a'}$); backtick-stropped operators render
+  without backticks.
+- **Indexed expressions**: Indexing renders as LaTeX subscripts—`X[j]` →
+  $X_j$, `X[1]` → $X_1$, `X[i, j]` → $X_{i, j}$, `X[i[j]]` → $X_{i_j}$,
+  `X[j + 1]` → $X_{j + 1}$, and `X[i + 1, j - 1]` → $X_{i + 1, j - 1}$. Single
+  alphanumeric indices are emitted unbraced; multi-character, compound, or
+  multi-index subscripts are braced; and when the base already carries a
+  top-level subscript (such as `X1[j]`), the base is grouped in braces as
+  `{X_1}_j` so KaTeX does not reject a double subscript.
+- **Variadic mappings, subjects, and slices**: Separate-argument variadic
+  mapping forms, variadic variable subjects, and variadic slices expand to
+  indexed comma lists: `f(x_...)` → $f(x_1, \ldots)$, `f(x_[i := 1...n])` →
+  $f(x_1, \ldots, x_n)$, `f(x_[i := 0...n])` → $f(x_0, \ldots, x_n)$,
+  `f(x_, y_, z_[i := 1...n])` → $f(x, y, z_1, \ldots, z_n)$, `x_[i := 1...n]`
+  → $x_1, \ldots, x_n$, `x_...` → $x_1, \ldots$, `p[2...n]` →
+  $p_2, \ldots, p_n$, and `p[k...n]` → $p_k, \ldots, p_n$.
+- **Dot-grouped expressions**: `(. ... .)` groups expressions without visible
+  parentheses.
+- **Builtins**: Builtin types (`\\type`, `\\abstract`, `\\statement`,
+  `\\expression`, `\\specification`, `\\symbol`, `\\symbolicForm`,
+  `\\anything`) render as plain text names; `\\symbol:for{x}`,
+  `\\value:for{xs}`, `\\symbolicForm:of{...}`, and `s freshFor P` render as
+  readable `\textrm{...}` mathematical phrases.
+- **Refined types and specifications**: Ordinary refined types render as
+  `(<a>, <b>, and <c>) <type>`, whereas refined infix specifications render as
+  `<X rel Y> (<a>, <b>, and <c>)`. Inherited supertype refinements render using
+  their ancestor's `adjective:` template (including parameterized adjectives)
+  and generate combined clickable links to both the subtype base definition and
+  the inherited ancestor `Refines:` definition."
+Id: "997d28ce-13f1-4d28-b58b-94c5a30ee4a5"
+
+
+SectionTitle: "Card Layout and KaTeX Validation"
+Id: "3d8a2f64-fd04-4b89-9e71-f8fd90b4f90b"
+
+
+Text: "Finally, three presentation rules govern how items appear on a rendered
+page and how LaTeX syntax is verified:
+
+- **Card title order**: When both `called:` and `written:` are present, a
+  card's title displays the `called:` name first followed by the muted
+  `written:` symbol, regardless of the order in which they appear inside
+  `Appendix:`.
+- **Descriptions and proofs**: A `description:` entry inside `Appendix:`
+  renders as prose **above** the card; a theorem's `Proof:` renders **below**
+  the card with its own source toggle.
+- **KaTeX validation during `mlg check`**: Whenever a collection has no
+  blocking errors, `mlg check` validates every rendered LaTeX formula through
+  KaTeX, emitting warnings for malformed LaTeX so typos in `written:` or
+  `Writing:` templates are caught early.
+
+Everything we have explored in this chapter so far works at the level of items
+and single files. In the final section of this chapter, **Collections,
+`mlg.json`, and Cross-File Scope**, we zoom out to organize an entire
+multi-file Mathlingua project."
+Id: "d2c1ecdc-b051-436b-a537-ea612e2f01ec"

@@ -1,0 +1,201 @@
+Title: "Document Prose, Entities, and Topics"
+Id: "63029f62-5dec-447b-b0d7-043dbe6423df"
+
+
+Text: "A readable mathematical reference is never a bare list of definitions
+and theorems. Between formal items, authors introduce chapters and sections,
+motivate why a definition is phrased a particular way, credit the
+mathematicians who originated an idea, cite textbooks down to the page number,
+and group related concepts under subject headings.
+
+Mathlingua supports all four of these needs with dedicated top-level
+constructs: prose items (`Title:`, `SectionTitle:`, `SubsectionTitle:`,
+`Text:`), people (`Person:`), bibliographic entries (`Resource:`), and taxonomy
+topics (`Topic:`)."
+Id: "7b7e4f61-1122-4f68-a15d-2258c750caf8"
+
+
+SectionTitle: "Document Prose (`Title:`, `SectionTitle:`, `SubsectionTitle:`, `Text:`)"
+Id: "e2b0c73c-57c1-43aa-b212-2795ea34dac9"
+
+
+Text: "Four unheaded top-level constructs structure exposition within any
+`.mlg` file:
+
+```mlg
+Title: \"Group Theory\"
+
+
+SectionTitle: \"Basic Definitions\"
+
+
+SubsectionTitle: \"Subgroups\"
+
+
+Text: \"A subgroup is a subset of a group that is itself a group under the
+inherited operation.\"
+```
+
+Each of these four constructs accepts a single quoted Markdown string
+(`\"...\"` or `\"\"\"...\"\"\"`) and takes no `[...]` heading:
+
+- **`Title:`** names the page.
+- **`SectionTitle:`** and **`SubsectionTitle:`** divide the page into
+  hierarchical headings.
+- **`Text:`** renders explanatory prose supporting Markdown headings,
+  paragraphs, wrapped ordered and unordered lists, GitHub-style pipe tables
+  with column alignment, inline and display LaTeX math, links, checked embedded
+  Mathlingua fragments (covered next in **Mathlingua in Prose**), and fenced
+  code blocks. Fences tagged `mlg`, `mlg-fragment`, and `mathlingua` receive
+  Mathlingua syntax highlighting, including optional `section?:` labels and
+  `<metavariable>` placeholders."
+Id: "d05a1da9-3058-47e0-afd3-dcda14a5b98b"
+
+
+SectionTitle: "People (`Person:`)"
+Id: "ea20c3ab-c212-4a52-9fa3-b96d31741c70"
+
+
+Text: "To credit mathematicians and authors consistently across a collection,
+Mathlingua provides the `Person:` construct under an `@`-prefixed heading:
+
+```mlg
+[@emmy.noether]
+Person: \"Emmy Noether\"
+biography: \"German mathematician whose work founded modern abstract algebra.\"
+```
+
+```mlg-fragment
+[@<person-name>]
+Person: <text>+
+biography?: <text>
+Id?: <uuid>
+```
+
+A `Person:` item lists one or more names and an optional `biography:` prose
+string. Once defined, you can attribute definitions or theorems to that person
+using `. discoverer:` inside `Appendix:` (for example `. discoverer:
+@emmy.noether`)."
+Id: "5a7fddb2-b904-491a-9a0d-a5b35257e12c"
+
+
+SectionTitle: "Bibliographic Entries (`Resource:`)"
+Id: "0a42757f-f4f7-43ba-8cfd-d1f6607fb404"
+
+
+Text: "`Resource:` records a book, paper, lecture note, or web page under a
+`$`-prefixed heading so mathematical items and proofs can cite it in
+`Appendix:` `. references:`:
+
+```mlg
+[$rudin.principles]
+Resource:
+. title: \"Principles of Mathematical Analysis\"
+. author: \"Walter Rudin\"
+. type: \"book\"
+. edition: \"Third edition\"
+. publisher: \"McGraw-Hill\"
+. year: \"1976\"
+. description: \"Classic introduction to real analysis.\"
+```
+
+A `Resource:` construct must contain **at least one** field from the table
+below. Every field takes a single quoted string **except `author:`**, which
+takes one or more quoted author names:
+
+| Field | Multiplicity | Purpose |
+| :--- | :--- | :--- |
+| `title:` | single | Work title (used as the card title in `mlg view`, hyperlinked if `url:` is set). |
+| `author:` | one or more | Author name(s). |
+| `editor:` | single | Editor name. |
+| `type:` | single | Publication kind (such as `\"book\"`, `\"article\"`, `\"notes\"`). |
+| `edition:` | single | Edition label (such as `\"Third edition\"`). |
+| `publisher:` | single | Publisher name. |
+| `journal:` | single | Journal name. |
+| `institution:` | single | Issuing university or institution. |
+| `volume:` | single | Volume number or identifier. |
+| `month:` | single | Publication month. |
+| `year:` | single | Publication year. |
+| `offset:` | single | Physical PDF page number corresponding to logical page 1 (default `1`), so `:page{n}` links to physical page `n + offset - 1`. |
+| `url:` | single | Direct link to the resource. |
+| `homepage:` | single | Link to the work's or author's home page. |
+| `description:` | single | Short summary of the resource. |
+
+### Citing Resources with Locator Parameters
+
+When citing a resource in `Appendix:` `. references:`, any subset of five
+optional locator parameters may follow the `$resource` name (each appearing at
+most once):
+
+```mlg-fragment
+$some.book
+$some.book:part{1}
+$some.book:chapter{2}
+$some.article:section{1}
+$some.book:part{1}:chapter{2}:section{1.4}:page{17}:offset{3}
+```
+
+- **`:part{...}`**, **`:chapter{...}`**, and **`:section{...}`** take any
+  non-empty label and append `, Part ...`, `, Ch. ...`, and `, §...` to the
+  rendered citation text.
+- **`:page{n}`** takes a positive integer and appends `#page=<physical>` to PDF
+  URLs using `n + offset - 1`.
+- **`:offset{k}`** takes a positive integer overriding the `Resource:` item's
+  `offset:` field for that individual citation.
+
+`mlg check` verifies that every `$resource` cited in `Appendix:`
+`. references:` resolves to a defined `Resource:` entry in the collection."
+Id: "7b2e6cb8-cad2-4b40-b0b5-e36a3d70397a"
+
+
+SectionTitle: "Topics (`Topic:`)"
+Id: "c84a0ea2-39ab-4a42-8671-9cb6f663cd57"
+
+
+Text: "While directory structure organizes files into chapters and sections, a
+single mathematical concept often touches several subject areas. `Topic:`
+introduces a named subject category headed by `#` so items across the
+collection can link to it through `. related:` entries in `Appendix:` (or as
+subjects in `Relation:`):
+
+```mlg
+[#algebra.group.theory]
+Topic:
+within: \"#algebra\"
+Related:
+. to: \"\group\"
+  specifies: \"Central algebraic structure of the topic.\"
+Appendix:
+. called: \"Group Theory\"
+```
+
+The general syntax of `Topic:` is:
+
+```mlg-fragment
+[#<topic-name>]
+Topic: <text>*
+within?: \"#<parent-topic>\"
+Related?:
+. to: <text>+
+  specifies: <text>
+Appendix?:
+. called: <text>+
+Id?: <uuid>
+```
+
+Keep four details in mind when declaring topics:
+
+- **`within:`** optionally places a topic inside a parent topic
+  (`\"#<parent-topic>\"`).
+- **`Related:`** pairs one or more quoted `\"#topic\"` or `\"\signature\"`
+  targets in `to:` with a `specifies:` text explanation (`Topic:` references
+  are descriptive and unchecked).
+- **Default title**: If `. called:` is omitted, the heading name is title-cased
+  automatically (for example, `#real.analysis` renders as *Real Analysis*).
+- **Restricted `Appendix:`**: `Topic:` accepts **only** `. called:` inside
+  `Appendix:` (no other documented entries and no containers).
+
+So far, our prose examples have used plain text and Markdown. Next, in
+**Mathlingua in Prose**, we see how to embed semantically checked Mathlingua
+expressions, theorem references, and scoped bindings directly inside prose."
+Id: "cb5f135a-b7a1-472e-be15-46f4e595bdce"

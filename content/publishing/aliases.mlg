@@ -1,0 +1,185 @@
+Title: "Item-Local Aliases"
+Id: "8fe18ddc-2e9d-48ed-b9fc-9a1f12d0d678"
+
+
+Text: "Global command names in a large mathematical collection are
+intentionally descriptive—`A \.set.union./ B`, `A \.set.intersect./ B`, or
+`A \.set.minus./ B`—so that definitions from different fields never collide.
+Inside an individual theorem or proof, however, spelling out long names over
+and over obscures the mathematical pattern.
+
+Mathlingua solves this tension with **aliases**—compact local shorthands and
+capability mappings that keep formulas concise while remaining 100% checked.
+Across the language, Mathlingua provides three alias forms:
+
+1. **Expression aliases (`:=>`)** for abbreviating values, functions,
+   operators, commands, and members.
+2. **Writing aliases (`:~>`)** for mapping identifiers to LaTeX symbols.
+3. **Specification-operator aliases (`:->` and `:<->:`)** for defining
+   implications and equivalences on quoted specification operators such as
+   `\"in\"`."
+Id: "86734f27-c0d9-4648-81ed-5bedd2802619"
+
+
+SectionTitle: "Expression Aliases (`:=>`)"
+Id: "757ccac2-dc50-4cc5-9c20-f8deed646f59"
+
+
+Text: "Suppose you are stating De Morgan's laws for sets. Rather than repeating
+`\.set.minus./`, `\.set.union./`, and `\.set.intersect./` throughout the
+theorem, you can define local aliases in the item's `Appendix:` `. aliases:`
+container:
+
+```mlg
+[\de.morgans.laws]
+Theorem:
+given: A, B, C is \set
+then:
+. A - (B \.cup./ C) = (A - B) \.cap./ (A - C)
+. A - (B \.cap./ C) = (A - B) \.cup./ (A - C)
+Appendix:
+. aliases:
+  . alias: A - B :=> A \.set.minus./ B
+  . alias: A \.cup./ B :=> A \.set.union./ B
+  . alias: A \.cap./ B :=> A \.set.intersect./ B
+```
+
+An expression alias can appear inside an `. alias:` entry of `Appendix:`'s
+`. aliases:` container (with an optional `written:` template) or inside
+`Requires:` / `Enables:` capabilities.
+
+### Supported Left-Hand Side Forms
+
+The left-hand side of a `:=>` alias may take any of seven forms:
+
+- **Plain names**: `e :=> G.e`
+- **Functions** (plain or placeholder parameters): `f(x) :=> \comp{x}`,
+  `f(x_) :=> \function.value{f, x_}`
+- **Infix operators** (symbolic, named, colon-directed, or bracketed):
+  `A - B :=> A \.set.minus./ B`, `x_ - y_ :=> x_ \.set.minus./ y_`,
+  `x |op| y :=> \combine{x, y}`
+- **Unary prefix and postfix operators**: `-x :=> \neg{x}`,
+  `neg| x :=> \neg{x}`, `x |inv :=> \inv{x}`
+- **Prefix commands**: `\foo{x} :=> \bar{x, x}`,
+  `\f{x_} :=> \function.value{f, x_}`
+- **Infix commands**: `A \.cup./ B :=> A \.set.union./ B`,
+  `A \.op{C}./ B :=> \combine{A, B, C}`
+- **Members** (in `Requires:` / `Enables:` capabilities): `x.inv :=> ...`,
+  `x.f(a_) :=> ...`
+
+Statement-like form aliases may use `:->` instead of `:=>` (for example,
+`R(a_, b_) :-> (a_, b_) \"in\" R`). Spec-infix headers, refined command
+headers, and optional `:?` tails are **not** valid on the left-hand side of an
+alias."
+Id: "d47161ae-c7f1-46ea-b07e-b623bde0a200"
+
+
+SectionTitle: "Scoping, Global Overrides, and Conflict Rules"
+Id: "ccfc072b-2c97-4c68-93fc-fb4ecb611f7c"
+
+
+Text: "When placed in `Appendix: . aliases:`, expression aliases apply
+throughout the entire enclosing top-level item—including its `Proof:` and
+`description:` prose—and obey three strict resolution rules:
+
+1. **Conflict with item-local definitions**: It is an error for an alias to
+   define a name, function, operator, prefix command, or infix command that is
+   also defined **anywhere** inside the same top-level item—including its
+   `[...]` heading, `Declares:`/`Defines:`/`Realizes:`/`Refines:` target,
+   `given:`, `using:`, `when:`, `where:`, `specifies:`, `extends:`, nested
+   `forAll:`/`forArbitrary:`/`exists:`/`existsUnique:`/`let:` clauses, set or
+   mapping binders, or `Proof:` prose. Duplicate aliases in the same
+   `aliases:` container and repeated parameter names on the left-hand side of a
+   single alias (such as `A - A :=> ...`) are likewise rejected.
+2. **Global overrides**: Item-local aliases **override** definitions in the
+   global scope—including global commands, global infix commands,
+   `Disambiguates:` rules, and type capabilities—for the duration of that
+   top-level item. Thus, if `-` has a global `Disambiguates:` rule or
+   `\.cap./` is defined globally, local `. alias:` entries for `-` and
+   `\.cap./` take precedence inside that item. An alias's own right-hand side
+   resolves against other local aliases and the global scope (never recursing
+   into itself).
+3. **Three-tier lookup order**: Because an aliased symbol, operator, or command
+   cannot also be defined inside the top-level item, name lookup is always
+   unambiguous: first definitions inside the top-level item, then the item's
+   `Appendix: . aliases:`, and finally the global scope.
+
+### Formal Parameters and Rendering
+
+Formal parameter names on the left-hand side of a function, operator, or
+command alias (such as `A` and `B` in `alias: A - B :=> A \.set.minus./ B`)
+are **local to that alias entry** and do **not** conflict with variables
+declared in the enclosing item (such as `given: A, B, C is \set` in the
+De Morgan's laws example above).
+
+When rendering, every item-local expression alias inherits the rendering of its
+right-hand side unless an explicit `written:` template is provided on the
+`. alias:` entry. For example, with `alias: A - B :=> A \.set.minus./ B`,
+writing `A - B` renders using `\.set.minus./`'s `written:` template (and links
+to its definition), overriding any global rendering for `-`.
+
+By contrast, expression aliases placed in `Requires:` or `Enables:` do not act
+as item-local shorthands; they attach as capabilities to instances of the
+owning type (see **Capabilities and Contracts**)."
+Id: "e54e0d88-e3b4-4a27-abf2-7e9b60a1a613"
+
+
+SectionTitle: "Writing Aliases (`:~>`)"
+Id: "d1bdefd4-93c3-48a9-9235-29e520353ffd"
+
+
+Text: "Whereas expression aliases rewrite *meaning*, a **writing alias**
+rewrites only *presentation*: it is a double-quoted string mapping a plain
+identifier to a LaTeX template for rendering:
+
+```mlg
+Writing:
+. \"alpha :~> \alpha\"
+. \"beta :~> \beta\"
+. \"epsilon :~> \varepsilon\"
+```
+
+A top-level `Writing:` block applies across the entire collection (at most one
+top-level `Writing:` construct is allowed per collection), so writing
+`alpha123` renders as $\alpha_{123}$ when `\"alpha :~> \alpha\"` is defined.
+Individual items may override collection-wide writing rules locally inside a
+`. writing:` container (without `as:`) in `Appendix:`—which is distinct from
+`. writing: x(i)` with `as:`, used to supply math-mode rendering templates for
+mapping-shaped `Declares:` items. We cover global `Writing:` and the full
+rendering system in **Templates, Rendering, and Global Notation**."
+Id: "69b86065-29df-4baf-a2d1-bcfb39011355"
+
+
+SectionTitle: "Specification-Operator Aliases (`:->` and `:<->:`)"
+Id: "00c4c82b-2acd-446b-b023-41bd00bfd144"
+
+
+Text: "Specification-operator aliases define how a quoted specification
+operator (such as `\"in\"`) behaves—most commonly as a capability inside
+`Requires:` or `Enables:`, and also as an item-local alias in `Appendix:`
+`. aliases:`.
+
+- **One-way implication (`:->`)**: knowing the left specification establishes
+  one or more semicolon-separated right-hand facts (or `\\abstract`):
+
+```mlg-fragment
+capability: x_ \"in\" A :-> x_ \"in\" B
+capability: x_ \"in\" X :-> x_ is \\anything
+capability: x_ \"in\" X :-> x_ memberOf X
+```
+
+- **Bidirectional equivalence (`:<->:`)**: the left specification is equivalent
+  to the semicolon-separated facts on the right:
+
+```mlg-fragment
+capability: x_ \"in\" H :<->: x_ \"in\" G; x_ is \subgroup.member:of{H}
+```
+
+The right-hand side of `:->` and `:<->:` must contain **declaration-form**
+facts (`is`, including refined types, specification operators, `memberOf`, or
+`\\abstract`), never predicate forms such as `is?`.
+
+Now that you can abbreviate both expressions and identifiers locally, let us
+look at the complete template and rendering machinery that turns Mathlingua
+into typeset mathematics."
+Id: "a52351ef-016a-484d-8a82-fb39c504ffea"

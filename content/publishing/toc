@@ -1,0 +1,6 @@
+prose_and_entities.mlg -> Document Prose, Entities, and Topics
+embedded_prose.mlg -> Mathlingua in Prose
+appendix.mlg -> Appendix and Item Metadata
+aliases.mlg -> Item-Local Aliases
+templates_and_rendering.mlg -> Templates, Rendering, and Global Notation
+collections.mlg -> Collections, mlg.json, and Cross-File Scope

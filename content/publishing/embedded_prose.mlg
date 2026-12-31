@@ -1,0 +1,148 @@
+Title: "Mathlingua in Prose"
+Id: "84e7342e-2ee8-4d8f-8153-98219dab812e"
+
+
+Text: "Ordinary LaTeX inside Markdown prose looks polished, yet it is invisible
+to the type checker: if you rename a command, mistype a variable, or cite a
+nonexistent theorem inside `$...$`, the compiler cannot warn you. Mathlingua
+solves this by letting you embed **checked** formal Mathlingua fragments,
+theorem references, labeled quotations, and scoped local variables right inside
+prose strings.
+
+These embedded features work in quoted text across Mathlingua items—including
+`Text:`, `Proof:`, `Title:`, `SectionTitle:`, `SubsectionTitle:`,
+`description:`, `overview:`, `biography:`, `Example:`, and `_preface_.mlg`—side
+by side with standard Markdown."
+Id: "8fa4ad66-1df7-441a-a532-2f99ce38b42a"
+
+
+SectionTitle: "Inline and Display Fragments (`{. ... .}` and `{{. ... .}}`)"
+Id: "bdc448db-335f-4e7e-a9b0-b114a429c264"
+
+
+Text: "To write checked Mathlingua inside prose, wrap a formulation in dot
+braces:
+
+- **Inline Mathlingua** is enclosed in `{.` and `.}`.
+- **Display Mathlingua** is enclosed in `{{.` and `.}}`.
+
+Every fragment is parsed, semantically checked in the containing item's scope,
+and rendered to LaTeX using your collection's `written:` and `Writing:` rules.
+
+When reading a mathematical sentence aloud, a declaration like `x is \natural`
+or `y \"in\" X` often sounds more natural with tailored connective wording
+(\"be a\" instead of \"is\", or \"from\" instead of \"in\"). You can customize
+how `is` or a quoted specification operator reads in prose by attaching an
+optional wording modifier immediately after the closing delimiter:
+
+```text
+Let {. x is \natural .}[is=\"be a\"] and {. y \"in\" X .}[\"in\"=\"from\"].
+```"
+Id: "422acfba-5d18-4100-af07-a5022e685af1"
+
+
+SectionTitle: "Theorem References (`{: ... :}`)"
+Id: "5f2cdeea-268e-4430-bb89-d97ff28b5986"
+
+
+Text: "To refer to a defined `Axiom:`, `Theorem:`, or `Conjecture:` inside
+prose, wrap its bare command name in `{:` and `:}`:
+
+```text
+By {: \lagrange.theorem :}, the order of {. H .} divides the order of {. G .}.
+```
+
+Mathlingua keeps proposition citations strictly separate from value and
+statement fragments: axioms, theorems, and conjectures are **reserved** for
+`{: ... :}` and may **not** appear inside `{. ... .}` or `{{. ... .}}`."
+Id: "8d916e63-c1bc-472e-88cb-a9ab19f7982c"
+
+
+SectionTitle: "Prose Quotations and Label Citations"
+Id: "ad394235-dc3a-4cd6-bc7d-55b05c7e1e50"
+
+
+Text: "When quoting a passage or definition from a textbook or paper, you can
+attach a local label with `''quoted text''[:label:]` and bind that label to a
+bibliographic entry in the containing item's `Appendix:`:
+
+```mlg-fragment
+Appendix:
+. references:
+  . for: (:label:)
+    entry: $resource
+```
+
+In rendered output, the quoted phrase appears in italics followed by a
+bracketed citation linked to the resource's URL when one is defined.
+
+Two additional citation conveniences are checked automatically:
+
+- **Label references in prose**: Standalone `(:label:)` and comma-separated
+  `(:label1, label2:)` references appearing in prose are checked to verify that
+  every referenced label is defined in the containing item.
+- **Direct `$resource` mentions in `Proof:`**: Inside a theorem's `Proof:`,
+  direct `$resource` mentions—including optional `:part{}`, `:chapter{}`,
+  `:section{}`, `:page{}`, and `:offset{}` locator parameters—that match
+  entries in `Appendix:` `. references:` are automatically formatted and
+  linked."
+Id: "5bdd2a1d-9f11-4951-b159-8ddd34a5b922"
+
+
+SectionTitle: "Prose Scoping and `<<scope>>` Markers"
+Id: "c8b14c11-6d22-4ae9-8eba-56443d105450"
+
+
+Text: "Because embedded fragments can introduce local symbols, Mathlingua
+tracks lexical scope across fragments within each text value:
+
+- Every text value begins with its own scope.
+- Inside a theorem's `Proof:`, that initial scope automatically inherits the
+  theorem's heading, `given:`, `where:`, and item-local `aliases:`, `writing:`,
+  and `references:` from `Appendix:` (but **not** bindings local to `then:`).
+- Declarations inside fragments using `is`, a specification operator, or `:=`
+  introduce symbols that remain visible to subsequent fragments in the same
+  text value.
+
+In a proof by cases or a multi-paragraph discussion, you often want a local
+assumption such as `x := 0` to remain visible only inside one case rather than
+leaking into the next. Bracket that region with balanced named scope markers
+`<<name>>` and `<</name>>`:
+
+```text
+<<case1>>
+Suppose {. x := 0 .}. Then {. f(x) = 0 .}.
+<</case1>>
+```
+
+The markers themselves do not render in the output; they must balance and nest
+cleanly, and every binding introduced between `<<name>>` and `<</name>>` is
+dropped as soon as the closing marker is reached."
+Id: "33665cb5-d71a-42ac-aeb1-d6ef068402db"
+
+
+SectionTitle: "Code Spans, Code Fences, and Character Entities"
+Id: "f80fe0ea-49da-4fc0-8c16-0d47250b9163"
+
+
+Text: "Three rules govern how prose scanning interacts with Markdown code and
+HTML character entities:
+
+- **Suppression in code**: Markdown backtick spans (`` `...` ``) and fenced
+  code blocks suppress fragment (`{. ... .}`) and scope-marker (`<<...>>`)
+  scanning—so you can write about Mathlingua syntax without triggering embedded
+  checking.
+- **Checked vs. highlighted fences**: A fenced code block tagged `mlg` is
+  structurally syntax-parsed as a standalone Mathlingua document during
+  `mlg check`. Fences tagged `mlg-fragment` or `mathlingua` receive syntax
+  highlighting without standalone parsing (useful for grammar skeletons and
+  partial snippets).
+- **HTML character entities**: Outside `$...$` and `$$...$$` math—including
+  inside prose, inline code spans, and non-Mathlingua fenced code blocks—HTML
+  character entities (named, decimal such as `&#126;` or `&126;`, and hex such
+  as `&#x7e;` or `&x7e;`) are decoded during rendering.
+
+With narrative prose and checked embedded mathematics covered, we next examine
+the `Appendix:` section that attaches names, rendering templates,
+justifications, local aliases, references, and metadata to formal items."
+Id: "09b9c06a-efc9-45da-a87b-8e52709fee3f"

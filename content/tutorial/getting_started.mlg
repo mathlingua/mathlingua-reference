@@ -1,56 +1,90 @@
 Title: "Getting Started"
-Id: "81eec5ba-c9d5-493e-aa6c-46a1c437c130"
+Id: "775be5ec-7fc2-4ccc-b0ed-09f484d4fd66"
 
 
-Text: "A Mathlingua project is a **collection**: a directory containing an
-       `mlg.json` configuration file and a `content/` tree of `.mlg` source
-       files. To create a new collection, initialize an empty directory with
-       `mlg init`:
-
-       ```text
-       mkdir groups
-       cd groups
-       mlg init
-       ```
-
-       This creates `mlg.json` and an empty `content/` directory. Every `.mlg`
-       file is a sequence of **top-level constructs** separated by two blank
-       lines. The simplest constructs are prose items such as `Title:` and
-       `Text:`. Save
-       the following as `content/sets.mlg`:
-
-       ```mlg
-       Title: \"Sets and Inclusion\"
+Text: "A Mathlingua project is called a **collection**: a directory containing
+an `mlg.json` configuration file and a `content/` tree of `.mlg` source files.
+Let us create a new collection for our running example of sets and groups."
+Id: "b4e7f4fd-d76a-4e1f-8ecd-14ef2cf45eb8"
 
 
-       Text: \"A set is a collection of elements. Two sets are equal when they have the
-       same elements.\"
-       ```
+SectionTitle: "Initializing a Collection"
+Id: "2eb1a03a-2c9e-4bc2-a511-d2b4a47bfc8c"
 
-       Generate `Id:` sections for new top-level items with `mlg id`, then
-       run `mlg check` from anywhere inside the collection:
 
-       ```text
-       mlg id
-       mlg check
-       ```
+Text: "To start from an empty directory, run `mlg init`:
 
-       `mlg check` inspects files as they are on disk without modifying the
-       filesystem: it parses every structural construct, mathematical
-       formulation, and embedded ```` ```mlg ```` code block, verifies all
-       semantic rules (including unique `Id:` sections), and validates
-       rendered LaTeX with KaTeX. Run `mlg format` whenever you want to reflow
-       quoted text to the configured margin and normalize blank lines between
-       top-level items. To inspect the rendered document in a browser (with
-       automatic live reload on edits, staying running across initial
-       errors), run:
+```text
+mkdir groups
+cd groups
+mlg init
+```
 
-       ```text
-       mlg view --watch
-       ```
+This creates a starter `mlg.json` and an empty `content/` directory. Inside
+`content/`, every `.mlg` file is a sequence of **top-level constructs**
+separated by **two blank lines**. The simplest constructs are prose items such
+as `Title:` and `Text:`. Save the following as `content/sets.mlg`:
 
-       As you add files and subdirectories under `content/`, you may place a
-       `toc` file in any directory to fix the display order and titles of its
-       entries. A directory may also contain a `_preface_.mlg` file whose prose
-       introduces that section on its landing page."
-Id: "9abc8d12-211c-4477-a8d0-632662c7db0b"
+```mlg
+Title: \"Sets and Inclusion\"
+
+
+Text: \"A set is a collection of elements. Two sets are equal when they have the
+same elements.\"
+```
+
+Notice the two blank lines between `Title:` and `Text:`—that blank-line spacing
+is part of Mathlingua's top-level syntax and makes each construct visually
+distinct as a file grows."
+Id: "af5ffc0e-5ea3-4176-a4b3-6e8aaabe7a34"
+
+
+SectionTitle: "Identifiers, Checking, Formatting, and Viewing"
+Id: "75a55fd9-532e-4fe6-998c-432a747bc51b"
+
+
+Text: "Every top-level construct in a checked collection carries a stable UUID
+in an `Id:` section. You do not need to invent UUIDs by hand: run `mlg id` to
+generate and append fresh `Id:` sections for any new top-level items, and then
+run `mlg check` from anywhere inside the collection:
+
+```text
+mlg id
+mlg check
+```
+
+It helps to know exactly what each command in your day-to-day workflow does:
+
+- **`mlg check`** inspects files as they are on disk without modifying the
+  filesystem. It parses every structural construct, mathematical formulation,
+  and embedded ```` ```mlg ```` code block, verifies all semantic rules
+  (including unique, well-formed `Id:` sections), and validates rendered LaTeX
+  with KaTeX.
+- **`mlg format`** reflows quoted text to the configured line width and
+  normalizes blank lines between top-level items whenever you want to tidy up
+  a file.
+- **`mlg view --watch`** launches a local browser viewer with automatic live
+  reload as you edit (staying running even across initial syntax or type
+  errors):
+
+```text
+mlg view --watch
+```"
+Id: "61c0af60-689f-4051-a6b6-bb9e6bf148a6"
+
+
+SectionTitle: "Organizing Multiple Files"
+Id: "ac57be38-fef5-440f-966f-eab7ddaa4083"
+
+
+Text: "As a collection grows beyond a single file, you can organize `.mlg`
+files into subdirectories under `content/`. Placing a `toc` file in any
+directory fixes the display order and titles of its entries, and adding a
+`_preface_.mlg` file supplies introductory prose for that section's landing
+page. (For the full configuration schema and cross-file scoping rules, see
+**Collections, mlg.json, and Cross-File Scope** in **Prose, Rendering, and
+Collections**, as well as **The mlg Command-Line Tool**.)
+
+Now that we have a working collection and know how to check and view it, we are
+ready to introduce mathematical types and operations."
+Id: "cb5afdf9-0dcb-4858-9d05-809b3b54d49b"

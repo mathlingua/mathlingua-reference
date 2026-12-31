@@ -1,0 +1,45 @@
+Title: "What Is Checked and What Is Not"
+Id: "2a25e36e-6016-4912-871b-04df02d3f3a0"
+
+
+Text: "Across the previous three sections, we traced Mathlingua's fact store, subtyping and unification rules, deterministic resolution pipeline, EUF congruence closure, and local justification verification. To use Mathlingua effectively, it is equally important to know the exact boundary of that machinery.
+
+Mathlingua is designed to catch every structural, lexical, scoping, typing, and rendering mistake automatically while keeping mathematical proofs readable and lightweight. This section summarizes everything `mlg check` guarantees—and the two areas it deliberately leaves unchecked."
+Id: "1a2ebb1d-da28-4bab-8885-f25aeed491d0"
+
+
+SectionTitle: "What `mlg check` Verifies"
+Id: "d2ad7bef-5ff8-432c-aac5-45a1b177c2c8"
+
+
+Text: "A clean `mlg check` pass verifies seven distinct layers of a Mathlingua collection:
+
+- **Collection integrity**: Validates `mlg.json` (all five required fields, positive `margin`, safe relative `outputDir`, and rejection of the legacy `print_margin` key), verifies `toc` completeness and syntax (`-> Title`, `-> HIDDEN`, and exclusion of `_preface_.mlg`), and requires unique, valid 36-character hex UUID `Id:` values on top-level items (generated with `mlg id`).
+- **Structural and formulation syntax**: Checks indentation, section ordering, construct shapes, balanced delimiters, operator precedence, and standalone ```` ```mlg ```` code fences inside prose.
+- **Global uniqueness and scoping**: Rejects duplicate command signatures, multiple top-level `Writing:` items, and duplicate `Specify:` domains across the collection. It also rejects undefined command or symbol references, duplicate or shadowed local bindings within an inherited scope, and item-local `Appendix: . aliases:` entries that duplicate another alias or conflict with a name, operator, or command defined inside the same top-level item.
+- **Types, requirements, and capabilities**:
+  - Verifies every command argument against `when:` and `using:` constraints (including mixed fixed+variadic curly arities, shared symbolic lengths, variadic slice call arguments, and variadic index types from `Specify:`).
+  - Solves implicit holes with strict conflict detection.
+  - Validates `extends:` and `Refines:` base-type, component, `implicitly:`, and `explicitly:` rules, as well as inherited supertype refinement `when:` requirements.
+  - Checks `Equivalent:` member kind, shape, capability, and explicit-or-inferred-type agreement (over both prefix and infix commands).
+  - Enforces `when:` predicate-only rules (`is?`, `\"op\"?`, `\:op?:/`), rejecting bare declarations and restricting `?`-inferred holes to `when:` and binding declarations.
+  - Enforces `forArbitrary:` placement restrictions (`expresses:`, `satisfies:`, `that:`, and top-level `then:` only) and statement-position vs. binding-position rules (`is` vs. `is?`, `\:op:/` vs. `\:op?:/`).
+  - Checks `\\symbol:for`, `\\value:for`, `\\symbolicForm:of`, and `freshFor` operand types (`\\symbol` and `\\symbolicForm`).
+  - Checks `Realizes:` completeness, resolves specification-operator and member capabilities transitively with cycle detection, and resolves all operators, coercions, and views.
+- **Embedded prose and references**: Parses and semantically checks `{. ... .}` and `{{. ... .}}` fragments in scope, verifies that `{: \thm :}` targets only defined axioms, theorems, or conjectures, checks balanced `<<scope>>` / `<</scope>>` markers, validates `(:label:)` references against labels in the containing item, validates `$resource` citations in `Appendix: . references:` against defined `Resource:` entries (including optional `:part{}`, `:chapter{}`, `:section{}`, `:page{}`, and `:offset{}` locator parameters), and validates `@person` and `#topic` references.
+- **Verified justifications**: Checks every `Appendix: . justification:` entry (`have:` first, optional `for: (:label:)`, `by:` theorem/axiom or local label citations, `because:` backward `. have:` sub-goals and `. notice:`/`thus:` forward chains), rejects `Conjecture:` citations, self-justification, cyclic justification graphs, and dangling `for:` labels, and emits warnings for `. unverified:` drafting steps.
+- **Rendered LaTeX**: When a collection has no blocking errors, validates every rendered formula through KaTeX and reports malformed LaTeX as warnings."
+Id: "0e2857e2-22da-45f1-a64f-b654dbb66fcd"
+
+
+SectionTitle: "What Mathlingua Does Not Check"
+Id: "1a6bf992-1645-40fc-9015-8626890bd7cb"
+
+
+Text: "Two things sit deliberately outside the checker's scope:
+
+- **Mathematical truth and proof validity**: Mathlingua is not an interactive theorem prover. It does not check whether a `Theorem:` follows logically from its `given:` and `where:` hypotheses, whether an `Axiom:` set is consistent, or whether the logical steps inside a `Proof:` constitute a valid formal deduction. Proofs remain human prose—backed by checked symbols, types, and theorem citations—so authors can focus on clear mathematical exposition rather than proof-script tactics.
+- **Semantic checking of standalone `mlg` code fences**: Fenced ```` ```mlg ```` code blocks inside prose are structurally syntax-checked as standalone documents, not semantically type-checked against the surrounding collection. Whenever you want an expression in prose or a `Proof:` to be type-checked in the surrounding item's scope, write it with inline `{. ... .}` or display `{{. ... .}}` math instead (see **Mathlingua in Prose** in **Prose, Rendering, and Collections**).
+
+Now that you know every semantic rule `mlg check` enforces, Chapter 10 (**The mlg Command-Line Tool**) walks through the `mlg` executable itself—from project setup and checking to live previewing, static publishing, versioned releases, and editor integration."
+Id: "8a6be111-6e32-4a7f-9298-d282f7eb12a2"

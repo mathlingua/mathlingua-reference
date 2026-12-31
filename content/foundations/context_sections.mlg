@@ -1,0 +1,182 @@
+Title: "Shared Context Sections"
+Id: "db274bca-8cca-40f0-8005-1e26252fd778"
+
+
+Text: "Once a top-level construct has been named by its heading and opened by
+its primary label (`Declares:`, `Defines:`, `Refines:`, `Theorem:`, and so on),
+a compact, uniform set of support sections establishes its mathematical
+context. Rather than inventing different keywords for every construct,
+Mathlingua reuses the same seven context, constraint, and body sections across
+definitions, refinements, views, and propositions:
+
+| Section | Role |
+| :--- | :--- |
+| `using:` | Introduces caller-level ambient context parameters (such as an ambient space `U is \set`). |
+| `given:` | Introduces universally quantified variables and their types or specifications on propositions (`Axiom:`, `Theorem:`, `Conjecture:`). |
+| `when:` | States predicate requirements and preconditions on heading, `using:`, or `?`-inferred parameters of definitions, refinements, states, relations, equivalences, and views. |
+| `where:` | States additional hypotheses on propositions (`Axiom:`, `Theorem:`, `Conjecture:`), local binding clauses (`forAll:`, `forArbitrary:`, `let:`), and `Views:` endpoints. |
+| `specifies:` | Types structural components (`Declares:`, `Defines:`, `Realizes:`), states implied or component refinements (`Refines:`), or describes a `Relation:`. |
+| `expresses:` | Gives the defining expression or body of a `Defines:` or `Realizes:` item. |
+| `satisfies:` | States invariant mathematical properties satisfied by a declared type or refinement (`Declares:`, `Refines:`). |
+
+Understanding the exact role of each section—especially the difference between
+`using:` and `given:`, and between `when:` and `where:`—makes reading and
+authoring every construct in later chapters effortless."
+Id: "88516232-4d07-49be-a2a1-8151339b43fb"
+
+
+SectionTitle: "Ambient Context (`using:`)"
+Id: "ea780959-1736-49ec-84ec-353af7e76ac5"
+
+
+Text: "In mathematics, many notions depend on a surrounding ambient object that
+is usually clear from context—such as the ambient universal set in which a set
+complement is taken, or the ground field of a vector space. Repeating that
+ambient parameter in every call quickly becomes noisy, yet omitting it from the
+formal signature altogether would leave the definition underspecified.
+
+The `using:` section solves this cleanly by introducing **caller-level ambient
+context parameters**:
+
+```mlg
+[\set.complement{A}]
+Defines: C := \set@{x_ : x_ \"in\" U | \\not{x_ \"in\"? A}}
+using: U is \set
+when: A \:subset?:/ U
+Appendix:
+. called: \"complement of $A?$\"
+. written: \"A?^c\"
+```
+
+At call sites, `using:` parameters are normally omitted and solved as implicit
+holes by unification (for example, writing simply `\set.complement{A}` when
+`A \:subset:/ X` is in scope). Whenever you need to pin an ambient parameter
+explicitly—for instance to resolve ambiguity—pass it with `#using{...}` (such
+as `\set.complement{A}#using{U := X}`).
+
+Choose `using:` only when the ambient parameter genuinely belongs to the
+caller's contract. When a definition or proposition needs an auxiliary witness
+whose choice does not affect the result—so callers should never have to supply
+or unify it—use a body-local `forArbitrary:` clause inside `expresses:`,
+`satisfies:`, or `that:` instead (see **Quantifiers and Local Bindings** in
+**Predicates, Logic, and Quantifiers**)."
+Id: "fc9e1448-00b0-4a48-ad2a-0ad17dd5f632"
+
+
+SectionTitle: "Universal Parameters (`given:`)"
+Id: "8d4f1404-0320-4e02-8363-0f0a293de3a4"
+
+
+Text: "On propositions (`Axiom:`, `Theorem:`, and `Conjecture:`), `given:`
+introduces the universally quantified variables over which the statement
+ranges, together with their types, destructurings, or specifications. Because
+`given:` introduces new symbols into scope, it uses **binding forms** (`is`,
+`\:op:/`, `\"in\"`, `::=`, `:=`) rather than predicate forms:
+
+```mlg-fragment
+given:
+. G ::= (X, *, e) is \group
+. a, b \"in\" X
+```
+
+Like local quantifiers, `given:` accepts variadic variable introductions (such
+as `x[i_ := 1...n] is \set`) and `?`-inferred parameters in declaration
+bindings. When another item cites the theorem in a justification (`by:`), its
+`given:` parameters are unified automatically from context, or can be supplied
+explicitly with `#given{...}` (see **Command, Member, and Refined
+Expressions** in **Formulations: Expressions, Types, and Operators** and
+**Verified Justifications** in **Theorems, Proofs, and Justifications**)."
+Id: "86edd94a-c124-42a2-84d3-db4748043dd7"
+
+
+SectionTitle: "Preconditions (`when:`) and Hypotheses (`where:`)"
+Id: "54d3c77d-00d8-40e6-9860-d698f9609282"
+
+
+Text: "New authors often ask when to write `when:` and when to write `where:`.
+The distinction reflects a clear semantic boundary: `when:` guards the **input
+contract of a command or construct**, whereas `where:` adds **hypotheses about
+variables already bound by a proposition, quantifier, local binding, or view
+endpoint**.
+
+- **`when:`** appears on definitional and relational constructs (`Declares:`,
+  `Defines:`, `Realizes:`, `Refines:`, `States:`, `Disambiguates:`,
+  `Relation:`, `Equivalent:`, and `Views:`). It states the predicate
+  requirements and mathematical preconditions on heading parameters (as well as
+  `using:` or `?`-inferred parameters):
+  - `when:` **must** use predicate forms (`is?`, `\"op\"?`, `\:op?:/`) rather
+    than bare declaration forms (`is`, `\"op\"`, `\:op:/`, `:=`, `::=`).
+  - `when:` also accepts general mathematical statements (such as `b != 0`,
+    `x > 0`, or `allOf:`) and `?`-inferred parameter holes such as
+    `f is? \function:on{A?}:to{B?}`, `A \:subset?:/ U?`, or `x \"in\"? U?`.
+- **`where:`** appears on propositions (`Axiom:`, `Theorem:`, `Conjecture:`),
+  on local binding clauses (`forAll:`, `forArbitrary:`, `let:`), and on
+  `Views:` endpoints. It is **not permitted** on definitions or relations,
+  which place all preconditions in `when:`.
+  - Both binding forms and predicate forms (`is?`, `\:op?:/`, `\"in\"?`) are
+    accepted in `where:`. Predicate forms appearing in `where:` are validated
+    and implicitly asserted as facts for downstream checking (in `then:`,
+    `iff:`, and `Proof:`).
+  - Unlike `when:`, `where:` does not accept `?`-inferred parameter holes.
+
+Compare how the two appear in practice:
+
+```mlg-fragment
+-- A definition checks preconditions on its heading parameters in when:
+[\quotient{a, b}]
+Defines: q := a / b is \real
+when:
+. a, b is? \real
+. b != 0
+
+-- A theorem binds inputs in given: and states extra assumptions in where:
+Theorem:
+given:
+. a, b is \real
+where:
+. b != 0
+then: (a / b) * b = a
+```"
+Id: "9fddcde7-3ba3-4130-bf88-870e084ee06b"
+
+
+SectionTitle: "Defining and Invariant Sections (`specifies:`, `expresses:`, `satisfies:`)"
+Id: "884fc284-8f69-485f-966d-949536e1dba4"
+
+
+Text: "Three body sections describe what a definitional construct actually
+*is* and what invariants it obeys:
+
+- **`specifies:`** assigns types or specifications to structural components in
+  `Declares:`, `Defines:`, and `Realizes:`, states implied or component-level
+  refinements in `Refines:`, and records the formal or descriptive link in
+  `Relation:`.
+- **`expresses:`** provides the defining expression or logical characterization
+  of a `Defines:` or `Realizes:` item. It accepts `forArbitrary:` as a direct
+  child.
+- **`satisfies:`** states invariant mathematical properties obeyed by every
+  instance of a `Declares:` type or `Refines:` adjective. Like `expresses:`, it
+  accepts `forArbitrary:` as a direct child.
+
+The exact construct-by-construct rules for `specifies:`, `expresses:`, and
+`satisfies:` are developed in **Defining Types, Operations, and Refinements**."
+Id: "ffb261a1-3be0-44ea-b3d6-307f1066b705"
+
+
+SectionTitle: "Capabilities and Coercions (`Requires:` and `Enables:`)"
+Id: "73c86ffe-6be5-49bd-90c8-119efc4f033c"
+
+
+Text: "Definitional constructs (`Declares:`, `Defines:`, `Realizes:`,
+`Refines:`, and `States:`) also share two capability sections: **`Requires:`**
+declares obligations that instances of a type or definition must support (such
+as membership `x_ \"in\" X` or required helper definitions), while
+**`Enables:`** attaches provided operations and literal coercion rules
+(`. from:`). Both sections are covered in full detail—alongside `Views:`—in
+**Capabilities and Contracts** in **Views, Capabilities, and Literals**.
+
+With the outer structure of documents, headings, and shared context sections in
+place, we are ready in the next chapter, **Formulations: Expressions, Types,
+and Operators**, to examine the mathematical language written inside these
+sections."
+Id: "570a173c-8348-49f9-927b-7e04f7bba6cd"

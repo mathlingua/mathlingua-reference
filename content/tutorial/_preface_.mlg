@@ -1,7 +1,8 @@
 Text: "The quickest way to learn Mathlingua is to read and write a small
-collection. This chapter builds a self-contained fragment of set theory and
-group theory—from initializing a collection to declaring types, refining them
-with adjectives, and stating a theorem with a checked prose proof. Details and
-edge cases are deferred to later chapters so that the essential ideas remain
-clear."
-Id: "39dcf664-4a99-412e-ac2e-ae993f77dad4"
+collection. Over the next four sections, we build a self-contained fragment of
+set theory and group theory from scratch—initializing a project, declaring
+types and defining operations, growing a hierarchy with subtypes and adjective
+refinements, and stating a theorem with both a checked prose proof and a
+verified justification. Exhaustive grammar rules and edge cases are deferred to
+later chapters so the essential ideas stay front and center."
+Id: "26082e6c-30e3-4bc1-8df5-502cd90136ad"

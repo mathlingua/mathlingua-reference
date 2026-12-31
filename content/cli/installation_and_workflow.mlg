@@ -1,87 +1,90 @@
-Title: "Setup, Global Options, and Basic Commands"
-Id: "cb6168fc-4d48-4d58-b033-96d9a9231077"
+Title: "Setup, Project Creation, and Global Options"
+Id: "ae5da3f1-1710-46d2-a7ba-5187d3eee92e"
 
 
-Text: "Most `mlg` commands operate on the nearest enclosing collection found by
-searching upward from the current working directory for `mlg.json` (`mlg
-init` always targets the current directory, `mlg check` also works on
-loose files outside a collection, and `mlg version` and `mlg debug`
-require no collection)."
-Id: "cede25b5-d2a6-4429-a325-ca8461935505"
+Text: "Before running commands on a Mathlingua collection, it helps to know one simple rule that governs almost the entire CLI: **collection discovery**. Most `mlg` commands operate on the nearest enclosing collection found by searching upward from your current working directory for `mlg.json` (covered in **Collections, mlg.json, and Cross-File Scope** in **Prose, Rendering, and Collections**). You can invoke them from the collection root or from any subdirectory inside `content/`.
+
+Four commands depart from upward discovery in natural ways:
+
+- `mlg init` always targets the **current directory**.
+- `mlg check` also works on loose `.mlg` files outside any collection.
+- `mlg version` and `mlg debug` require no collection at all."
+Id: "e28ad06c-8e2a-40c9-9024-f25dcb06ec96"
 
 
 SectionTitle: "Installing `mlg`"
-Id: "28f44e23-2f98-449d-b1e2-bb5db4e52461"
+Id: "91aacaa2-e7a1-48ca-8bce-d3663bd7640e"
 
 
-Text: "Build and install the release binary from the `mathlingua` source
-repository:
+Text: "To build and install the release binary from the `mathlingua` source repository, compile with Cargo:
 
 ```text
 cargo build --release
 ```
 
-Place `target/release/mlg` on your `PATH` (for example by symlinking it
-into `~/.local/bin/mlg`). Verify the installation with `mlg version`."
-Id: "2e4580bc-7653-410f-9d66-324977f3671f"
+Place `target/release/mlg` somewhere on your `PATH` (for example by symlinking it into `~/.local/bin/mlg`), and verify that the binary is reachable with `mlg version`."
+Id: "c0a774ba-9c5e-448d-b5e8-b5d09a20b06a"
 
 
-SectionTitle: "Global Event Options"
-Id: "11a9130f-745f-4ce1-ae86-7cff8823a2ad"
+SectionTitle: "Creating a Collection (`mlg init`)"
+Id: "b1ff607b-ff2f-4ee6-be55-0868c2aae7d4"
 
 
-Text: "All subcommands accept three hidden global options (omitted from
-`mlg --help`) that filter and annotate diagnostic and log output:
-
-```text
---scope <user|system>               (comma-separated, default: user)
---level <log|warning|error|debug>   (comma-separated, default: all)
---show-markers                      (print marker begin/end lifecycle lines)
-```"
-Id: "16de42ba-3db3-4583-b631-0b15e3302566"
-
-
-SectionTitle: "`mlg init`"
-Id: "0575e281-60de-46b3-81ab-26ffdd77a9f1"
-
-
-Text: "Initializes a collection in the current directory:
+Text: "Start a new Mathlingua collection in the current directory with:
 
 ```text
 mlg init
 ```
 
-Creates `content/` if absent and writes `mlg.json` with default values
-(`\"name\": \"\"`, `\"version\": \"0\"`, `\"margin\": 80`,
-`\"formatOnCheck\": true`, `\"outputDir\": \"docs\"`). If `mlg.json`
-already exists with missing required fields, `mlg init` prompts
-interactively (`[Y/n]`) before filling them in while preserving existing
-values and custom fields; in a non-interactive shell, it reports the
-missing fields and leaves `mlg.json` unchanged."
-Id: "a5220794-f809-4c25-9539-9bc273a9e793"
+`mlg init` creates the `content/` directory if it does not already exist and writes `mlg.json` populated with default settings:
+
+- `\"name\": \"\"`
+- `\"version\": \"0\"`
+- `\"margin\": 80`
+- `\"formatOnCheck\": true`
+- `\"outputDir\": \"docs\"`
+
+If `mlg.json` already exists in the current directory but is missing one or more required fields, `mlg init` behaves carefully so it never clobbers your configuration: in an interactive terminal it prompts (`[Y/n]`) before filling in the missing defaults while preserving all existing values and custom fields; in a non-interactive shell it reports the missing fields and leaves `mlg.json` unchanged."
+Id: "30999ccd-6c8d-4ca2-b01c-396011608101"
 
 
-SectionTitle: "`mlg clean`"
-Id: "5cff4b39-854e-4e49-ab0b-38d9d7a35f6b"
+SectionTitle: "Removing Build Outputs (`mlg clean`)"
+Id: "e1139eb4-d561-4523-b64b-dce695c63868"
 
 
-Text: "Removes the collection's configured `outputDir` (default `docs/`):
+Text: "Whenever you want to remove generated static site artifacts, run:
 
 ```text
 mlg clean
 ```
 
-`mlg clean` leaves `content/`, `metadata/`, and `mlg.json` untouched."
-Id: "e34b2993-88cd-4af1-9213-59b82b2a61dc"
+`mlg clean` removes the collection's configured `outputDir` (`docs/` by default) while leaving `content/`, `metadata/`, and `mlg.json` completely untouched."
+Id: "fbe883e2-37f8-43b5-a6e8-a2bce77f2f5e"
 
 
-SectionTitle: "`mlg version`"
-Id: "dacb3dab-ba54-47f9-bdd8-c265cf18efde"
+SectionTitle: "Checking the Executable Version (`mlg version`)"
+Id: "bf503560-13d3-4d74-a264-fcc7d39b8385"
 
 
-Text: "Prints the package name and version of the `mlg` executable:
+Text: "To print the package name and version of the installed `mlg` executable, run:
 
 ```text
 mlg version
 ```"
-Id: "c2113e85-58f7-409f-925c-219323ecb976"
+Id: "74967be0-5ea8-4fa3-a4fd-cea2e203bb3b"
+
+
+SectionTitle: "Global Event Options"
+Id: "acaa30bd-346c-4ffe-82c3-de8c36d6c651"
+
+
+Text: "Every `mlg` subcommand accepts three hidden global options (omitted from `mlg --help`) that filter and annotate diagnostic and log output—especially useful when scripting, debugging compiler behavior, or integrating `mlg` into external tooling:
+
+```text
+--scope <user|system>               (comma-separated, default: user)
+--level <log|warning|error|debug>   (comma-separated, default: all)
+--show-markers                      (print marker begin/end lifecycle lines)
+```
+
+With a collection initialized and `mlg` on your `PATH`, the next section (**Checking, Formatting, IDs, and Justifying**) walks through the daily authoring loop."
+Id: "b84f5423-7db4-4914-b2c3-0f83bedc27f7"

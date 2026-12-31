@@ -1,0 +1,257 @@
+Title: "Logical Connectives, Conditionals, and Biconditionals"
+Id: "94593b35-7add-4056-a905-06c51ab8b16f"
+
+
+Text: "Individual equations and predicates become mathematical claims when we
+combine them—stating that several properties hold together, that one condition
+implies another, that a formula splits into cases, or that two characterizations
+are equivalent. In Mathlingua, compound propositions are built from structural
+clause constructs that nest arbitrarily inside sections such as `satisfies:`,
+`that:`, `then:`, `where:`, and `suchThat:`. Every clause construct also accepts
+an optional `[label]` heading (described in **Labels and Local References**)."
+Id: "cf46d6a0-6318-4c00-ac7e-8ede3f9fb515"
+
+
+SectionTitle: "Logical Connectives"
+Id: "30b172f6-dbe8-4ea5-b279-c0d63fd61a82"
+
+
+Text: "Consider two familiar facts about an ordered number $x$: it satisfies
+trichotomy (exactly one of $x < 0$, $x = 0$, or $x > 0$ holds), and being
+nonzero means $x = 0$ fails. In Mathlingua, those statements read directly as
+indented clause blocks:
+
+```mlg-fragment
+. oneOf:
+  . x < 0
+  . x = 0
+  . x > 0
+
+. not:
+  . x = 0
+```
+
+Five structural logical connectives combine or negate nested clauses:
+
+```mlg-fragment
+. allOf: <clause>+          -- conjunction (every clause holds)
+. anyOf: <clause>+          -- disjunction (at least one holds)
+. oneOf: <clause>+          -- exclusive disjunction (exactly one holds)
+. equivalently: <clause>+   -- mutual equivalence
+. not: <clause>             -- negation
+```
+
+The checker tracks propositional information left-to-right across clauses. In
+particular, `allOf:` and `anyOf:` short-circuit in source order: earlier clauses
+in `allOf:` enter scope as assumed facts while checking later clauses, whereas
+earlier disjuncts in `anyOf:` enter *negated* while checking later disjuncts
+(see **Propositional Flow, Congruence, and Justifications** for full details).
+
+When you combine two specification expressions on a single line with an infix
+logical command rather than a structural block, wrap each specification in
+parentheses—specification operators bind looser than infix commands (see
+**Operators and Precedence**):
+
+```mlg-fragment
+. (x \"in\"? A) \.and./ (x \"in\"? B)
+```"
+Id: "360a764a-65ff-471a-9d38-e4cc226f6af4"
+
+
+SectionTitle: "Implications and Case Analysis"
+Id: "56b5e6b3-08fa-4e69-8602-da9f663017fd"
+
+
+Text: "To express that one property forces another—for instance, that a function
+is injective—pair `if:` with `then:`:
+
+```mlg
+[\is.injective{f}]
+States:
+using: A, B is \set
+when: f is? \function:on{A}:to{B}
+that:
+. forAll: x, y \"in\" A
+  then:
+  . if: f(x) = f(y)
+    then: x = y
+Appendix:
+. called: \"$f?$ is injective\"
+```
+
+The general pattern for implication is:
+
+```mlg-fragment
+. if: <clause>+
+  then: <clause>+
+```
+
+While checking the `then:` body, the semantic checker automatically assumes all
+clauses listed in `if:`.
+
+When a statement branches across multiple mutually exclusive cases, use
+**case analysis** with `piecewise:`. For example, characterizing the sign of a
+number splits naturally into positive, zero, and negative branches:
+
+```mlg-fragment
+. piecewise:
+  if: x > 0
+  then: y = 1
+  elseIf: x = 0
+  then: y = 0
+  else: y = -1
+```
+
+Syntactically, `piecewise:` is a zero-argument marker followed at the same
+indentation level by a required `if:`/`then:` pair, zero or more
+`elseIf:`/`then:` pairs, and an optional `else:` section:
+
+```mlg-fragment
+. piecewise:
+  if: <clause>+
+  then: <clause>+
+  elseIf: <clause>+
+  then: <clause>+
+  else?: <clause>+
+```
+
+Case analysis is branch-sensitive: each `elseIf:` and `else:` branch
+automatically assumes the **negations** of all preceding `if:` and `elseIf:`
+guards. In the sign example above, the `else:` branch automatically knows both
+`not: x > 0` and `x != 0`, without requiring you to restate those facts. (Recall
+from **Predicates, Relations, and Equivalences** that the inline counterpart
+`\\piecewise:if{P}:then{Q}[:else{R}]` supports a single `if`/`then` and optional
+`else`, without `:elseIf`.)"
+Id: "ae39fa58-7de9-4709-805a-f3e6528de6b1"
+
+
+SectionTitle: "Biconditional Assertions (`have:` / `iff:`)"
+Id: "6f36c4d9-fa00-46da-b163-fc66a3be0e5d"
+
+
+Text: "Many core theorems and definitions state an \"if and only if\"
+equivalence—characterizing membership in an intersection, or stating when a
+group is abelian. In clause positions, `have:` paired with `iff:` asserts that
+two clauses are logically equivalent:
+
+```mlg-fragment
+. have: x \"in\"? A \.intersection./ B
+  iff:
+  . allOf:
+    . x \"in\"? A
+    . x \"in\"? B
+
+. have: G is? \(abelian)::group
+  iff:
+  . forAll: a, b \"in\" X
+    then: a * b = b * a
+```
+
+Mathlingua also accepts the companion `iff:`/`then:` form when stating a
+two-sided equivalence:
+
+```mlg-fragment
+. have: <clause>+
+  iff: <clause>+
+
+. iff: <clause>+
+  then: <clause>+
+```
+
+For three or more mutually equivalent conditions, use `equivalently:` from the
+connectives above; for a top-level theorem whose conclusion is stated as a
+biconditional, `Theorem:`, `Axiom:`, and `Conjecture:` also offer a top-level
+`iff:` section paired with `then:` (see **Theorems, Axioms, Conjectures, and
+Examples**).
+
+One important boundary separates biconditional clauses from justifications:
+inline justified `have:` clauses (using `asserting:`, `by:`, or `because:`
+inside a clause body or `specifies:`) are retired. In clause positions, `have:`
+exclusively denotes the `have:` / `iff:` biconditional. Structured
+theorem-backed justifications—which also begin with `have:`—live exclusively
+inside an item's `Appendix:` `. justification:` container, keeping mathematical
+statements and definitions free of typechecker scaffolding (see **Verified
+Justifications**)."
+Id: "bf0ef727-5887-4e58-a5aa-285eeb0cca30"
+
+
+SectionTitle: "Statement Positions vs. Binding Positions"
+Id: "f92bd9ac-25cf-439e-8f90-5f934a48aee1"
+
+
+Text: "If you looked closely at the examples above, you may have noticed a
+deliberate distinction: we write `x \"in\" A` or `a, b is \integer` when
+*introducing* variables, yet `G is? \(abelian)::group` and `a, b is? \integer`
+when *checking* or *asserting* a property. Mathlingua enforces this distinction
+systematically so that declaring a new variable can never be accidentally
+confused with asserting a property of an existing one.
+
+Every clause position in the language falls into one of four categories:
+
+1. **Binding positions** introduce or declare symbols using `is`, `\:op:/`,
+   `\"in\"`, `::=`, and `:=`:
+
+```mlg-fragment
+given: <declaration>+
+using: <declaration>+
+specifies: <spec-or-via>+
+extends: <spec-or-via>+
+forAll: <declaration>+
+forArbitrary: <declaration>+
+exists: <declaration>+
+existsUnique: <declaration>+
+let: <declaration>+
+```
+
+2. **Predicate precondition position (`when:`)** states requirements on
+   already-introduced heading (and `using:` or `?`-inferred) parameters on
+   definitions, relations, and `Disambiguates:` branches:
+
+```mlg-fragment
+when: <clause>+
+```
+
+   `when:` accepts **only** predicate forms (`is?`, `\:op?:/`, `\"op\"?`)
+   alongside general statements (such as `b != 0` or `allOf:`)—rejecting bare
+   `is`, `\:op:/`, `\"op\"`, `:=`, and `::=`. It is also the predicate position
+   where `?`-inferred holes (`\function:on{A?}:to{B?}`, `A \:subset?:/ U?`,
+   `x \"in\"? U?`) are permitted (see **Type System, Subtyping, and
+   Unification**).
+
+3. **Assumption positions** accept **both** binding forms and predicate forms;
+   predicates (`is?`, `\:op?:/`, `\"in\"?`) appearing here are implicitly
+   asserted as type facts for the remainder of the scope:
+
+```mlg-fragment
+where: <clause>+      -- on propositions, forAll:, forArbitrary:, and let:
+suchThat: <clause>+   -- on exists: and existsUnique:
+```
+
+4. **Statement positions** assert propositions:
+
+```mlg-fragment
+then: <clause>+
+that: <clause>+
+if: <clause>+
+elseIf: <clause>+
+else: <clause>+
+iff: <clause>+
+allOf: <clause>+
+anyOf: <clause>+
+oneOf: <clause>+
+equivalently: <clause>+
+not: <clause>
+```
+
+   Bare `is` and non-predicate `\:op:/` are rejected in statement positions—use
+   `is?` and `\:op?:/` instead. Quoted specification operators such as
+   `x \"in\" X` are permitted in both binding and statement positions (and
+   `x \"in\"? X` is also accepted). Note two context-specific rules:
+   `satisfies:` on `Declares:` and `Refines:` also permits `is` and `\:op:/`,
+   and `forArbitrary:` is allowed only directly inside `expresses:`,
+   `satisfies:`, `that:`, and top-level proposition `then:`.
+
+Now that we can combine propositions cleanly and know where declarations belong,
+the next section examines the five clause constructs that introduce quantified
+variables and local bindings."
+Id: "b47516eb-9f89-4863-9c27-bb0a3e9ced80"

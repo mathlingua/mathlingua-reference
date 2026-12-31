@@ -1,0 +1,146 @@
+Title: "Proofs"
+Id: "7f057331-c84e-4894-b159-019d0dd73ac5"
+
+
+Text: "A `Theorem:` establishes *what* holds; its optional `Proof:` section
+explains *why* it holds in natural mathematical prose. Rather than forcing an
+author to choose between unchecked plain text and a low-level tactic script,
+Mathlingua lets you write human-readable Markdown proofs whose embedded
+formulas, local variables, hypothesis labels, theorem citations, and
+bibliographic references are all parsed and semantically checked against the
+theorem's scope."
+Id: "69e030ad-b0e1-46af-b6f7-ac4e1dec8586"
+
+
+SectionTitle: "Writing a `Proof:` Section"
+Id: "2f274c26-f1a0-4d26-84ee-7b939da9ff93"
+
+
+Text: "`Proof:` is an optional quoted-text section available only on `Theorem:`
+items (`Axiom:`, `Conjecture:`, and `Example:` do not accept `Proof:`). In
+`mlg view` and exported documents, the rendered Markdown prose appears directly
+below the theorem card.
+
+Here is a theorem whose `Proof:` introduces a local element, invokes another
+theorem, displays a key intermediate equation, and refers back to labeled
+hypotheses:
+
+```mlg
+[\subset.chain]
+Theorem:
+given:
+. A, B, C, D is \set
+where:
+. [ab]: A \:subset:/ B
+. [bc]: B \:subset:/ C
+. [cd]: C \:subset:/ D
+then: A \:subset?:/ D
+Proof: \"Let {. x \"in\" A .}. Applying {: \subset.transitivity :} to
+(:ab:) and (:bc:) gives
+{{. A \:subset?:/ C .}}
+and therefore {. x \"in\"? C .}. By (:cd:), it follows that
+{. x \"in\"? D .}, establishing {. A \:subset?:/ D .}.\"
+Appendix:
+. called: \"four-set inclusion chain\"
+```
+
+Notice how naturally the prose reads while every mathematical piece remains
+machine-checked: `{. x \"in\" A .}` declares `x` in the proof's scope,
+`{: \subset.transitivity :}` links to and checks the cited theorem,
+`(:ab:)`, `(:bc:)`, and `(:cd:)` verify that those hypothesis labels exist on
+the theorem, and `{{. A \:subset?:/ C .}}` renders as a centered display
+formula."
+Id: "27dedc34-7505-48a5-9091-52761140cb1a"
+
+
+SectionTitle: "Proof Scope and Embedded Mathematics"
+Id: "e8cb17a5-315d-426f-a962-8d81daa901b4"
+
+
+Text: "Inside `Proof:`, inline `{. ... .}` and display `{{. ... .}}` fragments
+are parsed, semantically checked, and rendered to LaTeX in the theorem's
+complete scope:
+
+- **Inherited from the theorem:** The initial scope of `Proof:` inherits the
+  theorem's heading, `given:` declarations, `where:` hypotheses (with predicate
+  forms implicitly asserted as facts), and any item-local `aliases:`,
+  `writing:`, and `references:` declared in `Appendix:`.
+- **Not inherited from `then:`:** Bindings introduced locally inside `then:`
+  (for instance, a variable bound by a `forAll:` inside `then:`) are **not**
+  automatically in scope inside `Proof:`. Introduce them explicitly in the
+  proof prose, such as `Let {. x \"in\" A .}.`
+- **Local proof bindings:** Declarations inside embedded fragments using `is`,
+  a specification operator (`\"in\"`, `\:op:/`), or `:=` introduce symbols for
+  all subsequent fragments in the same `Proof:` text.
+- **Scoping cases with `<<name>>` / `<</name>>`:** When a proof splits into
+  cases or sub-arguments that need temporary local symbols without colliding
+  with later cases, bracket each branch with balanced named scope markers:
+
+```text
+<<case1>>
+Suppose {. x := 0 .}. Then {. f(x) = 0 .}.
+<</case1>>
+```
+
+  The markers do not appear in rendered output, must nest cleanly, and drop all
+  bindings introduced inside them upon closing.
+- **Fenced `mlg` code blocks do not inherit proof scope:** Standalone fenced
+  code blocks tagged `mlg` inside `Proof:` are structurally syntax-parsed as
+  independent top-level documents and do **not** inherit the theorem's scope.
+  Always use `{. ... .}` or `{{. ... .}}` for mathematics that should be
+  checked in the proof's scope.
+
+For complete details on embedded prose syntax—including wording modifiers such
+as `[is=\"be a\"]`, labeled quotations, and HTML entity decoding—see
+**Mathlingua in Prose**."
+Id: "f2ebfd5d-4722-471c-ab1d-79126d893078"
+
+
+SectionTitle: "Citing Hypotheses, Theorems, and Literature"
+Id: "57b492ee-bf8b-4de7-9c08-efa1850b9f8e"
+
+
+Text: "Proofs rely on citing earlier steps, established results, and external
+sources. Mathlingua checks three kinds of citations directly inside `Proof:`:
+
+- **Local label references (`(:label:)` and `(:label1, label2:)`):** Refer to
+  any label defined in the theorem's hypotheses, clauses, or sub-expressions
+  (see **Labels and Local References**). `mlg check` verifies that every
+  referenced label exists on the containing theorem.
+- **Theorem, axiom, and conjecture references (`{: \name :}`):** Cite any named
+  `Axiom:`, `Theorem:`, or `Conjecture:` in the collection using `{:` and `:}`
+  around its bare command name (for example, `{: \lagrange.theorem :}`).
+  Remember that axioms, theorems, and conjectures are reserved for `{: ... :}`
+  and may not appear inside `{. ... .}` or `{{. ... .}}`, and `Example:` items
+  cannot be cited with `{: ... :}`.
+- **Bibliographic citations (`$resource` and quotations):** Direct `$resource`
+  mentions inside `Proof:`—including optional `:part{}`, `:chapter{}`,
+  `:section{}`, `:page{}`, and `:offset{}` locator parameters—that match
+  entries in `Appendix:` `. references:` are automatically formatted and linked.
+  Labeled prose quotations `''quoted text''[:label:]` paired with
+  `Appendix: . references:` are likewise supported (see **Appendix and Item
+  Metadata** and **Mathlingua in Prose**)."
+Id: "6f9e484a-ba9b-4a12-a4eb-9a1a99621103"
+
+
+SectionTitle: "How Human `Proof:` Complements Verified `justification:`"
+Id: "517a6faa-febf-4d40-bb25-a9206c71e855"
+
+
+Text: "It helps to keep clear the distinct, complementary roles of `Proof:` and
+`Appendix: . justification:`:
+
+- **`Proof:` is for human understanding—with checked formulas and references.**
+  `mlg check` confirms that every embedded formula parses and type-checks in
+  scope and that every label, theorem, and resource reference resolves, while
+  leaving the narrative logical transitions to the mathematician (see **What Is
+  Checked and What Is Not**).
+- **`Appendix: . justification:` is for the semantic checker.** When a formal
+  requirement inside a definition, theorem statement, or nested clause needs an
+  explicit multi-step deduction from existing `Axiom:` or `Theorem:` items to
+  satisfy `mlg check`, that deduction belongs in `Appendix: . justification:`—so
+  your mathematical statement and prose `Proof:` stay clean and readable while
+  the checker verifies every formal obligation deterministically.
+
+The next section explains `Appendix: . justification:` in complete detail."
+Id: "c5946283-201e-4590-9335-66c76f318076"

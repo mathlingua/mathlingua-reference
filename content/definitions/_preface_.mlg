@@ -1,5 +1,25 @@
-Text: "Mathematical vocabulary is built from top-level declarations,
-definitions, realizations, refinements, reusable statements, operator
-disambiguations, and relationships. This chapter specifies every definitional
-top-level construct and its support sections."
-Id: "b9bf19c1-acd0-41e5-ac91-868b0eeb07dc"
+Text: "In **Formulations: Expressions, Types, and Operators**, we built the expression
+language used inside structural sections. Now we put those formulations to work
+at the top level to construct a collection's mathematical vocabulary.
+
+Mathlingua divides definitional constructs along the same conceptual lines
+mathematicians use every day—separating *kinds of objects*, *specific objects*,
+and *adjectives on existing kinds*:
+
+- **Declaring Structures** (`Declares:`) introduces nominal types, interfaces,
+  and infix specification relations, together with subtyping (`extends:` and
+  `via`) and defining axioms (`satisfies:`).
+- **Concrete and Abstract Definitions** (`Defines:` and `Realizes:`) introduces
+  specific mathematical values, operations, functions, and canonical
+  structures—either defined concretely by a formula or characterized
+  axiomatically with `abstractly:` and later instantiated by `Realizes:`.
+- **Refinements and Adjectives** (`Refines:`) attaches composable mathematical
+  adjectives—such as *injective*, *finite*, or *proper*—to existing types and
+  infix specification relations, with automatic inheritance down subtype
+  hierarchies and optional `implicitly:` / `explicitly:` markers.
+
+Reusable command-backed predicates (`States:`) are covered next in **Predicates,
+Logic, and Quantifiers**, while views (`Views:`), capability contracts
+(`Requires:` and `Enables:`), and numeric-literal bindings (`Specify:`) are
+covered in **Views, Capabilities, and Literals**."
+Id: "3de26d90-c956-4e91-b18c-b3cb2e21f883"

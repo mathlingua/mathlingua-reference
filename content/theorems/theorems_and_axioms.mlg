@@ -1,0 +1,158 @@
+Title: "Theorems, Axioms, Conjectures, and Examples"
+Id: "4e157f5f-252e-4baa-afbb-30c44122d78e"
+
+
+Text: "In **Predicates, Logic, and Quantifiers**, we saw how to assemble
+reusable predicates, logical connectives, quantifiers, and local labels into
+precise mathematical statements. To elevate those statements into top-level
+claims—or illustrate how a definition behaves on concrete objects—Mathlingua
+provides four top-level constructs: `Theorem:`, `Axiom:`, `Conjecture:`, and
+`Example:`.
+
+All four accept an optional command heading (`[<command-heading>]?`). Named
+`Axiom:`, `Theorem:`, and `Conjecture:` items can be cited from proofs and prose
+using `{: \name :}`, whereas `Example:` items cannot."
+Id: "e08f27e6-8255-4ba3-ac60-02dbe68246c0"
+
+
+SectionTitle: "`Theorem:`, `Axiom:`, and `Conjecture:`"
+Id: "7424c24d-ede0-480b-9e37-7503506f1256"
+
+
+Text: "To see how a complete proposition looks in practice, consider the
+elementary fact that a group's identity element is unique:
+
+```mlg
+[\group.identity.unique]
+Theorem:
+given:
+. G ::= (X, *, e) is \group
+. e' \"in\" X
+where:
+. forAll: g \"in\" X
+  then: e' * g = g
+then: e' = e
+Proof: \"Take {. g := e .} in the hypothesis for {. e' .}. Then
+{. e' * e = e .}, and because {. e .} is the identity of {. G .},
+{. e' * e = e' .}. Therefore {. e' = e .}.\"
+Appendix:
+. called: \"uniqueness of the group identity\"
+```
+
+The three proposition constructs—`Theorem:`, `Axiom:`, and `Conjecture:`—share
+the same structural shape, except that only `Theorem:` accepts an optional
+`Proof:` section:
+
+```mlg-fragment
+[<command-heading>]?
+Theorem:
+given?: <declaration>+
+where?: <clause>+
+then: <clause>+
+iff?: <clause>+
+Proof?: <text>
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+Each section plays a distinct logical role (recall the distinction between
+binding, assumption, and statement positions from **Logical Connectives,
+Conditionals, and Biconditionals**):
+
+- **Zero-argument marker:** `Axiom:`, `Theorem:`, and `Conjecture:` reject
+  inline text on their label line. Give a proposition its human-readable title
+  inside `Appendix:` using `. called:`.
+- **`given:`** introduces universally quantified variables and their types or
+  specifications. It is a binding position, accepting `is`, `\:op:/`, `\"in\"`,
+  `::=`, `:=`, and variadic variable introductions.
+- **`where:`** states hypotheses constraining those variables. As an assumption
+  position, it accepts both binding forms and predicate forms (`is?`,
+  `\:op?:/`, `\"in\"?`); predicate forms in `where:` are implicitly asserted as
+  facts while checking `then:`, `iff:`, and `Proof:`.
+- **`then:`** states one or more conclusion clauses. It is a statement
+  position, so type and infix-specification assertions use `is?` and
+  `\:op?:/`.
+- **`iff:`** optionally states clauses logically equivalent to `then:` (also in
+  statement position), turning the top-level proposition into a biconditional
+  claim.
+- **`Appendix:`** accepts standard documented entries (such as `. called:`,
+  `. written:`, `. overview:`, `. description:`, `. related:`, and
+  `. discoverer:`) together with all five lowercase containers (`. justification:`,
+  `. aliases:`, `. writing:`, `. references:`, and `. metadata:`; see
+  **Appendix and Item Metadata**).
+
+Choose among the three proposition constructs according to the epistemic status
+of the statement:
+
+- **`Theorem:`** records any proved mathematical result, optionally followed by
+  a `Proof:` section. Mathlingua does not define separate `Lemma:` or
+  `Corollary:` constructs; use `Theorem:` for all proved results.
+- **`Axiom:`** states foundational assumptions without a `Proof:` section. Both
+  `Axiom:` and `Theorem:` items may be cited in verified justifications (see
+  **Verified Justifications**).
+- **`Conjecture:`** records open statements whose proof is not yet known
+  (without a `Proof:` section). Unlike `Axiom:` and `Theorem:`, a `Conjecture:`
+  cannot be cited in `by:` inside verified justifications, ensuring unproved
+  statements cannot silently justify other results.
+
+Here are a foundational axiom and an open conjecture side by side:
+
+```mlg
+[\subset.reflexivity]
+Axiom:
+given: A is \set
+then: A \:subset?:/ A
+Appendix:
+. called: \"reflexivity of set inclusion\"
+
+
+[\goldbach.conjecture]
+Conjecture:
+given: n is \integer
+where:
+. n > 2
+. \divides{2, n}
+then:
+. exists: p, q is \prime
+  suchThat: n = p + q
+Appendix:
+. called: \"Goldbach conjecture\"
+```"
+Id: "48f3e5f0-b786-4ca3-931d-1ac5d0220188"
+
+
+SectionTitle: "Worked Illustrations with `Example:`"
+Id: "614be216-007c-479a-82dc-070449d52437"
+
+
+Text: "Mathematical exposition relies heavily on concrete examples that show a
+definition in action. `Example:` lets you interleave quoted Markdown exposition
+with checked formal clauses in source order:
+
+```mlg
+[\even.integers.example]
+Example:
+. \"The even integers form a subgroup of the integers under addition.\"
+. let: E := \set@{2 * k_ : k_ \"in\" \integers}
+  then: E \:subset?:/ \integers
+Appendix:
+. metadata:
+  . version: \"1\"
+```
+
+Key rules for `Example:`:
+
+- **Interleaved rendering:** In `mlg view`, quoted entries render as Markdown
+  prose and formal entries render as mathematics, preserving source order. An
+  `Example:` may also have an empty body.
+- **Heading and citations:** An optional command heading is permitted, but
+  `Example:` items cannot be cited with `{: \name :}`.
+- **`Appendix:` restrictions:** `Example:` accepts an `Appendix:` containing
+  only the five lowercase containers—`justification:`, `aliases:`, `writing:`,
+  `references:`, and `metadata:`—and rejects documented entries such as
+  `called:` and `written:`.
+
+Now that we can state axioms, theorems, conjectures, and examples cleanly, the
+next section takes a closer look at writing clear, scope-checked prose proofs
+with `Proof:`."
+Id: "e1a5a2c9-d8ac-4a2a-834d-75fde3b32068"

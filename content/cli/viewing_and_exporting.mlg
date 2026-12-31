@@ -1,112 +1,90 @@
 Title: "Viewing, Exporting, and Releasing"
-Id: "1cb30ffe-5ed4-4b9e-8bab-368a15f39db1"
+Id: "6d7760e2-a8be-41a0-8e1e-3e7b72f79934"
 
 
-Text: "The `mlg` executable embeds all web viewer assets directly, so serving a
-live preview, exporting a static website, and publishing versioned
-releases require no Node.js or external build tools."
-Id: "24090cce-3114-4cfd-9df0-28d5bd43db42"
+Text: "After writing and checking your mathematics, you will want to inspect how it renders, publish it for readers on the web, and cut immutable versioned releases as the collection evolves. Because the `mlg` executable embeds all web viewer assets directly inside the binary, serving a live preview, exporting a static website, and publishing versioned releases require no Node.js or external build tools."
+Id: "3ac5e432-b968-469c-905f-dc6b5438605c"
 
 
 SectionTitle: "`mlg view`"
-Id: "22475e59-8773-40ea-9ae7-0ff47827c690"
+Id: "87d293b0-0659-42a6-ae8f-805124c77723"
 
 
 Text: "```text
 mlg view [--port PORT] [--watch]
 ```
 
-Starts a local HTTP server (listening on `0.0.0.0`, default port `3000`)
-serving an interactive rendered view of the collection without modifying
-source files on disk. The server watches source files and connected
-browser tabs live-reload automatically on edits even without `--watch`.
+`mlg view` starts a local HTTP server (listening on `0.0.0.0`, default port `3000`) serving an interactive rendered view of the collection without modifying source files on disk. The server watches your source files, and connected browser tabs live-reload automatically on edits even without `--watch`.
 
-- **`--port PORT`** chooses a different port.
-- **`--watch`** starts immediately even if no files exist yet or initial
-  files contain errors, clears the terminal on edits, and prints live
-  rebuild status and diagnostics. If an edit introduces an error, the last
-  valid view stays displayed while diagnostics print to the terminal.
-- **`--focus-file PATH`** (hidden) restricts incremental rebuilds to a
-  single file.
+- **`--port PORT`** chooses a different listening port.
+- **`--watch`** starts immediately even if no files exist yet or initial files contain errors, clears the terminal on edits, and prints live rebuild status and diagnostics. If an edit introduces an error, the last valid rendered view stays displayed in the browser while diagnostics print to the terminal.
+- **`--focus-file PATH`** (hidden) restricts incremental rebuilds to a single file.
 
-The server exposes JSON endpoints `/api/collection.json`, `/api/version`
-(`version`, `building`, `blocked`), `POST /api/focus?path=...`, and
-`POST /api/refresh`.
+### HTTP Endpoints and Editor Embedding
 
-Appending `?embedded` or `?embed` to the viewer URL hides the top
-navigation bar, outline sidebar, breadcrumbs, and previous/next page
-buttons for embedding inside an editor. The viewer toolbar provides font
-selection (`Default` and `Euler`), font-size scaling (`80%`–`140%`),
-spacing tiers (`Compact`, `Comfortable` default, `Spacious`), an
-**Expression types** toggle showing inferred per-line types, a
-supporting-sections toggle for collapsed `Appendix:`/`Id:` details,
-clickable definition drawers, card source toggles, and ten color themes
-(`Atomic`, `Classic`, `Field Guide`, `Flat Gray`, `Journal` default,
-`LCD`, `Manuscript`, `Mono`, `Retro`, `Sepia`) in `light`, `dark`, and
-`auto` (default) modes."
-Id: "bc67f1ee-0e75-4b25-abd5-7e267afdc20f"
+For editor integrations and custom tooling, the live server exposes four HTTP/JSON endpoints:
+
+- `GET /api/collection.json`
+- `GET /api/version` (returning `version`, `building`, and `blocked`)
+- `POST /api/focus?path=...`
+- `POST /api/refresh`
+
+Appending `?embedded` or `?embed` to the viewer URL hides the top navigation bar, outline sidebar, breadcrumbs, and previous/next page buttons, making the rendered page clean to embed inside an editor pane.
+
+### Viewer Toolbar and Themes
+
+Inside the browser, the viewer toolbar gives readers rich controls over display and inspection:
+
+- **Typography and spacing**: font selection (`Default` and `Euler`), font-size scaling (`80%`–`140%`), and spacing tiers (`Compact`, `Comfortable` default, `Spacious`).
+- **Semantic inspection**: an **Expression types** toggle showing inferred per-line types, a supporting-sections toggle for collapsed `Appendix:` and `Id:` details, clickable definition drawers, and per-card source toggles.
+- **Color themes**: ten built-in color themes—`Atomic`, `Classic`, `Field Guide`, `Flat Gray`, `Journal` (default), `LCD`, `Manuscript`, `Mono`, `Retro`, and `Sepia`—each available in `light`, `dark`, and `auto` (default) appearance modes."
+Id: "2cb5d077-b0ba-4881-a98b-43e1e5ae6fd4"
 
 
 SectionTitle: "`mlg export`"
-Id: "0900f084-ea7e-4a5f-811b-199977cb864d"
+Id: "69f9e32d-5361-4524-9987-dc0fa43ed556"
 
 
 Text: "```text
 mlg export [--base-path PATH] [--cname DOMAIN] [--force]
 ```
 
-Checks and renders the collection, then writes a standalone static copy
-of the viewer into the collection's configured `outputDir` (`docs/` by
-default, alongside `content/` and `metadata/`).
+When you are ready to deploy a collection to GitHub Pages or any static web host, `mlg export` checks and renders the collection and writes a standalone static copy of the viewer into the collection's configured `outputDir` (`docs/` by default, alongside `content/` and `metadata/`).
 
-- **`--force`** allows replacing a non-empty `outputDir` (without
-  `--force`, export refuses to overwrite a non-empty directory; it always
-  errors if `outputDir` exists as a regular file).
-- **`--base-path PATH`** configures hosting beneath a domain subpath
-  (such as `/mathlingua-reference`). Must be a path, not a URL, with no
-  query string or fragment. When omitted, it is inferred from the Git
-  remote for GitHub Pages project sites; pass `/` to serve at a domain
-  root.
-- **`--cname DOMAIN`** writes a GitHub Pages `CNAME` file containing a
-  bare domain name and suppresses automatic GitHub Pages `--base-path`
-  inference so the site serves at `/`.
+- **`--force`** allows replacing a non-empty `outputDir`. Without `--force`, export refuses to overwrite a non-empty directory; it always errors if `outputDir` exists as a regular file.
+- **`--base-path PATH`** configures hosting beneath a domain subpath (such as `/mathlingua-reference`). It must be a path—not a URL—with no query string or fragment. When omitted, it is inferred automatically from the Git remote for GitHub Pages project sites; pass `/` to serve at a domain root.
+- **`--cname DOMAIN`** writes a GitHub Pages `CNAME` file containing a bare domain name and suppresses automatic GitHub Pages `--base-path` inference so the site serves at `/`.
 
-Every export reads source files without modifying them (requiring valid
-`Id:` sections on top-level items; run `mlg id` first if any are missing)
-and writes `index.html`, per-route `<route>/index.html` pages, `404.html`,
-`.nojekyll`, an optional `CNAME`, and sharded JSON under `data/`
-(`manifest.json`, `pages/`, and `items/`). Export stops without writing if
-the collection has no files or fails checking."
-Id: "5fc3948d-9457-4b17-a6ad-b534cdec0785"
+Every export reads source files strictly without modifying them (requiring valid `Id:` sections on all top-level items; run `mlg id` first if any are missing). On success, it emits:
+
+- `index.html`, per-route `<route>/index.html` pages, `404.html`, `.nojekyll`, and an optional `CNAME`;
+- sharded JSON under `data/` (`manifest.json`, `pages/`, and `items/`).
+
+Export stops without writing anything if the collection has no files or fails checking."
+Id: "0d78c2cf-f5ff-412d-b7da-95e07f28ac56"
 
 
 SectionTitle: "`mlg release`"
-Id: "24c10cbf-ccf4-4499-9935-5a8b0e422316"
+Id: "0109ebb9-5fc9-4396-a991-b46af127bf61"
 
 
 Text: "```text
 mlg release --summary TEXT [--dry-run] [--diff]
 ```
 
-Records an immutable version snapshot of the collection (`mlg release` is
-hidden from `mlg --help`):
+`mlg release` records an immutable version snapshot of the collection (`mlg release` is hidden from `mlg --help`):
 
 - **`--summary TEXT`** (required) describes the release.
-- **`--dry-run`** previews the release report without modifying any
-  files.
-- **`--diff`** prints per-item diffs for every item changed since the
-  previous release.
+- **`--dry-run`** previews the release report without modifying any files.
+- **`--diff`** prints per-item diffs for every item changed since the previous release.
 
-Before writing anything, `mlg release` requires a Git repository with a
-clean working tree, a non-negative integer `version` in `mlg.json`, and a
-clean `mlg check` pass. It hashes every top-level item in source files
-(excluding `_preface_.mlg`), versions changed items, and—when a definition
-(`Defines`, `Realizes`, `Declares`, `States`, `Refines`, `Disambiguates`,
-or `Equivalent`) changes—transitively re-versions the definitions it uses
-(its dependencies); non-definitions version only on their own changes and
-never propagate. It appends history entries to `metadata/collection.json`
-and `metadata/items/<id>.json`, increments `version` in `mlg.json`,
-and—on a non-dry-run release—automatically runs `mlg clean` and
-`mlg export --force` (with default `--base-path` and `--cname`) so
-`outputDir` matches the release."
-Id: "57f71f32-7c5d-447b-9b65-bd73f6627452"
+Before writing anything, `mlg release` enforces three safety preconditions:
+
+1. The collection lives in a Git repository with a **clean working tree**.
+2. `mlg.json` has a valid non-negative integer `version`.
+3. `mlg check` passes cleanly.
+
+It then hashes every top-level item in source files (excluding `_preface_.mlg`) and versions every changed item. When a **definition** (`Defines`, `Realizes`, `Declares`, `States`, `Refines`, `Disambiguates`, or `Equivalent`) changes, `mlg release` transitively re-versions the definitions it uses (its dependencies); non-definitions version only on their own changes and never propagate. Finally, it appends history entries to `metadata/collection.json` and `metadata/items/<id>.json`, increments `version` in `mlg.json`, and—on a non-dry-run release—automatically runs `mlg clean` and `mlg export --force` (with default `--base-path` and `--cname`) so `outputDir` matches the new release.
+
+Beyond authoring and publishing, `mlg` includes dedicated tools for searching, inspecting structure, driving editors via LSP, and isolating bug reports, which we cover next in **Search, Structure, LSP, and Diagnostic Commands**."
+Id: "ac8e6555-b514-4fa8-8d39-f4afa6457675"

@@ -1,10 +1,11 @@
-Text: "The Mathlingua Reference is a complete guide to the Mathlingua language
-and the `mlg` toolchain. It begins with a tutorial introduction that builds a
-small mathematical collection from scratch, continues through the syntax of
-formulations, definitions, propositions, rendering, and type checking, and
-concludes with the command-line tool and a compact reference summary.
+Text: "The Mathlingua Reference is a complete guide to the Mathlingua language and
+the `mlg` toolchain. It begins with a hands-on tutorial that builds a small
+mathematical collection from scratch, then introduces document layout,
+formulations, definitions, logic, theorems, views and capabilities, publishing
+and rendering, and the type checker, before closing with the command-line tool
+and a compact reference summary.
 
 Throughout this reference, code blocks marked `mlg` are complete, syntax-checked
-Mathlingua documents; blocks marked `mlg-fragment` show partial forms in
-isolation."
-Id: "e31927af-185a-4e56-a34c-7fc7f0b96aa1"
+Mathlingua documents; blocks marked `mlg-fragment` show grammar schemas or
+partial forms in isolation."
+Id: "a9c74df8-a1ae-4bda-84e6-cc15ef124472"

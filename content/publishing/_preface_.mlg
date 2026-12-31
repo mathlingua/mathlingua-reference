@@ -1,0 +1,26 @@
+Text: "Formal definitions and checked proofs are only half of a mathematical
+library. Readers also need motivating exposition, historical context, accurate
+citations, clean notation, and a sensible way to browse dozens or hundreds of
+interconnected files. Mathlingua treats presentation and organization as
+first-class citizens—without letting presentation blur formal meaning.
+
+This chapter shows how to turn formal `.mlg` items into a readable, navigable,
+publishable mathematical work:
+
+- **Document Prose, Entities, and Topics** introduces narrative items (`Title:`,
+  `SectionTitle:`, `SubsectionTitle:`, `Text:`), people (`Person:`),
+  bibliographic entries (`Resource:`), and subject taxonomy (`Topic:`).
+- **Mathlingua in Prose** explains how to embed checked inline and display
+  Mathlingua expressions, theorem references, labeled quotations, and scoped
+  local variables right inside narrative text.
+- **Appendix and Item Metadata** gives the complete specification of the
+  `Appendix:` section and its documented entries and containers.
+- **Item-Local Aliases** shows how `:=>`, `:~>`, `:->`, and `:<->:` keep
+  complex formulas concise without polluting the global namespace.
+- **Templates, Rendering, and Global Notation** explains collection-wide
+  `Writing:` rules, `written:`/`called:`/`adjective:` templates, parenthesis
+  modifiers, conditionals, variadic placeholders, and automatic formatting.
+- **Collections, `mlg.json`, and Cross-File Scope** brings everything together
+  at the project level: directory layout, `mlg.json` configuration, `toc`
+  navigation files, `_preface_.mlg` landing pages, and cross-file visibility."
+Id: "8e1717e4-ffda-4f85-b484-56eabbae4077"

@@ -1,0 +1,252 @@
+Title: "Capabilities and Contracts"
+Id: "2edf35f1-e865-4983-aeab-15b781594d95"
+
+
+Text: "A mathematical definition rarely stands in isolation. Declaring a
+`\set` or a `\subset` relation only becomes truly useful once the type checker
+knows what operations and facts follow from it—for instance, that membership in
+a subset implies membership in the superset, that a set can be built from a
+collection literal `\set@{...}`, or that an element `x` exposes a member
+operation `x.inv`.
+
+At the same time, everyday operators like `+`, `*`, `-`, and `<=` appear across
+many completely unrelated types—integers, real numbers, matrices, polynomials,
+and sets—that do not share a common supertype.
+
+Mathlingua handles these two sides of mathematical contracts with three
+constructs:
+
+- **`Requires:`** and **`Enables:`** sections attach semantic capabilities and
+  literal-coercion rules directly to `Declares:`, `Defines:`, `Realizes:`,
+  `Refines:`, and `States:` items.
+- Top-level **`Disambiguates:`** constructs dispatch overloaded operators and
+  function forms across unrelated types by matching operand types in order."
+Id: "883db2db-7085-4fd6-a300-1595f90bb3d4"
+
+
+SectionTitle: "`Requires:` and `Enables:`"
+Id: "573d0307-e929-4e52-b360-01fc66bfece4"
+
+
+Text: "Both `Requires:` and `Enables:` appear inside `Declares:`, `Defines:`,
+`Realizes:`, `Refines:`, and `States:` items (after `satisfies:` / `expresses:`
+/ `that:` and before `Appendix:`). Conceptually:
+
+- **`Requires:`** states **obligations** that a type or definition demands of
+  its instances (such as a membership implication, an operator, a member
+  operation, or a companion top-level definition).
+- **`Enables:`** states **operations and literal coercions** that a type or
+  definition provides to callers.
+
+During type checking, capabilities from `Requires:` and `Enables:` are searched
+together and inherited automatically along `Declares:` `extends:` chains.
+Capabilities on a `Declares:` type apply to every instance of that type,
+whereas capabilities on a `Defines:` or `Realizes:` item apply to that defined
+value with its parameters substituted. Nested entries in both `Requires:` and
+`Enables:` accept optional `[label]` headings.
+
+Remember the division of labor from **Views and Coercions**: viewing one
+already-typed object or type as another is always declared with top-level
+`Views:`, never inside `Enables:`."
+Id: "daaf44cb-be3a-4e27-95c9-a80dbdacadfa"
+
+
+SectionTitle: "Obligations in `Requires:`"
+Id: "da0e2cf2-38e8-41f0-8b62-9933dfcaf2ce"
+
+
+Text: "A `Requires:` section accepts two kinds of bullet entries:
+`. capability:` and `. definition:`.
+
+### `. capability:` Entries
+
+A `. capability:` entry declares an operation, specification rule, or member
+form attached to the owning type or item:
+
+- **Specification-operator capabilities** bind a quoted specification operator
+  such as `\"in\"` using one-way implication (`:->`) or bidirectional
+  equivalence (`:<->:`), establishing declaration-form facts on the right-hand
+  side (for example, `x_ \"in\" X :-> x_ is \\anything` or `x_ \"in\" A :->
+  x_ \"in\" B`).
+- **Operator capabilities** bind a symbolic or bracketed placeholder operator
+  such as `x_ [*] y_`.
+- **Member capabilities** declare member access (`x.inv`) or member calls
+  (`x.f(a_) :=> ...`) on the subject.
+- **Abstract capabilities** use the builtin marker `\\abstract` as their target
+  to state that an operation or specification exists without pinning down a
+  concrete expansion. (`\\abstract` is solely a capability target inside
+  `Requires:` or `Enables:`—it is not a type expression.)
+
+Here is a complete `Declares:` item for subsets using `Requires:` to teach the
+type checker that every element of a subset belongs to the superset:
+
+```mlg
+[A \:subset:/ B]
+Declares: A is \set
+when: B is? \set
+satisfies:
+. forAll: x \"in\" A
+  then: x \"in\"? B
+Requires:
+. capability: x_ \"in\" A :-> x_ \"in\" B
+Appendix:
+. written: \"A? \subseteq B?\"
+. called: \"$A?$ is a subset of $B?$\"
+```
+
+### `. definition:` Entries
+
+A `. definition:` entry has the exact form `\command is <spec>` and requires a
+top-level `Defines:` item establishing `<spec>`:
+
+```mlg-fragment
+Requires:
+. definition: \identity:of{G} is \group.element:of{G}
+```"
+Id: "25aec55f-196f-4f6d-aa49-11a75f04f227"
+
+
+SectionTitle: "Capabilities and Literal Coercions in `Enables:`"
+Id: "c89e3d94-fe99-442c-973d-945faa23ac54"
+
+
+Text: "An `Enables:` section accepts `. capability:` entries—following the same
+forms as `Requires:` and combined with them during type checking—plus `. from:`
+rules that power literal typing (`\type@<literal>`).
+
+### Literal Coercion Rules (`. from:`)
+
+When you write `\set@{y_ : y_ \"in\" X | y_ > 0}` or `\function@((x_, y_) =>
+x_ + y_)`, how does the type checker know what facts follow from the literal
+syntax? Those rules come from `. from:` entries inside `Enables:`:
+
+```mlg-fragment
+Enables:
+. from: Y ::= {y__ : ...}
+  capability: x_ \"in\" X :<->: x_ memberOf Y
+  written: \"x_? \in X\"
+. from: P ::= {(p_, q_) : ...}
+  as: f(p_) := q_
+```
+
+Each `. from:` entry describes the literal structure accepted by
+`\type@<literal>` and obeys two strict rules:
+
+1. **Exactly one of `capability:` or `as:`**: Every `. from:` entry must
+   contain **either** `capability:` **or** `as:`, never both and never neither.
+   - **`from:` + `capability:`** propagates specification facts from the
+     coerced literal (for example, relating membership `x_ \"in\" X` to the
+     set-literal predicate `x_ memberOf Y`) and accepts an optional `written:`
+     template.
+   - **`from:` + `as:`** defines how the coerced literal structure maps to a
+     value or callable form (for example, viewing a set of pairs as a function
+     `f(p_) := q_`) and does **not** accept `written:`.
+2. **Literals only**: Capabilities declared under `. from:` apply only to
+   coerced collection or structural literals, never to opaque variables.
+
+For the full grammar of expression aliases (`:=>`) and specification-operator
+aliases (`:->` and `:<->:`) used inside `. capability:` entries, see
+**Item-Local Aliases** in the next chapter."
+Id: "1580bb2d-f11f-40f9-8afe-57eb8e46c6eb"
+
+
+SectionTitle: "Overloaded Operators with `Disambiguates:`"
+Id: "461f8b65-491e-49e4-b7cb-c288b1a629ea"
+
+
+Text: "Capabilities inside `Requires:` and `Enables:` work best when an
+operator belongs to a single type or a shared `extends:` hierarchy. Often,
+however, the same familiar symbol—such as `+`, `*`, `-`, or `<=`—is used across
+unrelated types like `\integer`, `\real`, and generic algebraic structures.
+
+Top-level **`Disambiguates:`** resolves an overloaded operator or function form
+across unrelated types by testing operand types against ordered `when:`
+branches:
+
+```mlg
+[x_ + y_]
+Disambiguates:
+when: x_, y_ is? \integer
+to: x_ \.integer.addition./ y_
+when: x_, y_ is? \real
+to: x_ \.real.addition./ y_
+else: x_ \.generic.addition./ y_
+Appendix:
+. called: \"addition\"
+```
+
+The general layout of `Disambiguates:` is:
+
+```mlg-fragment
+[<operator-heading>]
+Disambiguates:
+when: <clause>+
+to: <expression>
+else?: <expression>
+Appendix?: <appendix-entry>+
+Id?: <uuid>
+```
+
+### Rules for `Disambiguates:`
+
+- **Zero-argument marker**: The `Disambiguates:` label itself rejects inline
+  content.
+- **Valid headings**: The heading must be an operator or function-form heading
+  (such as `x_ + y_`, `-x_`, `x_!`, or `f(x_, y_)`). Operators and their
+  backtick-stropped function forms (such as `+` and `` `+`(_, _) ``) share the
+  same disambiguation key. Colon-directed operators (such as `x_ :+ y_`) and
+  declaration aliases (such as `f ::= g(x_)`) are **rejected**.
+- **Uniqueness per key**: At most **one** `Disambiguates:` construct is
+  allowed per operator or function key across the entire collection.
+- **Branches and fallback**: A `Disambiguates:` item contains zero or more
+  ordered `when:` / `to:` branch pairs followed by an optional `else:`
+  fallback. At least one `when:`/`to:` branch or an `else:` clause is required."
+Id: "5d2bb4f2-87d6-4386-b913-01ef78940fcb"
+
+
+SectionTitle: "How Capabilities and `Disambiguates:` Work Together"
+Id: "09cc52a6-c212-4d58-80e3-ee3d1dcb2ddf"
+
+
+Text: "Because an operator such as `+` can be bound locally, aliased in
+`Appendix:`, dispatched by `Disambiguates:`, or attached as a capability in
+`Requires:` / `Enables:`, it is important to understand the exact order in
+which Mathlingua resolves a plain operator expression such as `x + y`:
+
+1. **Item-local binding**: First, the checker tests whether `+` is bound in the
+   item's local lexical scope (for instance, from `G ::= (X, +, 0)`). If so,
+   `x + y` applies that local binding as `+(x, y)`.
+2. **Item-local alias**: Otherwise, if the enclosing top-level item declares an
+   `Appendix: . aliases:` entry for `+`, that alias is used—overriding global
+   `Disambiguates:` rules and type capabilities for that item. (An item-local
+   alias cannot coexist with an item-local definition of `+`.)
+3. **`Disambiguates:`**: Otherwise, if a `Disambiguates:` entry exists for `+`,
+   its `when:` branches are tried in source order, falling back to `else:` if
+   present. **Once a `Disambiguates:` entry exists for an operator, it owns
+   plain resolution completely**: if no branch matches and there is no `else:`,
+   resolution fails *without* falling back to `Requires:` / `Enables:`
+   capabilities.
+4. **Common-owner capability**: Only when no item-local binding, item-local
+   alias, or `Disambiguates:` entry exists does the checker look up a
+   common-owner capability from `Requires:` / `Enables:` satisfied by both
+   operands.
+
+Keep two important consequences in mind when designing a library:
+
+- **Canonical `Views:` never select `Disambiguates:` branches**: If you add an
+  `\integer` `n` and a `\real` `r` using the `Disambiguates:` example above,
+  `n + r` will *not* silently apply `\integer.to.rational` to match the `\real`
+  branch. Either convert explicitly (`(n as \real) + r`) or add an explicit
+  mixed-operand `when:` branch.
+- **Colon-qualified operators bypass `Disambiguates:`**: Writing `x :* y`,
+  `x *: y`, or `x :*: y` (after checking for an item-local alias) skips
+  `Disambiguates:` and goes straight to registered capabilities on the left
+  operand, right operand, or both operands. (See **Operator, Capability, View,
+  and Literal Resolution** in **Type Checking and Semantic Resolution** for the
+  complete dispatch algorithm.)
+
+Now that you can connect types with views and equip them with capabilities and
+overloaded operators, only one piece remains to make mathematical expressions
+feel completely natural: telling Mathlingua what types numeric literals and
+variadic indices belong to."
+Id: "8ab044fe-995e-404c-a87f-0e4f0b5e1809"

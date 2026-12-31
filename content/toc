@@ -1,11 +1,12 @@
 preface.mlg -> Preface
 tutorial -> Tutorial Introduction
-collections -> Collections and Document Layout
-formulations -> Forms, Types, and Operators
-expressions -> Expressions, Headings, and Aliases
-definitions -> Definitions, Refinements, and Relations
-propositions -> Propositions, Clauses, and Proofs
-documentation -> Appendix, Prose, and Rendering
-type_checking -> Type Checking and Resolution
-cli -> The mlg Tool
+foundations -> Document Structure and Foundations
+formulations -> Formulations: Expressions, Types, and Operators
+definitions -> Defining Types, Operations, and Refinements
+logic -> Predicates, Logic, and Quantifiers
+theorems -> Theorems, Proofs, and Justifications
+capabilities -> Views, Capabilities, and Literals
+publishing -> Prose, Rendering, and Collections
+type_checking -> Type Checking and Semantic Resolution
+cli -> The mlg Command-Line Tool
 cheatsheet.mlg -> Reference Summary

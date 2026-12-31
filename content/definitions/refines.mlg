@@ -1,10 +1,17 @@
-Title: "`Refines:`"
-Id: "88c458cf-dbcc-4086-97bc-db7d88feb493"
+Title: "Refinements and Adjectives"
+Id: "70b10b85-7813-4ce4-92d6-83efba06c57d"
 
 
-Text: "`Refines:` attaches an adjective-like refinement to an existing
-`Declares:` type or infix specification operator. Only `Refines:` items accept
-a refined heading (`[\(adj)::base]` or `[A \:(adj)::op:/ B]`).
+Text: "With `Declares:` and `Defines:` we can introduce structures and concrete
+objects, yet much of mathematical language works by attaching **adjectives** to
+types we already have: an *injective* function, a *finite* group, a *continuous*
+map, or a *proper* subset. Declaring a separate subtype for every combination
+of adjectives would quickly explode in size. Instead, Mathlingua provides
+`Refines:` to attach composable, adjective-like refinements directly to an
+existing `Declares:` type or infix specification operator.
+
+Only `Refines:` items accept a refined heading (`[\(adj)::base]` or
+`[A \:(adj)::op:/ B]`):
 
 ```mlg-fragment
 [<refined-heading>]
@@ -20,14 +27,14 @@ Enables?: <enables-entry>+
 Appendix?: <refines-appendix-entry>+
 Id?: <uuid>
 ```"
-Id: "c1ffe20d-12c0-494f-a5c1-9c81e4645fef"
+Id: "a50e1e00-95a0-4fce-878a-9a7d57ce7f1b"
 
 
 SectionTitle: "Target Form and Inferred Base Type"
-Id: "71e420d9-0ec1-42d9-99ef-caa29b92d5a0"
+Id: "80577ebc-8ab2-4dc8-b8c2-f0b3b8c9e47d"
 
 
-Text: "Because the base construct is already given after `::` in the heading, the
+Text: "Because the base construct already appears after `::` in the heading, the
 `Refines:` target names only the refined subject form—it does **not** repeat
 `is <base>`:
 
@@ -44,25 +51,31 @@ Appendix:
 ```
 
 The target may repeat the base `Declares:` target in full or omit trailing
-detail it does not need. If `\function` declares `f(x__) ::= y_`, then
-`Refines: f(x__) ::= y_`, `Refines: f(x__)`, and `Refines: f` are all valid;
-every structural shape that is present must agree with the base. For tuple
-expansions, component shapes match positionally while component names act as
-local aliases. When rendered, the viewer makes the inferred base type explicit
-(for example, displaying `Refines: G ::= (X, *, e)` under `[\(finite)::group]`
-as `G ::= (X, *, e) is \group`)."
-Id: "fe08cf79-1416-4948-b413-554df4d5a676"
+detail it does not need. For instance, if `\function` declares
+`f(x__) ::= y_`, then `Refines: f(x__) ::= y_`, `Refines: f(x__)`, and
+`Refines: f` are all valid—as long as every structural shape that is present
+agrees with the base declaration. For tuple expansions, component shapes match
+positionally while component names serve as local aliases.
+
+When rendered in `mlg view`, the viewer makes the inferred base type explicit
+for the reader—for example, displaying `Refines: G ::= (X, *, e)` under
+`[\(finite)::group]` as `G ::= (X, *, e) is \group`."
+Id: "fda6de48-eb3c-489f-94d1-3c29487e07ca"
 
 
 SectionTitle: "Implied Refinements in `specifies:`"
-Id: "99af65d1-18ac-4fe9-ac24-80c0d3d1504b"
+Id: "6f479503-a812-453a-a7cc-7257d5d2fff7"
 
 
-Text: "Inside a `Refines:` construct, `specifies:` (which is singular and takes
-one declaration) may state that the refinement implies other refinements
-on the subject. For a refinement without `implicitly:` or `explicitly:`,
-the right-hand side of `is` **must repeat the exact base type from after
-`::` in the heading** (omitting `?` optionality markers):
+Text: "Many mathematical adjectives are defined simply as combinations of other
+adjectives—a *bijective* function is one that is both *injective* and
+*surjective*. Inside a `Refines:` construct, `specifies:` (which is singular
+and takes a single declaration) can state that the refinement implies other
+refinements on the subject.
+
+For a refinement without `implicitly:` or `explicitly:`, the right-hand side of
+`is` **must repeat the exact base type from after `::` in the heading**
+(omitting `?` optionality markers):
 
 ```mlg
 [\(bijective)::function:?on{A}:?to{B}]
@@ -73,20 +86,23 @@ Appendix:
 . adjective: \"bijective\"
 ```
 
-Semantically, this adapts dynamically to the subject's concrete type, including
-subtypes: if `\real.function` extends `\function:on{\reals}:to{\reals}` and
-`f is \(bijective)::real.function`, the checker deduces
+Semantically, implied refinements adapt dynamically to the subject's concrete
+type, including subtypes: if `\real.function` extends
+`\function:on{\reals}:to{\reals}` and `f is \(bijective)::real.function`, the
+checker automatically deduces
 `f is \(injective, surjective)::real.function`."
-Id: "d0d2c199-5dcf-4585-919b-80f67c718e86"
+Id: "d78aa703-e207-4a48-acbe-6eeeed3f4492"
 
 
 SectionTitle: "Refining Tuple Components"
-Id: "db3315c1-fbbc-4b38-8095-fd0878541fd8"
+Id: "e72920e8-c159-4a82-8e28-220aa9e44e74"
 
 
-Text: "When refining a structured tuple, `specifies:` may add one or more adjectives
-to a destructured component's inherited type without changing its underlying
-base type:
+Text: "Other adjectives constrain one of a structure's internal parts—a *finite*
+group, for example, is simply a group whose underlying set $X$ is finite. When
+refining a structured tuple, `specifies:` may add one or more adjectives to a
+destructured component's inherited type without changing its underlying base
+type:
 
 ```mlg
 [\(finite)::group]
@@ -96,19 +112,20 @@ Appendix:
 . adjective: \"finite\"
 ```
 
-The component refinement composes additively with any refinements the component
-already carries and propagates to subtypes of the refined type: if
-`\cool.group` extends `\group` and `G ::= (X, *, e) is \(finite)::cool.group`,
-then `X is \(finite)::set` follows automatically. A component `specifies:` that
-replaces the underlying base type is rejected."
-Id: "a4515bbb-c075-4e22-9d63-4e4d2f30581a"
+A component refinement composes additively with any refinements that component
+already carries and propagates automatically to subtypes of the refined type:
+if `\cool.group` extends `\group` and `G ::= (X, *, e) is \(finite)::cool.group`,
+then `X is \(finite)::set` follows automatically. Conversely, a component
+`specifies:` that attempts to replace the component's underlying base type is
+rejected."
+Id: "06a74bb6-5b7d-4aa1-9be7-2bc9c8186487"
 
 
 SectionTitle: "Refined Infix Specifications"
-Id: "9dbfdb89-5b66-491a-b80f-a810974e5012"
+Id: "e7bb6e6f-6139-4ac3-a5b5-e1cb458195e8"
 
 
-Text: "An infix specification operator may be refined with the same parenthesized
+Text: "Infix specification operators accept the exact same parenthesized refinement
 syntax:
 
 ```mlg
@@ -123,61 +140,71 @@ Appendix:
 . written: \"A? \subsetneq B?\"
 ```
 
-If a base infix specification operator (such as `\:subset:/`) extends its
-left operand to a type `\set` that has a refinement `\(nonempty)::set`,
-then `X' \:(nonempty)::subset:/ X` resolves implicitly without a separate
-`Refines:` definition, establishing both `X' \:subset:/ X` and `X' is
-\(nonempty)::set`. When rendered without a custom `written:` template,
-ordinary refined types display as `(<a>, <b>, and <c>) <type>`, while
-refined infix specifications display as `<X rel Y> (<a>, <b>, and <c>)`."
-Id: "8677fcdb-4b59-4a68-8a41-5ed7937df8f9"
+Refinements also flow naturally from an infix specification's left operand: if
+a base infix specification operator (such as `\:subset:/`) extends its left
+operand to a type `\set` that has a refinement `\(nonempty)::set`, then
+`X' \:(nonempty)::subset:/ X` resolves implicitly without a separate `Refines:`
+definition, establishing both `X' \:subset:/ X` and `X' is \(nonempty)::set`.
+
+When rendered without a custom `written:` template, ordinary refined types
+display as `(<a>, <b>, and <c>) <type>`, while refined infix specifications
+display as `<X rel Y> (<a>, <b>, and <c>)`."
+Id: "99c3fc11-4250-43fb-84a6-82043d8a7e8f"
 
 
-SectionTitle: "Subtype Refinement Markers (`implicitly:` and `explicitly:`)"
-Id: "06443db0-2532-4a30-841b-1858788de3b0"
+SectionTitle: "Subtype Inheritance, `implicitly:`, and `explicitly:`"
+Id: "bb733e03-6420-4b89-a540-e8e29daa790c"
 
 
-Text: "A refinement of a base type is automatically inherited directly and
-transitively by all of its subtypes (whether declared via `extends:` or
-inline `Declares: X is \supertype`): if `\(finite)::magma` refines
-`\magma` and `\group` extends `\magma`, then `\(finite)::group` is
-already valid without redeclaration. Inherited supertype refinements work
-with composite refinements (`\(nonempty, finite)::set.of.sets`),
-parameterized refinements (`\(bounded:by{M})::set.of.sets`, whose `when:`
-requirements are checked against the inherited ancestor `Refines:`
-definition), subtype-to-supertype satisfaction (`\(nonempty)::set.of.sets`
-satisfies requirements expecting `\(nonempty)::set`), combining separate
-base and supertype-refinement facts (`H is \set.of.sets` with
-`H is? \(nonempty)::set` satisfies `\(nonempty)::set.of.sets`), and tuple
-component refinement propagation on destructured refined subtypes.
+Text: "A refinement defined on a base type is **automatically inherited** directly and
+transitively by every subtype of that base (whether declared via `extends:` or
+inline `Declares: X is \supertype`). If `\(finite)::magma` refines `\magma` and
+`\group` extends `\magma`, then `\(finite)::group` is already valid without any
+redeclaration.
 
-In `mlg view`, an inherited refinement renders using the ancestor
-refinement's `adjective:` template (including parameterized adjectives)
-and generates combined clickable links to both the subtype base
-definition and the inherited ancestor `Refines:` definition. In `mlg lsp`,
-go-to-definition on the base type after `::` jumps to the subtype or base
-definition, while go-to-definition on an adjective before `::` jumps to
-the ancestor `Refines:` definition (for both `\(adj)::type` and
-`\:(adj)::op:/`).
+Inherited supertype refinements integrate seamlessly across the type system:
 
-When an author chooses to write out the subtype refinement anyway—either
-for documentation or to add stronger properties—one of two mutually
-exclusive zero-argument markers immediately after `Refines:` states the
-intent:
+- **Composite refinements**: combining multiple inherited or local adjectives
+  such as `\(nonempty, finite)::set.of.sets`.
+- **Parameterized refinements**: inheriting parameterized adjectives such as
+  `\(bounded:by{M})::set.of.sets`, whose `when:` requirements are checked
+  against the inherited ancestor `Refines:` definition.
+- **Subtype-to-supertype satisfaction**: a refined subtype such as
+  `\(nonempty)::set.of.sets` satisfies requirements expecting
+  `\(nonempty)::set`.
+- **Combining separate facts**: having `H is \set.of.sets` alongside
+  `H is? \(nonempty)::set` satisfies `\(nonempty)::set.of.sets`.
+- **Tuple component refinement propagation**: destructuring a refined subtype
+  propagates any component refinements declared on its ancestor.
 
-- **`implicitly:`** declares that the construct merely restates the inherited
+Both the viewer and the language server understand inherited refinements
+natively. In `mlg view`, an inherited refinement renders using the ancestor
+refinement's `adjective:` template (including parameterized adjectives) and
+generates combined clickable links to both the subtype base definition and the
+inherited ancestor `Refines:` definition. In `mlg lsp`, go-to-definition on the
+base type after `::` jumps to the subtype or base definition, while
+go-to-definition on an adjective before `::` jumps to the ancestor `Refines:`
+definition (for both `\(adj)::type` and `\:(adj)::op:/`).
+
+Sometimes, however, an author wants to write out a subtype refinement
+explicitly—either to document it in place or to strengthen it with additional
+properties. In that case, one of two mutually exclusive zero-argument markers
+placed immediately after `Refines:` declares the author's intent:
+
+- **`implicitly:`** states that the construct merely restates the inherited
   refinement. Its `specifies:` clause must literally name the direct parent
-  type's refinement (such as `specifies: G is \(finite)::magma`), and the construct
-  may not add properties (`satisfies:`, `Requires:`, `Enables:`, or
-  `justification:`), though scaffolding `using:` and `when:` sections
-  remain allowed.
-- **`explicitly:`** declares that the subtype refinement strengthens or adds
-  properties beyond the inherited refinement, and requires at least one new
-  property (`satisfies:`, `Requires:`, `Enables:`, or `justification:`).
+  type's refinement (such as `specifies: G is \(finite)::magma`), and the
+  construct may **not** add properties (`satisfies:`, `Requires:`, `Enables:`,
+  or `Appendix:` `. justification:`), though scaffolding `using:` and `when:`
+  sections remain allowed.
+- **`explicitly:`** states that the subtype refinement strengthens or adds
+  properties beyond the inherited refinement, and it requires at least one new
+  property (`satisfies:`, `Requires:`, `Enables:`, or `Appendix:`
+  `. justification:`).
 
-Both markers are permitted only when the refined base type is a subtype of
+Both markers are permitted **only** when the refined base type is a subtype of
 another type.
 
-`Appendix:` for a `Refines:` item requires `. adjective:` (and rejects
+Finally, `Appendix:` for a `Refines:` item requires `. adjective:` (and rejects
 `. called:`)."
-Id: "fa4887ab-213e-4022-844b-94ed6b3c32bf"
+Id: "1fad3c55-ce6d-421d-973a-3ece715ae2bd"

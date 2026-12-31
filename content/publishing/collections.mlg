@@ -1,0 +1,142 @@
+Title: "Collections, `mlg.json`, and Cross-File Scope"
+Id: "d9636295-2cfb-4d69-ac0b-3072e5b67dd1"
+
+
+Text: "Real mathematical libraries span dozens or hundreds of `.mlg` files
+organized into chapters, sections, and subsections. In Mathlingua, that entire
+project is called a **collection**.
+
+A collection is simply a directory containing an `mlg.json` configuration file
+at its root and a `content/` subdirectory holding `.mlg` documents. (If no
+`content/` directory exists, source discovery falls back to scanning the
+collection root itself.) Whenever you invoke collection commands from any
+nested subdirectory, `mlg` searches upward automatically for the nearest
+`mlg.json`.
+
+```text
+my-collection/
+  mlg.json
+  content/
+    _preface_.mlg
+    toc
+    sets.mlg
+    algebra/
+      _preface_.mlg
+      toc
+      groups.mlg
+      rings.mlg
+  metadata/            (created by mlg release)
+  docs/                (default outputDir created by mlg export)
+```"
+Id: "d64f0a6d-1afc-4dba-b528-2803f7258ca5"
+
+
+SectionTitle: "Configuration (`mlg.json`)"
+Id: "3eeb34f8-1947-4c83-aad1-07f64d682d1b"
+
+
+Text: "Every collection requires an `mlg.json` object containing five fields:
+
+```text
+{
+  \"name\": \"Abstract Algebra\",
+  \"version\": \"1\",
+  \"margin\": 80,
+  \"formatOnCheck\": true,
+  \"outputDir\": \"docs\"
+}
+```
+
+| Field | Type | Default | Meaning |
+| :--- | :--- | :--- | :--- |
+| `name` | string | `\"\"` | Collection title displayed by `mlg view`, `mlg export`, and `mlg structure` (falls back to the folder name or `\"Mathlingua Collection\"` when blank). |
+| `version` | string | `\"0\"` | Release version string, updated automatically by `mlg release` (must parse as a non-negative integer when running `mlg release`). |
+| `margin` | positive integer | `80` | Target line width for `mlg format` (must be greater than `0`). The legacy key `print_margin` is rejected with a rename error. |
+| `formatOnCheck` | boolean | `true` | Required boolean configuration field (`mlg check` never modifies files on disk; run `mlg format` explicitly to format). |
+| `outputDir` | relative path | `\"docs\"` | Destination directory for `mlg export` and `mlg clean`. Must be non-empty, relative to the collection root, and free of `..` components (rejected by `mlg check`; `mlg clean`/`mlg export` fall back to `\"docs\"` if unsafe). |
+
+Additional unknown fields in `mlg.json` are ignored during checking and
+preserved by `mlg init`."
+Id: "13a744b3-6130-42b8-a325-f97ec0f4efc3"
+
+
+SectionTitle: "Table of Contents (`toc`) and Prefaces (`_preface_.mlg`)"
+Id: "c351a5d6-a4e5-4576-a45b-844793c74970"
+
+
+Text: "By default, Mathlingua orders the files and subdirectories in a folder
+alphabetically by display name (with underscores replaced by spaces,
+case-insensitive). For a textbook or structured reference, however, you want
+conceptual order—foundations before algebra, basic definitions before advanced
+theorems—and clean display titles.
+
+Any directory under `content/` may contain a `toc` file specifying the order,
+display titles, and visibility of its direct children. Each non-empty line
+names a direct `.mlg` file or subdirectory:
+
+```text
+sets.mlg -> Sets and Functions
+algebra -> Abstract Algebra
+scratch.mlg -> HIDDEN
+```
+
+Each line takes one of three forms:
+
+- **`entry`** lists a file or directory using its default title.
+- **`entry -> Title`** overrides the display title shown in `mlg view` and
+  `mlg export`.
+- **`entry -> HIDDEN`** hides the entry from navigation while still checking it
+  as part of the collection; hiding a directory recursively hides all of its
+  nested files and subdirectories.
+
+### Validation Rules for `toc`
+
+- Every entry must be a **direct child name** containing no `/` or `\`
+  separators, and any `->` display title must be non-empty.
+- When a directory contains a `toc` file, `mlg check` verifies that every
+  direct `.mlg` file and subdirectory is listed **exactly once** and that every
+  listed entry exists on disk.
+- When a directory has no `toc` file, entries sort alphabetically by display
+  name (underscores replaced with spaces, case-insensitive).
+
+### Directory Prefaces (`_preface_.mlg`)
+
+An optional `_preface_.mlg` file supplies introductory prose displayed on the
+directory's landing page—or on the collection's home page when placed at
+`content/_preface_.mlg`. Two important rules apply to `_preface_.mlg`:
+
+- A `_preface_.mlg` file must **not** be listed in `toc`.
+- It undergoes full structural, fenced-`mlg`, and semantic checking just like
+  every other `.mlg` file in the collection."
+Id: "6e63e0e2-8b9b-4624-a4af-638757c2c589"
+
+
+SectionTitle: "Cross-File Scope"
+Id: "73dc9011-a606-49c3-b1ee-a425750b88ec"
+
+
+Text: "Splitting a library into many small, focused `.mlg` files never forces
+you to manage import lists or worry about circular file order:
+
+- **Single global namespace**: All `.mlg` files in a collection share one
+  global definition namespace.
+- **Order-independent visibility**: File order does not restrict visibility—a
+  definition or theorem in one file may freely reference commands, types,
+  views, people, or resources declared in any other file in the collection.
+- **Collection-wide uniqueness**: Because the namespace is shared across the
+  entire collection, the following conflicts are reported as errors even when
+  they occur in different files:
+  - duplicate command signatures,
+  - duplicate `Id:` UUIDs,
+  - multiple top-level `Writing:` constructs,
+  - duplicate `Specify:` entries for the same numeric domain (`decimal`,
+    `zeroOrPositiveInt`, `positiveInt`, or `int`), and
+  - duplicate `Disambiguates:` constructs for the same operator or function
+    key.
+
+We have now toured the entire Mathlingua language—from foundations and
+definitions through proofs, views, capabilities, prose, rendering, and
+collections. In the next chapter, **Type Checking and Semantic Resolution**, we
+open the hood to see exactly how the checker decides subtyping, unification,
+operator dispatch, propositional flow, and verified justifications."
+Id: "5934b837-63e8-4768-9a2d-679647922f29"
