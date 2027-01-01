@@ -36,7 +36,7 @@ Appending `?embedded` or `?embed` to the viewer URL hides the top navigation bar
 Inside the browser, the viewer toolbar gives readers rich controls over display and inspection:
 
 - **Typography and spacing**: font selection (`Default` and `Euler`), font-size scaling (`80%`–`140%`), and spacing tiers (`Compact`, `Comfortable` default, `Spacious`).
-- **Semantic inspection**: an **Expression types** toggle showing inferred per-line types, a supporting-sections toggle for collapsed `Appendix:` and `Id:` details, clickable definition drawers, and per-card source toggles.
+- **Semantic inspection**: an **Expression types** toggle showing inferred per-line types, a supporting-sections toggle for collapsed `Appendix:` and `Id:` details, clickable inline card drawers for definitions, resources (`references:` / `entry:`), authors (`Person:` entries in `author:`, `editor:`, and `discoverer:`), and theorems (showing a collapsible **Proof** accordion hidden by default), and per-card source toggles.
 - **Color themes**: ten built-in color themes—`Atomic`, `Classic`, `Field Guide`, `Flat Gray`, `Journal` (default), `LCD`, `Manuscript`, `Mono`, `Retro`, and `Sepia`—each available in `light`, `dark`, and `auto` (default) appearance modes."
 Id: "2cb5d077-b0ba-4881-a98b-43e1e5ae6fd4"
 
