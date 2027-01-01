@@ -1,0 +1,299 @@
+Title: "Algebraic, Relational, and Automatic Properties"
+Id: "fac3b983-3745-4431-a4f6-000319cac23a"
+
+
+Text: "Once your library defines operations like addition, multiplication, and
+order relations, everyday mathematical reasoning constantly relies on a small
+core of structural laws: if $a < b$ and $b \le c$, then $a < c$; if $a \le b$
+and $b \le a$, then $a = b$; if addition is commutative and associative with
+identity $0$, then $(x + 0) + y$ equals $y + x$; and if $x^2 \ge 0$ and $y > 0$,
+then $x^2 + y$ is positive and therefore nonzero.
+
+Writing manual `Appendix: . justification:` steps for every such deduction would
+quickly obscure the mathematics. At the same time, Mathlingua refuses to
+hard-code arithmetic or run unbounded global theorem search during live checking.
+
+Instead, Mathlingua lets your collection **declare and verify** these
+library-defined laws in `Appendix: . properties:` across two declarative tiers—
+plus automatic zero-annotation bridging for atomic `Refines:` definitions:
+
+1. **Tier 1 (`Appendix: . properties:` on definitions and relations)**:
+   Declares standard relation/order laws (transitivity, symmetry, antisymmetry,
+   converses, strict orders, totality, etc.) and algebraic laws (commutativity,
+   associativity, idempotence, identity elements). Every property must cite
+   verifying theorem(s) or local label(s) via `by:`, and `mlg check` statically
+   verifies that those citations match the property's canonical mathematical
+   shape.
+2. **Tier 2 (`. automatic:` on `Axiom:` and `Theorem:` items)**:
+   Marks theorems matching one of three statically checked, guaranteed-terminating
+   shapes—bottom-up operator closure, single-subject refinement promotion, or
+   single-subject `iff:` characterization bridges—so `mlg check` applies them
+   automatically without per-call justifications.
+3. **Direct `Refines:` bridging (no annotation required)**:
+   Any `Refines:` item whose defining predicates are atomic automatically
+   unfolds and folds between the refined adjective and its defining condition."
+Id: "ae370c91-d559-4adf-b694-064f5dd0d61d"
+
+
+SectionTitle: "Tier 1: Relation and Algebraic Properties"
+Id: "94eed85c-1ef7-4e22-93ab-6f3d9603b12a"
+
+
+Text: "Tier 1 properties live inside the `. properties:` container of
+`Appendix:` on `Declares:`, `Defines:`, `Realizes:`, `Refines:`, and `States:`
+items. There are two entry forms:
+
+- **Direct property entries** apply to the enclosing standalone binary `States:`,
+  `Defines:`, `Realizes:`, or infix-specification `Declares:` item itself (such
+  as `[x \.real.le./ y]` or `[x \.real.+./ y]`).
+- **Targeted `. for: <pattern>` / `has:` entries** attach properties to a
+  specific component operator or relation inside a multi-component `Declares:`
+  or `Refines:` structure (such as `_ * _` inside `G ::= (X, *, e)`). Targeted
+  properties are automatically inherited along `extends:` chains and `specifies:`
+  `via` views, remapping tuple components positionally.
+
+```mlg
+[x \.real.le./ y]
+States:
+when: x, y is? \real
+that: (x \.real.lt./ y) \.or./ (x = y)
+Appendix:
+. written: \"x? \le y?\"
+. properties:
+  . reflexive:
+    by: \real.le.reflexive
+  . antisymmetric:
+    by: \real.le.antisymmetric
+  . transitive:
+    by: \real.le.transitive
+  . total:
+    by: \real.le.total
+```
+
+### Pure Anonymous `_` Patterns
+
+Whenever a property names an operator or relation—in `for:`, `converseOf:`, or
+`strictOf:`—every operand slot **must** use the anonymous placeholder `_`
+rather than named variables or placeholders:
+
+| Valid anonymous patterns | Rejected named patterns |
+| :--- | :--- |
+| `_ + _`, `_ * _`, `_ <= _`, `_ < _` | `x + y`, `x_ * y_`, `a <= b` |
+| `_ \.real.gt./ _`, `_ \:subset:/ _`, `_ \"in\" _` | `x \.real.gt./ y`, `A \:subset:/ B` |
+| `\divides{_, _}`, `f(_, _)` | `\divides{a, b}`, `f(x_, y_)` |
+
+Using pure `_` removes any ambiguity about operand order in `converseOf:` and
+`strictOf:` (for example, `converseOf: _ \.real.lt./ _` means `x R y` holds if
+and only if `y \.real.lt./ x`)."
+Id: "2feed4e7-fa58-4866-a63d-edea325299a3"
+
+
+SectionTitle: "The Complete Tier 1 Vocabulary"
+Id: "0afc8c06-668a-45ae-8401-fa70dfc484f2"
+
+
+Text: "Mathlingua provides thirteen Tier 1 property keywords—nine for binary
+relations (`States:`, `Declares:` infix specifications, and relation components)
+and four for binary operations (`Defines:`, `Realizes:`, and operation
+components):
+
+### Relation and Order Properties
+
+| Property | Argument | Canonical Mathematical Shape | Checker Deduction |
+| :--- | :--- | :--- | :--- |
+| `reflexive:` | none | `R(a, a)` | Proves `t R t` (and `t R u` when `t = u` in EUF) |
+| `irreflexive:` | none | `not: R(a, a)` | Derives `a != b` whenever `a R b` holds |
+| `symmetric:` | none | `R(a, b) => R(b, a)` | Derives `b R a` from `a R b` |
+| `asymmetric:` | none | `R(a, b) => not: R(b, a)` | Derives `not: b R a` and `a != b` from `a R b` |
+| `antisymmetric:` | none | `R(a, b) and R(b, a) => a = b` | Collapses cycles `a R b` and `b R a` into EUF equality `a = b` |
+| `transitive:` | none | `R(a, b) and R(b, c) => R(a, c)` | Bounded relation-graph reachability (`a R b` and `b R c` imply `a R c`) |
+| `total:` | none | `anyOf: R(a, b), R(b, a)` (or trichotomy with `a = b`) | Flips negated guards in `else:` / `not:` (`not: a <= b` gives `b < a` / `b <= a`) |
+| `converseOf:` | `<anon-pattern>` | `R(a, b) iff S(b, a)` | Normalizes `a > b` to `b < a` so both share one graph |
+| `strictOf:` | `<anon-pattern>` | `S(a, b) iff (W(a, b) and a != b)` | Weakens `a < b` to `a <= b` and `a != b`; strengthens `a <= b` + `a != b` to `a < b`; mixes strict and weak edges across transitive chains |
+
+### Algebraic Operator Properties
+
+| Property | Argument | Canonical Mathematical Shape | Checker Deduction |
+| :--- | :--- | :--- | :--- |
+| `commutative:` | none | `op(a, b) = op(b, a)` | Commutative normalization in EUF |
+| `associative:` | none | `op(op(a, b), c) = op(a, op(b, c))` | Flattens nested applications into a canonical sequence |
+| `idempotent:` | none | `op(a, a) = a` | Collapses adjacent (or, with `commutative:`, any) duplicate operands |
+| `identity:` | `<expr>` | `op(e, a) = a` and `op(a, e) = a` (one side suffices when `commutative:` is present) | Drops identity operands equal to `e` modulo EUF |
+
+Algebraic properties **compose jointly** during EUF equality comparison: for an
+operator with `associative:`, `commutative:`, and `identity: e` (such as `*` in
+an abelian group or `+` on the reals), `(a * (b * e)) * c` and `c * (b * a)`
+both flatten, drop `e`, sort modulo EUF, and normalize to the exact same
+canonical term."
+Id: "5505487b-b66b-4a63-bff9-e6cb8d6152bc"
+
+
+SectionTitle: "Verified `by:` Citations and Structure Inheritance"
+Id: "db3d3fdf-1286-471c-b8cd-c2ead0d67342"
+
+
+Text: "Every Tier 1 property **requires** a `by:` sub-section accepting **one
+or more** citations—either top-level `Axiom:` / `Theorem:` commands (`\thm`) or
+local `(:label:)` references to labeled clauses inside the enclosing item's
+`satisfies:`, `expresses:`, or `that:` section:
+
+```mlg
+[\monoid]
+Declares: M ::= (X, *, e)
+specifies:
+. X is \set
+. * is \operation:on{X}
+. e \"in\" X
+satisfies:
+. [assoc]
+  forAll: a, b, c \"in\" X
+  then: (a * b) * c = a * (b * c)
+. [left.id]
+  forAll: a \"in\" X
+  then: e * a = a
+. [right.id]
+  forAll: a \"in\" X
+  then: a * e = a
+Appendix:
+. called: \"monoid\"
+. properties:
+  . for: _ * _
+    has:
+    . associative:
+      by: (:assoc:)
+    . identity: e
+      by:
+      . (:left.id:)
+      . (:right.id:)
+```
+
+Three soundness rules guard every `by:` citation:
+
+1. **Canonical shape verification**: `mlg check` inspects the cited theorem(s)
+   or local label(s) and verifies that they actually establish the declared
+   property's canonical mathematical shape (splitting multi-clause laws across
+   multiple `by:` citations when needed, as with `(:left.id:)` and `(:right.id:)`
+   above).
+2. **No `Conjecture:` citations**: Citing a `Conjecture:` in `by:` is rejected;
+   only an `Axiom:`, a `Theorem:`, or an in-scope `(:label:)` may justify a
+   Tier 1 property.
+3. **Self-bootstrapping guard**: When `mlg check` verifies the justifying
+   theorem itself, the property it justifies is temporarily disabled so a
+   property can never bootstrap its own proof.
+
+When another structure extends `\monoid`—for example, `Declares: G ::= (X, *, e)
+is \monoid via (X, *, e)` or a ring declaring `specifies: R is \(abelian)::group
+via (X, +, 0)`—every targeted `. for:` property on the supertype or refinement
+is automatically inherited and remapped to the corresponding tuple component."
+Id: "dc95fa30-4c4a-467e-8f84-0eb0ffa8c9d2"
+
+
+SectionTitle: "Tier 2: `. automatic:` Rules and Direct `Refines:` Bridging"
+Id: "15d7d6ff-403d-4936-b985-b9c8e2bb8072"
+
+
+Text: "Relational and algebraic laws cover ordering and equality, but libraries
+also rely heavily on domain-specific closure facts and refinement bridges—such
+as knowing that squares are nonnegative, that a nonnegative real plus a positive
+real is positive, or that every compact Hausdorff space is normal.
+
+### Marking Automatic Theorems
+
+An `Axiom:` or `Theorem:` item may place `. automatic:` inside `Appendix:
+. properties:` (zero arguments, no `by:`):
+
+```mlg
+[\square.nonnegative]
+Theorem:
+given: x is \real
+then: \square{x} is? \(nonnegative)::real
+Appendix:
+. properties:
+  . automatic:
+
+
+[\nonnegative.plus.positive]
+Theorem:
+given:
+. x is \(nonnegative)::real
+. y is \(positive)::real
+then: x \.real.+./ y is? \(positive)::real
+Appendix:
+. properties:
+  . automatic:
+```
+
+To guarantee fast, finite, confluent termination, `mlg check` enforces strict
+placement and shape rules on `. automatic:`:
+
+- **Allowed only on `Axiom:` and `Theorem:`**: `. automatic:` is forbidden on
+  `Conjecture:` (unproved claims cannot fire automatically) and on non-theorem
+  constructs (`Defines:`, `Declares:`, `States:`, `Refines:`, `Realizes:`).
+- **Exactly three terminating shapes** are accepted; any other theorem shape
+  (such as existential statements, multi-step relational transitivity, or
+  arbitrary rewrites) is rejected with a diagnostic:
+  1. **Functorial bottom-up closure**: Conclusion `op(v_1, ..., v_k) is? R`
+     (with optional constants such as `2` in `x^2`), where every premise is a
+     type or refinement fact on the operand variables `v_i`. Applied bottom-up
+     once per AST sub-expression; when `op` is Tier 1 `commutative:`, operand
+     permutations are matched automatically.
+  2. **Single-subject conditional refinement promotion**: Conclusion `X is? R`
+     for a single subject variable `X`, where every premise is a type or
+     refinement fact on that same `X` (for example, `X is? \(compact)::space`
+     and `X is? \(hausdorff)::space` implying `X is? \(normal)::space`).
+  3. **Single-subject derived characterization bridge**: Conclusion `have: X is?
+     R / iff: P(X)` (or `then: X is? R / iff: P(X)`) for a single subject `X`
+     and an atomic predicate `P(X)` (such as `A is? \(invertible)::matrix` iff
+     `\det{A} != 0`), enabling automatic folding and unfolding in both directions.
+
+### Zero-Annotation Direct `Refines:` Bridging
+
+When a `Refines:` item defines an adjective directly by atomic predicates—such
+as `[\(positive)::real]` with `satisfies: x > 0` or `[\(nonzero)::real]` with
+`satisfies: x != 0`—you do **not** need to write any `. automatic:` theorem at
+all:
+
+```mlg
+[\(positive)::real]
+Refines: x
+satisfies: x \.real.gt./ \zero
+Appendix:
+. adjective: \"positive\"
+
+
+[\(nonzero)::real]
+Refines: x
+satisfies: x != \zero
+Appendix:
+. adjective: \"nonzero\"
+```
+
+`mlg check` extracts a direct bridge from every such `Refines:` item
+automatically:
+
+- **Unfolding**: Knowing `t is? \(positive)::real` automatically adds
+  `t \.real.gt./ \zero` to the local fact store.
+- **Folding**: When every clause in `satisfies:` (and `specifies:`) is atomic,
+  knowing the base type (`t is? \real`) together with all defining predicates
+  (`t \.real.gt./ \zero`) automatically derives `t is? \(positive)::real`.
+
+Put everything together on a classic example: given `x, y is \real` and `not:
+y \.real.le./ \zero`, suppose we call `\inv{y \.real.+./ \square{x}}` where
+`\inv` requires `\(nonzero)::real`:
+
+1. Tier 1 `total:` + `strictOf:` + `converseOf:` turns `not: y \.real.le./
+   \zero` into `y \.real.gt./ \zero`.
+2. Direct `Refines:` folding promotes `y` to `\(positive)::real`.
+3. Tier 2 Shape 1 (`\square.nonnegative`) tags `\square{x}` as
+   `\(nonnegative)::real`, and `\nonnegative.plus.positive` (using Tier 1
+   `commutative:` on `\.real.+./`) tags `y \.real.+./ \square{x}` as
+   `\(positive)::real`.
+4. Direct `Refines:` unfolding turns `\(positive)::real` into
+   `(y \.real.+./ \square{x}) \.real.gt./ \zero`, Tier 1 `irreflexive:` derives
+   `(y \.real.+./ \square{x}) != \zero`, and direct `Refines:` folding derives
+   `\(nonzero)::real`—satisfying `\inv` with **zero** manual justifications.
+
+In the next section (**Numeric Literals and Variadic Indices**), we connect
+numeric literals like `0` and `1` to these same user-defined types via
+`Specify:` so formulas like `x^2 + 1` enjoy the exact same automatic reasoning."
+Id: "7dbf9699-5886-4b80-95a6-ebb2073cadb1"

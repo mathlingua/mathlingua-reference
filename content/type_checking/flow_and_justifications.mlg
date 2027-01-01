@@ -4,7 +4,7 @@ Id: "f94eee39-d1f7-4d54-86de-db7d9b597055"
 
 Text: "Real mathematical writing depends constantly on local reasoning. If you know `a = b` and `f(a) != 0`, you expect to divide by `f(b)` without restating that `f(b) != 0`. If you open an `else:` branch after testing `if: x = 0`, you expect the checker to remember that `x != 0`. And when a type requirement genuinely needs a theorem from earlier in the collection—such as transitivity of set inclusion—you want a clean, checkable way to invoke that theorem without cluttering the statement itself.
 
-Mathlingua supports all of these patterns through three tightly integrated layers: an **Equality with Uninterpreted Functions (EUF)** congruence-closure engine, a **branch-sensitive local propositional prover**, and **verified justifications** in `Appendix: . justification:` (paired with the offline `mlg justify` synthesizer). Let us walk through each layer in turn."
+Mathlingua supports all of these patterns through four tightly integrated layers: an **Equality with Uninterpreted Functions (EUF)** congruence-closure engine (augmented with verified Tier 1 algebraic normalization), a **branch-sensitive local propositional and Tier 1 relation/order prover**, **Tier 2 `. automatic:` enrichment and direct `Refines:` bridging**, and **verified justifications** in `Appendix: . justification:` (paired with the offline `mlg justify` synthesizer). Let us walk through each layer in turn."
 Id: "68baa3ad-3ee8-4779-b1f4-dd77b44c1680"
 
 
@@ -56,6 +56,21 @@ Text: "EUF congruence also bridges explicit views and equivalent commands so tha
 Id: "ed3e37b2-f4f1-4922-8b5b-7f5745b7e18f"
 
 
+SubsectionTitle: "Tier 1 Algebraic Normalization in EUF"
+Id: "f6597dbe-6cf9-48dc-855d-cc5fc829207a"
+
+
+Text: "When a binary operation carries verified Tier 1 algebraic properties in `Appendix: . properties:` (either directly on a `Defines:`/`Realizes:` operator or inherited from a `Declares:`/`Refines:` structure via `. for: _ <op> _` / `has:`), EUF equality checks automatically compose all active algebraic laws together:
+
+- **`associative:`** flattens nested applications of the operator into a canonical operand list.
+- **`identity: e`** removes operands equal to `e` modulo EUF (returning `e` if all operands collapse).
+- **`commutative:`** sorts operands by their canonical EUF representative keys.
+- **`idempotent:`** removes adjacent duplicate operands (or all duplicates when combined with `commutative:`).
+
+Because these four rules run together inside EUF equality comparison, expressions such as `(a * (b * e)) * c` and `c * (b * a)` in an abelian group or `(x + 0) + y` and `y + x` on the reals prove equal automatically—without any manual commutativity or associativity justification steps—while keeping the property disabled while checking its own justifying theorem (the self-bootstrapping guard)."
+Id: "ea0ce20c-59c4-4b09-b33f-2275dd18f06e"
+
+
 SectionTitle: "Branch-Sensitive Flow and Short-Circuiting"
 Id: "c2278a0d-1f46-4df3-b98a-64c86d256156"
 
@@ -97,6 +112,34 @@ Text: "Within each scope, direct structural rules and bounded unit propagation a
 
 In addition, bound variables inside quantifiers (`forAll:`, `forArbitrary:`, `exists:`, `existsUnique:`), set builders, and mapping literals are **alpha-normalized**. Two quantified statements that differ only in the names of their bound variables—such as `forAll: x is \real` / `then: P(x)` and `forAll: y is \real` / `then: P(y)`—match cleanly as the same proposition."
 Id: "aea8d4bb-fb8c-4880-8491-fdd286996883"
+
+
+SectionTitle: "Tier 1 Relations, Tier 2 `. automatic:`, and Direct `Refines:` Bridging"
+Id: "64304a5b-ab73-4ef2-ab6b-6cc1acd74a67"
+
+
+Text: "Building directly on the local fact store and EUF, `mlg check` runs two bounded, guaranteed-terminating reasoning passes powered by your library's own verified declarations (introduced in **Algebraic, Relational, and Automatic Properties**):
+
+### Tier 1 Relation and Order Reasoning
+
+For any binary relation carrying verified Tier 1 properties in `Appendix: . properties:`, the checker saturates a local relation graph per scope:
+
+- **`converseOf:`** normalizes converse relations onto one canonical edge (`a > b` ↔ `b < a`).
+- **`strictOf:`** weakens strict edges (`a < b` ⇒ `a <= b` and `a != b`), strengthens weak edges paired with inequality (`a <= b` and `a != b` ⇒ `a < b`), and tracks mixed strict+weak paths (`a < b` and `b <= c` ⇒ `a < c`).
+- **`total:`** flips negated relation guards (`not: a <= b` ⇒ `b < a` / `b <= a`), making `piecewise:` and `else:` branches over total orders automatic.
+- **`irreflexive:`** and **`asymmetric:`** derive `a != b` from `a R b` (and `asymmetric:` derives `not: b R a`).
+- **`symmetric:`** adds reverse edges; **`transitive:`** runs bounded reachability over the graph; **`reflexive:`** proves `t R u` whenever `t = u` in EUF; and **`antisymmetric:`** collapses two-way edges (`a <= b` and `b <= a`) directly into EUF equality `a = b`, feeding back into congruence closure.
+
+### Tier 2 `. automatic:` Enrichment and Direct `Refines:` Bridging
+
+To keep checking finite and predictable, Tier 2 automatic reasoning is bounded to two terminating phases:
+
+1. **Bottom-up AST enrichment (Shape 1)**: When checking composite expressions, each sub-expression is enriched once bottom-up against `. automatic:` closure theorems (`op(v_1, ..., v_k) is? R`), matching operand permutations automatically when `op` is Tier 1 `commutative:` and recognizing typed numeric literals from `Specify:`.
+2. **Per-subject finite fixpoint (Direct `Refines:`, Shape 2, Shape 3)**: For each term in scope, the checker runs a bounded fixpoint over:
+   - **Direct `Refines:` bridges** (zero annotation required): unfolding `t is? \(adj)::base` to its atomic `satisfies:`/`specifies:` predicates, and folding `t is? \base` + all atomic defining predicates back into `t is? \(adj)::base`.
+   - **Shape 2 promotions**: promoting `X is? R` from type/refinement premises on `X` alone.
+   - **Shape 3 `iff:` bridges**: folding and unfolding between `X is? R` and its atomic characterization predicate `P(X)`."
+Id: "a9de2714-5d37-4fbb-ae8c-e7ec737cb8cf"
 
 
 SectionTitle: "Verified Justifications in `Appendix:`"

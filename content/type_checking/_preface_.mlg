@@ -6,6 +6,6 @@ We build the semantic model in four steps:
 
 - **Type System, Subtyping, and Unification** explains how the checker tracks facts in scope, propagates subtypes, refinements, `Equivalent:` definitions, and variadic types, solves implicit parameters by unification, and treats precondition predicates as implicit assertions.
 - **Operator, Capability, View, and Literal Resolution** specifies the exact, deterministic lookup order for symbolic and named operators, capabilities and member access, literal typing and `Views:`, numeric literals and variadic indices via `Specify:`, and command overloads.
-- **Propositional Flow, Congruence, and Justifications** walks through equality congruence closure (EUF), branch-sensitive and short-circuiting flow, local propositional closure, verified `Appendix: . justification:` entries, and offline synthesis with `mlg justify`.
+- **Propositional Flow, Congruence, and Justifications** walks through equality congruence closure (EUF) with Tier 1 algebraic normalization, branch-sensitive and short-circuiting flow, local propositional closure, Tier 1 relation/order graphs, Tier 2 `. automatic:` enrichment and direct `Refines:` bridging, verified `Appendix: . justification:` entries, and offline synthesis with `mlg justify`.
 - **What Is Checked and What Is Not** draws the exact boundary between everything `mlg check` guarantees and the aspects of mathematical truth that remain in the author's hands."
 Id: "402ad512-8d63-4f55-8785-4f968be7acf2"

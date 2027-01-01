@@ -1,7 +1,7 @@
 Text: "By now you can declare mathematical structures, define concrete and
 abstract objects, refine types with adjectives, write quantified statements,
 and prove theorems with verified justifications. Once a library grows beyond a
-handful of definitions, however, three practical questions arise immediately.
+handful of definitions, however, four practical questions arise immediately.
 
 First, mathematicians constantly treat one object as another—viewing an integer
 as a rational number, treating a metric space as a topological space, or moving
@@ -17,7 +17,15 @@ operators such as `+` and `<=` must work cleanly across unrelated types. In
 attach semantic capabilities to types and definitions, and how `Disambiguates:`
 orchestrates overloaded operator dispatch.
 
-Third, Mathlingua builds no number system into the language itself. In
+Third, everyday reasoning relies constantly on order laws, algebraic identities
+such as commutativity and associativity, closure facts like $x^2 \ge 0$, and
+atomic refinement definitions. In **Algebraic, Relational, and Automatic
+Properties**, you will learn how `Appendix: . properties:` teaches `mlg check`
+verified relation/order and algebraic properties, terminating `. automatic:`
+rules, and zero-annotation `Refines:` bridging—without hard-coding arithmetic
+or sacrificing predictable checking.
+
+Fourth, Mathlingua builds no number system into the language itself. In
 **Numeric Literals and Variadic Indices**, you will learn how `Specify:` maps
 numeric literals (`0`, `1`, `-2`, `3.14`) and variadic indices (`x[i_ :=
 1...n]`) to the number types your collection defines."

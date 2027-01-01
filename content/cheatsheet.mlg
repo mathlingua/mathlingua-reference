@@ -54,6 +54,12 @@ Appendix:
     for?: (:label:)
     by?: <theorem-or-label>
     because?: <sub-proof-or-unverified>
+. properties:
+  . <tier1-property>: <arg?>          -- reflexive, irreflexive, symmetric, asymmetric, antisymmetric,
+    by: <theorem-or-label>+           -- transitive, total, converseOf, strictOf, commutative,
+  . for: <anon-pattern>               -- associative, idempotent, identity (pure _ operand slots)
+    has: <tier1-property>+
+  . automatic:                        -- Axiom:/Theorem: only (3 guaranteed-terminating shapes)
 . aliases:
   . alias: <expression-or-spec-alias>
     written?: <text>+

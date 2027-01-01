@@ -246,7 +246,7 @@ Keep two important consequences in mind when designing a library:
   complete dispatch algorithm.)
 
 Now that you can connect types with views and equip them with capabilities and
-overloaded operators, only one piece remains to make mathematical expressions
-feel completely natural: telling Mathlingua what types numeric literals and
-variadic indices belong to."
+overloaded operators, the next section (**Algebraic, Relational, and Automatic
+Properties**) shows how to teach `mlg check` the algebraic, relational, and
+closure laws those operations obey via `Appendix: . properties:`."
 Id: "8ab044fe-995e-404c-a87f-0e4f0b5e1809"

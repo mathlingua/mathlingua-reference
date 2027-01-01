@@ -7,8 +7,9 @@ Text: "Throughout this book, nearly every formal construct has ended with an
 symbol (`. written:`), or a prose description (`. description:`). `Appendix:`
 is much more than a documentation block, however: it is the single home for
 every piece of auxiliary information attached to a non-prose mathematical item,
-including verified justifications, item-local notation aliases, local writing
-overrides, bibliographic citations, and version metadata.
+including verified justifications, verified algebraic/relational and automatic
+properties, item-local notation aliases, local writing overrides, bibliographic
+citations, and version metadata.
 
 When present, `Appendix:` sits immediately before `Id:` at the bottom of a
 formal construct:
@@ -46,8 +47,8 @@ Keep three structural rules in mind:
 2. **Documented entries accept headings**: Documented entries (such as
    `. called:`, `. written:`, or `. description:`) accept an optional `[label]`
    heading.
-3. **Containers are unique and unheaded**: The five lowercase container
-   entries—`justification:`, `aliases:`, `writing:` (without `as:`),
+3. **Containers are unique and unheaded**: The six lowercase container
+   entries—`justification:`, `properties:`, `aliases:`, `writing:` (without `as:`),
    `references:`, and `metadata:`—**reject** headings and may appear **at most
    once** per `Appendix:`."
 Id: "a5b2b3d5-2e08-414f-a919-b3caf4bf9826"
@@ -91,9 +92,10 @@ SectionTitle: "Container Entries"
 Id: "87784925-9120-4a6a-b941-e33636aa4a5a"
 
 
-Text: "The five lowercase containers group structured justifications, local
-aliases, local LaTeX identifier mappings, citations, and metadata. Each may
-appear at most once inside an item's `Appendix:`:
+Text: "The six lowercase containers group structured justifications, algebraic,
+relational, and automatic properties, local aliases, local LaTeX identifier
+mappings, citations, and metadata. Each may appear at most once inside an item's
+`Appendix:`:
 
 ```mlg-fragment
 Appendix:
@@ -111,6 +113,18 @@ Appendix:
   . have: <clause>
     because:
     . unverified: \"optional note\"
+. properties:
+  -- Tier 1 on Declares/Defines/Realizes/Refines/States:
+  . associative:
+    by: \op.assoc
+  . for: _ * _
+    has:
+    . commutative:
+      by: (:comm:)
+    . identity: e
+      by: (:left.id:), (:right.id:)
+  -- Tier 2 on Axiom/Theorem:
+  . automatic:
 . aliases:
   . alias: <expression-or-spec-alias>
     written?: <text>+
@@ -132,6 +146,13 @@ Each container serves a distinct role:
   axiom, or label citations, `because:` backward `. have:` sub-goals or
   `. notice:`/`thus:` forward chains, or `. unverified:` (which emits a
   warning). See **Verified Justifications** for the complete system.
+- **`. properties:`** holds verified Tier 1 algebraic/relational properties
+  (on `Declares:`, `Defines:`, `Realizes:`, `Refines:`, and `States:`—either
+  directly or targeted to tuple components via `. for: <anon-pattern>` / `has:`,
+  each justified with `by:`) or the Tier 2 `. automatic:` marker (on `Axiom:`
+  and `Theorem:` items matching one of the three guaranteed-terminating shapes).
+  Forbidden on `Conjecture:`. Rendered cleanly inside `Appendix:` in `mlg view`.
+  See **Algebraic, Relational, and Automatic Properties** for the complete rules.
 - **`. aliases:`** holds item-local `. alias:` groups defining expression
   aliases (`:=>` for plain names, functions, unary/binary operators, prefix
   commands, or infix commands) or specification-operator aliases (`:->`,
@@ -162,12 +183,14 @@ below summarizes the exact rules enforced by `mlg check`:
 
 | Construct Kind | Documented Entries | Containers Allowed |
 | :--- | :--- | :--- |
-| `Declares:`, `Defines:`, `Realizes:`, `States:`, `Disambiguates:`, `Axiom:`, `Theorem:`, `Conjecture:`, `Relation:` | Standard (`called:`, `written:`, `writing:` with `as:`, `overview:`, `description:`, `related:`, `discoverer:`) | All five containers |
-| `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | All five containers |
-| `Example:` | None | All five containers |
+| `Declares:`, `Defines:`, `Realizes:`, `States:` | Standard (`called:`, `written:`, `writing:` with `as:`, `overview:`, `description:`, `related:`, `discoverer:`) | All six containers (Tier 1 `. properties:`) |
+| `Refines:` | Refinement (`adjective:` required instead of `called:`, plus standard entries) | All six containers (Tier 1 `. properties:`) |
+| `Axiom:`, `Theorem:` | Standard | All six containers (Tier 2 `. properties: . automatic:`) |
+| `Conjecture:`, `Disambiguates:`, `Relation:` | Standard | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` (no `. properties:`) |
+| `Example:` | None | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
 | `Equivalent:` | Standard | `justification:` and `references:` only |
-| `Views:` (directed) | Standard (with `called:` and `written:` optional; rejects `forwardWritten:`/`reverseWritten:`) | All five containers |
-| `Views:` (bidirectional) | Standard with `forwardWritten:` and `reverseWritten:` in place of `written:` (all optional) | All five containers |
+| `Views:` (directed) | Standard (with `called:` and `written:` optional; rejects `forwardWritten:`/`reverseWritten:`) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
+| `Views:` (bidirectional) | Standard with `forwardWritten:` and `reverseWritten:` in place of `written:` (all optional) | `justification:`, `aliases:`, `writing:`, `references:`, `metadata:` |
 | `Topic:` | `called:` only | None |
 
 In the next two sections, we dive deeper into two of the most powerful tools

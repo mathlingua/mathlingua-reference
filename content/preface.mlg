@@ -52,8 +52,9 @@ rule. Each chapter builds on the last:
   theorem-backed justifications in `Appendix: . justification:`.
 - **Views, Capabilities, and Literals** covers type and value views (`Views:`),
   capability contracts, literal coercions, and operator disambiguation
-  (`Requires:`, `Enables:`, and `Disambiguates:`), numeric literal bindings
-  (`Specify:`), and variadic index expressions.
+  (`Requires:`, `Enables:`, and `Disambiguates:`), verified algebraic,
+  relational, and `. automatic:` properties (`Appendix: . properties:`),
+  numeric literal bindings (`Specify:`), and variadic index expressions.
 - **Prose, Rendering, and Collections** explains document prose, bibliographic
   and taxonomy entities (`Person:`, `Resource:`, `Topic:`), embedded mathematics
   in prose, `Appendix:` metadata, item-local aliases, LaTeX rendering templates,
